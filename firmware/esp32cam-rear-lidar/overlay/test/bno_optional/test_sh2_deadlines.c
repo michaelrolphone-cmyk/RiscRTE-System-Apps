@@ -3,6 +3,7 @@
  * Public product/calibration APIs and the real transport retry loop do the work.
  */
 #include <assert.h>
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -11,14 +12,29 @@
 static uint32_t clock_us;
 static unsigned opens,closes,reads,writes;
 static int write_mode=1;
+static bool startup_wait, startup_int, startup_written;
+int rearBnoSpiCanServiceTxRetry(const sh2_Hal_t *hal){
+    (void)hal;
+    return !startup_wait;
+}
 static int hal_open(sh2_Hal_t *self){(void)self;++opens;return 0;}
 static void hal_close(sh2_Hal_t *self){(void)self;++closes;}
 static int hal_read(sh2_Hal_t *self,uint8_t *buffer,unsigned len,uint32_t *timestamp){
     (void)self;(void)buffer;(void)len;++reads;
+    if(startup_wait)startup_int=false; // Reading would take the remaining startup window.
     clock_us+=1000U;*timestamp=clock_us;return 0;
 }
 static int hal_write(sh2_Hal_t *self,uint8_t *buffer,unsigned len){
     (void)self;(void)buffer;++writes;
+    if(startup_wait){
+        clock_us+=1000U;
+        if(startup_int){
+            startup_written=true;
+            return (int)len;
+        }
+        if(writes==1)startup_int=true; // INT falls after the first write check.
+        return 0;
+    }
     return write_mode>0?(int)len:write_mode;
 }
 static uint32_t hal_time(sh2_Hal_t *self){(void)self;return clock_us;}
@@ -70,10 +86,21 @@ static void lifecycle(void){
     assert(closes==before+12);
     puts("PASS null close and repeated sessions release the actual SHTP slots");
 }
+static void startup_tx_gets_interrupt(void){
+    open_discovered();
+    const unsigned reads_before=reads;
+    sh2_SensorConfig_t config={0};
+    config.reportInterval_us=50000;
+    writes=0;startup_wait=true;
+    assert(sh2_setSensorConfig(SH2_ROTATION_VECTOR,&config)==SH2_OK);
+    assert(startup_written && writes==2 && reads==reads_before);
+    startup_wait=false;sh2_close();
+    puts("PASS startup transmit preserves the pending SPI interrupt");
+}
 int main(int argc,char **argv){
     if(argc>1&&strcmp(argv[1],"no-reply")==0){no_reply();return 0;}
     if(argc>1&&strcmp(argv[1],"write-stall")==0){write_stall();return 0;}
-    no_reply();write_stall();negative_write();lifecycle();
+    no_reply();write_stall();negative_write();lifecycle();startup_tx_gets_interrupt();
     clock_us=UINT32_MAX-1000000U;no_reply();
     puts("PASS real SH2 deadline remains bounded across the 32-bit microsecond wrap");
     return 0;

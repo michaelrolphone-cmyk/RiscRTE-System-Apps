@@ -7,6 +7,8 @@ namespace bno_telemetry {
 void begin(WebServer &server, bool (*authorize)());
 void pause(bool value);
 void writeProbe(JsonObject out,uint64_t atUs);
+// An OTA qualification build requires a product ID and a fresh rotation report.
+uint32_t qualificationSequence();
 // Snapshot only: never touches hardware or waits for a command.
 void writeJson(JsonObject output, uint64_t atUs);
 // Accepts work into a bounded queue; success means accepted, not executed.

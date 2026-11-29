@@ -63,7 +63,7 @@ struct Snapshot {
     uint32_t product=0;
     uint8_t swMajor=0,swMinor=0;
     uint16_t swPatch=0;
-    int32_t spiDiagnostic[10]={};
+    int32_t spiDiagnostic[11]={};
     Report quaternion, accel, gyro, mag;
     CommandResult command;
 } current, published;
@@ -267,6 +267,10 @@ bool knownCommand(const char *op){
     return false;
 }
 }
+uint32_t qualificationSequence(){
+    const Snapshot s=snapshot();
+    return s.ready && s.product && fresh(nowUs(),s.quaternion) ? s.quaternion.sequence : 0;
+}
 void writeProbe(JsonObject out,uint64_t at){
     const Snapshot s=snapshot();
     out["state"]=s.state;
@@ -300,7 +304,7 @@ void writeJson(JsonObject out,uint64_t at){
     JsonObject spi=out.createNestedObject("spi_startup");
     const char *fields[]={"sh2_open_status","product_id_status","rx_transactions",
         "last_rx_size","read_frames","write_wait_int","write_transactions","duplex_frames",
-        "first_header_le","first_payload_byte"};
+        "first_header_le","first_payload_byte","startup_rotation_status"};
     for(unsigned i=0;i<sizeof(fields)/sizeof(fields[0]);++i) spi[fields[i]]=s.spiDiagnostic[i];
     if(s.product){
         JsonObject product=out.createNestedObject("product");

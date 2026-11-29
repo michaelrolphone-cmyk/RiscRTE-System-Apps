@@ -60,7 +60,9 @@ def main():
         start = source.index("static int spihal_read(", close)
         write = source.index("static int spihal_write(", start)
         end = source.index("\n}", write) + 2
-        (directory / "production_spi.inc").write_text(source[start:end] + "\n")
+        gate = source.index("bool rearBnoSpiPending()")
+        gate_end = source.index("\nvoid rearBnoSpiDiagnostics", gate)
+        (directory / "production_spi.inc").write_text(source[start:end] + "\n" + source[gate:gate_end])
         duplex = directory / "test-spi-duplex"
         subprocess.run([cxx, "-std=c++11", "-Wall", "-Wextra", "-Werror",
                         "-Wno-unused-parameter", *flags, "-I", str(directory),

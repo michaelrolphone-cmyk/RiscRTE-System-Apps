@@ -3,13 +3,15 @@
 #include <cstring>
 #include <vector>
 
-struct sh2_Hal_t {};
+struct sh2_Hal_t {
+    int (*read)(sh2_Hal_t *,uint8_t *,unsigned,uint32_t *);
+};
 enum { LOW, HIGH, MSBFIRST, SPI_MODE3 };
 constexpr int _int_pin=3, _cs=40, _spiPortSpeed=1000000;
 static uint8_t rearSpiReply[384];
 static unsigned rearSpiReplySize;
 static uint32_t rearSpiReplyTime;
-static int32_t rearSpiDiagnostic[10];
+static int32_t rearSpiDiagnostic[11];
 static int attention=LOW, selections=0;
 static bool selected=false;
 static size_t offset=0;
@@ -40,16 +42,21 @@ auto *_spiPort=&spi;
 #include "production_spi.inc"
 
 int main(){
+    const sh2_Hal_t spiHal{spihal_read}, otherHal{nullptr};
+    assert(!rearBnoSpiCanServiceTxRetry(&spiHal));
+    assert(rearBnoSpiCanServiceTxRetry(&otherHal));
     uint8_t request[]={5,0,2,7,0xf9};
     incoming={9,0x80,1,6,0xf8,1,2,3,4};
     assert(spihal_write(nullptr,request,sizeof(request))==5);
     assert((outbound==std::vector<uint8_t>{5,0,2,7,0xf9,0,0,0,0}));
     assert(attention==HIGH && selections==1 && rearSpiReplySize==9);
+    assert(rearBnoSpiCanServiceTxRetry(&spiHal));
     assert(spihal_write(nullptr,request,sizeof(request))==0);
     uint8_t response[32]={};
     uint32_t timestamp=0;
     assert(spihal_read(nullptr,response,sizeof(response),&timestamp)==9);
     assert(timestamp==12345 && selections==1 && rearSpiReplySize==0);
+    assert(!rearBnoSpiCanServiceTxRetry(&spiHal));
     assert(!memcmp(response,incoming.data(),incoming.size()));
 
     attention=LOW;

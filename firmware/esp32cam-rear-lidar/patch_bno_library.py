@@ -28,7 +28,7 @@ def apply(prepared):
     receipt = root.parent / "rear-bno-safety-patch.json"
     if receipt.exists():
         saved = json.loads(receipt.read_text())
-        if saved.get("schema") != 4:
+        if saved.get("schema") != 5:
             raise ValueError("Remove the old patched BNO dependency and reinstall pinned 1.0.6")
         if saved.get("original_git_blobs") != ORIGINAL:
             raise ValueError("Unexpected BNO dependency patch receipt")
@@ -51,6 +51,9 @@ def apply(prepared):
         "    shtp_close(pSh2->pShtp);",
         "    if (pSh2->pShtp != 0) shtp_close(pSh2->pShtp);")
     texts["shtp.c"] = once(texts["shtp.c"],
+        '#include <string.h>',
+        '#include <string.h>\n\nint rearBnoSpiCanServiceTxRetry(const sh2_Hal_t *hal);')
+    texts["shtp.c"] = once(texts["shtp.c"],
         """        // Transmit (try repeatedly while HAL write returns 0)
         status = pShtp->pHal->write(pShtp->pHal, pShtp->outTransfer, lenField);
         while (status == 0)
@@ -65,7 +68,7 @@ def apply(prepared):
         while (status == 0 &&
                (uint32_t)(pShtp->pHal->getTimeUs(pShtp->pHal)-writeStartUs) < 2000000U)
         {
-            shtp_service(pShtp);
+            if (rearBnoSpiCanServiceTxRetry(pShtp->pHal)) shtp_service(pShtp);
             status = pShtp->pHal->write(pShtp->pHal, pShtp->outTransfer, lenField);
         }
         if (status == 0) status = SH2_ERR_TIMEOUT;
@@ -89,9 +92,15 @@ def apply(prepared):
         """static uint8_t rearSpiReply[SH2_HAL_MAX_TRANSFER_IN];
 static unsigned rearSpiReplySize;
 static uint32_t rearSpiReplyTime;
-static int32_t rearSpiDiagnostic[10];
+static int32_t rearSpiDiagnostic[11];
 
 bool rearBnoSpiPending() { return rearSpiReplySize != 0; }
+
+extern "C" int rearBnoSpiCanServiceTxRetry(const sh2_Hal_t *hal) {
+  // A physical SPI read would clear INT by asserting CS. Reserve that
+  // transaction for the waiting write and only drain a buffered duplex reply.
+  return hal->read != spihal_read || rearBnoSpiPending();
+}
 
 void rearBnoSpiDiagnostics(int32_t *out) {
   memcpy(out, rearSpiDiagnostic, sizeof(rearSpiDiagnostic));
@@ -102,6 +111,20 @@ bool BNO08x::_init(int32_t sensor_id) {""")
         texts["SparkFun_BNO08x_Arduino_Library.cpp"],
         "  if (status != SH2_OK) {\n    return false;\n  }\n\n  // Check connection",
         "  rearSpiDiagnostic[0] = status;\n  if (status != SH2_OK) {\n    return false;\n  }\n\n  // Check connection")
+    texts["SparkFun_BNO08x_Arduino_Library.cpp"] = once(
+        texts["SparkFun_BNO08x_Arduino_Library.cpp"],
+        "  // Check connection partially by getting the product id's",
+        """  if (_HAL.open == spihal_open) {
+    // The six-signal harness cannot assert WAKE. Use the remaining startup
+    // interrupt to enable rotation reports, which supply subsequent SPI windows.
+    sh2_SensorConfig_t startup = {};
+    startup.reportInterval_us = 50000;
+    status = sh2_setSensorConfig(SH2_ROTATION_VECTOR, &startup);
+    rearSpiDiagnostic[10] = status;
+    if (status != SH2_OK) return false;
+  }
+
+  // Check connection partially by getting the product id's""")
     texts["SparkFun_BNO08x_Arduino_Library.cpp"] = once(
         texts["SparkFun_BNO08x_Arduino_Library.cpp"],
         "  status = sh2_getProdIds(&prodIds);",
@@ -115,6 +138,7 @@ bool BNO08x::_init(int32_t sensor_id) {""")
   return 0;""",
         """  memset(rearSpiDiagnostic, 0, sizeof(rearSpiDiagnostic));
   rearSpiDiagnostic[1] = -9999; // Product-ID request has not run.
+  rearSpiDiagnostic[10] = -9999; // Startup rotation-vector request has not run.
   rearSpiReplySize = 0;
   return 0; // The application owns reset and attention detection.""")
     texts["SparkFun_BNO08x_Arduino_Library.cpp"] = once(
@@ -203,7 +227,7 @@ bool BNO08x::_init(int32_t sensor_id) {""")
     ++rearSpiDiagnostic[7];
     rearSpiReplySize = received;
   }""")
-    result = {"schema": 4, "library": "SparkFun BNO08x Cortex Based IMU@1.0.6",
+    result = {"schema": 5, "library": "SparkFun BNO08x Cortex Based IMU@1.0.6",
               "original_git_blobs": ORIGINAL, "sha256": {}}
     for name, text in texts.items():
         data = text.encode()
