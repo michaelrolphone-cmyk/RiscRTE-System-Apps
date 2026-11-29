@@ -27,7 +27,7 @@ class BNO08x {
 public:
     sh2_ProductIds_t prodIds{};
     bool beginSPI(uint8_t cs,uint8_t interrupt,uint8_t reset,uint32_t speed,SPIClass &spi){
-        assert(cs==40&&interrupt==3&&reset==46&&speed==1000000&&spi.bus_==HSPI);
+        assert(cs==40&&interrupt==3&&reset==testResetPin&&speed==1000000&&spi.bus_==HSPI);
         ++testImu.begins;
         if(testImu.duringBegin)testImu.duringBegin();
         prodIds.numEntries=1;prodIds.entry[0].swPartNumber=10003660;
