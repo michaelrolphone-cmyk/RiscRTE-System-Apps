@@ -28,7 +28,7 @@ def apply(prepared):
     receipt = root.parent / "rear-bno-safety-patch.json"
     if receipt.exists():
         saved = json.loads(receipt.read_text())
-        if saved.get("schema") != 5:
+        if saved.get("schema") != 6:
             raise ValueError("Remove the old patched BNO dependency and reinstall pinned 1.0.6")
         if saved.get("original_git_blobs") != ORIGINAL:
             raise ValueError("Unexpected BNO dependency patch receipt")
@@ -50,6 +50,51 @@ def apply(prepared):
     texts["sh2.c"] = once(texts["sh2.c"],
         "    shtp_close(pSh2->pShtp);",
         "    if (pSh2->pShtp != 0) shtp_close(pSh2->pShtp);")
+    texts["sh2.c"] = once(texts["sh2.c"],
+        """int sh2_open(sh2_Hal_t *pHal,
+             sh2_EventCallback_t *eventCallback, void *eventCookie)""",
+        """int sh2_openRearSpi(sh2_Hal_t *pHal, sh2_EventCallback_t *eventCallback,
+                   void *eventCookie, int32_t *startupStatus)""")
+    texts["sh2.c"] = once(texts["sh2.c"],
+        """    uint32_t now_us = start_us;
+    while (((now_us - start_us) < ADVERT_TIMEOUT_US) &&
+           (!pSh2->resetComplete))
+    {
+        shtp_service(pSh2->pShtp);
+        now_us = pSh2->pHal->getTimeUs(pSh2->pHal);
+    }
+\x20\x20\x20\x20
+    // No errors.
+    return SH2_OK;
+}""",
+        """    uint32_t now_us = start_us;
+    bool startupSent = false;
+    while (((now_us - start_us) < ADVERT_TIMEOUT_US) &&
+           (!pSh2->resetComplete))
+    {
+        shtp_service(pSh2->pShtp);
+        if (startupStatus && !startupSent && pSh2->controlChan != 0xFF) {
+            // The advertisement established the control channel. Use the next
+            // startup assertion for the command and receive its frame in duplex.
+            sh2_SensorConfig_t config = {0};
+            config.reportInterval_us = 50000;
+            *startupStatus = sh2_setSensorConfig(SH2_ROTATION_VECTOR, &config);
+            if (*startupStatus != SH2_OK) return *startupStatus;
+            startupSent = true;
+            shtp_service(pSh2->pShtp);
+        }
+        now_us = pSh2->pHal->getTimeUs(pSh2->pHal);
+    }
+
+    if (startupStatus && (!pSh2->resetComplete || !startupSent)) return SH2_ERR_TIMEOUT;
+    return SH2_OK;
+}
+
+int sh2_open(sh2_Hal_t *pHal,
+             sh2_EventCallback_t *eventCallback, void *eventCookie)
+{
+    return sh2_openRearSpi(pHal, eventCallback, eventCookie, 0);
+}""")
     texts["shtp.c"] = once(texts["shtp.c"],
         '#include <string.h>',
         '#include <string.h>\n\nint rearBnoSpiCanServiceTxRetry(const sh2_Hal_t *hal);')
@@ -94,6 +139,8 @@ static unsigned rearSpiReplySize;
 static uint32_t rearSpiReplyTime;
 static int32_t rearSpiDiagnostic[11];
 
+extern "C" int sh2_openRearSpi(sh2_Hal_t *, sh2_EventCallback_t *, void *, int32_t *);
+
 bool rearBnoSpiPending() { return rearSpiReplySize != 0; }
 
 extern "C" int rearBnoSpiCanServiceTxRetry(const sh2_Hal_t *hal) {
@@ -113,18 +160,10 @@ bool BNO08x::_init(int32_t sensor_id) {""")
         "  rearSpiDiagnostic[0] = status;\n  if (status != SH2_OK) {\n    return false;\n  }\n\n  // Check connection")
     texts["SparkFun_BNO08x_Arduino_Library.cpp"] = once(
         texts["SparkFun_BNO08x_Arduino_Library.cpp"],
-        "  // Check connection partially by getting the product id's",
-        """  if (_HAL.open == spihal_open) {
-    // The six-signal harness cannot assert WAKE. Use the remaining startup
-    // interrupt to enable rotation reports, which supply subsequent SPI windows.
-    sh2_SensorConfig_t startup = {};
-    startup.reportInterval_us = 50000;
-    status = sh2_setSensorConfig(SH2_ROTATION_VECTOR, &startup);
-    rearSpiDiagnostic[10] = status;
-    if (status != SH2_OK) return false;
-  }
-
-  // Check connection partially by getting the product id's""")
+        "  status = sh2_open(&_HAL, hal_callback, NULL);",
+        """  status = _HAL.open == spihal_open
+    ? sh2_openRearSpi(&_HAL, hal_callback, NULL, &rearSpiDiagnostic[10])
+    : sh2_open(&_HAL, hal_callback, NULL);""")
     texts["SparkFun_BNO08x_Arduino_Library.cpp"] = once(
         texts["SparkFun_BNO08x_Arduino_Library.cpp"],
         "  status = sh2_getProdIds(&prodIds);",
@@ -227,7 +266,7 @@ bool BNO08x::_init(int32_t sensor_id) {""")
     ++rearSpiDiagnostic[7];
     rearSpiReplySize = received;
   }""")
-    result = {"schema": 5, "library": "SparkFun BNO08x Cortex Based IMU@1.0.6",
+    result = {"schema": 6, "library": "SparkFun BNO08x Cortex Based IMU@1.0.6",
               "original_git_blobs": ORIGINAL, "sha256": {}}
     for name, text in texts.items():
         data = text.encode()
