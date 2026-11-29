@@ -2,6 +2,7 @@
 // Camera/RTSP/OTA never waits for a LiDAR initialization or a UART peer.
 #include "radio_telemetry.h"
 #include "rear_health.h"
+#include "rear_pin_profile.h"
 #include "bno_telemetry.h"
 #include "rear_ranging.h"
 #include "sensor_push.h"
@@ -31,7 +32,7 @@ constexpr int SENSOR_BUS=1;
 constexpr int SDA_PIN=41,SCL_PIN=42;
 constexpr int LPN[2]={1,21};
 constexpr uint8_t ADDRESS[2]={0x2a,0x2b};
-constexpr int UART_TX=38,UART_RX=39;
+constexpr int UART_TX=rear_pins::peerTx,UART_RX=39;
 TwoWire sensorWire(SENSOR_BUS);
 HardwareSerial peer(2);
 struct Sample {
@@ -257,7 +258,8 @@ void begin(WebServer &server,bool (*authorize)()) {
  for(int pin:LPN){pinMode(pin,OUTPUT);digitalWrite(pin,LOW);}
  snapshots=xSemaphoreCreateMutex();
  if(snapshots)lidarWorker=xTaskCreate(sensorTask,"rear-lidar",8192,nullptr,1,nullptr)==pdPASS;
- uartWorker=xTaskCreate(uartTask,"rear-uart",12288,nullptr,1,nullptr)==pdPASS;
+ if(rear_pins::peerUartEnabled)
+  uartWorker=xTaskCreate(uartTask,"rear-uart",12288,nullptr,1,nullptr)==pdPASS;
  server.on("/api/telemetry",HTTP_GET,[&server,authorize](){if(authorize())sendStatus(server);});
  server.on("/api/lidar",HTTP_GET,[&server,authorize](){if(authorize())sendStatus(server);});
  server.on("/api/rear",HTTP_GET,[&server,authorize](){if(authorize())sendStatus(server,true);});

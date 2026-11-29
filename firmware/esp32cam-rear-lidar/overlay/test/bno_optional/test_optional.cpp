@@ -104,6 +104,21 @@ bool enqueue(const char *op,const char *id="test-command",bool z=false){
 void pass(const char *name){std::cout<<"PASS "<<name<<std::endl;}
 
 int main(){
+#ifdef REAR_BNO_RESET_GPIO38
+    constexpr int expectedReset=38, otherReset=46;
+#else
+    constexpr int expectedReset=46, otherReset=38;
+#endif
+    reset();
+    startDetection();
+    assert(status()["pins"]["rst"].as<int>()==expectedReset);
+    assert(std::count(testPinWrites.begin(),testPinWrites.end(),std::make_pair(expectedReset,LOW))==1);
+    assert(std::count(testPinWrites.begin(),testPinWrites.end(),std::make_pair(expectedReset,HIGH))==2);
+    const auto otherPin=[=](const std::pair<int,int> &entry){return entry.first==otherReset;};
+    assert(std::none_of(testPinWrites.begin(),testPinWrites.end(),otherPin));
+    assert(std::none_of(testPinModes.begin(),testPinModes.end(),otherPin));
+    pass("only the selected reset pin is configured and pulsed");
+
     reset();
     bno_telemetry::begin(server,authorize);
     assert(testTasks.size()==1&&testTasks[0].name=="rear-bno");

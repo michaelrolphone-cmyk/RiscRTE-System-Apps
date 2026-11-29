@@ -1,6 +1,7 @@
 #include "bno_telemetry.h"
 #include <Arduino.h>
 #include "rear_ota_recovery.h"
+#include "rear_pin_profile.h"
 #include "settings.h"
 #include <SPI.h>
 #include <SparkFun_BNO08x_Arduino_Library.h>
@@ -20,10 +21,9 @@ void rearBnoSpiDiagnostics(int32_t *out);
 
 namespace bno_telemetry {
 namespace {
-// Rear-only board profile: camera, LiDAR, UART, LEDs and USB retain their pins.
-// GPIO3 selects JTAG at reset; GPIO46 must remain low for ROM download with GPIO0 low.
-// See README before soldering. GPIO45 (VDD_SPI strap) is deliberately not used.
-constexpr int SCK_PIN=14, MOSI_PIN=2, MISO_PIN=47, CS_PIN=40, INT_PIN=3, RST_PIN=46;
+// GPIO3 selects JTAG at reset. See the README for board wiring.
+constexpr int SCK_PIN=14, MOSI_PIN=2, MISO_PIN=47, CS_PIN=40, INT_PIN=3;
+constexpr int RST_PIN=rear_pins::bnoReset;
 constexpr uint32_t SPI_HZ=1000000, REPORT_MS=50;
 constexpr uint64_t FRESH_US=500000, LOST_US=2000000, RETRY_US=5000000;
 constexpr uint64_t RESET_US=10000, DETECT_US=500000;

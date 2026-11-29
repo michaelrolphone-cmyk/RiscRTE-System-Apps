@@ -61,11 +61,11 @@ jobs:
       - name: Test optional BNO presence, commands, OTA pause and real SH2 deadlines
         run: python firmware/esp32cam-rear-lidar/test_bno_optional.py --prepared /tmp/rear-camera-build --asan
       - run: python firmware/esp32cam-rear-lidar/check_ota_image.py /tmp/rear-camera-build
-      - name: Compile factory provisioning path with test credentials
+      - name: Compile factory provisioning and GPIO38 reset profile with test credentials
         run: |
           python -c 'import json; json.dump({"ssid":"rear-ci-network","password":"rear-ci-only-password"},open("/tmp/rear-ci-wifi.json","w"))'
-          python firmware/esp32cam-rear-lidar/prepare.py --output /tmp/rear-factory-build --provisioning-json /tmp/rear-ci-wifi.json --build
-          python firmware/esp32cam-rear-lidar/check_ota_image.py /tmp/rear-factory-build --factory
+          python firmware/esp32cam-rear-lidar/prepare.py --output /tmp/rear-factory-build --provisioning-json /tmp/rear-ci-wifi.json --reset-gpio38 --build
+          python firmware/esp32cam-rear-lidar/check_ota_image.py /tmp/rear-factory-build --factory --reset-gpio38
       - uses: actions/upload-artifact@v4
         with:
           name: rear-camera-firmware

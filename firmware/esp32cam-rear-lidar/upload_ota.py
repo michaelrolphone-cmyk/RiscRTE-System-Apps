@@ -21,7 +21,7 @@ import sys
 import tempfile
 import time
 
-from check_ota_image import check_image
+from check_ota_image import check_image, rear_release
 import rear_udp_ota
 
 
@@ -497,19 +497,20 @@ def main(argv=None):
     parser.add_argument("build", nargs="?", type=Path, help="Prepared and compiled normal build directory")
     parser.add_argument("sha256", nargs="?", help="Expected SHA-256 of the compiled OTA application")
     parser.add_argument("--recovery-key-file", type=Path, help="Private key enrolled on this rear camera")
+    parser.add_argument("--reset-gpio38", action="store_true", help="Upload the GPIO38 reset profile")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--receipt", type=Path, help="New receipt path for this upload attempt")
     mode.add_argument("--verify-only", type=Path, metavar="RECEIPT",
                       help="Resume physical boot observation; never invite or upload")
     args = parser.parse_args(argv)
     if args.verify_only:
-        if any(value is not None for value in (args.host, args.receiver, args.build, args.sha256, args.recovery_key_file)):
+        if args.reset_gpio38 or any(value is not None for value in (args.host, args.receiver, args.build, args.sha256, args.recovery_key_file)):
             parser.error("--verify-only takes only a saved receipt, without upload arguments")
         confirmed = verify_receipt(args.verify_only)
     else:
         if any(value is None for value in (args.host, args.receiver, args.build, args.sha256)):
             parser.error("upload requires HOST RECEIVER_ID BUILD_DIR IMAGE_SHA256")
-        version = json.loads(Path(__file__).with_name("manifest.json").read_text())["variant"]
+        version = rear_release(args.reset_gpio38)
         recovery_key = None
         if args.recovery_key_file:
             recovery_key = args.recovery_key_file.read_text().strip()
