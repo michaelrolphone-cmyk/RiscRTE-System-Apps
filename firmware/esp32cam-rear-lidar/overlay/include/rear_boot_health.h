@@ -6,21 +6,52 @@ enum class Action { wait, accept, rollback };
 
 class Trial {
  public:
-    explicit Trial(uint32_t bootMs) : started(bootMs), sampled(bootMs) {}
+    explicit Trial(uint32_t bootMs, bool requireImu = false)
+        : started(bootMs), sampled(bootMs), requireImu(requireImu) {}
 
-    Action observe(uint32_t now, bool station, uint32_t cameraAcks, uint32_t sensorPackets) {
-        if (now - started >= 75000) return Action::rollback;
+    Action observe(uint32_t now, bool station, uint32_t cameraAcks, uint32_t sensorPackets,
+                   uint32_t quaternionSequence = 0) {
+        if (now - started >= 120000) return Action::rollback;
         if (now - sampled < 5000) return Action::wait;
-        const bool progressed = station && cameraAcks != lastCamera && sensorPackets != lastSensor;
-        streak = progressed ? streak + 1 : 0;
         sampled = now;
-        lastCamera = cameraAcks;
-        lastSensor = sensorPackets;
-        return streak >= 4 ? Action::accept : Action::wait;
+        if (!station) {
+            camera = Progress(cameraAcks);
+            sensors = Progress(sensorPackets);
+            lastQuaternion = 0;
+            return Action::wait;
+        }
+        // JPEG and sensor packets arrive on independent connections. Require
+        // sustained and recent progress from each across their own intervals.
+        const bool cameraReady = camera.observe(now, cameraAcks);
+        const bool sensorsReady = sensors.observe(now, sensorPackets);
+        const bool imuReady = !requireImu || (lastQuaternion != 0 && quaternionSequence > lastQuaternion);
+        lastQuaternion = quaternionSequence;
+        return cameraReady && sensorsReady && imuReady ? Action::accept : Action::wait;
     }
 
  private:
-    uint32_t started, sampled, lastCamera = 0, lastSensor = 0;
-    unsigned streak = 0;
+    class Progress {
+     public:
+        explicit Progress(uint32_t count = 0) : lastCount(count) {}
+
+        bool observe(uint32_t now, uint32_t count) {
+            if (count < lastCount || now - lastProgress > 15000) intervals = 0;
+            if (count > lastCount) {
+                lastProgress = now;
+                ++intervals;
+            }
+            lastCount = count;
+            return intervals >= 4 && now - lastProgress < 10000;
+        }
+
+     private:
+        uint32_t lastCount, lastProgress = 0;
+        unsigned intervals = 0;
+    };
+
+    uint32_t started, sampled;
+    bool requireImu;
+    Progress camera, sensors;
+    uint32_t lastQuaternion = 0;
 };
 }
