@@ -7,6 +7,11 @@ import json
 from pathlib import Path
 
 
+def rear_release(reset_gpio38=False):
+    variant = json.loads(Path(__file__).with_name("manifest.json").read_text())["variant"]
+    return variant + ("-rst38" if reset_gpio38 else "")
+
+
 def check_image(build_dir, release, factory=False):
     image = (build_dir / ".pio/build/esp32cam_s3_wroom_n16r8/firmware.bin").read_bytes()
     version = release + ("-factory" if factory else "")
@@ -37,6 +42,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path)
     parser.add_argument("--factory", action="store_true")
+    parser.add_argument("--reset-gpio38", action="store_true", help="Check the GPIO38 reset profile")
     args = parser.parse_args()
-    release = json.loads(Path(__file__).with_name("manifest.json").read_text())["variant"]
-    check_image(args.build, release, args.factory)
+    check_image(args.build, rear_release(args.reset_gpio38), args.factory)

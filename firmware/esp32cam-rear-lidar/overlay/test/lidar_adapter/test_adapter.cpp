@@ -270,11 +270,21 @@ static void resetCacheAndRouteScope(){
  WebServer server;authorized=true;authorizations=0;
  nextResetReason=ESP_RST_PANIC;rt::begin(server,authorize);
  require(resetReasonCalls==1,"reset reason was not captured exactly once during begin");
- require(bnoBegins==1 && rangingBegins==1 && sensorBegins==1 && testTasks.size()==2,
+#ifdef REAR_BNO_RESET_GPIO38
+ const unsigned expectedWorkers=1;
+ const bool expectUart=false;
+#else
+ const unsigned expectedWorkers=2;
+ const bool expectUart=true;
+#endif
+ const auto uartTasks=std::count_if(testTasks.begin(),testTasks.end(),
+                                  [](const TestTask &task){return task.name=="rear-uart";});
+ require(uartTasks==(expectUart?1:0),"peer UART must be disabled when GPIO38 is assigned to reset");
+ require(bnoBegins==1 && rangingBegins==1 && sensorBegins==1 && testTasks.size()==expectedWorkers,
          "peripheral worker/startup hooks changed");
  seedFullHeads();
  nextResetReason=ESP_RST_BROWNOUT;rt::begin(server,authorize);
- require(resetReasonCalls==1 && testTasks.size()==2 && bnoBegins==1,
+ require(resetReasonCalls==1 && testTasks.size()==expectedWorkers && bnoBegins==1,
          "second begin reread reset reason or restarted workers");
  auto rear=get(server,"/api/rear");
  require(rear["reset_reason_code"].as<int>()==ESP_RST_PANIC && rear["reset_reason"]=="panic",

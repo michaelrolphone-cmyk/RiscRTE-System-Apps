@@ -44,15 +44,16 @@ def main():
         directory = Path(directory)
         adapter = directory / "test-optional"
         flags = ["-fsanitize=address", "-fno-omit-frame-pointer", "-g"] if args.asan else []
-        subprocess.run([cxx, "-std=c++11", "-Wall", "-Wextra", "-Werror", *flags,
-                        "-I", str(test / "stubs"), "-I", str(root / "overlay/include"),
-                        "-I", str(arduino_json), "-I", str(library),
-                        str(test / "test_optional.cpp"), "-o", str(adapter)], check=True)
         import os
         env = os.environ.copy()
         if args.asan:
             env["ASAN_OPTIONS"] = "detect_stack_use_after_return=1:halt_on_error=1"
-        subprocess.run([str(adapter)], check=True, timeout=15, env=env)
+        for profile in ([], ["-DREAR_BNO_RESET_GPIO38=1"]):
+            subprocess.run([cxx, "-std=c++11", "-Wall", "-Wextra", "-Werror", *flags, *profile,
+                            "-I", str(test / "stubs"), "-I", str(root / "overlay/include"),
+                            "-I", str(arduino_json), "-I", str(library),
+                            str(test / "test_optional.cpp"), "-o", str(adapter)], check=True)
+            subprocess.run([str(adapter)], check=True, timeout=15, env=env)
 
         # Build the actual patched HAL functions against a fake SPI peripheral.
         source = (library / "SparkFun_BNO08x_Arduino_Library.cpp").read_text()

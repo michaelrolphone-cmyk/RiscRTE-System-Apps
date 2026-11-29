@@ -620,6 +620,14 @@ low. The carrier's RST pull-up must not defeat that level during USB/serial
 recovery; isolate that connection or hold the shared reset signal low for ROM
 download. Native USB19/20 and UART0 recovery43/44 are not reassigned.
 
+For a rear camera without the wired camera-to-camera UART, prepare the
+`--reset-gpio38` profile and connect the GY-BNO08x **RST** lead to **GPIO38**.
+This profile disables the peer UART and identifies itself with the `-rst38`
+release suffix. Keep GPIO38 clear of peer wiring and the microSD slot empty
+because compatible carriers can route GPIO38 to that slot. The same
+`--reset-gpio38` flag selects this release in `check_ota_image.py` and
+`upload_ota.py`.
+
 PS0/PS1 high follows the pinned SparkFun continuous-report SPI example; separate
 WAKE/sleep control is not exposed by this six-signal profile. Keep BOOT in normal
 application mode according to the actual carrier, and leave the SD slot empty.

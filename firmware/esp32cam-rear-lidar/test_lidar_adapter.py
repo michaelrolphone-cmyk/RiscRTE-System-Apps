@@ -59,10 +59,10 @@ def main():
     with tempfile.TemporaryDirectory(prefix="rear-lidar-adapter-") as temporary:
         temporary = Path(temporary)
 
-        def compile_adapter(adapter, output):
+        def compile_adapter(adapter, output, profile=()):
             subprocess.run([
                 compiler, "-std=c++17", "-Wall", "-Wextra", "-Wno-unused-parameter",
-                *flags, "-I", str(test / "stubs"),
+                *flags, *profile, "-I", str(test / "stubs"),
                 "-I", str(root / "overlay/test/bno_optional/stubs"),
                 "-I", str(root / "overlay/include"),
                 "-I", str(json_root), "-I", str(library),
@@ -73,6 +73,10 @@ def main():
         candidate = temporary / "candidate"
         compile_adapter(source, candidate)
         subprocess.run([str(candidate)], check=True, timeout=10)
+
+        gpio38 = temporary / "gpio38"
+        compile_adapter(source, gpio38, ("-DREAR_BNO_RESET_GPIO38=1",))
+        subprocess.run([str(gpio38)], check=True, timeout=10)
 
         control = temporary / "unchanged"
         compile_adapter(baseline, control)
