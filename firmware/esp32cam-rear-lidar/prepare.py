@@ -5,7 +5,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 UPSTREAM="14057dde6b2c81e7a1d06c6d7740a1b4f130b8b7"
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--build',action='store_true');p.add_argument('--ota-key-file',type=Path,help='Private 64-digit hex OTA enrollment key for the one-time USB image');p.add_argument('--provisioning-json',type=Path,help='Private one-time factory Wi-Fi settings; never publish the generated image');a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--build',action='store_true');p.add_argument('--ota-key-file',type=Path,help='Private 64-digit hex OTA enrollment key for the one-time USB image');p.add_argument('--provisioning-json',type=Path,help='Private one-time factory Wi-Fi settings; never publish the generated image')
+ p.add_argument('--require-bno-trial',action='store_true',help='Require fresh BNO085 reports before accepting an OTA trial')
+ a=p.parse_args()
  out=a.output.expanduser().absolute()
  source=ROOT.parents[1]
  manifest=json.loads((ROOT/'manifest.json').read_text())
@@ -45,6 +47,7 @@ def main():
  import re
  s=re.sub(r'#define APP_TITLE .*','#define APP_TITLE "ROVER-REAR-CAMERA"',s)
  version=manifest['variant']+('-factory' if a.provisioning_json else '-usb' if a.ota_key_file else '')
+ if a.require_bno_trial:version+='-imu-trial'
  s=re.sub(r'#define APP_VERSION .*','#define APP_VERSION "'+version+'"',s)
  for name,value in (('DEFAULT_FRAME_SIZE','"HD (1280x720)"'),('DEFAULT_FRAME_DURATION','200')):
   s,count=re.subn(r'^#define '+name+r' .+$','#define '+name+' '+value,s,flags=re.M)
@@ -52,6 +55,8 @@ def main():
  s=re.sub(r'#define WIFI_SSID .*','#define WIFI_SSID "Rover-Rear-Camera"',s);settings.write_text(s)
  ini=out/'platformio.ini';s=ini.read_text()
  s=s.replace('build_flags =','board_build.partitions = partitions/rear-ota.csv\nextra_scripts =\n  pre:patch_bno_library.py\n  pre:patch_lidar_library.py\n  pre:patch_websocket_library.py\n  pre:check_tcp_diagnostic_sdk.py\n\nbuild_flags =\n  -D VL53L5CX_NB_TARGET_PER_ZONE=1')
+ if a.require_bno_trial:
+  s=s.replace('  -D VL53L5CX_NB_TARGET_PER_ZONE=1','  -D VL53L5CX_NB_TARGET_PER_ZONE=1\n  -D REAR_OTA_QUALIFY_BNO=1')
  s=s.replace('lib_deps =','lib_deps =\n  sparkfun/SparkFun BNO08x Cortex Based IMU@1.0.6\n  sparkfun/SparkFun VL53L5CX Arduino Library@1.0.3\n  links2004/WebSockets@2.7.2');ini.write_text(s)
 
  shutil.copyfile(source/'firmware/esp32cam-rtsp-radio/overlay/src/camera_websocket.inc',out/'src/camera_websocket.inc')

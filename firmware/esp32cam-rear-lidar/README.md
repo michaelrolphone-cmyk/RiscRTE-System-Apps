@@ -345,13 +345,16 @@ Confirmation requires the expected receiver and release, a changed boot ID, and 
 originally expected alternate partition. The image digest was checked before upload and
 is retained in the receipt; the status endpoint does not provide a running-image hash.
 
-Starting with `1.0-rear.28-qos-bno-health`, a pending OTA slot with a bootable
-fallback gets 75 seconds to qualify. The camera keeps the slot only after four
-consecutive five-second samples with Wi-Fi connected, advancing receiver camera
-acknowledgements, and advancing sensor sends. A stalled trial restores the previous
-slot automatically. The updater waits for the reported `ota_trial: accepted`
-before confirming these releases. A first installation without a previous slot
-reports `unprotected` and has no automatic rollback.
+Starting with `1.0-rear.35-bno-ota-health`, a pending slot with a bootable
+fallback gets up to 120 seconds to qualify. With Wi-Fi connected, four sampling
+intervals with camera acknowledgements and four with advancing sensor sends are
+required. Each stream must have progressed within the last 10 seconds. Their
+five-second intervals can overlap or differ. A build prepared with
+`--require-bno-trial` also requires a product ID and fresh advancing quaternion
+reports before acceptance. The built-in deadline restores the previous slot
+when the trial stalls. The updater requires `ota_trial: accepted`; with a
+120-second boot deadline the initial observation may need a verify-only follow-up.
+A first installation without a fallback reports `unprotected`.
 
 An existing receipt prevents an upload replay, including after an interrupted process.
 A receiver lock under `~/.local/state/rear-camera-ota/` allows one uploader for

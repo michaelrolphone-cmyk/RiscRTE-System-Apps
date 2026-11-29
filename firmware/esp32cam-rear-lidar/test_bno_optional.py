@@ -60,7 +60,9 @@ def main():
         start = source.index("static int spihal_read(", close)
         write = source.index("static int spihal_write(", start)
         end = source.index("\n}", write) + 2
-        (directory / "production_spi.inc").write_text(source[start:end] + "\n")
+        gate = source.index("bool rearBnoSpiPending()")
+        gate_end = source.index("\nvoid rearBnoSpiDiagnostics", gate)
+        (directory / "production_spi.inc").write_text(source[start:end] + "\n" + source[gate:gate_end])
         duplex = directory / "test-spi-duplex"
         subprocess.run([cxx, "-std=c++11", "-Wall", "-Wextra", "-Werror",
                         "-Wno-unused-parameter", *flags, "-I", str(directory),
@@ -68,15 +70,16 @@ def main():
         subprocess.run([str(duplex)], check=True, timeout=5, env=env)
         print("PASS SPI writes retain longer inbound replies for SH-2")
 
-        def compile_sh2(source, output):
+        def compile_sh2(source, output, *, early_startup=False):
+            extra = ["-DTEST_REAR_EARLY_STARTUP"] if early_startup else []
             subprocess.run([cc, "-std=c99", "-D_POSIX_C_SOURCE=200809L",
-                            "-Wall", "-Wextra", "-Wno-unused-parameter",
+                            "-Wall", "-Wextra", "-Wno-unused-parameter", *extra,
                             "-I", str(source), str(test / "test_sh2_deadlines.c"),
                             str(source / "shtp.c"), str(source / "sh2_util.c"),
                             "-o", str(output)], check=True)
 
         sh2 = directory / "test-sh2"
-        compile_sh2(library, sh2)
+        compile_sh2(library, sh2, early_startup=True)
         subprocess.run([str(sh2)], check=True, timeout=5)
         if args.unpatched_library:
             original = args.unpatched_library.resolve()

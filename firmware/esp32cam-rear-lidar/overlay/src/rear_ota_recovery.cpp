@@ -56,12 +56,20 @@ void rollbackTrial() {
 }
 
 void watchBootTrial(void *) {
+#ifdef REAR_OTA_QUALIFY_BNO
+    rear_boot_health::Trial trial(millis(), true);
+#else
     rear_boot_health::Trial trial(millis());
+#endif
     while (true) {
         uint32_t cameraAcks, sensorPackets;
         sensor_push::bootProgress(cameraAcks, sensorPackets);
+        uint32_t quaternionSequence = 0;
+#ifdef REAR_OTA_QUALIFY_BNO
+        quaternionSequence = bno_telemetry::qualificationSequence();
+#endif
         const auto action = trial.observe(millis(), WiFi.status() == WL_CONNECTED,
-                                          cameraAcks, sensorPackets);
+                                          cameraAcks, sensorPackets, quaternionSequence);
         if (action == rear_boot_health::Action::rollback) rollbackTrial();
         if (action == rear_boot_health::Action::accept &&
             esp_ota_mark_app_valid_cancel_rollback() == ESP_OK) {

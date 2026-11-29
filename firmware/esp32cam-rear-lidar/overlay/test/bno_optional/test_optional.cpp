@@ -138,6 +138,7 @@ int main(){
     pass("failed report configuration never publishes ready or stale data");
 
     reset();connect();testNowUs+=1000;
+    assert(bno_telemetry::qualificationSequence()==0);
     event(SH2_ROTATION_VECTOR,0,0,0,1);
     event(SH2_ACCELEROMETER,1,2,3);
     event(SH2_GYROSCOPE_CALIBRATED,4,5,6);
@@ -148,15 +149,19 @@ int main(){
     writeProbe(probe.to<JsonObject>(),testNowUs);
     assert(!probe.overflowed() && probe["product"]==10003660 && probe["sequence"]==4);
     assert(probe["quaternion"]["valid"] && probe["quaternion"]["real"]==1);
-    assert(probe["spi"].size()==10);
+    assert(probe["spi"].size()==11);
+    assert(bno_telemetry::qualificationSequence()==1);
+    event(SH2_ROTATION_VECTOR,0,0,0,1);serviceEvents();
+    assert(bno_telemetry::qualificationSequence()==2);
     const uint64_t quaternionAt=testNowUs;
-    auto all=status();assert(all["sequence"].as<unsigned>()==4);
+    auto all=status();assert(all["sequence"].as<unsigned>()==5);
     assert(all["quaternion"]["real"].as<float>()==1);
     assert(all["accel_ms2"]["x"].as<float>()==1);
     assert(all["gyro_rads"]["x"].as<float>()==4);
     assert(all["mag_uT"]["x"].as<float>()==7);
     testNowUs+=FRESH_US+1;event(SH2_ACCELEROMETER,10,11,12);serviceEvents();
     auto aged=status();assert(!aged["valid"].as<bool>());
+    assert(bno_telemetry::qualificationSequence()==0);
     assert(!aged["quaternion"]["valid"].as<bool>()&&aged["quaternion"]["i"].isNull());
     assert(aged["accel_ms2"]["valid"].as<bool>());
     auto past=status(quaternionAt-1);noValues(past.as<JsonObjectConst>());
