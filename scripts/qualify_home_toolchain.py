@@ -12,7 +12,7 @@ def save():
  temporary.write_text(json.dumps(receipt,indent=2)+'\n')
  temporary.replace(out/'receipt.json')
 save()
-variants=[('no-ivopts',['-fno-ivopts']),('no-switch-tables',['-fno-ivopts','-fno-jump-tables','-fno-tree-switch-conversion']),('separate-literals',['-mno-text-section-literals']),('link-relax',['-Wl,--relax']),('optimization-one',['-O1']),('optimization-zero',['-O0'])]
+variants=[('no-ivopts',['-fno-ivopts','-Wl,--no-keep-memory']),('no-switch-tables',['-fno-ivopts','-fno-jump-tables','-fno-tree-switch-conversion']),('separate-literals',['-mno-text-section-literals']),('link-relax',['-Wl,--relax']),('optimization-one',['-O1']),('optimization-zero',['-O0'])]
 attempt=None
 try:
  for label,flags in variants:
