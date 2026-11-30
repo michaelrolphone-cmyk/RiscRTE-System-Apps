@@ -27,7 +27,17 @@
 +  ArduinoOTA.setTimeout(10000);
    ArduinoOTA
        .onStart([]()
-@@ -588,10 +595,29 @@
+@@ -524,9 +531,4 @@
+ #endif
+
+-#ifdef ARDUINO_USB_CDC_ON_BOOT
+-  // Delay for USB to connect/settle
+-  delay(5000);
+-#endif
+-
+   log_i("Core debug level: %d", CORE_DEBUG_LEVEL);
+   log_i("CPU Freq: %d Mhz, %d core(s)", getCpuFrequencyMhz(), ESP.getChipCores());
+@@ -588,10 +590,44 @@
 
    iotWebConf.getApTimeoutParameter()->visible = true;
 -  iotWebConf.setConfigSavedCallback(on_config_saved);
@@ -41,7 +51,22 @@
 +      iotWebConf.getWifiSsidParameter()->valueBuffer,
 +      iotWebConf.getWifiPasswordParameter()->valueBuffer);
 +  if (otaRecoveryMode) return;
-+  if (savedConfigLoaded && rear_ota_recovery::enrolled()) iotWebConf.skipApStartup();
++  if (savedConfigLoaded && rear_ota_recovery::enrolled() &&
++      iotWebConf.getWifiSsidParameter()->valueBuffer[0]) {
++    // Start station association and DHCP while the camera and sensors initialize.
++    // An enrolled robot retries its saved network after a failed join.
++    WiFi.persistent(false);
++    WiFi.setAutoReconnect(true);
++    WiFi.setScanMethod(WIFI_ALL_CHANNEL_SCAN);
++    WiFi.setSortMethod(WIFI_CONNECT_AP_BY_SIGNAL);
++    iotWebConf.setWifiConnectionFailedHandler([]() -> iotwebconf::WifiAuthInfo* {
++      static iotwebconf::WifiAuthInfo saved;
++      saved = iotWebConf.getWifiAuthInfo();
++      return &saved;
++    });
++    iotWebConf.skipApStartup();
++    iotWebConf.doLoop();
++  }
 +
 +  Preferences cameraProfile;
 +  if (savedConfigLoaded && cameraProfile.begin("rear-camera", false)) {
@@ -59,7 +84,7 @@
 +  iotWebConf.setConfigSavedCallback(on_config_saved);
 
    // Set the time servers
-@@ -653,13 +679,21 @@
+@@ -653,13 +689,21 @@
    web_server.on("/api/capture",HTTP_GET,[](){if(is_authenticated())handle_synchronized_capture();});
    // Start the ArduinoOTA (espota) service for network firmware uploads.
 -  setup_ota();
