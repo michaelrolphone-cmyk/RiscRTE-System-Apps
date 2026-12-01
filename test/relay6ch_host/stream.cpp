@@ -1,3 +1,4 @@
+#include "../../firmware/waveshare-relay6ch/main/PlacementFence.h"
 #include <cassert>
 #include <cstring>
 #include <initializer_list>
@@ -5,6 +6,17 @@
 #include "../../firmware/waveshare-relay6ch/main/CompensatedClock.h"
 #include "../../firmware/waveshare-relay6ch/main/StreamRecovery.h"
 int main(){
+ BiomeRelay::PlacementFence virgin,old,current,nextBoot,alias,opaque,other;
+ assert(old.assign("controller","boot-10",6));assert(current.assign("controller","boot-10",7));
+ assert(nextBoot.assign("controller","boot-11",1));assert(alias.assign("controller","alias-11",89));
+ assert(opaque.assign("controller","opaque",900));assert(other.assign("foreign","boot-99",60));
+ assert(virgin.allows(1,nullptr));assert(!virgin.allows(1,&old));assert(old.advances(virgin));
+ assert(current.advances(old));assert(!old.advances(current));assert(nextBoot.advances(current));
+ assert(!alias.advances(nextBoot));assert(!opaque.advances(nextBoot));assert(!other.advances(nextBoot));
+ assert(!nextBoot.allows(1,&current));assert(!nextBoot.allows(1,nullptr));
+ assert(nextBoot.allows(1,&nextBoot));assert(nextBoot.allows(0,nullptr));assert(nextBoot.allows(0,&old));
+ uint64_t rank=0;assert(!BiomeRelay::PlacementFence::epochNumber("boot-18446744073709551616",rank));
+
  BiomeRelay::CompensatedClock clock;
  assert(!clock.ready());
  assert(clock.synchronized(0)==0&&!clock.ready());
