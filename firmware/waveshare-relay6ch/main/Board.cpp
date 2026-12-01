@@ -6,6 +6,7 @@
 #include <driver/rmt_encoder.h>
 #include <esp_timer.h>
 #include <atomic>
+#include <mutex>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 namespace RelayBoard {
@@ -17,6 +18,7 @@ static std::atomic<bool> streamOwned{false};
 static std::atomic<uint8_t> streamMask{0};
 static std::atomic<uint64_t> streamDeadline{0}, streamSequence{0}, appliedSequence{0};
 static TaskHandle_t streamTask=nullptr;
+static std::mutex streamCommand;
 static bool setRelay(unsigned channel,bool on){
  const uint8_t bit=1u<<(channel-1);
  if(gpio_set_level(gpio_num_t(pins[channel-1]),on)!=ESP_OK)return false;
@@ -46,6 +48,9 @@ static bool batchStateBusy();
 static void runStream(void*){
  for(;;){
   if(streamOwned.load()){
+   // Commit the command and its sequence as one actuator update. A neutral
+   // handoff must never acknowledge an earlier mask still being energized.
+   std::lock_guard<std::mutex> guard(streamCommand);
    const uint64_t now=esp_timer_get_time()/1000;
    const uint8_t desired=now<streamDeadline.load()?streamMask.load():0;
    const uint8_t old=mask;
@@ -60,13 +65,15 @@ static void runStream(void*){
  }
 }
 bool streamBegin(){
+ std::lock_guard<std::mutex> guard(streamCommand);
  if(!active||streamOwned.load()||batchStateBusy())return false;
  streamMask=0;streamDeadline=0;streamSequence=0;appliedSequence=0;streamOwned=true;return true;
 }
 void streamDesired(uint8_t desired,uint64_t deadline,uint64_t sequence){
+ std::lock_guard<std::mutex> guard(streamCommand);
  streamMask=desired;streamDeadline=deadline;streamSequence=sequence;
 }
-void streamNeutral(){streamMask=0;streamDeadline=0;}
+void streamNeutral(){std::lock_guard<std::mutex> guard(streamCommand);streamMask=0;streamDeadline=0;}
 void streamEnd(){
  streamNeutral();
  // Keep local task custody until neutral has been applied.
