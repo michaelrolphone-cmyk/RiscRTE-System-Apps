@@ -252,6 +252,10 @@ void sendStatus(WebServer &server,bool includeResetReason=false) {
 }
 void begin(WebServer &server,bool (*authorize)()) {
  if(started)return;started=true;
+ // Arduino WebServer retains only explicitly collected request headers.
+ // The shared light handler checks the media type before applying a command.
+ const char *headers[] = {"Content-Type"};
+ server.collectHeaders(headers, 1);
  bootResetReason=esp_reset_reason();
  snprintf(receiver,sizeof(receiver),"rear-%012llx",static_cast<unsigned long long>(ESP.getEfuseMac()));
  snprintf(boot,sizeof(boot),"%08lx%08lx",static_cast<unsigned long>(esp_random()),static_cast<unsigned long>(esp_random()));
