@@ -5,15 +5,12 @@ ToF runtime/tests and its container preparation. It does not import the
 unmerged ESP32 firmware, OTA provisioning or earlier firmware workflow edits
 from the original deployment worktree.
 
-source-lock.json records exact hashes for 31 runtime, test and package files.
-The original qualified source is
-72a725bf2f7fce388d1a6cf761fe7b70b0965ad8, retained on its public source
-branch. The locked Dockerfile and README now add common release metadata and
-handoff instructions; the runtime and tests remain byte-identical to that
-captured revision. Shared core client
-c6cf46c1fc8b47ab31fdae00f261db95bcfcec55 is also retained remotely.
-CI pins reachable core a68b63035d0407c3fac121868e04bf067554ae47; its client
-is byte-identical to c6 and its SHA256 is checked before the build.
+source-lock.json pins the runtime, tests, image inputs and the BiomeRTE host
+I/O client. The client at commit `26551e7b6acc9b3ed85370883d532b328f804f90`
+supports independent metadata streams for additional robots. A deployment can
+enable one with `--observe-robot spider` and register the corresponding native
+state directory under `robot_vision_directories.spider` on the host bridge.
+The coordinator reports each configured robot under `/readyz` → `robots`.
 
 The qualification harness verifies committed file hashes, creates exact Git
 archives for the ToF package and pinned shared client, selects the immutable

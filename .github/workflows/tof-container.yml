@@ -43,7 +43,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: michaelrolphone-cmyk/BiomeRTE
-          ref: a68b63035d0407c3fac121868e04bf067554ae47
+          ref: 26551e7b6acc9b3ed85370883d532b328f804f90
           path: .ci-deps/BiomeRTE
           persist-credentials: false
       - name: Check streaming qualification logs
@@ -96,7 +96,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: michaelrolphone-cmyk/BiomeRTE
-          ref: a68b63035d0407c3fac121868e04bf067554ae47
+          ref: 26551e7b6acc9b3ed85370883d532b328f804f90
           path: .ci-deps/BiomeRTE
           persist-credentials: false
       - name: Check out reviewed common release tooling
