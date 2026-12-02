@@ -171,6 +171,31 @@ void byteProgressRestartsIdleBudgetAndReconnectIsClean() {
     assert(socket.attached() && socket.disconnects == 1 && socket.fallbackWrites == 0);
 }
 
+#if EXPECTED_IDLE_LIMIT_US == 4000000
+void slowJpegDropsOnlyItsOwnSocketAtTheWholeFrameDeadline() {
+    resetClock();
+    Pair videoPair, sensorPair;
+    TestTcp tcp(videoPair.sockets[0]), other(sensorPair.sockets[0]);
+    LiveWebSocket video, sensor;
+    video.attach(tcp); sensor.attach(other);
+    video.setBinarySendLimit(8000000);
+    const uint64_t before = transportTestClockUs;
+    uint64_t lastDrain = before;
+    transportTestOnDelay = [&]() {
+        if (transportTestClockUs - lastDrain >= 2000000) {
+            assert(!drainSocket(videoPair.sockets[1]).empty());
+            sensorTick(sensor, sensorPair.sockets[1]);
+            lastDrain = transportTestClockUs;
+        }
+    };
+    std::vector<uint8_t> jpeg(WEBSOCKETS_MAX_HEADER_SIZE + 512 * 1024);
+    assert(!video.writeLive(WSop_binary, jpeg.data(), 512 * 1024));
+    transportTestOnDelay = nullptr;
+    assertClosedAt(video, before, 8000000);
+    sensorTick(sensor, sensorPair.sockets[1]);
+}
+#endif
+
 void pongAndHandshakeCanRecoverBeforeTheSameBudget() {
     for (int handshake = 0; handshake < 2; ++handshake) {
         resetClock();
@@ -207,6 +232,9 @@ int main() {
     absentReaderClosesVideoWhileSensorKeepsWriting();
     byteProgressRestartsIdleBudgetAndReconnectIsClean();
     pongAndHandshakeCanRecoverBeforeTheSameBudget();
-    printf("4 transport-budget scenarios passed: idle_limit_us=%llu, real socket backpressure, deterministic clock\n",
+#if EXPECTED_IDLE_LIMIT_US == 4000000
+    slowJpegDropsOnlyItsOwnSocketAtTheWholeFrameDeadline();
+#endif
+    printf("Transport-budget scenarios passed: idle_limit_us=%llu, real socket backpressure, deterministic clock\n",
            static_cast<unsigned long long>(LiveWriteProgress::idleLimitUs));
 }

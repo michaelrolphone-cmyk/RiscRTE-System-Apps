@@ -65,6 +65,8 @@ def main():
                        cwd=work, check=True)
         subprocess.run(["git", "apply", str(root / "live-write-progress.patch")],
                        cwd=work, check=True)
+        subprocess.run(["git", "apply", "--include=src/live_websocket.h", str(root / "camera-websocket.patch")],
+                       cwd=work, check=True)
         if args.prepared:
             actual = args.prepared.resolve() / "src"
             for name in (*names, "rear_tcp_diagnostic.h"):

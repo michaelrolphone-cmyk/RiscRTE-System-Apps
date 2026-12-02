@@ -32,6 +32,10 @@ jobs:
         run: |
           g++ -std=c++11 -Wall -Wextra -Werror -I firmware/esp32cam-rear-lidar/overlay/include firmware/esp32cam-rear-lidar/overlay/test/rear_boot_health/test_boot_trial.cpp -o /tmp/rear-boot-trial
           /tmp/rear-boot-trial
+      - name: Check rear station reassociation and OTA inhibition
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror -I firmware/esp32cam-rear-lidar/overlay/include firmware/esp32cam-rear-lidar/overlay/test/stream_station/test_recovery.cpp -o /tmp/rear-station-recovery
+          /tmp/rear-station-recovery
       - name: Check independent video and sensor socket progress
         run: |
           g++ -std=c++11 -Wall -Wextra -Werror firmware/esp32cam-rtsp-radio/overlay/test/live_write_progress/test_progress.cpp -o /tmp/live-write-progress

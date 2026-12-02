@@ -224,8 +224,8 @@ void listenForDatagrams(void *) {
             validProof(packet+sizeof(probePrefix)-1,"rear-bno-probe-v1")) {
             // Normal HTTP and socket telemetry share the same worker snapshot.
             // This short authorized datagram also works while those lanes reconnect.
-            static char probeReply[1024];
-            StaticJsonDocument<1024> doc;
+            static char probeReply[1400];
+            StaticJsonDocument<1400> doc;
             JsonObject root=doc.to<JsonObject>();
             root["receiver_id"]=receiver;
             root["firmware"]=APP_VERSION;
@@ -235,6 +235,7 @@ void listenForDatagrams(void *) {
             sensor_push::bootProgress(cameraAcks,sensorPackets);
             root["camera_acks"]=cameraAcks;
             root["sensor_sequence"]=sensorPackets;
+            sensor_push::writeStationRecovery(root.createNestedObject("station_recovery"));
             bno_telemetry::writeProbe(root.createNestedObject("bno"),esp_timer_get_time());
             if (!doc.overflowed() && measureJson(doc)<sizeof(probeReply)) {
                 const size_t used=serializeJson(doc,probeReply,sizeof(probeReply));
@@ -353,6 +354,11 @@ bool begin(const char *hostname, const char *ssid, const char *wifiPassword) {
 }
 
 const char *bootIdentity() { return bootId; }
+
+bool allowsStationReconnect(bool start) {
+    static rear_boot_health::StationReconnect gate;
+    return gate.permitted(bootTrial.load(), recoveryMode || restartQueued.load() || Update.isRunning(), start);
+}
 
 bool enrolled() { return secret[0] != '\0'; }
 

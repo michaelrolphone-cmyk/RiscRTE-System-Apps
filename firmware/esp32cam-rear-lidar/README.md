@@ -345,15 +345,19 @@ Confirmation requires the expected receiver and release, a changed boot ID, and 
 originally expected alternate partition. The image digest was checked before upload and
 is retained in the receipt; the status endpoint does not provide a running-image hash.
 
-Starting with `1.0-rear.35-bno-ota-health`, a pending slot with a bootable
-fallback gets up to 120 seconds to qualify. With Wi-Fi connected, four sampling
-intervals with camera acknowledgements and four with advancing sensor sends are
-required. Each stream must have progressed within the last 10 seconds. Their
-five-second intervals can overlap or differ. A build prepared with
-`--require-bno-trial` also requires a product ID and fresh advancing quaternion
-reports before acceptance. The built-in deadline restores the previous slot
-when the trial stalls. The updater requires `ota_trial: accepted`; with a
-120-second boot deadline the initial observation may need a verify-only follow-up.
+A pending slot with a bootable fallback normally has 120 seconds to qualify.
+While Wi-Fi is connected, four five-second sampling intervals with camera
+acknowledgements and four with advancing sensor sends are required. Each stream
+must have progressed within the last ten seconds. A build prepared with
+`--require-bno-trial` also requires an identified BNO and fresh advancing
+quaternion reports. Starting with `1.0-rear.41-stream-station-trial`, this
+build can earn one observation extension at the 120-second deadline. Each
+stream must already have advanced in at least two sampled intervals and still
+show recent progress. The identified BNO must still report fresh data and
+have advanced in the preceding ten seconds. The same four-interval acceptance
+test applies during the extension. A pending image rolls back at 150 seconds.
+The updater requires `ota_trial: accepted`; a short initial observation can be
+continued with `--verify-only`.
 A first installation without a fallback reports `unprotected`.
 
 An existing receipt prevents an upload replay, including after an interrupted process.
