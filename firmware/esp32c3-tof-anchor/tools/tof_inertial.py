@@ -383,15 +383,17 @@ class VisionFeed(threading.Thread):
             return value
 
 
-    def _consume(self, meta):
+    def _consume(self, meta, jpeg):
         now = time.time()
         # Both native and host-I/O readers present local monotonic timestamps.
         # A manifest or a replay cannot refresh this robot's camera health.
         interval = meta.get('capture_host_monotonic_interval_s')
-        if meta.get('image_available') or meta.get('sensor_tick'):
+        if jpeg.startswith(b'\xff\xd8') and jpeg.endswith(b'\xff\xd9'):
             processed = meta.get('processed_monotonic')
             upper_age = meta.get('capture_age_upper_s')
-            if isinstance(interval, list) and len(interval) == 2:
+            if (isinstance(interval, list) and len(interval) == 2
+                    and all(type(t) in (int, float) and math.isfinite(t) for t in interval)
+                    and 0 <= interval[0] <= interval[1]):
                 captured = interval[0]
             elif type(processed) in (int, float) and type(upper_age) in (int, float) and upper_age >= 0:
                 captured = processed - upper_age
@@ -414,8 +416,8 @@ class VisionFeed(threading.Thread):
         while True:
             try:
                 if self.host_io is not None:
-                    for meta, _jpeg in self.host_io.vision_frames():
-                        self._consume(meta)
+                    for meta, jpeg in self.host_io.vision_frames():
+                        self._consume(meta, jpeg)
                 else:
                     with socket.socket(socket.AF_UNIX) as sock:
                         sock.settimeout(5)
@@ -432,8 +434,11 @@ class VisionFeed(threading.Thread):
                                 if size > total-4:
                                     raise ValueError('invalid live frame')
                                 meta = json.loads(r.read(size))
-                                r.read(total-4-size)
-                                self._consume(meta)
+                                jpeg_size = total - 4 - size
+                                jpeg = r.read(jpeg_size)
+                                if len(jpeg) != jpeg_size:
+                                    raise EOFError('truncated live frame')
+                                self._consume(meta, jpeg)
             except (OSError, ValueError, TypeError, KeyError, EOFError, struct.error, http.client.HTTPException) as exc:
                 self.nav.feed_error = type(exc).__name__
                 time.sleep(.3)

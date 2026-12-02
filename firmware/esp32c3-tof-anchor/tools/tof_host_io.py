@@ -305,7 +305,7 @@ class RuntimeHealth:
             self.ranging_fresh = type(age) in (int, float) and 0 <= age < 2
             observed = getattr(nav, "vision_observed", None)
             frame_fresh = type(observed) in (int, float) and 0 <= self.last_loop - observed < 2
-            self.vision_fresh = (frame_fresh or self.ranging_fresh) and not nav.feed_error
+            self.vision_fresh = frame_fresh and not nav.feed_error
             self.anchor_fresh = any(0 <= row.get("received_age_s", 1e9) < 30
                                     for row in snapshot.get("anchors", []))
             self.clock_qualified = clock_qualified
@@ -319,7 +319,7 @@ class RuntimeHealth:
             # Anchors continue publishing range observations when the rover is off.
             # Report the surveyed rover input independently from the shared service.
             ready = self.inputs_valid and live and self.anchor_fresh and self.clock_qualified
-            robot_ready = self.vision_fresh and self.camera_ok
+            robot_ready = self.camera_ok and (self.vision_fresh or self.ranging_fresh)
             return dict(schema="biomerte.tof-health/1", phase=self.phase,
                         live=live, ready=ready, inputs_valid=self.inputs_valid,
                         loop_age_s=age, vision_fresh=self.vision_fresh,

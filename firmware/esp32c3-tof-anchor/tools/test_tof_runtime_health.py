@@ -8,6 +8,7 @@ from urllib.error import HTTPError
 from urllib.request import urlopen
 
 from biomerte.host_io_client import ClockBounds
+from tof_inertial import InertialNavigator, VisionFeed
 from tof_host_io import RobotInputMonitor, RuntimeHealth, native_output_clock
 
 
@@ -81,6 +82,30 @@ class RuntimeHealthClockTests(unittest.TestCase):
         self.assertFalse(health.snapshot()["robots"]["rover"]["ranging_fresh"])
         health.note(dict(self.snapshot, anchors=[]), nav)
         self.assertFalse(health.snapshot()["ready"])
+
+    def test_rover_camera_and_range_use_independent_payloads(self):
+        nav = InertialNavigator()
+        nav.survey_pose = None
+        feed = VisionFeed(nav, "/unused/vision.sock")
+        health = RuntimeHealth(None)
+        now = time.monotonic()
+        packet = dict(sensor_tick=True, image_available=True,
+                      capture_host_monotonic_interval_s=[now - .1, now])
+        for payload in (b"", b"truncated", b"\xff\xd8unfinished"):
+            feed._consume(packet, payload)
+            health.note(self.snapshot, nav)
+            rover = health.snapshot()["robots"]["rover"]
+            self.assertTrue(rover["ranging_fresh"])
+            self.assertFalse(rover["vision_fresh"])
+            self.assertEqual(rover["state"], "ready")
+        jpeg = b"\xff\xd8test-frame\xff\xd9"
+        feed._consume(dict(packet, capture_host_monotonic_interval_s=[now-10, now-9]), jpeg)
+        health.note(dict(self.snapshot, rover_measurements={}), nav)
+        self.assertEqual(health.snapshot()["robots"]["rover"]["state"], "degraded")
+        feed._consume(packet, jpeg)
+        health.note(dict(self.snapshot, rover_measurements={}), nav)
+        self.assertTrue(health.snapshot()["robots"]["rover"]["vision_fresh"])
+        self.assertFalse(health.snapshot()["robots"]["rover"]["ranging_fresh"])
 
     def test_additional_robot_fresh_capture_and_range_do_not_refresh_surveyed_rover(self):
         now = time.monotonic()
