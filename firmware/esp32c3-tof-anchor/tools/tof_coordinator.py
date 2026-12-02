@@ -78,6 +78,8 @@ def main():
     parser.add_argument("--rover-height",type=float,default=.0635)
     parser.add_argument("--vision-state",default=str(Path.home()/".local/share/biome-robot-vision"))
     parser.add_argument("--host-io-config")
+    parser.add_argument("--observe-robot", action="append", default=[],
+                        help="Additional robot with a host I/O observation binding (repeatable)")
     parser.add_argument("--health-port",type=int)
     parser.add_argument("--health-listen",default="127.0.0.1")
     parser.add_argument("--survey-port",type=int)
@@ -96,6 +98,8 @@ def main():
         return prepare(args)
     configure_survey(args.survey_port,args.survey_listen,args.survey_token_file)
     health=RuntimeHealth(args.health_port,args.health_listen)
+    for robot in args.observe_robot:
+        health.observe_robot(robot, host_io)
     state=Path(args.state);state.mkdir(parents=True,exist_ok=True)
     if host_io is not None:
         sock=AnchorSocket(host_io)

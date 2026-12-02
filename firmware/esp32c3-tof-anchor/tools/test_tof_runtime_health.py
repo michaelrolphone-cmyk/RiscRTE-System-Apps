@@ -8,7 +8,7 @@ from urllib.error import HTTPError
 from urllib.request import urlopen
 
 from biomerte.host_io_client import ClockBounds
-from tof_host_io import RuntimeHealth, native_output_clock
+from tof_host_io import RobotInputMonitor, RuntimeHealth, native_output_clock
 
 
 class RuntimeHealthClockTests(unittest.TestCase):
@@ -81,6 +81,30 @@ class RuntimeHealthClockTests(unittest.TestCase):
         self.assertFalse(health.snapshot()["robots"]["rover"]["ranging_fresh"])
         health.note(dict(self.snapshot, anchors=[]), nav)
         self.assertFalse(health.snapshot()["ready"])
+
+    def test_additional_robot_fresh_capture_and_range_do_not_refresh_surveyed_rover(self):
+        now = time.monotonic()
+        health = RuntimeHealth(None)
+        monitor = RobotInputMonitor("spider", None)
+        health.observers["spider"] = monitor
+        health.note(dict(self.snapshot, rover_measurements={}), self.nav)
+        capture = dict(robot_id="spider", capture_host_monotonic_interval_s=[now-0.1, now])
+        # Actuator or manifest traffic alone supplies neither a new frame nor a range.
+        monitor.observe(capture)
+        self.assertEqual("degraded", health.snapshot()["robots"]["spider"]["state"])
+        lidar = dict(valid=True, observed_monotonic_us=1900000,
+                     distance_mm=[701]*64, target_status=[5]*64)
+        monitor.observe(dict(capture, capture_monotonic_us=2000000, lidar={"sensors":[lidar]}))
+        state = health.snapshot()
+        self.assertTrue(state["ready"])
+        self.assertEqual("degraded", state["robots"]["rover"]["state"])
+        self.assertTrue(state["robots"]["spider"]["lidar_fresh"])
+        self.assertFalse(state["robots"]["spider"]["vision_fresh"])
+        monitor.observe(dict(capture, image_available=True))
+        self.assertTrue(health.snapshot()["robots"]["spider"]["vision_fresh"])
+        self.assertEqual("degraded", monitor.snapshot(now+4)["state"])
+        with self.assertRaises(ValueError):
+            monitor.observe(dict(capture, robot_id="rover"))
 
     def test_failed_clock_is_unready_without_exiting_or_publishing_bad_time(self):
         now = time.monotonic()
