@@ -44,6 +44,7 @@ void reset(bool start=true){
     if(commands)delete commands;
     commands=nullptr;paused=false;workerReady=false;nextCommand=0;
     started=pinsReady=spiStarted=sessionStarted=false;
+    sessionProvidedRotation=false;
     phase=Phase::Backoff;nextAction=lastEvent=0;
     current=Snapshot();published=Snapshot();snapshotLock={};
     testNowUs=1000000;std::fill(testPins,testPins+49,HIGH);
@@ -196,6 +197,37 @@ int main(){
     assert(detached["error"]=="data_timeout"&&!detached["ready"].as<bool>());
     assert(testImu.closes==1&&testSpiEnds==1);noValues(detached.as<JsonObjectConst>());
     pass("reset and report timeout invalidate the old sensor session");
+
+    reset();connect();event(SH2_ROTATION_VECTOR);serviceEvents();
+    const auto oldSequence=qualificationSequence();
+    testNowUs+=LOST_US+1;workerStep();
+    assert(phase==Phase::Backoff&&nextAction==testNowUs+SESSION_RETRY_US);
+    assert(qualificationSequence()==0);
+    testNowUs+=SESSION_RETRY_US-1;workerStep();
+    assert(phase==Phase::Backoff);
+    ++testNowUs;startDetection();testPins[INT_PIN]=LOW;workerStep();testPins[INT_PIN]=HIGH;
+    assert(phase==Phase::Running&&qualificationSequence()==0);
+    event(SH2_ROTATION_VECTOR);serviceEvents();assert(qualificationSequence()>oldSequence);
+    testNowUs+=LOST_US+1;workerStep();
+    assert(nextAction==testNowUs+RETRY_US&&current.lastFailureUs==testNowUs);
+    assert(!strcmp(current.lastFailure,"data_timeout")&&current.lastRetryUs==RETRY_US);
+    server.request("/api/bno",HTTP_GET);
+    DynamicJsonDocument diagnostic(4096);
+    assert(!deserializeJson(diagnostic,server.responseBody));
+    assert(diagnostic["last_failure_reason"]=="data_timeout");
+    assert(diagnostic["last_failure_monotonic_us"].as<uint64_t>()==testNowUs);
+    assert(diagnostic["last_retry_delay_ms"].as<unsigned>()==RETRY_US/1000);
+    pass("one prompt retry for an identified reporting sensor; loss still clears values and repeated faults back off");
+
+    reset();connect();testNowUs+=LOST_US+1;workerStep();
+    assert(nextAction==testNowUs+RETRY_US&&current.lastFastRetryUs==0);
+    reset();connect();event(SH2_ROTATION_VECTOR);serviceEvents();
+    testImu.reset=true;testImu.reportResults={false};workerStep();
+    assert(nextAction==testNowUs+SESSION_RETRY_US&&!qualificationSequence());
+    testNowUs+=SESSION_RETRY_US;startDetection();
+    testNowUs+=DETECT_US;workerStep();
+    assert(!strcmp(current.lastFailure,"not_detected")&&nextAction==testNowUs+RETRY_US);
+    pass("unproven startup and absent modules use normal probe spacing after an observed reset");
 
     reset();connect();testImu.reset=true;testImu.reportResults={false};workerStep();
     assert(status()["error"]=="report_configuration_failed");

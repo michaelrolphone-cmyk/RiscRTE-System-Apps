@@ -1,5 +1,14 @@
 # Rear ESP32-S3-CAM with two VL53L5CX sensors
 
+## Optional BNO085 session recovery (1.0-rear.44)
+
+The adapter retries an identified BNO085 after 250 ms when a previously
+reporting session times out or fails to restore its reports after a reset.
+It permits one expedited retry in 30 seconds. Missing sensors, startup failures
+and repeated faults retain the five-second probe interval. All measurements
+lose validity on session loss. The authenticated `GET /api/bno` response
+retains the last failure reason, device monotonic timestamp and retry delay.
+
 Current normal release: **1.0-rear.17**.
 
 ## Allocation recovery and reset reason (1.0-rear.17)

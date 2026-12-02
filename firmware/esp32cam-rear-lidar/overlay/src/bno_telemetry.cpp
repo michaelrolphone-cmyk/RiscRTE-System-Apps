@@ -26,6 +26,7 @@ constexpr int SCK_PIN=14, MOSI_PIN=2, MISO_PIN=47, CS_PIN=40, INT_PIN=3;
 constexpr int RST_PIN=rear_pins::bnoReset;
 constexpr uint32_t SPI_HZ=1000000, REPORT_MS=50;
 constexpr uint64_t FRESH_US=500000, LOST_US=2000000, RETRY_US=5000000;
+constexpr uint64_t SESSION_RETRY_US=250000, SESSION_RETRY_COOLDOWN_US=30000000;
 constexpr uint64_t RESET_US=10000, DETECT_US=500000;
 constexpr size_t COMMAND_DEPTH=4;
 SPIClass sensorSpi(HSPI);
@@ -34,6 +35,7 @@ QueueHandle_t commands=nullptr;
 std::atomic<bool> paused{false}, workerReady{false};
 std::atomic<uint32_t> nextCommand{0};
 bool started=false, pinsReady=false, spiStarted=false, sessionStarted=false;
+bool sessionProvidedRotation=false;
 enum class Phase { Backoff, ResetLow, WaitReady, Running };
 Phase phase=Phase::Backoff;
 uint64_t nextAction=0, lastEvent=0;
@@ -60,6 +62,8 @@ struct Snapshot {
     const char *state="starting";
     const char *error=nullptr;
     uint32_t attempts=0, errors=0, resets=0, sequence=0;
+    const char *lastFailure=nullptr;
+    uint64_t lastFailureUs=0, lastRetryUs=0, lastFastRetryUs=0;
     uint32_t product=0;
     uint8_t swMajor=0,swMinor=0;
     uint16_t swPatch=0;
@@ -92,16 +96,27 @@ void closeSession(){
     // The rear build patches upstream sh2_close to tolerate a failed/null open.
     if(sessionStarted){sh2_close();sessionStarted=false;}
     if(spiStarted){sensorSpi.end();spiStarted=false;}
+    sessionProvidedRotation=false;
     digitalWrite(CS_PIN,HIGH);
 }
-void fail(const char *reason,bool countError=true){
+void fail(const char *reason,bool countError=true,uint64_t retryUs=RETRY_US){
     closeSession();
     current.present=false;current.ready=false;
     current.state="unavailable";current.error=reason;
     if(countError)++current.errors;
     invalidate();
-    phase=Phase::Backoff;nextAction=nowUs()+RETRY_US;
+    current.lastFailure=reason;current.lastFailureUs=nowUs();current.lastRetryUs=retryUs;
+    phase=Phase::Backoff;nextAction=current.lastFailureUs+retryUs;
     publish();
+}
+void recoverSession(const char *reason){
+    const uint64_t now=nowUs();
+    // An identified module which supplied rotation reports can be redetected
+    // promptly once. A missing or repeatedly failing module retains backoff.
+    const bool retrySoon=current.product && sessionProvidedRotation &&
+        (!current.lastFastRetryUs || now-current.lastFastRetryUs>=SESSION_RETRY_COOLDOWN_US);
+    if(retrySoon)current.lastFastRetryUs=now;
+    fail(reason,true,retrySoon?SESSION_RETRY_US:RETRY_US);
 }
 // Decode every SH2 report, including multiple reports in one SHTP packet.
 // The wrapper's getSensorEvent() exposes only the last report; do not use it here.
@@ -129,6 +144,7 @@ void onSensor(void *,sh2_SensorEvent_t *event){
     }
     r->x=x;r->y=y;r->z=z;r->w=w;r->radians=radians;r->accuracy=v.status;
     r->observed=nowUs();++r->sequence;++current.sequence;lastEvent=r->observed;
+    if(v.sensorId==SH2_ROTATION_VECTOR)sessionProvidedRotation=true;
 }
 bool reports(){
     // Each call is confined to the worker. The pinned SH2 patch bounds absent replies.
@@ -229,10 +245,10 @@ void workerStep(){
     if(reset){
         ++current.resets;invalidate();
         current.ready=false;current.state="reconfiguring";publish();
-        if(!reports()){fail("report_configuration_failed");return;}
+        if(!reports()){recoverSession("report_configuration_failed");return;}
         current.ready=true;current.state="ready";lastEvent=nowUs();
     }
-    if(nowUs()-lastEvent>LOST_US){fail("data_timeout");return;}
+    if(nowUs()-lastEvent>LOST_US){recoverSession("data_timeout");return;}
     // onSensor may have seen multiple different report types.
     publish();
     if(isPaused())return;
@@ -282,8 +298,7 @@ void writeProbe(JsonObject out,uint64_t at){
     for(auto value:s.spiDiagnostic) spi.add(value);
     writeReport(out.createNestedObject("quaternion"),s.quaternion,at,s.ready && !isPaused(),true);
 }
-void writeJson(JsonObject out,uint64_t at){
-    const Snapshot s=snapshot();
+static void writeSnapshot(JsonObject out,uint64_t at,const Snapshot &s){
     const bool halted=isPaused();
     const bool available=workerReady.load() && s.ready && !halted;
     out["schema"]="rover.bno085.v1";out["module"]="GY-BNO08x";out["optional"]=true;
@@ -320,6 +335,9 @@ void writeJson(JsonObject out,uint64_t at){
     result["state"]=s.command.state;result["error"]=s.command.error;
     result["completed_monotonic_us"]=s.command.completed;
 }
+void writeJson(JsonObject out,uint64_t at){
+    writeSnapshot(out,at,snapshot());
+}
 bool enqueueCommand(JsonObjectConst input,JsonObject reply){
     const char *op=input["op"]|"";
     reply["schema"]="rover.bno085.cmd.v1";reply["op"]=String(op);reply["accepted"]=false;
@@ -350,7 +368,11 @@ void begin(WebServer &server,bool (*authorize)()){
     }
     server.on("/api/bno",HTTP_GET,[&server,authorize](){
         if(!authorize || !authorize())return;
-        DynamicJsonDocument d(4096);writeJson(d.to<JsonObject>(),nowUs());
+        const auto s=snapshot();
+        DynamicJsonDocument d(4096);writeSnapshot(d.to<JsonObject>(),nowUs(),s);
+        d["last_failure_reason"]=s.lastFailure;
+        d["last_failure_monotonic_us"]=s.lastFailureUs;
+        d["last_retry_delay_ms"]=s.lastRetryUs/1000;
         d["firmware"]=APP_VERSION;
         d["boot_id"]=rear_ota_recovery::bootIdentity();
         String text;serializeJson(d,text);server.send(200,"application/json",text);
