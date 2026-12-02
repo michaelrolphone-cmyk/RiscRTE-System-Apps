@@ -70,7 +70,7 @@ class FixtureHost:
                     if host.route_timeout.is_set():
                         host.route_timeouts += 1
                         # Outlast the fixture client deadline: exercise a real socket timeout.
-                        host.stop.wait(.75)
+                        host.stop.wait(4.5)
                         self.close_connection = True
                         return
                     result = dict(device_id=args["device_id"], host="192.0.2.20")
@@ -176,7 +176,7 @@ class ActiveCoordinatorTests(unittest.TestCase):
                 config.write_text(json.dumps(dict(
                     url="http://127.0.0.1:"+str(host.server.server_port),
                     allow_local_http=True,host_id=host.host_id,token_file=str(token),
-                    timeout_s=.25)))
+                    timeout_s=4)))
                 port=free_port()
                 command=[sys.executable,"-u",str(Path(__file__).with_name("tof_coordinator.py")),
                          "--camera","http://registered-camera","--camera-id","fixture-front",
@@ -197,7 +197,7 @@ class ActiveCoordinatorTests(unittest.TestCase):
                                 self.assertEqual(latest["baseline"]["frame_id"],baseline["frame_id"])
                                 if not failed_updates or latest["updated_at"]!=failed_updates[-1]:
                                     failed_updates.append(latest["updated_at"])
-                                if len(failed_updates)>=2 and latest.get("anchor_count")==5:
+                                if len(failed_updates)>=5 and host.route_timeouts>=2 and latest.get("anchor_count")==5:
                                     break
                         except (OSError,ValueError):
                             pass
@@ -205,6 +205,8 @@ class ActiveCoordinatorTests(unittest.TestCase):
                     else:
                         self.fail("Solver did not checkpoint through repeated route timeouts")
                     self.assertGreaterEqual(host.route_timeouts,2)
+                    # A route timeout exceeds the actual three-second liveness deadline.
+                    self.assertLess(max(b-a for a,b in zip(failed_updates,failed_updates[1:])),3.)
                     with urlopen("http://127.0.0.1:"+str(port)+"/healthz",timeout=1) as response:
                         self.assertTrue(json.load(response)["live"])
                     with urlopen("http://127.0.0.1:"+str(port)+"/readyz",timeout=1) as response:
