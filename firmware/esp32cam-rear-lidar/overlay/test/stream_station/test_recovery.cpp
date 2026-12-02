@@ -1,4 +1,5 @@
 #include "stream_station_recovery.h"
+#include "rear_boot_health.h"
 #include <cassert>
 #include <cstdint>
 
@@ -72,6 +73,32 @@ int main() {
     burst.sensorDials += 5;
     assert(!disjoint.observe(91000, 2, true, burst));
     assert(!disjoint.observe(130000, 2, true, burst));
+
+    // A pending image gets one normal-mode reassociation after two failing
+    // lanes. Neither the attempt nor a reconnection relaxes its boot deadline.
+    Recovery trialRecovery;
+    rear_boot_health::StationReconnect gate;
+    rear_boot_health::Trial trial(0, true);
+    Lanes trialLanes{};
+    unsigned trialAttempts = 0;
+    assert(!gate.permitted("pending", true, true)); // active OTA never spends the budget
+    for (uint32_t t = 0; t <= 120000; t += 1000) {
+        if (t && t % 5000 == 0) { ++trialLanes.sensorDials; ++trialLanes.cameraDials; }
+        const bool allowed = gate.permitted("pending", false, false);
+        if (trialRecovery.observe(t, 1, allowed, trialLanes)) {
+            assert(gate.permitted("pending", false, true));
+            assert(t == 30000);
+            ++trialAttempts;
+        }
+        const auto result = trial.observe(t, true, 0, 0, 0);
+        assert(result == (t < 120000 ? rear_boot_health::Action::wait : rear_boot_health::Action::rollback));
+    }
+    assert(trialAttempts == 1);
+    assert(!gate.permitted("pending", false, true));
+    assert(!gate.permitted("rollback", false, true));
+    assert(!gate.permitted("accepted", true, true));
+    assert(gate.permitted("accepted", false, true));
+    assert(gate.permitted("accepted", false, true));
 
     Recovery wrapping;
     Lanes rolled{};

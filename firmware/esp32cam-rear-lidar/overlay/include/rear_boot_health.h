@@ -1,8 +1,28 @@
 #pragma once
 #include <stdint.h>
+#include <string.h>
 
 namespace rear_boot_health {
 enum class Action { wait, accept, rollback };
+
+// The sensor task owns the attempt budget for the lifetime of this boot.
+// Merely observing a stalled route never spends the trial's one attempt.
+class StationReconnect {
+ public:
+    bool permitted(const char *trial, bool maintenance, bool start) {
+        if (maintenance) return false;
+        if (strcmp(trial, "pending") == 0) {
+            if (trialAttempted) return false;
+            if (start) trialAttempted = true;
+            return true;
+        }
+        return strcmp(trial, "accepted") == 0 || strcmp(trial, "not_applicable") == 0 ||
+               strcmp(trial, "unprotected") == 0;
+    }
+
+ private:
+    bool trialAttempted = false;
+};
 
 class Trial {
  public:

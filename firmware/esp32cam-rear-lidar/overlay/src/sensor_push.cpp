@@ -156,7 +156,8 @@ void worker(void *) {
                 videoConnected.load(), stationDisconnects.load()};
             const bool eligible = wifi && route.host.length() && route.token.length() && !paused &&
                                   rear_ota_recovery::allowsStationReconnect();
-            if (recovery.observe(now, route.revision, eligible, lanes)) {
+            if (recovery.observe(now, route.revision, eligible, lanes) &&
+                rear_ota_recovery::allowsStationReconnect(true)) {
                 // Use the enrolled STA profile. The application and its sensor
                 // state remain running while the Wi-Fi driver reassociates.
                 ++stationRecoveryAttempts;

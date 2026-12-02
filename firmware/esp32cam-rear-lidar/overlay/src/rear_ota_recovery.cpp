@@ -355,11 +355,9 @@ bool begin(const char *hostname, const char *ssid, const char *wifiPassword) {
 
 const char *bootIdentity() { return bootId; }
 
-bool allowsStationReconnect() {
-    const char *trial = bootTrial.load();
-    return !recoveryMode && !restartQueued.load() && !Update.isRunning() &&
-           (strcmp(trial, "accepted") == 0 || strcmp(trial, "not_applicable") == 0 ||
-            strcmp(trial, "unprotected") == 0);
+bool allowsStationReconnect(bool start) {
+    static rear_boot_health::StationReconnect gate;
+    return gate.permitted(bootTrial.load(), recoveryMode || restartQueued.load() || Update.isRunning(), start);
 }
 
 bool enrolled() { return secret[0] != '\0'; }
