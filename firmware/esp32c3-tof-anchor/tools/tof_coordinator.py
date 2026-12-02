@@ -19,7 +19,7 @@ from tof_baseline import AnchorBaseline
 from tof_rover import RoverRefinement
 from tof_inertial import InertialNavigator, InertialRefinement, VisionFeed
 from tof_anchor_packets import AnchorReports, PushAnchorRegistry
-from tof_discovery import publish_responders
+from tof_discovery import ResponderPublisher
 from tof_gateway_routes import GatewayRoutes
 from functools import partial
 from tof_runtime import OwnerLock, REQUEST_SETTLE_SECONDS, RoverRequest
@@ -145,9 +145,10 @@ def main():
     if (vision_dir/'camera-rig.json').is_file() and (vision_dir/'survey-world.json').is_file():
         graph.dual_radio=nav.dual_radio=DualRadioRanging(vision_dir,nav)
 
-    last_write=last_request=last_discovery=0.
+    last_write=last_request=0.
     last_sample=None
-    discovery_status={}
+    discovery = ResponderPublisher(sock, args.port, stopping)
+    atexit.register(discovery.close)
     channel_cache={}
     last_requested={};error=None;request_state=RoverRequest(
         state/"request-custody.json",state/"latest.json");retired=False
@@ -215,10 +216,7 @@ def main():
             inertial.publish(out,time.time())
             out["rover_measurements"]={"transport":"websocket_push","age_s":None if last_sample is None else max(0.,now-last_sample),"boot_id":request_state.boot_id}
             out["anchor_transport"]=transport.status()
-            if now-last_discovery>=5:
-                last_discovery=now
-                discovery_status=publish_responders(sock,out,args.port)
-            out["responder_discovery"]=discovery_status
+            out["responder_discovery"] = discovery.update(out, now)
             out.update(updated_at=time.time(),pending_target=request_state.pending,camera_boot_id=request_state.boot_id,request_age_s={k:now-v for k,v in last_requested.items()})
             out.update(camera_route.snapshot(error))
             if host_io is not None:
