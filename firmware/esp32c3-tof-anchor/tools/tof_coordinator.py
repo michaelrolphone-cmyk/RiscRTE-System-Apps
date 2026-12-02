@@ -13,12 +13,13 @@ import socket
 import time
 import urllib.request
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from tof_geometry import RangeGraph
 from tof_baseline import AnchorBaseline
 from tof_rover import RoverRefinement
 from tof_inertial import InertialNavigator, InertialRefinement, VisionFeed
 from tof_anchor_packets import AnchorReports, PushAnchorRegistry
-from tof_discovery import publish_responders
+from tof_discovery import ResponderPublisher
 from tof_gateway_routes import GatewayRoutes
 from functools import partial
 from tof_runtime import OwnerLock, REQUEST_SETTLE_SECONDS, RoverRequest
@@ -52,6 +53,29 @@ def camera_metadata(camera, device_id, routes, error):
         # Commands still resolve through camera_request with their device identity.
         error=error or "camera_route_unavailable"
     return dict(camera=origin,camera_error=error)
+
+class CameraRouteMonitor:
+    """Read ahead one route for status publication without delaying anchor processing."""
+    def __init__(self, camera, device_id, routes):
+        self.camera = camera
+        self.pool = None
+        if routes and device_id:
+            self.lookup = partial(camera_metadata, camera, device_id, routes, None)
+            self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="tof-camera-route")
+            self.pending = self.pool.submit(self.lookup)
+
+    def snapshot(self, error):
+        if self.pool is None:
+            return dict(camera=self.camera, camera_error=error)
+        if not self.pending.done():
+            return dict(camera=self.camera, camera_error=error or "camera_route_unavailable")
+        result = self.pending.result()
+        self.pending = self.pool.submit(self.lookup)
+        return dict(camera=result["camera"], camera_error=error or result["camera_error"])
+
+    def close(self):
+        if self.pool is not None:
+            self.pool.shutdown(wait=False, cancel_futures=True)
 
 def main():
     parser=argparse.ArgumentParser()
@@ -98,6 +122,8 @@ def main():
         sock.bind(("",args.port))
     sock.settimeout(.2)
     routes=GatewayRoutes(args.device_routes) if args.device_routes or host_io else None
+    camera_route = CameraRouteMonitor(args.camera, args.camera_id, routes)
+    atexit.register(camera_route.close)
     camera_request=partial(http_json,args.camera,route_registry=args.device_routes,
                            device_id=args.camera_id,host_io=host_io)
     transport=PushAnchorRegistry(state/"anchor-registry.json",routes=routes)
@@ -119,9 +145,10 @@ def main():
     if (vision_dir/'camera-rig.json').is_file() and (vision_dir/'survey-world.json').is_file():
         graph.dual_radio=nav.dual_radio=DualRadioRanging(vision_dir,nav)
 
-    last_write=last_request=last_discovery=0.
+    last_write=last_request=0.
     last_sample=None
-    discovery_status={}
+    discovery = ResponderPublisher(sock, args.port, stopping)
+    atexit.register(discovery.close)
     channel_cache={}
     last_requested={};error=None;request_state=RoverRequest(
         state/"request-custody.json",state/"latest.json");retired=False
@@ -189,12 +216,9 @@ def main():
             inertial.publish(out,time.time())
             out["rover_measurements"]={"transport":"websocket_push","age_s":None if last_sample is None else max(0.,now-last_sample),"boot_id":request_state.boot_id}
             out["anchor_transport"]=transport.status()
-            if now-last_discovery>=5:
-                last_discovery=now
-                discovery_status=publish_responders(sock,out,args.port)
-            out["responder_discovery"]=discovery_status
+            out["responder_discovery"] = discovery.update(out, now)
             out.update(updated_at=time.time(),pending_target=request_state.pending,camera_boot_id=request_state.boot_id,request_age_s={k:now-v for k,v in last_requested.items()})
-            out.update(camera_metadata(args.camera,args.camera_id,routes,error))
+            out.update(camera_route.snapshot(error))
             if host_io is not None:
                 try:out=native_output_clock(out,host_io)
                 except (OSError,ValueError):

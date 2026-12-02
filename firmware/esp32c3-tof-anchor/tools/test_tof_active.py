@@ -35,6 +35,8 @@ class FixtureHost:
         self.requests = []
         self.route_timeout = threading.Event()
         self.route_timeouts = 0
+        self.delay_next_announcement = threading.Event()
+        self.announcement_started = None
         self.ftm = dict(status="never_requested", target=None, busy=False, retiring=False)
         self.producer = Fixture()
         self.producer.sequence = 20
@@ -70,7 +72,7 @@ class FixtureHost:
                     if host.route_timeout.is_set():
                         host.route_timeouts += 1
                         # Outlast the fixture client deadline: exercise a real socket timeout.
-                        host.stop.wait(.75)
+                        host.stop.wait(4.5)
                         self.close_connection = True
                         return
                     result = dict(device_id=args["device_id"], host="192.0.2.20")
@@ -79,6 +81,12 @@ class FixtureHost:
                 elif operation in ("routes.list","routes.candidates"):
                     result = []
                 elif operation == "anchors.send":
+                    if host.delay_next_announcement.is_set():
+                        host.delay_next_announcement.clear()
+                        host.announcement_started = time.monotonic()
+                        host.stop.wait(4.5)
+                        self.close_connection = True
+                        return
                     result = len(json.dumps(args["record"]).encode())
                 elif operation == "health":
                     result = dict(host_id=host.host_id,anchors_active=True,device_commands_active=True)
@@ -115,6 +123,8 @@ class FixtureHost:
                         if self.path.endswith("/anchors"):
                             for index,packet in enumerate(host.producer.packets()):
                                 packet.update(channel=6,ftm_state="idle")
+                                if index == 0:
+                                    packet["ssid"] = "C3-TOF-fixture"
                                 sequence += 1
                                 item = dict(clock_id=host.clock_id,
                                     received_monotonic=time.monotonic()+host.offset,
@@ -161,7 +171,39 @@ def free_port():
 
 
 class ActiveCoordinatorTests(unittest.TestCase):
-    def test_route_lookup_timeout_keeps_solver_alive_and_recovers_readiness(self):
+    def test_blocked_discovery_does_not_queue_old_announcements(self):
+        from tof_discovery import ResponderPublisher
+
+        started, release, stopping = threading.Event(), threading.Event(), threading.Event()
+        messages = []
+        class DelayedSocket:
+            def sendto(self, payload, peer):
+                messages.append((json.loads(payload)["ssid"], peer))
+                started.set()
+                release.wait(3)
+                raise TimeoutError("fixture announcement timeout")
+
+        publisher = ResponderPublisher(DelayedSocket(), 7446, stopping)
+        anchor = dict(bssid=IDS[0], ssid="C3-TOF-original", channel=6,
+                      ip="192.0.2.1", received_age_s=0.)
+        solution = {"anchors": [anchor]}
+        try:
+            self.assertTrue(publisher.update(solution, 10.)["pending"])
+            self.assertTrue(started.wait(2))
+            anchor["ssid"] = "C3-TOF-superseded"
+            for now in (15., 20., 25.):
+                self.assertTrue(publisher.update(solution, now)["pending"])
+            release.set()
+            publisher.pending.result(timeout=2)
+            last = publisher.update({"anchors": []}, 26.)
+            self.assertEqual((last["sent"], last["errors"]), (0, 1))
+            self.assertEqual(messages, [("C3-TOF-original", ("192.0.2.1", 7446))])
+        finally:
+            stopping.set()
+            release.set()
+            publisher.close()
+
+    def test_route_and_announcement_timeouts_keep_solver_alive_and_recover_readiness(self):
         with tempfile.TemporaryDirectory() as name:
             root=Path(name);state=root/"tof";vision=root/"vision"
             state.mkdir();vision.mkdir()
@@ -176,7 +218,7 @@ class ActiveCoordinatorTests(unittest.TestCase):
                 config.write_text(json.dumps(dict(
                     url="http://127.0.0.1:"+str(host.server.server_port),
                     allow_local_http=True,host_id=host.host_id,token_file=str(token),
-                    timeout_s=.25)))
+                    timeout_s=4)))
                 port=free_port()
                 command=[sys.executable,"-u",str(Path(__file__).with_name("tof_coordinator.py")),
                          "--camera","http://registered-camera","--camera-id","fixture-front",
@@ -186,18 +228,33 @@ class ActiveCoordinatorTests(unittest.TestCase):
                                          text=True,env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1"))
                 try:
                     failed_updates=[]
-                    deadline=time.monotonic()+20
+                    failed_announcement=False
+                    delay_scheduled=checked_during_send=False
+                    deadline=time.monotonic()+27
                     while time.monotonic()<deadline:
                         if process.poll() is not None:
                             self.fail("Route timeout killed solver: "+process.stdout.read())
                         try:
                             latest=json.loads((state/"latest.json").read_text())
+                            if latest.get("anchor_count")==5 and not delay_scheduled:
+                                host.delay_next_announcement.set()
+                                delay_scheduled=True
+                            if (host.announcement_started is not None and not checked_during_send
+                                    and time.monotonic()-host.announcement_started>=3.25):
+                                # A real native-clock solver output must advance during the blocked POST.
+                                self.assertLess(time.time()-latest["updated_at"], 2.5)
+                                with urlopen("http://127.0.0.1:"+str(port)+"/healthz", timeout=1) as response:
+                                    self.assertTrue(json.load(response)["live"])
+                                checked_during_send=True
+                            failed_announcement |= latest.get("responder_discovery", {}).get("errors", 0) > 0
                             if latest.get("camera_error")=="camera_route_unavailable":
                                 self.assertEqual(latest["camera"],"http://registered-camera")
                                 self.assertEqual(latest["baseline"]["frame_id"],baseline["frame_id"])
                                 if not failed_updates or latest["updated_at"]!=failed_updates[-1]:
                                     failed_updates.append(latest["updated_at"])
-                                if len(failed_updates)>=2 and latest.get("anchor_count")==5:
+                                if (len(failed_updates)>=5 and host.route_timeouts>=2
+                                        and latest.get("anchor_count")==5 and failed_announcement
+                                        and checked_during_send):
                                     break
                         except (OSError,ValueError):
                             pass
@@ -205,6 +262,8 @@ class ActiveCoordinatorTests(unittest.TestCase):
                     else:
                         self.fail("Solver did not checkpoint through repeated route timeouts")
                     self.assertGreaterEqual(host.route_timeouts,2)
+                    # A route timeout exceeds the actual three-second liveness deadline.
+                    self.assertLess(max(b-a for a,b in zip(failed_updates,failed_updates[1:])),3.)
                     with urlopen("http://127.0.0.1:"+str(port)+"/healthz",timeout=1) as response:
                         self.assertTrue(json.load(response)["live"])
                     with urlopen("http://127.0.0.1:"+str(port)+"/readyz",timeout=1) as response:
