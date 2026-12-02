@@ -498,19 +498,21 @@ def main(argv=None):
     parser.add_argument("sha256", nargs="?", help="Expected SHA-256 of the compiled OTA application")
     parser.add_argument("--recovery-key-file", type=Path, help="Private key enrolled on this rear camera")
     parser.add_argument("--reset-gpio38", action="store_true", help="Upload the GPIO38 reset profile")
+    parser.add_argument("--spider-front-lidar", action="store_true", help="Upload the single fitted spider LiDAR profile")
+    parser.add_argument("--require-bno-trial", action="store_true", help="Upload the image with mandatory IMU trial acceptance")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--receipt", type=Path, help="New receipt path for this upload attempt")
     mode.add_argument("--verify-only", type=Path, metavar="RECEIPT",
                       help="Resume physical boot observation; never invite or upload")
     args = parser.parse_args(argv)
     if args.verify_only:
-        if args.reset_gpio38 or any(value is not None for value in (args.host, args.receiver, args.build, args.sha256, args.recovery_key_file)):
+        if args.reset_gpio38 or args.spider_front_lidar or args.require_bno_trial or any(value is not None for value in (args.host, args.receiver, args.build, args.sha256, args.recovery_key_file)):
             parser.error("--verify-only takes only a saved receipt, without upload arguments")
         confirmed = verify_receipt(args.verify_only)
     else:
         if any(value is None for value in (args.host, args.receiver, args.build, args.sha256)):
             parser.error("upload requires HOST RECEIVER_ID BUILD_DIR IMAGE_SHA256")
-        version = rear_release(args.reset_gpio38)
+        version = rear_release(args.reset_gpio38, args.spider_front_lidar) + ("-imu-trial" if args.require_bno_trial else "")
         recovery_key = None
         if args.recovery_key_file:
             recovery_key = args.recovery_key_file.read_text().strip()

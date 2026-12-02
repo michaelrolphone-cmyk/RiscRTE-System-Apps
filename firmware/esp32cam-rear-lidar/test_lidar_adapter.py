@@ -78,6 +78,11 @@ def main():
         compile_adapter(source, gpio38, ("-DREAR_BNO_RESET_GPIO38=1",))
         subprocess.run([str(gpio38)], check=True, timeout=10)
 
+        for name, pins in (("spider", ()), ("spider-gpio38", ("-DREAR_BNO_RESET_GPIO38=1",))):
+            candidate_profile = temporary / name
+            compile_adapter(source, candidate_profile, ("-DREAR_SPIDER_FRONT_LIDAR=1", *pins))
+            subprocess.run([str(candidate_profile)], check=True, timeout=10)
+
         control = temporary / "unchanged"
         compile_adapter(baseline, control)
         expected_failures = {

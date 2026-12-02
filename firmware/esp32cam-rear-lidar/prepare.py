@@ -9,6 +9,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--build',action='store_true');p.add_argument('--ota-key-file',type=Path,help='Private 64-digit hex OTA enrollment key for the one-time USB image');p.add_argument('--provisioning-json',type=Path,help='Private one-time factory Wi-Fi settings; never publish the generated image')
  p.add_argument('--require-bno-trial',action='store_true',help='Require fresh BNO085 reports before accepting an OTA trial')
  p.add_argument('--reset-gpio38',action='store_true',help='Use GPIO38 for IMU reset with peer UART disabled and microSD slot empty')
+ p.add_argument('--spider-front-lidar',action='store_true',help='Fit only the front spider VL53L5CX at 0x2b on LPn GPIO21')
  a=p.parse_args()
  out=a.output.expanduser().absolute()
  source=ROOT.parents[1]
@@ -48,7 +49,7 @@ def main():
  settings=out/'include/settings.h';s=settings.read_text()
  import re
  s=re.sub(r'#define APP_TITLE .*','#define APP_TITLE "ROVER-REAR-CAMERA"',s)
- version=rear_release(a.reset_gpio38)+('-factory' if a.provisioning_json else '-usb' if a.ota_key_file else '')
+ version=rear_release(a.reset_gpio38, a.spider_front_lidar)+('-factory' if a.provisioning_json else '-usb' if a.ota_key_file else '')
  if a.require_bno_trial:version+='-imu-trial'
  s=re.sub(r'#define APP_VERSION .*','#define APP_VERSION "'+version+'"',s)
  for name,value in (('DEFAULT_FRAME_SIZE','"HD (1280x720)"'),('DEFAULT_FRAME_DURATION','200')):
@@ -59,6 +60,8 @@ def main():
  s=s.replace('build_flags =','board_build.partitions = partitions/rear-ota.csv\nextra_scripts =\n  pre:patch_bno_library.py\n  pre:patch_lidar_library.py\n  pre:patch_websocket_library.py\n  pre:check_tcp_diagnostic_sdk.py\n\nbuild_flags =\n  -D VL53L5CX_NB_TARGET_PER_ZONE=1')
  if a.reset_gpio38:
   s=s.replace('  -D VL53L5CX_NB_TARGET_PER_ZONE=1','  -D VL53L5CX_NB_TARGET_PER_ZONE=1\n  -D REAR_BNO_RESET_GPIO38=1')
+ if a.spider_front_lidar:
+  s=s.replace('  -D VL53L5CX_NB_TARGET_PER_ZONE=1','  -D VL53L5CX_NB_TARGET_PER_ZONE=1\n  -D REAR_SPIDER_FRONT_LIDAR=1')
  if a.require_bno_trial:
   s=s.replace('  -D VL53L5CX_NB_TARGET_PER_ZONE=1','  -D VL53L5CX_NB_TARGET_PER_ZONE=1\n  -D REAR_OTA_QUALIFY_BNO=1')
  s=s.replace('lib_deps =','lib_deps =\n  sparkfun/SparkFun BNO08x Cortex Based IMU@1.0.6\n  sparkfun/SparkFun VL53L5CX Arduino Library@1.0.3\n  links2004/WebSockets@2.7.2');ini.write_text(s)

@@ -16,7 +16,8 @@ inline uint32_t millis(){return static_cast<uint32_t>(testNowUs/1000);}
 inline void pinMode(int,int){}
 inline void digitalWrite(int pin,int value){testPins[pin]=value;testPinWrites.emplace_back(pin,value);}
 struct TestESP {
- uint64_t getEfuseMac() const{return 0x1ca14b858428ULL;}
+ uint64_t efuseMac=0x1ca14b858428ULL;
+ uint64_t getEfuseMac() const{return efuseMac;}
  uint32_t getFlashChipSize() const{return 16*1024*1024;}
  uint32_t getPsramSize() const{return 8*1024*1024;}
 };
