@@ -1,4 +1,5 @@
 #include <assert.h>
+#include <initializer_list>
 #include <stdint.h>
 #include "rear_boot_health.h"
 
@@ -40,6 +41,46 @@ int main() {
     }
     assert(staleCamera.observe(120000, true, 3, 19, 24) == Action::rollback);
     assert(stalledImu.observe(120000, true, 24, 24, 7) == Action::rollback);
+
+    // Field startup: sparse JPEG ACKs begin at 94.3s and the first
+    // identified fresh BNO quaternion appears at 100s. Sample the actual
+    // counters at the worker's 250ms cadence, including timer rollover.
+    for (uint32_t origin : {uint32_t(0), UINT32_MAX - 60000u}) {
+        Trial late(origin, true);
+        for (uint32_t elapsed = 250; elapsed <= 125000; elapsed += 250) {
+            const uint32_t camera = (elapsed >= 94300) + (elapsed >= 103100) +
+                                    (elapsed >= 113900) + (elapsed >= 124200);
+            const uint32_t imu = elapsed >= 100000 ? 1 + (elapsed - 100000) / 250 : 0;
+            const Action action = late.observe(origin + elapsed, true, camera, elapsed / 200, imu);
+            assert(action == (elapsed == 125000 ? Action::accept : Action::wait));
+        }
+    }
+    // Two recent advances per stream can earn more observation time, never
+    // acceptance. No progress during that period must still roll back at 150s.
+    Trial bounded(0, true), noCamera(0, true), noSensors(0, true), staleImu(0, true);
+    Trial unqualified(0, true), noImuProfile(0), stationLost(0, true), imuLost(0, true);
+    for (uint32_t t = 5000; t < 120000; t += 5000) {
+        const uint32_t sparse = (t >= 110000) + (t >= 115000);
+        const uint32_t imu = t >= 100000 ? 1 + (t - 100000) / 5000 : 0;
+        assert(bounded.observe(t, true, sparse, sparse, imu) == Action::wait);
+        assert(noCamera.observe(t, true, 0, sparse, imu) == Action::wait);
+        assert(noSensors.observe(t, true, sparse, 0, imu) == Action::wait);
+        assert(staleImu.observe(t, true, sparse, sparse, t <= 105000 ? imu : 2) == Action::wait);
+        assert(unqualified.observe(t, true, t >= 115000, sparse, imu) == Action::wait);
+        assert(noImuProfile.observe(t, true, sparse, sparse) == Action::wait);
+        assert(stationLost.observe(t, true, sparse, sparse, imu) == Action::wait);
+        assert(imuLost.observe(t, true, sparse, sparse, imu) == Action::wait);
+    }
+    assert(noCamera.observe(120000, true, 1, 3, 5) == Action::rollback);
+    assert(noSensors.observe(120000, true, 3, 1, 5) == Action::rollback);
+    assert(staleImu.observe(120000, true, 3, 3, 2) == Action::rollback);
+    assert(unqualified.observe(120000, true, 2, 3, 5) == Action::rollback);
+    assert(noImuProfile.observe(120000, true, 3, 3) == Action::rollback);
+    assert(stationLost.observe(120000, false, 3, 3, 5) == Action::rollback);
+    assert(imuLost.observe(120000, true, 3, 3, 0) == Action::rollback);
+    for (uint32_t t = 120000; t < 150000; t += 5000)
+        assert(bounded.observe(t, true, 2, 2, t / 5000) == Action::wait);
+    assert(bounded.observe(150000, true, 100, 100, 30) == Action::rollback);
 
     Trial intermittent(UINT32_MAX - 8000);
     const uint32_t start = UINT32_MAX - 8000;
