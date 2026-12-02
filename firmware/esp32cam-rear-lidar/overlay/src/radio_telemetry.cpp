@@ -32,6 +32,12 @@ constexpr int SENSOR_BUS=1;
 constexpr int SDA_PIN=41,SCL_PIN=42;
 constexpr int LPN[2]={1,21};
 constexpr uint8_t ADDRESS[2]={0x2a,0x2b};
+// These indices describe the physical LPn/address pair, independently of body facing.
+#ifdef REAR_SPIDER_FRONT_LIDAR
+constexpr int FIRST_FITTED_HEAD=1;
+#else
+constexpr int FIRST_FITTED_HEAD=0;
+#endif
 constexpr int UART_TX=rear_pins::peerTx,UART_RX=39;
 TwoWire sensorWire(SENSOR_BUS);
 HardwareSerial peer(2);
@@ -79,16 +85,18 @@ void fail(int i,const char *why) {
  digitalWrite(LPN[i],LOW);publish(i);
 }
 bool initialize(int i) {
+ if(i<FIRST_FITTED_HEAD || i>=2)return false;
  auto &d=devices[i];++d.sample.retries;
  // Disable only the peer's communications while claiming an address.
  // LPn is communications-enable, not a chip reset; try its retained address first.
- digitalWrite(LPN[1-i],LOW);digitalWrite(LPN[i],HIGH);
+ if(FIRST_FITTED_HEAD==0)digitalWrite(LPN[1-i],LOW);
+ digitalWrite(LPN[i],HIGH);
  vTaskDelay(pdMS_TO_TICKS(2));
  uint8_t address=probe(ADDRESS[i])?ADDRESS[i]:0x29;
  bool present=probe(address);
  if (!present) {
   digitalWrite(LPN[i],LOW);
-  if(devices[1-i].ready)digitalWrite(LPN[1-i],HIGH);
+  if(FIRST_FITTED_HEAD==0 && devices[1-i].ready)digitalWrite(LPN[1-i],HIGH);
   fail(i,"not_detected");return false;
  }
  // Each allocation can fail independently. Retain either successful object
@@ -98,7 +106,7 @@ bool initialize(int i) {
  if (!d.results)
   d.results=static_cast<VL53L5CX_ResultsData *>(heap_caps_calloc(1,sizeof(VL53L5CX_ResultsData),MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT));
  if (!d.config || !d.results) {
-  if(devices[1-i].ready)digitalWrite(LPN[1-i],HIGH);
+  if(FIRST_FITTED_HEAD==0 && devices[1-i].ready)digitalWrite(LPN[1-i],HIGH);
   fail(i,"sensor_memory_unavailable");return false;
  }
  memset(d.config,0,sizeof(*d.config));
@@ -111,7 +119,7 @@ bool initialize(int i) {
  // Assign before the long firmware download, so another live sensor is never
  // exposed at the same address on the bus.
  if(ok && address!=ADDRESS[i])ok=d.driver.setAddress(ADDRESS[i]);
- if(devices[1-i].ready)digitalWrite(LPN[1-i],HIGH);
+ if(FIRST_FITTED_HEAD==0 && devices[1-i].ready)digitalWrite(LPN[1-i],HIGH);
  if(ok)ok=vl53l5cx_init(d.config)==0;
  if(ok)ok=d.driver.setResolution(64) && d.driver.setRangingFrequency(5) && d.driver.startRanging();
  if(!ok){fail(i,"initialization_failed");return false;}
@@ -126,7 +134,7 @@ void sensorTask(void *) {
    busReady=sensorWire.begin(SDA_PIN,SCL_PIN,400000);sensorWire.setTimeOut(10);
    vTaskDelay(pdMS_TO_TICKS(100));continue;
   }
-  for(int i=0;i<2 && !paused;++i) {
+  for(int i=FIRST_FITTED_HEAD;i<2 && !paused;++i) {
    auto &d=devices[i];
    if(!d.ready){if(rear_health::due(millis(),d.retryAt))initialize(i);continue;}
    if(!d.driver.isConnected()){fail(i,"connection_lost");continue;}
@@ -153,8 +161,11 @@ void writeSensors(JsonObject out,uint64_t at) {
  if(copied){samples[0]=published[0];samples[1]=published[1];xSemaphoreGive(snapshots);}
  out["schema"]="rover.lidar.v1";out["worker_ready"]=lidarWorker;
  JsonArray array=out.createNestedArray("sensors");
- for(int i=0;i<2;++i) {
-  auto &s=samples[i];JsonObject row=array.createNestedObject();row["id"]=i==0?"front":"rear";
+ for(int i=FIRST_FITTED_HEAD;i<2;++i) {
+  auto &s=samples[i];JsonObject row=array.createNestedObject();
+  if(FIRST_FITTED_HEAD==1){
+   row["id"]="spider-tof-1";row["facing"]="front";
+  }else row["id"]=i==0?"front":"rear";
   row["address_7bit"]=ADDRESS[i];row["ready"]=s.ready;row["sequence"]=s.sequence;
   bool valid=copied && s.valid && rear_health::fresh(at,s.observed);
   row["valid"]=valid;row["resolution"]=64;
@@ -259,7 +270,7 @@ void begin(WebServer &server,bool (*authorize)()) {
  bootResetReason=esp_reset_reason();
  snprintf(receiver,sizeof(receiver),"rear-%012llx",static_cast<unsigned long long>(ESP.getEfuseMac()));
  snprintf(boot,sizeof(boot),"%08lx%08lx",static_cast<unsigned long>(esp_random()),static_cast<unsigned long>(esp_random()));
- for(int pin:LPN){pinMode(pin,OUTPUT);digitalWrite(pin,LOW);}
+ for(int i=FIRST_FITTED_HEAD;i<2;++i){pinMode(LPN[i],OUTPUT);digitalWrite(LPN[i],LOW);}
  snapshots=xSemaphoreCreateMutex();
  if(snapshots)lidarWorker=xTaskCreate(sensorTask,"rear-lidar",8192,nullptr,1,nullptr)==pdPASS;
  if(rear_pins::peerUartEnabled)

@@ -107,7 +107,7 @@ static void resetFixture(){
  rt::started=false;rt::paused=false;rt::lidarWorker=false;rt::uartWorker=false;
  rt::lastPeerRx=0;rt::uartErrors=0;rt::peerMux.depth=0;
  rt::receiver[0]=0;rt::boot[0]=0;
- rt::sensorWire.acknowledged={0x29};
+ rt::sensorWire.acknowledged={0x29};rt::sensorWire.probes.clear();
  testNowUs=1000000;std::fill(std::begin(testPins),std::end(testPins),LOW);
  testPinWrites.clear();testTasks.clear();testTaskFailure=false;
  nextResetReason=ESP_RST_POWERON;resetReasonCalls=0;
@@ -332,11 +332,43 @@ static void resetLabels(){
   require(resetReasonCalls==1,"label read touched reset source again");
  }
 }
+#ifdef REAR_SPIDER_FRONT_LIDAR
+static void fittedSpiderHead(){
+ ESP.efuseMac=0xc40f3104291cULL;
+ WebServer server;rt::begin(server,authorize);
+ require(!rt::initialize(0) && rt::devices[0].sample.retries==0,
+         "spider tried to initialize the unfitted head");
+ require(rt::initialize(1),"fitted spider head failed to initialize");
+ require(std::find(rt::sensorWire.probes.begin(),rt::sensorWire.probes.end(),0x2a)==rt::sensorWire.probes.end(),
+         "spider probed the unfitted I2C address");
+ for(const auto &write:testPinWrites)
+  require(write.first!=rt::LPN[0],"spider drove the unused LPn GPIO");
+ auto &sample=rt::devices[1].sample;sample.valid=true;sample.sequence=7;
+ sample.observed=testNowUs;sample.distance[0]=310;sample.status[0]=5;rt::publish(1);
+ for(bool frame:{false,true}){
+  DynamicJsonDocument out(16384);
+  if(frame)require(rt::writeFrameJson(out.to<JsonObject>(),testNowUs,0),"spider frame rejected");
+  else out=get(server,"/api/lidar");
+  auto sensors=out["lidar"]["sensors"].as<JsonArrayConst>();
+  require(sensors.size()==1 && sensors[0]["id"]=="spider-tof-1" && sensors[0]["facing"]=="front",
+          "spider published the wrong fitted head identity or count");
+  require(sensors[0]["address_7bit"]==43 && sensors[0]["valid"]==true &&
+          sensors[0]["sequence"]==7 && sensors[0]["distance_mm"][0]==310,
+          "spider failed to publish the fitted physical grid");
+  require(out["receiver_id"]=="rear-c40f3104291c" && out["camera_id"]=="rear",
+          "logical LiDAR facing changed the camera receiver identity");
+ }
+}
+#endif
 int main(int argc,char **argv){
  const std::pair<const char *,std::function<void()>> cases[]={
+#ifdef REAR_SPIDER_FRONT_LIDAR
+  {"fitted-spider-head",fittedSpiderHead}
+#else
   {"config-retained",configRetained},{"results-retained",resultsRetained},
   {"both-null-and-driver-retry",bothNullAndDriverRetry},
   {"reset-cache-and-route-scope",resetCacheAndRouteScope},{"reset-labels",resetLabels}
+#endif
  };
  unsigned ran=0;
  for(const auto &test:cases){

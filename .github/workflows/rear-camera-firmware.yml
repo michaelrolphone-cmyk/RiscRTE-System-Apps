@@ -68,8 +68,8 @@ jobs:
       - name: Compile factory provisioning and GPIO38 reset profile with test credentials
         run: |
           python -c 'import json; json.dump({"ssid":"rear-ci-network","password":"rear-ci-only-password"},open("/tmp/rear-ci-wifi.json","w"))'
-          python firmware/esp32cam-rear-lidar/prepare.py --output /tmp/rear-factory-build --provisioning-json /tmp/rear-ci-wifi.json --reset-gpio38 --build
-          python firmware/esp32cam-rear-lidar/check_ota_image.py /tmp/rear-factory-build --factory --reset-gpio38
+          python firmware/esp32cam-rear-lidar/prepare.py --output /tmp/rear-factory-build --provisioning-json /tmp/rear-ci-wifi.json --reset-gpio38 --spider-front-lidar --require-bno-trial --build
+          python firmware/esp32cam-rear-lidar/check_ota_image.py /tmp/rear-factory-build --factory --reset-gpio38 --spider-front-lidar --require-bno-trial
       - uses: actions/upload-artifact@v4
         with:
           name: rear-camera-firmware

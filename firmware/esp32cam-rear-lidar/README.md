@@ -905,3 +905,7 @@ source and rechecks the existing image size/hash; it does not rebuild or
 claim a new image. The original full build, transport/timing/timeout tests
 and OTA-image check remain the qualification evidence. Physical rollback
 is a separate guarded OTA action and requires a fresh .14 boot witness.
+
+### Spider front VL53L5CX
+
+Use `--spider-front-lidar` with `prepare.py`, `check_ota_image.py` and `upload_ota.py` for the spider rear-camera board with one forward-facing head. The fitted head uses LPn GPIO21, address 0x2b and wire ID `spider-tof-1`. The dual-head rear camera remains the default. Select the IMU reset pin and OTA trial requirements separately using `--reset-gpio38` and `--require-bno-trial` when applicable.
