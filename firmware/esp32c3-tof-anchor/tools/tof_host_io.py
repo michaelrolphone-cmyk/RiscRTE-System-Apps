@@ -185,6 +185,7 @@ class RuntimeHealth:
         self.phase = "preparing"
         self.last_loop = None
         self.vision_fresh = False
+        self.ranging_fresh = False
         self.anchor_fresh = False
         self.clock_qualified = False
         self.camera_ok = False
@@ -225,8 +226,10 @@ class RuntimeHealth:
             self.phase = "active"
             self.last_loop = time.monotonic()
             age = snapshot.get("rover_measurements", {}).get("age_s")
-            self.vision_fresh = (type(age) in (int, float) and 0 <= age < 2
-                                 and not nav.feed_error)
+            self.ranging_fresh = type(age) in (int, float) and 0 <= age < 2
+            observed = getattr(nav, "vision_observed", None)
+            frame_fresh = type(observed) in (int, float) and 0 <= self.last_loop - observed < 2
+            self.vision_fresh = (frame_fresh or self.ranging_fresh) and not nav.feed_error
             self.anchor_fresh = any(0 <= row.get("received_age_s", 1e9) < 30
                                     for row in snapshot.get("anchors", []))
             self.clock_qualified = clock_qualified
@@ -237,13 +240,18 @@ class RuntimeHealth:
         with self.lock:
             age = None if self.last_loop is None else time.monotonic() - self.last_loop
             live = self.phase == "preparing" or (age is not None and 0 <= age < 3)
-            ready = (self.phase == "active" and live and self.vision_fresh and
-                     self.anchor_fresh and self.clock_qualified and self.camera_ok)
+            # Anchors continue publishing range observations when the rover is off.
+            # Report the surveyed rover input independently from the shared service.
+            ready = self.inputs_valid and live and self.anchor_fresh and self.clock_qualified
+            robot_ready = self.vision_fresh and self.camera_ok
             return dict(schema="biomerte.tof-health/1", phase=self.phase,
                         live=live, ready=ready, inputs_valid=self.inputs_valid,
                         loop_age_s=age, vision_fresh=self.vision_fresh,
                         anchor_fresh=self.anchor_fresh, clock_qualified=self.clock_qualified,
-                        camera_ok=self.camera_ok)
+                        camera_ok=self.camera_ok, robots={"rover": {
+                            "state": "ready" if robot_ready else "degraded",
+                            "vision_fresh": self.vision_fresh, "camera_ok": self.camera_ok,
+                            "ranging_fresh": self.ranging_fresh}})
 
     def close(self):
         if self.server is not None:

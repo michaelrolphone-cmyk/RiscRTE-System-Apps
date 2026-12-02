@@ -69,6 +69,19 @@ class RuntimeHealthClockTests(unittest.TestCase):
         self.assertIn(responses[0][0], (200, 503))
         self.assertIn("live", responses[0][1])
 
+    def test_stale_rover_does_not_take_down_active_anchor_service(self):
+        health = RuntimeHealth(None)
+        health.note(dict(self.snapshot, rover_measurements={"age_s": 30}), self.nav)
+        state = health.snapshot()
+        self.assertTrue(state["ready"])
+        self.assertEqual("degraded", state["robots"]["rover"]["state"])
+        nav = SimpleNamespace(feed_error=None, vision_observed=time.monotonic())
+        health.note(dict(self.snapshot, rover_measurements={}), nav)
+        self.assertTrue(health.snapshot()["vision_fresh"])
+        self.assertFalse(health.snapshot()["robots"]["rover"]["ranging_fresh"])
+        health.note(dict(self.snapshot, anchors=[]), nav)
+        self.assertFalse(health.snapshot()["ready"])
+
     def test_failed_clock_is_unready_without_exiting_or_publishing_bad_time(self):
         now = time.monotonic()
         # The real clock policy rejects these bounds; retain its default limit.
