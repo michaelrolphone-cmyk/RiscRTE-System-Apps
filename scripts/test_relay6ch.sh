@@ -7,6 +7,8 @@ flags=(-std=c++17 -Wno-deprecated-declarations -DWITH_SHA256 -I"$runtime/lib/Ard
 if [[ "${SANITIZE:-0}" == 1 ]];then flags+=(-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer);fi
 c++ "${flags[@]}" "$root/test/relay6ch_host/placement.cpp" -o "$build/placement"
 "$build/placement"
+c++ "${flags[@]}" "$root/test/relay6ch_host/station_status.cpp" -o "$build/station_status"
+"$build/station_status"
 cc -c "$root/lib/EnrollmentCrypto/monocypher.c" -o "$build/crypto.o"
 c++ "${flags[@]}" "$root/test/infra_node/hardware.cpp" "$root/Services/infra_node/Node.cpp" "$root/Services/infra_node/Relay.cpp" "$root/Services/infra_node/Enrollment.cpp" "$root/Services/infra_node/Setup.cpp" "$root/lib/RemoteFiles/vendor/tinydtls_sha2/sha2.c" "$build/crypto.o" -o "$build/test"
 "$build/test" "$root/profiles/waveshare-esp32-s3-relay-6ch/node-policy.example.json"

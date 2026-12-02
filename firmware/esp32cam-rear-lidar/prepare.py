@@ -73,6 +73,8 @@ def main():
  shutil.copyfile(source/'firmware/esp32cam-rtsp-radio/overlay/src/live_send_timing.h',out/'src/live_send_timing.h')
  subprocess.run(['git','apply','--whitespace=nowarn',str(ROOT/'camera-main.patch')],cwd=out,check=True)
  subprocess.run(['git','apply','--whitespace=nowarn',str(ROOT/'camera-websocket.patch')],cwd=out,check=True)
+ if a.spider_front_lidar:
+  subprocess.run(['git','apply',str(ROOT/'camera-light.patch')],cwd=out,check=True)
  subprocess.run(['git','apply','--whitespace=nowarn',str(ROOT/'live-write-progress.patch')],cwd=out,check=True)
  if a.ota_key_file:
   key=a.ota_key_file.expanduser().read_text().strip()
