@@ -269,6 +269,8 @@ static void fullGrid(JsonObjectConst out){
 static void resetCacheAndRouteScope(){
  WebServer server;authorized=true;authorizations=0;
  nextResetReason=ESP_RST_PANIC;rt::begin(server,authorize);
+ require(std::count(server.collectedHeaders.begin(), server.collectedHeaders.end(), "Content-Type") == 1,
+         "rear light commands need the request media type");
  require(resetReasonCalls==1,"reset reason was not captured exactly once during begin");
 #ifdef REAR_BNO_RESET_GPIO38
  const unsigned expectedWorkers=1;

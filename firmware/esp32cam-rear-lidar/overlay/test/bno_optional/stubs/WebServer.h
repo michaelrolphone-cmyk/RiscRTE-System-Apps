@@ -3,10 +3,15 @@
 #include <map>
 #include <string>
 #include <utility>
+#include <vector>
 enum HTTPMethod { HTTP_GET, HTTP_POST };
 class WebServer {
 public:
     std::map<std::pair<std::string,HTTPMethod>,std::function<void()>> handlers;
+    std::vector<std::string> collectedHeaders;
+    void collectHeaders(const char **names, size_t count) {
+        collectedHeaders.assign(names, names + count);
+    }
     int responseCode=0;
     std::string responseBody, requestBody;
     void on(const char *path,HTTPMethod method,std::function<void()> callback){
