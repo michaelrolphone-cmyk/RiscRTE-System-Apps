@@ -420,6 +420,15 @@ void writeStationRecovery(JsonObject status) {
     status["reason"] = stationRecoveryAttempts.load() ? "both_ingress_lanes_failed_to_dial" : "none";
     status["sensor_dial_failures"] = dialFailures.load();
     status["camera_dial_failures"] = cameraDialFailures.load();
+    JsonObject camera = status.createNestedObject("camera_delivery");
+    camera["connected"] = videoConnected.load();
+    camera["ready"] = videoReady.load();
+    camera["captures"] = cameraCaptures.load();
+    camera["capture_failures"] = cameraCaptureFailures.load();
+    camera["written"] = cameraFrames.load();
+    camera["acknowledged"] = cameraAcks.load();
+    camera["timeouts"] = cameraDeliveryTimeouts.load();
+    camera["write_timeouts"] = videoSocket.writeTimeoutCount();
 }
 
 void offerCamera(uint32_t intervalMs) { captureForSocket(intervalMs); }

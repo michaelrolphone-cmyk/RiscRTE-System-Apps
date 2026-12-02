@@ -1,6 +1,25 @@
 --- a/src/camera_websocket.inc
 +++ b/src/camera_websocket.inc
-@@ -34,7 +34,12 @@
+@@ -3,6 +3,10 @@
+ #ifndef CAMERA_SOCKET_YIELD_BETWEEN_FRAGMENTS
+ #define CAMERA_SOCKET_YIELD_BETWEEN_FRAGMENTS false
+ #endif
++#include "rear_camera_delivery.h"
++rear_camera_delivery::Window cameraDelivery;
++std::atomic<uint32_t> cameraDeliveryTimeouts{0};
++
+ struct CameraMessage {
+     uint8_t *buffer;
+     size_t length;
+@@ -36,6 +40,7 @@
+ #endif
+
+ void nextCameraSession() {
++    cameraDelivery.reset(millis());
+     cameraCaptureSession.store(0);
+     if (++cameraSession == 0) ++cameraSession;
+     videoReady = false;
+@@ -46,7 +51,12 @@
          if (type == WStype_CONNECTED) ++cameraConnections;
          else if (videoConnected.load()) ++cameraDisconnects;
          else ++cameraDialFailures;
@@ -14,3 +33,111 @@
          nextCameraSession();
          videoConnected = type == WStype_CONNECTED;
          return;
+@@ -61,14 +71,19 @@
+     } else if (kind == "camera_ready" && String(message["boot_id"] | "") == boot) {
+         videoReady = true;
+         cameraCaptureSession.store(cameraSession);
+-    } else if (kind == "camera_ack" && String(message["frame_id"] | "").startsWith(boot + ":")) {
+-        ++cameraAcks;
++    } else if (kind == "camera_ack" && cameraDelivery.capture()) {
++        const uint64_t capture = cameraDelivery.capture();
++        char expected[64];
++        snprintf(expected, sizeof(expected), "%s:%llu", boot.c_str(), static_cast<unsigned long long>(capture));
++        if (strcmp(message["frame_id"] | "", expected) == 0 && cameraDelivery.acknowledge(capture))
++            ++cameraAcks;
+     }
+ }
+
+ void cameraWorker(void *) {
+     uint32_t revision = UINT32_MAX;
+     Config route;
++    videoSocket.setBinarySendLimit(8000000);
+     videoSocket.onEvent(cameraEvent);
+     videoSocket.setReconnectInterval(1000);
+     videoSocket.enableHeartbeat(5000, 2000, 2);
+@@ -94,8 +109,15 @@
+         if (wifi && route.host.length()) videoSocket.loop();
+         if (videoConnected) videoSocket.flushClock(boot);
+         CameraMessage frame{};
+-        if (xQueueReceive(cameraMailbox, &frame, 0) == pdTRUE) {
+-            if (videoConnected && videoReady && frame.session == cameraSession) {
++        if (videoConnected && cameraDelivery.expired(millis(), videoReady)) {
++            // Recover only this socket. The sensor worker and the Wi-Fi station
++            // can keep sending while the camera re-establishes its clock.
++            ++cameraDeliveryTimeouts;
++            videoSocket.disconnect();
++        }
++        if (!cameraDelivery.capture() && xQueueReceive(cameraMailbox, &frame, 0) == pdTRUE) {
++            if (videoConnected && videoReady && frame.session == cameraSession &&
++                cameraDelivery.begin(frame.captureUs, millis())) {
+                 const uint32_t sendStartMs = millis();
+                 cameraLastPayloadBytes.store(frame.length);
+ #if LIVE_WEBSOCKET_SEND_TIMING
+@@ -115,6 +137,7 @@
+                 portEXIT_CRITICAL(&cameraSendTimingLock);
+ #endif
+                 if (delivered) ++cameraFrames;
++                else if (frame.session == cameraSession && videoConnected) videoSocket.disconnect();
+             }
+             heap_caps_free(frame.buffer);
+         }
+--- a/src/live_websocket.h
++++ b/src/live_websocket.h
+@@ -41,6 +41,7 @@
+         if (tcpDiagnostic) tcpDiagnostic->service(false);
+     }
+ #endif
++    void setBinarySendLimit(uint32_t microseconds) { binarySendLimitUs = microseconds; }
+     uint32_t writeTimeoutCount() const { return writeTimeouts.load(); }
+     uint32_t lastWriteProgressMs() const { return lastProgressMs.load(); }
+
+@@ -90,6 +91,8 @@
+         LiveSendAttempt attempt(timing, size);
+ #endif
+         const uint32_t session = epoch;
++        const int64_t deadline = kind == WSop_binary && binarySendLimitUs
++            ? esp_timer_get_time() + binarySendLimitUs : 0;
+         const size_t maximum = TCP_MSS - WEBSOCKETS_MAX_HEADER_SIZE;
+         size_t offset = 0;
+         while (offset < size) {
+@@ -122,9 +125,9 @@
+             if (timing) ++timing->counters.fragments_attempted;
+             // Only the explicit data write receives this result. A heartbeat,
+             // pong or close dispatched by loop() remains solely in loop_us.
+-            const size_t count = writeBounded(&_client, wire, headerSize + length, timing);
++            const size_t count = writeBounded(&_client, wire, headerSize + length, timing, deadline);
+ #else
+-            const size_t count = write(&_client, wire, headerSize + length);
++            const size_t count = writeBounded(&_client, wire, headerSize + length, deadline);
+ #endif
+             if (count != headerSize + length || epoch != session) return false;
+             offset += length;
+@@ -170,7 +173,7 @@
+ #if LIVE_WEBSOCKET_SEND_TIMING
+                         , LiveSendTiming *timing
+ #endif
+-                        ) {
++                        , int64_t deadline = 0) {
+         if (client != &_client || !client->tcp || !out) return 0;
+         const uint32_t session = epoch;
+         const int descriptor = client->tcp->fd();
+@@ -182,6 +185,11 @@
+ #if LIVE_WEBSOCKET_SEND_TIMING
+             const uint64_t sendStart = timing ? esp_timer_get_time() : 0;
+ #endif
++            if (deadline && esp_timer_get_time() >= deadline) {
++                ++writeTimeouts;
++                abortWrite("Camera frame exceeded its delivery budget");
++                return written;
++            }
+             const int count = ::send(descriptor, out + written, size - written, MSG_DONTWAIT);
+             const int sendError = errno;
+ #if LIVE_WEBSOCKET_SEND_TIMING
+@@ -241,6 +249,7 @@
+ #endif
+     std::atomic<uint32_t> writeTimeouts{0}, lastProgressMs{0};
+     uint32_t epoch = 0;
++    uint32_t binarySendLimitUs = 0;
+     String clockId;
+     uint64_t clockReceived = 0;
+ };

@@ -1,5 +1,6 @@
 #include "stream_station_recovery.h"
 #include "rear_boot_health.h"
+#include "rear_camera_delivery.h"
 #include <cassert>
 #include <cstdint>
 
@@ -99,6 +100,24 @@ int main() {
     assert(!gate.permitted("accepted", true, true));
     assert(gate.permitted("accepted", false, true));
     assert(gate.permitted("accepted", false, true));
+
+    rear_camera_delivery::Window delivery;
+    const uint32_t connectedAt = UINT32_MAX - 3999u;
+    delivery.reset(connectedAt);
+    assert(!delivery.expired(connectedAt + 7999, false));
+    assert(delivery.expired(connectedAt + 8000, false));
+    assert(!delivery.expired(connectedAt + 8000, true));
+    assert(delivery.begin(200, 10000));
+    assert(!delivery.begin(201, 10001)); // Never queue another JPEG behind an unacknowledged one.
+    assert(!delivery.acknowledge(199)); // Late ACK from the prior session.
+    assert(!delivery.expired(17999, true));
+    assert(delivery.expired(18000, true));
+    delivery.reset(18001);
+    assert(!delivery.acknowledge(200));
+    assert(delivery.begin(202, 18002));
+    assert(delivery.acknowledge(202));
+    assert(!delivery.expired(30000, true));
+    assert(delivery.begin(203, 30000));
 
     Recovery wrapping;
     Lanes rolled{};

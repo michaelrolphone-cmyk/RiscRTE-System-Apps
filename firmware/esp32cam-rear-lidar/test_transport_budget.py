@@ -45,6 +45,7 @@ def main():
             if variant == "rear":
                 subprocess.run(["git", "apply", "--check", str(patch)], cwd=work, check=True)
                 subprocess.run(["git", "apply", str(patch)], cwd=work, check=True)
+                subprocess.run(["git", "apply", "--include=src/live_websocket.h", str(root / "camera-websocket.patch")], cwd=work, check=True)
                 # The materialized production delta must be the budget alone.
                 expected = original.replace("idleLimitUs = 1000000;", "idleLimitUs = 4000000;")
                 if original == expected or (work / "src/live_write_progress.h").read_text() != expected:
