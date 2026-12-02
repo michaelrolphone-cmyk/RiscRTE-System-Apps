@@ -1,4 +1,6 @@
 #include "sensor_push.h"
+#include "rear_ota_recovery.h"
+#include "stream_station_recovery.h"
 #include "settings.h"
 #include <atomic>
 #include <Update.h>
@@ -39,11 +41,13 @@ bool workerReady=false;
 
 
 bool clockReady=false;
-volatile uint32_t stationDisconnects=0, stationDisconnectReason=0;
+std::atomic<uint32_t> stationDisconnects{0}, stationDisconnectReason{0};
 uint32_t socketConnections=0, socketDisconnects=0;
 uint32_t lastSocketDisconnectMs=0, lastSendDurationMs=0;
 portMUX_TYPE sampleLock = portMUX_INITIALIZER_UNLOCKED;
-uint32_t dialFailures = 0;
+std::atomic<uint32_t> dialFailures{0};
+std::atomic<uint32_t> stationRecoveryAttempts{0}, stationRecoveryRejected{0};
+std::atomic<uint32_t> stationRecoveryMs{0}, stationRecoveryBackoffMs{0};
 uint64_t lastSentSampleUs=0;
 uint64_t lastSentSequence=0;
 size_t lastPacketBytes=0;
@@ -118,6 +122,8 @@ void worker(void *) {
     uint32_t revision = UINT32_MAX;
     Config route;
     bool wifi = false;
+    stream_station::Recovery recovery;
+    uint32_t lastCheck = millis();
     socket.onEvent(event);
     socket.setReconnectInterval(1000);
     socket.enableHeartbeat(5000, 2000, 2);
@@ -142,6 +148,23 @@ void worker(void *) {
         if (wifi && route.host.length()) socket.loop();
         if (connected && socket.flushClock(boot)) clockReady = true;
         if (connected && !sensorPaused() && !Update.isRunning()) sendLatestSample();
+        const uint32_t now = millis();
+        if (now - lastCheck >= 1000) {
+            lastCheck = now;
+            const stream_station::Lanes lanes{dialFailures.load(), cameraDialFailures.load(),
+                socketConnections, cameraConnections.load(), sent, cameraAcks.load(), connected,
+                videoConnected.load(), stationDisconnects.load()};
+            const bool eligible = wifi && route.host.length() && route.token.length() && !paused &&
+                                  rear_ota_recovery::allowsStationReconnect();
+            if (recovery.observe(now, route.revision, eligible, lanes)) {
+                // Use the enrolled STA profile. The application and its sensor
+                // state remain running while the Wi-Fi driver reassociates.
+                ++stationRecoveryAttempts;
+                stationRecoveryMs = now;
+                if (!WiFi.reconnect()) ++stationRecoveryRejected;
+            }
+            stationRecoveryBackoffMs = recovery.cooldownMs();
+        }
         vTaskDelay(pdMS_TO_TICKS(2));
     }
 }
@@ -339,11 +362,12 @@ void status() {
     d["prepare_failures"]=prepareFailures.load();
     d["prepare_ms"]=lastPrepareMs.load();
     d["max_sample_gap_ms"]=maxSampleGapMs.load();
-    d["socket_dial_failures"]=dialFailures;
+    d["socket_dial_failures"]=dialFailures.load();
+    writeStationRecovery(d.createNestedObject("station_recovery"));
     d["last_sent_sequence"]=sentSequence;d["send_duration_ms"]=lastSendDurationMs;
     d["socket_connects"]=socketConnections;d["socket_disconnects"]=socketDisconnects;
     d["last_socket_disconnect_ms"]=lastSocketDisconnectMs;
-    d["station_disconnects"]=stationDisconnects;d["station_disconnect_reason"]=stationDisconnectReason;d["clock_ready"]=clockReady;
+    d["station_disconnects"]=stationDisconnects.load();d["station_disconnect_reason"]=stationDisconnectReason.load();d["clock_ready"]=clockReady;
     d["last_packet_bytes"]=lastPacketBytes;d["inflight_sequence"]=0;
     if (d.overflowed()) {
         server->send(503,"application/json","{\"error\":\"stream status allocation failed\"}");
@@ -386,6 +410,16 @@ void capture() {
     String text;serializeJson(d,text);server->sendHeader("Cache-Control","no-store");server->send(200,"application/json",text);
 }
 } // namespace
+
+void writeStationRecovery(JsonObject status) {
+    status["attempts"] = stationRecoveryAttempts.load();
+    status["rejected"] = stationRecoveryRejected.load();
+    status["last_ms"] = stationRecoveryMs.load();
+    status["backoff_ms"] = stationRecoveryBackoffMs.load();
+    status["reason"] = stationRecoveryAttempts.load() ? "both_ingress_lanes_failed_to_dial" : "none";
+    status["sensor_dial_failures"] = dialFailures.load();
+    status["camera_dial_failures"] = cameraDialFailures.load();
+}
 
 void offerCamera(uint32_t intervalMs) { captureForSocket(intervalMs); }
 
