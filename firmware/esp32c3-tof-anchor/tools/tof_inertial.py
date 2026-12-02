@@ -59,6 +59,7 @@ class InertialNavigator:
         self.last_rejection = None
         self.samples = self.gaps = 0
         self.feed_error = None
+        self.vision_observed = None
         self.segment = 0
         self.ref_check = float('-inf')
         self.reset_motion()
@@ -384,6 +385,20 @@ class VisionFeed(threading.Thread):
 
     def _consume(self, meta):
         now = time.time()
+        # Both native and host-I/O readers present local monotonic timestamps.
+        # A manifest or a replay cannot refresh this robot's camera health.
+        interval = meta.get('capture_host_monotonic_interval_s')
+        if meta.get('image_available') or meta.get('sensor_tick'):
+            processed = meta.get('processed_monotonic')
+            upper_age = meta.get('capture_age_upper_s')
+            if isinstance(interval, list) and len(interval) == 2:
+                captured = interval[0]
+            elif type(processed) in (int, float) and type(upper_age) in (int, float) and upper_age >= 0:
+                captured = processed - upper_age
+            else:
+                captured = None
+            if type(captured) in (int, float) and 0 <= captured <= time.monotonic():
+                self.nav.vision_observed = max(captured, self.nav.vision_observed or 0)
         self._ranging(meta)
         dual=getattr(self.nav,'dual_radio',None)
         if dual is not None:dual.receive(meta)
