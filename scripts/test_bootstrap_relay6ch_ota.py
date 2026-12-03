@@ -23,8 +23,9 @@ def image(marker):
 
 
 class Board:
-    def __init__(self):
-        self.data = bytearray(b'\xff' * ota.FLASH_SIZE)
+    def __init__(self, flash_bytes=ota.LAYOUT_SIZE):
+        self.flash_bytes = flash_bytes
+        self.data = bytearray(b'\xff' * flash_bytes)
         table = partition_table(ota.LEGACY)
         self.data[ota.TABLE:ota.TABLE + len(table)] = table
         self.data[ota.FACTORY:ota.FACTORY+4096] = ota.padded(image(7))
@@ -103,7 +104,7 @@ class BootstrapTests(unittest.TestCase):
         self.run_install()
         self.assertEqual(self.board.data[0x9000], 123)
         self.assertEqual((self.root / "original-flash.bin").read_bytes(), self.old)
-        self.assertEqual(next(self.root.glob("before-write-*")).stat().st_size, ota.FLASH_SIZE)
+        self.assertEqual(next(self.root.glob("before-write-*")).stat().st_size, ota.LAYOUT_SIZE)
 
     def test_unknown_device_table_and_tampered_backup_refused(self):
         self.board.data[ota.TABLE] ^= 1
@@ -116,6 +117,70 @@ class BootstrapTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Backup checksum"):
             self.run_install()
         self.assertFalse(self.board.writes)
+
+    def test_16_mib_board_is_fully_backed_up_preserved_on_resume_and_restore(self):
+        self.board = Board(16 << 20)
+        for offset in range(ota.LAYOUT_SIZE, self.board.flash_bytes, 127):
+            self.board.data[offset] = offset % 251
+        original = bytes(self.board.data)
+        upper = ota.sha(original[ota.LAYOUT_SIZE:])
+        self.board.fail = ota.KEY
+        with self.assertRaises(OSError):
+            self.run_install()
+        self.assertEqual((self.root / "original-flash.bin").read_bytes(), original)
+        for restore in (False, True):
+            result = self.run_install(restore=restore)
+            self.assertEqual(result["physical_flash_bytes"], 16 << 20)
+            self.assertEqual(result["layout_flash_bytes"], 8 << 20)
+            self.assertEqual(result["preserved_upper_flash_sha256"], upper)
+            self.assertEqual(result["preserved_storage_sha256"], ota.sha(original[0x9000:ota.OTADATA]))
+        self.assertEqual(self.board.data, original)
+        self.assertTrue(all(offset < ota.LAYOUT_SIZE for offset in self.board.writes))
+
+    def test_changed_upper_region_blocks_resume_before_additional_writes(self):
+        self.board = Board(16 << 20)
+        self.board.fail = ota.FACTORY
+        with self.assertRaises(OSError):
+            self.run_install()
+        self.board.data[-1] = 123
+        with self.assertRaisesRegex(ValueError, "Upper flash differs"):
+            self.run_install()
+        self.assertEqual(self.board.writes, [ota.FACTORY])
+        self.assertEqual(self.board.resets, 0)
+
+    def test_upper_change_during_write_prevents_16_mib_commit(self):
+        self.board = Board(16 << 20)
+        write = self.board.write
+        def corrupt_upper(start, data):
+            write(start, data)
+            if start == ota.KEY:
+                self.board.data[-1] = 0x11
+        self.board.write = corrupt_upper
+        with self.assertRaisesRegex(ValueError, "Upper flash changed"):
+            self.run_install()
+        self.assertEqual(json.loads((self.root/"receipt.json").read_text())["state"], "writing")
+        self.assertEqual(self.board.resets, 0)
+
+    def test_previous_8_mib_backup_receipt_resumes(self):
+        record = self.run_install(backup_only=True)
+        for field in ("physical_flash_bytes", "layout_flash_bytes", "upper_flash_bytes"):
+            del record[field]
+        (self.root/"receipt.json").write_text(json.dumps(record))
+        self.assertEqual(self.run_install()["state"], "written")
+
+    def test_backup_for_different_physical_size_cannot_authorize_writes(self):
+        self.run_install(backup_only=True)
+        self.board = Board(16 << 20)
+        with self.assertRaisesRegex(ValueError, "Physical flash size differs"):
+            self.run_install()
+        self.assertFalse(self.board.writes)
+
+    def test_serial_writer_enforces_bootstrap_only_ranges(self):
+        writer = ota.SerialFlash.__new__(ota.SerialFlash)
+        for offset, size in [(ota.LAYOUT_SIZE, ota.SECTOR), (0x9000, ota.SECTOR),
+                             (0x350000, ota.SECTOR), (ota.KEY, 2 * ota.SECTOR), (ota.TABLE, 1)]:
+            with self.subTest(offset=offset, size=size), self.assertRaisesRegex(ValueError, "outside"):
+                writer.write(offset, bytes(size))
 
     def test_key_creation_is_private_and_repeatable(self):
         path = self.root / "key"
@@ -137,7 +202,7 @@ class BootstrapTests(unittest.TestCase):
         (self.root/"wifi.bin").write_bytes(release)
         wifi = dict(asset="wifi.bin", size_bytes=len(release), sha256=ota.sha(release),
                     app_sha256=release[-32:].hex(), version="2.2.0")
-        manifest = dict(version="2.2.0", profile="waveshare-esp32-s3-relay-6ch", chip="esp32s3", flash_bytes=ota.FLASH_SIZE,
+        manifest = dict(version="2.2.0", profile="waveshare-esp32-s3-relay-6ch", chip="esp32s3", flash_bytes=ota.LAYOUT_SIZE,
                         components=components, usb_bootstrap=usb, ota_application=wifi)
         content = json.dumps(manifest).encode()
         (self.root/"flash-manifest.json").write_bytes(content)

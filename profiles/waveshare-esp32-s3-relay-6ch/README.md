@@ -245,7 +245,7 @@ Host gates are `scripts/test_infrastructure.sh`,
 policy and provider pins match the committed files before compiling the
 ESP32-S3 target.
 
-The product uses 8 MB flash, DIO at 40 MHz, internal RAM and no PSRAM.
+The firmware uses an 8 MiB flash layout, DIO at 40 MHz, internal RAM and no PSRAM. The preserving USB updater detects 8 or 16 MiB of physical flash, backs up the entire device, and verifies that bytes above the 8 MiB layout stay unchanged.
 The release package contains a factory bootstrap (2.2.0-usb), an OTA release
 application (2.2.0), both host tools and a digest manifest. The distinct
 image descriptors identify the serial and wireless installations independently.
