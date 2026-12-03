@@ -78,9 +78,9 @@ from a public repository. Its preflight rejected that configuration.
 The public publishing job has been removed so first creation and later
 publication use the same private repository.
 
-Both platform archives stay on the private job's ephemeral runner. The common
-combine command verifies their checksums and primary source and produces one
-release lock. Publication requires exactly `tof-coordinator` for
+Both platform archives stay on the private job's ephemeral runner. Each target
+retains its checksum-verified release lock; the final publication report records
+the complete pair of immutable registry references. Publication requires exactly `tof-coordinator` for
 `linux/amd64` and `linux/arm64`; each secondary core source proof, image
 receipt and successful test result must match the checked-out source lock.
 The common publisher verifies loaded image provenance before its first push.
