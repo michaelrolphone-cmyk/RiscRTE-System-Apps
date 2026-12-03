@@ -2,6 +2,7 @@
 #include "Board.h"
 #include "BiomeProvider.h"
 #include "HttpSchedule.h"
+#include "StationStatus.h"
 #include "Upgrade.h"
 #include "Factory.h"
 #include "NativeHttp.h"
@@ -34,7 +35,8 @@ TaskHandle_t ownerTask=nullptr;nvs_handle_t store=0;uint64_t revision=1,writeGen
 uint8_t initialState[1024]{};size_t initialStateSize=0;bool initializedStore=false;bool wifiStarted=false,apMode=false,joining=false;uint64_t joinStarted=0;
 uint64_t now(void*){return esp_timer_get_time()/1000;}
 bool owner(){return xTaskGetCurrentTaskHandle()==ownerTask;}
-bool connected(){esp_netif_ip_info_t ip{};auto* sta=esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");return sta&&esp_netif_get_ip_info(sta,&ip)==ESP_OK&&ip.ip.addr;}
+uint32_t stationAddress(){esp_netif_ip_info_t ip{};auto* sta=esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");return sta&&esp_netif_get_ip_info(sta,&ip)==ESP_OK?ip.ip.addr:0;}
+bool connected(){return stationAddress()!=0;}
 bool network(){return apMode||connected();}
 const char* key(const char* name){return name&&!strcmp(name,"node-state.bin")?"state":name&&!strcmp(name,"node-policy.json")?"policy":nullptr;}
 const char* initial(const char* name,size_t& n){if(!strcmp(name,"node-state.bin")){n=initialStateSize;return reinterpret_cast<const char*>(initialState);}n=strlen(factory_policy);return factory_policy;}
@@ -61,7 +63,16 @@ int32_t beginWrite(void* c,const char* n,uint64_t r,const void* p,uint32_t s,uin
 }
 int32_t collectWrite(void*,uint64_t t,int32_t* outcome){if(!owner()||!outcome||!t||t!=pendingWrite)return RISC_APP_DATA_CONTEXT;*outcome=writeOutcome;pendingWrite=0;return 0;}
 risc_bound_app_data_async_v1 files{{1,sizeof(files),nullptr,statFile,readFile,replaceFile},RISC_BOUND_APP_DATA_ASYNC_TAG,1,beginWrite,collectWrite};
-int32_t stationClose(void*){if(!owner())return -1;if(wifiStarted&&esp_wifi_stop()!=ESP_OK)return -2;wifiStarted=apMode=joining=false;return 0;}
+BiomeRelay::StationStatus stationStatus;
+risc_tcp_listener_v1 stationApi{};
+bool stationDiagnosticFault=false;
+int32_t stationClose(void*){
+ if(!owner())return -1;
+ if(stationDiagnosticFault)return -2;
+ int closed=stationStatus.close(stationApi);
+ if(closed==RISC_TCP_RETAINED)stationDiagnosticFault=true;
+ if(closed)return closed==RISC_TCP_RETAINED?-2:1;
+ if(wifiStarted&&esp_wifi_stop()!=ESP_OK)return -2;wifiStarted=apMode=joining=false;return 0;}
 int32_t stationConnect(void*,const char* ssid,const char* password){
  if(!owner()||!ssid||!password||strlen(ssid)>32||strlen(password)>63)return -1;
  if(connected())return 0;if(joining)return now(nullptr)-joinStarted<30000?1:-1;
@@ -84,6 +95,20 @@ risc_tcp_listener_v1 portalApi(){
  a.datagram_bind=[](void*,const risc_tcp_listen_v1* r,uint64_t* t){return tcp->datagram_bind(nullptr,1,r,t);};
  a.datagram_receive=[](void*,uint64_t t,void* b,uint32_t n,uint32_t* s,risc_tcp_listen_v1* p){return tcp->datagram_receive(nullptr,1,t,b,n,s,p);};
  a.datagram_send=[](void*,uint64_t t,const void* b,uint32_t n,const risc_tcp_listen_v1* p){return tcp->datagram_send(nullptr,1,t,b,n,p);};return a;
+}
+void stationReport(char* body,size_t size){
+ JsonDocument health,identity;
+ provider->publicIdentity(identity.to<JsonObject>());
+ health["ready"]=provider->ready();
+ health["hardware_ready"]=RelayBoard::ready(nullptr);
+ health["pairing"]=identity["pairing"];
+ health["error"]=identity["error"];
+ health["reset_reason"]=static_cast<int>(esp_reset_reason());
+ health["uptime_ms"]=now(nullptr);
+ wifi_ap_record_t ap{};
+ if(esp_wifi_sta_get_ap_info(&ap)==ESP_OK)health["rssi_dbm"]=ap.rssi;
+ if(!health.overflowed()&&measureJson(health)<size)serializeJson(health,body,size);
+ else snprintf(body,size,"{\"error\":\"status_unavailable\"}");
 }
 void fail(const char* why){ESP_LOGE("relay6ch","%s; outputs remain off, storage preserved",why);for(;;)vTaskDelay(pdMS_TO_TICKS(1000));}
 }
@@ -109,7 +134,7 @@ extern "C" void app_main(){
  // Physical I/O has one owner. Legacy roles keep their own identity and
  // journal, but never receive the Board hooks or advertise physical offers.
  node->externalHardware=true;node->allowBiomeSetup=true;
- node->setupCommitted=stageBiome;node->portal.api=portalApi();node->portal.publicIdentity=publicIdentity;
+ node->setupCommitted=stageBiome;stationApi=portalApi();node->portal.api=stationApi;node->portal.publicIdentity=publicIdentity;
  provider=new(std::nothrow) BiomeRelay::Client();
  if(!provider||!provider->begin(mac,*RiscCpu::NativeHttp::apiV2(),
     {nullptr,RelayBoard::ready,RelayBoard::execute,RelayBoard::poll,RelayBoard::cancel},now))
@@ -141,6 +166,10 @@ extern "C" void app_main(){
    else if(!closed){node->setupRecovery=true;node->portal.nonce[0]=0;node->reason(Phase::SetupStart,"physical_setup_requested");setupRequested=false;}
   }
   const bool inSetup=node->phase>=Phase::SetupStart;
+  if(!stationDiagnosticFault&&stationStatus.tick(stationApi,inSetup||apMode?0:stationAddress(),at,stationReport)==RISC_TCP_RETAINED){
+   stationDiagnosticFault=true;
+   ESP_LOGE("relay6ch","station diagnostics retained a socket; provider operation continues");
+  }
   const bool hadNative=provider->busy();
   provider->tick(connected(),schedule.grantNative(node->net.token!=0,node->phase==Phase::Send,inSetup));
   if(!hadNative&&provider->busy())schedule.openedNative();
