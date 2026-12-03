@@ -148,6 +148,10 @@ int poll(void*,JsonObject out){
  batchState.store(BatchState::Idle);return state==BatchState::Complete?0:-1;
 }
 
+bool safeToRestart(){
+ // Only the owner calls this. A running batch or stream owns its outputs.
+ return active&&!streamOwned.load()&&!batchStateBusy()&&!mask.load()&&!toneHz&&!pixel[0]&&!pixel[1]&&!pixel[2];
+}
 bool ready(void*){return active;}
 bool begin(){
  // Dedicated static product: these exact resources are exclusively owned for
