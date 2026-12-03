@@ -6,8 +6,10 @@ authenticated host I/O boundary; it never mounts the native route database.
 import atexit
 import copy
 import hashlib
+import http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import math
 from pathlib import Path
 import queue
 import socket
@@ -179,17 +181,85 @@ def native_output_clock(snapshot, host_io):
         uncertainty_s=bounds.offset_high - bounds.offset_low)
     return result
 
+def capture_lower_bound(meta):
+    interval = meta.get("capture_host_monotonic_interval_s")
+    if (isinstance(interval, list) and len(interval) == 2 and
+            all(type(x) in (int, float) and math.isfinite(x) for x in interval)
+            and 0 <= interval[0] <= interval[1]):
+        return interval[0]
+    return None
+
+
+class RobotInputMonitor:
+    """Monitor a named robot's physical input without sharing its estimator state."""
+    def __init__(self, robot, host_io):
+        self.robot, self.host_io = robot, host_io
+        self.stop = threading.Event()
+        self.lock = threading.Lock()
+        self.frame_at = self.lidar_at = None
+        self.connected = False
+
+    def observe(self, meta):
+        if meta.get("robot_id") != self.robot:
+            raise ValueError("robot input identity mismatch")
+        at = capture_lower_bound(meta)
+        if at is None or at > time.monotonic():
+            return
+        lidar_at = None
+        captured_us = meta.get("capture_monotonic_us")
+        for row in (meta.get("lidar") or {}).get("sensors", ()):
+            observed = row.get("observed_monotonic_us")
+            if not (row.get("valid") and row.get("ready") is not False and
+                    type(observed) is int and type(captured_us) is int and 0 <= observed <= captured_us):
+                continue
+            distances, statuses = row.get("distance_mm"), row.get("target_status")
+            if (isinstance(distances, list) and isinstance(statuses, list)
+                    and len(distances) == len(statuses) in (16, 64)
+                    and any(type(mm) in (int, float) and math.isfinite(mm) and mm >= 20
+                            and status in (5, 9) for mm, status in zip(distances, statuses))):
+                observed_at = at - (captured_us - observed) / 1e6
+                lidar_at = observed_at if lidar_at is None else max(lidar_at, observed_at)
+        with self.lock:
+            self.connected = True
+            if meta.get("image_available") is True:
+                self.frame_at = max(at, self.frame_at or 0)
+            if lidar_at is not None:
+                self.lidar_at = max(lidar_at, self.lidar_at or 0)
+
+    def run(self):
+        while not self.stop.is_set():
+            try:
+                for meta, _ in self.host_io.vision_frames(observation_robot=self.robot):
+                    if self.stop.is_set():
+                        return
+                    self.observe(meta)
+            except (OSError, ValueError, EOFError, TypeError, KeyError, http.client.HTTPException):
+                pass
+            with self.lock:
+                self.connected = False
+            self.stop.wait(1)
+
+    def snapshot(self, now):
+        with self.lock:
+            frame = self.connected and self.frame_at is not None and 0 <= now - self.frame_at < 2
+            lidar = self.connected and self.lidar_at is not None and 0 <= now - self.lidar_at < 2
+            return dict(state="ready" if frame or lidar else "degraded", vision_fresh=frame,
+                        ranging_fresh=lidar, lidar_fresh=lidar, stream_connected=self.connected)
+
+
 class RuntimeHealth:
     def __init__(self, port, listen="127.0.0.1"):
         self.lock = threading.Lock()
         self.phase = "preparing"
         self.last_loop = None
         self.vision_fresh = False
+        self.ranging_fresh = False
         self.anchor_fresh = False
         self.clock_qualified = False
         self.camera_ok = False
         self.inputs_valid = False
         self.server = None
+        self.observers = {}
         if port is not None:
             owner = self
             class Handler(BaseHTTPRequestHandler):
@@ -214,16 +284,31 @@ class RuntimeHealth:
                              name="tof-runtime-health", daemon=True).start()
             atexit.register(self.close)
 
+    def observe_robot(self, robot, host_io):
+        if not host_io or robot == "rover" or robot in self.observers:
+            raise ValueError("additional robot must have a distinct host I/O binding")
+        monitor = RobotInputMonitor(robot, host_io)
+        self.observers[robot] = monitor
+        threading.Thread(target=monitor.run, daemon=True, name="tof-input-" + robot).start()
+
     def note(self, snapshot, nav, host_io=None):
+        # Clock exchange may block or reject its bounds. Keep health readable
+        # while it runs, and report failed qualification without exiting.
+        try:
+            clock_qualified = host_io is None or bool(host_io.clock().valid)
+        except (OSError, ValueError):
+            clock_qualified = False
         with self.lock:
             self.phase = "active"
             self.last_loop = time.monotonic()
             age = snapshot.get("rover_measurements", {}).get("age_s")
-            self.vision_fresh = (type(age) in (int, float) and 0 <= age < 2
-                                 and not nav.feed_error)
+            self.ranging_fresh = type(age) in (int, float) and 0 <= age < 2
+            observed = getattr(nav, "vision_observed", None)
+            frame_fresh = type(observed) in (int, float) and 0 <= self.last_loop - observed < 2
+            self.vision_fresh = frame_fresh and not nav.feed_error
             self.anchor_fresh = any(0 <= row.get("received_age_s", 1e9) < 30
                                     for row in snapshot.get("anchors", []))
-            self.clock_qualified = host_io is None or bool(host_io.clock().valid)
+            self.clock_qualified = clock_qualified
             self.camera_ok = snapshot.get("camera_error") is None
             self.inputs_valid = True
 
@@ -231,15 +316,24 @@ class RuntimeHealth:
         with self.lock:
             age = None if self.last_loop is None else time.monotonic() - self.last_loop
             live = self.phase == "preparing" or (age is not None and 0 <= age < 3)
-            ready = (self.phase == "active" and live and self.vision_fresh and
-                     self.anchor_fresh and self.clock_qualified and self.camera_ok)
+            # Anchors continue publishing range observations when the rover is off.
+            # Report the surveyed rover input independently from the shared service.
+            ready = self.inputs_valid and live and self.anchor_fresh and self.clock_qualified
+            robot_ready = self.camera_ok and (self.vision_fresh or self.ranging_fresh)
             return dict(schema="biomerte.tof-health/1", phase=self.phase,
                         live=live, ready=ready, inputs_valid=self.inputs_valid,
                         loop_age_s=age, vision_fresh=self.vision_fresh,
                         anchor_fresh=self.anchor_fresh, clock_qualified=self.clock_qualified,
-                        camera_ok=self.camera_ok)
+                        camera_ok=self.camera_ok, robots={"rover": {
+                            "state": "ready" if robot_ready else "degraded",
+                            "vision_fresh": self.vision_fresh, "camera_ok": self.camera_ok,
+                            "ranging_fresh": self.ranging_fresh},
+                            **{robot: monitor.snapshot(time.monotonic())
+                               for robot, monitor in self.observers.items()}})
 
     def close(self):
+        for monitor in self.observers.values():
+            monitor.stop.set()
         if self.server is not None:
             self.server.shutdown()
             self.server.server_close()

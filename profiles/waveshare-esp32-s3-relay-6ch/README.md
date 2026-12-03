@@ -1,4 +1,4 @@
-# BiomeRTE Wi-Fi firmware for Waveshare ESP32-S3-Relay-6CH — 2.0.0
+# BiomeRTE Wi-Fi firmware for Waveshare ESP32-S3-Relay-6CH — 2.2.1
 
 This firmware registers the board's physical relays and locally timed output
 batches directly with BiomeRTE over Wi-Fi and HTTPS. The board can move between
@@ -229,9 +229,13 @@ Set `RISC_RUNTIME_ROOT` to that runtime checkout, source ESP-IDF 6.1, run
 
 ```sh
 idf.py -C firmware/waveshare-relay6ch -B relay-build \
-  -D RISC_RUNTIME_ROOT="$RISC_RUNTIME_ROOT" reconfigure
-cmake --build relay-build -- -j1
-python scripts/package_relay6ch.py --build relay-build \
+  -D RISC_RUNTIME_ROOT="$RISC_RUNTIME_ROOT" -D RELAY6CH_USB_BOOTSTRAP=ON reconfigure
+cmake --build relay-build -- -j2
+cp relay-build/riscrte_relay6ch.bin relay-bootstrap.bin
+idf.py -C firmware/waveshare-relay6ch -B relay-build \
+  -D RISC_RUNTIME_ROOT="$RISC_RUNTIME_ROOT" -D RELAY6CH_USB_BOOTSTRAP=OFF reconfigure
+cmake --build relay-build -- -j2
+python scripts/package_relay6ch.py --build relay-build --usb-image relay-bootstrap.bin \
   --runtime "$RISC_RUNTIME_ROOT" --output delivery
 ```
 
@@ -241,15 +245,81 @@ Host gates are `scripts/test_infrastructure.sh`,
 policy and provider pins match the committed files before compiling the
 ESP32-S3 target.
 
-The product uses 8 MB flash, DIO at 40 MHz, internal RAM, and no PSRAM. The
-application-only image is installed at `0x50000` using the established
-partition layout and preserves saved settings. The first-install image at
-offset zero replaces saved data and is not a preserving upgrade.
+The firmware uses an 8 MiB flash layout, DIO at 40 MHz, internal RAM and no PSRAM. The preserving USB updater detects 8 or 16 MiB of physical flash, backs up the entire device, and verifies that bytes above the 8 MiB layout stay unchanged.
+The release package contains a factory bootstrap (2.2.1-usb), an OTA release
+application (2.2.1), both host tools and a digest manifest. The distinct
+image descriptors identify the serial and wireless installations independently.
 
-The existing 1.0.4 firmware has no OTA updater. Publishing this release does
-not install it on a running board. This release does not add an unverified
-network flashing path. Installation must use a supported bootloader or
-installer path for the board; normal operation and registration use Wi-Fi.
+### Migrate an enrolled factory-only board once
+
+Keep the qualified package on the maintenance host. Pin its manifest from the
+qualified build, match the serial device to the board MAC, and use a private
+directory for the original flash backup and the per-board OTA key. A full
+flash backup contains Wi-Fi credentials and controller identity.
+
+```sh
+umask 077
+python3 bootstrap_relay6ch_ota.py --port "$BOARD_PORT" --mac "$EXPECTED_MAC" \
+  --package "$PACKAGE" --manifest-sha256 "$MANIFEST_SHA256" \
+  --backup-dir "$PRIVATE_BACKUP_DIR" --key-file "$PRIVATE_RELAY_KEY"
+```
+
+The preserving migration retains NVS at `0x9000` and PHY at `0x49000`.
+The upgraded bootloader and partition table boot the factory application at
+`0x50000`. Two additional 2 MiB application slots start at `0x350000` and
+`0x550000`. OTA selection metadata and a per-device 32-byte secret occupy
+their own sectors between PHY and the factory application. Keep the key and
+protected backup on the maintenance host. The 8 MiB `*-initial.bin` image
+is exclusively for a blank board and replaces saved data.
+
+### Update an enrolled 2.2.0 or later board over station Wi-Fi
+
+A board already running 2.2.0 or 2.2.0-usb has the OTA partitions and the
+per-device key. Use its retained key directly with the 2.2.1 release
+application. During maintenance, the 2.2.0 receiver needs its output stream
+to close before accepting an update. A 2.2.1 receiver also accepts an idle,
+neutral stream and still refuses active physical work. An HTTP 409 leaves the
+original image running. Reconcile the original receipt and board state before
+making a new transfer attempt.
+
+For a previously migrated board still running the 2.2.0-usb factory slot
+that cannot release its idle stream, the targeted USB refresh installs
+2.2.1-usb in the same factory slot. Use the original 2.2.0 release package
+and migration backup, the same device key, and a new private recovery directory.
+
+```sh
+python3 refresh_relay6ch_ota.py --original-package "$PREVIOUS_PACKAGE" \
+  --original-manifest-sha256 "$PREVIOUS_MANIFEST_SHA256" --migration-dir "$PRIVATE_BACKUP_DIR" \
+  --package "$PACKAGE" --manifest-sha256 "$MANIFEST_SHA256" --port "$BOARD_PORT" \
+  --mac "$EXPECTED_MAC" --host "$BOARD_IP" --key-file "$PRIVATE_RELAY_KEY" \
+  --recovery-dir "$PRIVATE_REFRESH_DIR"
+```
+
+The refresh checks the current Wi-Fi receiver, USB identity, installed factory
+image and OTA selection before writing. It preserves the bootloader, partition
+table, NVS, PHY, OTA selector, device key, and both application slots used by
+Wi-Fi updates. Use its `--verify-only` option to resume postboot observation.
+Then install the 2.2.1 production image over Wi-Fi using the command below.
+
+Use `ota_application.asset` and its full-file `sha256` from the verified
+release manifest. The receiver ID is `relay6ch.` followed by its twelve
+lowercase MAC digits. The updater uses the board's station address and
+port 3233. The relay status endpoint stays on port 80.
+
+```sh
+python3 upload_relay6ch_ota.py install "$BOARD_IP" --device "$DEVICE" \
+  --key-file "$PRIVATE_RELAY_KEY" --image "$RELEASE_APP" --sha256 "$APP_SHA256" \
+  --receipt "$NEW_RECEIPT"
+python3 upload_relay6ch_ota.py verify --receipt "$NEW_RECEIPT"
+```
+
+The host authenticates the receiver-specific upload request with HMAC-SHA256
+over the current nonce, recipient, image size and SHA-256. The host records its
+intent before the first network write. After a restart or a lost response,
+`verify` observes the original attempt without uploading again. Exit code 0
+requires a fresh boot ID, the expected alternate slot, the expected version
+and ESP application digest, and a confirmed trial. Exit code 3 retains a
+pending observation that can be checked again using the same receipt.
 
 Compiled images and host tests provide software evidence. Physical relay
 motion, RS-485, waveform timing, memory under load and power-interruption

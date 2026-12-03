@@ -13,15 +13,16 @@ import socket
 import time
 import urllib.request
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from tof_geometry import RangeGraph
 from tof_baseline import AnchorBaseline
 from tof_rover import RoverRefinement
 from tof_inertial import InertialNavigator, InertialRefinement, VisionFeed
 from tof_anchor_packets import AnchorReports, PushAnchorRegistry
-from tof_discovery import publish_responders
+from tof_discovery import ResponderPublisher
 from tof_gateway_routes import GatewayRoutes
 from functools import partial
-from tof_runtime import OwnerLock, RoverRequest
+from tof_runtime import OwnerLock, REQUEST_SETTLE_SECONDS, RoverRequest
 from tof_host_io import (configure, configure_survey, AnchorSocket, RuntimeHealth,
                          native_output_clock, wall_observed, prepare)
 
@@ -53,6 +54,29 @@ def camera_metadata(camera, device_id, routes, error):
         error=error or "camera_route_unavailable"
     return dict(camera=origin,camera_error=error)
 
+class CameraRouteMonitor:
+    """Read ahead one route for status publication without delaying anchor processing."""
+    def __init__(self, camera, device_id, routes):
+        self.camera = camera
+        self.pool = None
+        if routes and device_id:
+            self.lookup = partial(camera_metadata, camera, device_id, routes, None)
+            self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="tof-camera-route")
+            self.pending = self.pool.submit(self.lookup)
+
+    def snapshot(self, error):
+        if self.pool is None:
+            return dict(camera=self.camera, camera_error=error)
+        if not self.pending.done():
+            return dict(camera=self.camera, camera_error=error or "camera_route_unavailable")
+        result = self.pending.result()
+        self.pending = self.pool.submit(self.lookup)
+        return dict(camera=result["camera"], camera_error=error or result["camera_error"])
+
+    def close(self):
+        if self.pool is not None:
+            self.pool.shutdown(wait=False, cancel_futures=True)
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--camera",required=True)
@@ -63,6 +87,8 @@ def main():
     parser.add_argument("--rover-height",type=float,default=.0635)
     parser.add_argument("--vision-state",default=str(Path.home()/".local/share/biome-robot-vision"))
     parser.add_argument("--host-io-config")
+    parser.add_argument("--observe-robot", action="append", default=[],
+                        help="Additional robot with a host I/O observation binding (repeatable)")
     parser.add_argument("--health-port",type=int)
     parser.add_argument("--health-listen",default="127.0.0.1")
     parser.add_argument("--survey-port",type=int)
@@ -86,6 +112,8 @@ def main():
     signal.signal(signal.SIGINT,lambda *_:stopping.set())
     configure_survey(args.survey_port,args.survey_listen,args.survey_token_file)
     health=RuntimeHealth(args.health_port,args.health_listen)
+    for robot in args.observe_robot:
+        health.observe_robot(robot, host_io)
     if host_io is not None:
         sock=AnchorSocket(host_io)
     else:
@@ -94,6 +122,8 @@ def main():
         sock.bind(("",args.port))
     sock.settimeout(.2)
     routes=GatewayRoutes(args.device_routes) if args.device_routes or host_io else None
+    camera_route = CameraRouteMonitor(args.camera, args.camera_id, routes)
+    atexit.register(camera_route.close)
     camera_request=partial(http_json,args.camera,route_registry=args.device_routes,
                            device_id=args.camera_id,host_io=host_io)
     transport=PushAnchorRegistry(state/"anchor-registry.json",routes=routes)
@@ -115,9 +145,10 @@ def main():
     if (vision_dir/'camera-rig.json').is_file() and (vision_dir/'survey-world.json').is_file():
         graph.dual_radio=nav.dual_radio=DualRadioRanging(vision_dir,nav)
 
-    last_write=last_request=last_discovery=0.
+    last_write=last_request=0.
     last_sample=None
-    discovery_status={}
+    discovery = ResponderPublisher(sock, args.port, stopping)
+    atexit.register(discovery.close)
     channel_cache={}
     last_requested={};error=None;request_state=RoverRequest(
         state/"request-custody.json",state/"latest.json");retired=False
@@ -139,7 +170,7 @@ def main():
             now=time.monotonic()
             last_sample=observed
             try:
-                if request_state.observe(snapshot):
+                if request_state.observe(snapshot, observed):
                     # Do not combine measurements from different camera boots.
                     graph.rover.clear()
                 rover_refinement.observe_boot(snapshot.get("boot_id"))
@@ -160,7 +191,7 @@ def main():
                 graph.ingest_rover(ftm,observed)
                 # Existing camera requests from other consumers are never cancelled.
                 # A stuck FTM driver is reported, not reset under another controller.
-                if request_state.pending and now-request_state.started>15:
+                if request_state.pending and now-request_state.started>REQUEST_SETTLE_SECONDS:
                     error="rover_ftm_pending";retired=True
                 if not ftm.get("busy") and not ftm.get("retiring") and request_state.pending is None and now-last_request>=2:
                     nodes=[v["packet"] for k,v in sorted(graph.nodes.items()) if now-v["received"]<30 and v["packet"].get("ftm_state")=="idle"]
@@ -170,7 +201,7 @@ def main():
                         request_state.submitted(address,now)
                         last_requested[address]=now;last_request=now;retired=False
                         camera_request("/api/telemetry/ftm",{"address":address,"channel":channel_cache.get(address,target["channel"])})
-                if not retired:error=None
+                if request_state.pending is None or not retired:error=None
             except (OSError,ValueError,urllib.error.HTTPError) as e:
                 error=type(e).__name__+": "+str(e)
                 # A timed-out POST has uncertain effect. Observe status before retry.
@@ -185,12 +216,9 @@ def main():
             inertial.publish(out,time.time())
             out["rover_measurements"]={"transport":"websocket_push","age_s":None if last_sample is None else max(0.,now-last_sample),"boot_id":request_state.boot_id}
             out["anchor_transport"]=transport.status()
-            if now-last_discovery>=5:
-                last_discovery=now
-                discovery_status=publish_responders(sock,out,args.port)
-            out["responder_discovery"]=discovery_status
+            out["responder_discovery"] = discovery.update(out, now)
             out.update(updated_at=time.time(),pending_target=request_state.pending,camera_boot_id=request_state.boot_id,request_age_s={k:now-v for k,v in last_requested.items()})
-            out.update(camera_metadata(args.camera,args.camera_id,routes,error))
+            out.update(camera_route.snapshot(error))
             if host_io is not None:
                 try:out=native_output_clock(out,host_io)
                 except (OSError,ValueError):

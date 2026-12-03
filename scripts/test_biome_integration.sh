@@ -18,4 +18,5 @@ c++ "${flags[@]}" "$root/test/infra_node/biome_integration.cpp" \
  "$root/Services/infra_node/Enrollment.cpp" "$root/Services/infra_node/Setup.cpp" \
  "$root/lib/RemoteFiles/vendor/tinydtls_sha2/sha2.c" "$build/crypto.o" -o "$build/integration"
 "$build/integration" "$root/profiles/waveshare-esp32-s3-relay-6ch/node-policy.example.json" \
- "$root/test/infra_node/fixtures/relay6ch-v104-pins.json"
+ "$root/test/infra_node/fixtures/relay6ch-v104-pins.json" \
+ "$root/test/infra_node/fixtures/relay6ch-v220-providers.json"

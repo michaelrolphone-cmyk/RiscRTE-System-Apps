@@ -22,7 +22,7 @@ def main():
   imports=sorted({line.split()[-1] for line in syms.splitlines() if 'GLOBAL' in line and 'UND' in line})
   allowed={'risc_runtime_get_api','malloc','free','realloc','memcpy','memset','memcmp','strlen','strcmp','strncmp','strcpy','snprintf','strtod','strtoul','strtol','strtoll','strtoull','pow'}
   import re
-  exported=set(re.findall(r'ESP_ELFSYM_EXPORT\((__\w+)\)',(r/'lib/elf_loader/src/esp_elf_symbol.c').read_text()))
+  exported=set(re.findall(r'ESP_ELFSYM_EXPORT\((__\w+|strchr)\)',(r/'lib/elf_loader/src/esp_elf_symbol.c').read_text()))
   if not set(imports)<=allowed|exported:raise RuntimeError('Unexpected imports: '+str(set(imports)-allowed-exported))
   if not any('GLOBAL' in line and 'UND' not in line and line.split()[-1]==entry for line in syms.splitlines()):raise RuntimeError('Missing ELF entry')
   payload=(out/name).read_bytes();records[name]={'sha256':hashlib.sha256(payload).hexdigest(),'size_bytes':len(payload),'imports':imports,'entry':entry}
