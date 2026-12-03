@@ -149,8 +149,13 @@ int poll(void*,JsonObject out){
 }
 
 bool safeToRestart(){
- // Only the owner calls this. A running batch or stream owns its outputs.
- return active&&!streamOwned.load()&&!batchStateBusy()&&!mask.load()&&!toneHz&&!pixel[0]&&!pixel[1]&&!pixel[2];
+ // A queued nonzero intent can precede the GPIO update by one control tick.
+ // Serialize with the output task as well as the command that set the deadline.
+ std::lock_guard<std::mutex> guard(streamCommand);
+ const bool requestedMotion=streamOwned.load()&&streamMask.load()&&
+                            uint64_t(esp_timer_get_time()/1000)<streamDeadline.load();
+ return active&&!batchStateBusy()&&!requestedMotion&&!mask.load()&&
+        !toneHz&&!pixel[0]&&!pixel[1]&&!pixel[2];
 }
 bool ready(void*){return active;}
 bool begin(){

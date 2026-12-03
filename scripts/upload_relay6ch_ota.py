@@ -12,6 +12,8 @@ import json
 import os
 from pathlib import Path
 import re
+import select
+import socket
 import sys
 import tempfile
 import time
@@ -55,12 +57,58 @@ def authorization(key, device, nonce, size, sha256):
 
 def exchange(host, port, method, *, body=None, headers=None, timeout=6):
     with contextlib.closing(http.client.HTTPConnection(host, port, timeout=timeout)) as connection:
-        connection.request(method, '/api/ota', body=body, headers=headers or {})
+        if body is None:
+            connection.request(method, '/api/ota', headers=headers or {})
+        else:
+            send_until_response(connection, method, headers, body, timeout)
         response = connection.getresponse()
         data = response.read(4097)
         if len(data) > 4096:
             raise ValueError('Oversize OTA response')
         return response.status, data
+
+
+def send_until_response(connection, method, headers, body, timeout):
+    """Preserve a final HTTP reply even when the board refuses an unread upload."""
+    deadline = time.monotonic() + timeout
+    connection.putrequest(method, '/api/ota')
+    for name, value in headers.items():
+        connection.putheader(name, value)
+    connection.endheaders()
+    sock = connection.sock
+    # The ESP HTTP server can wait for the first body byte before dispatch.
+    # Give admission a chance to return its JSON denial before queuing the rest.
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 16384)
+    try:
+        sock.sendall(memoryview(body)[:1])
+    except (BrokenPipeError, ConnectionResetError):
+        return
+    readable, _, _ = select.select([sock], [], [], min(.25, max(0, deadline - time.monotonic())))
+    if not readable:
+        sock.setblocking(False)
+        pending = memoryview(body)[1:]
+        while pending:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError('OTA upload deadline expired')
+            readable, writable, _ = select.select([sock], [sock], [], remaining)
+            if readable:
+                break
+            if writable:
+                try:
+                    count = sock.send(pending[:16384])
+                except BlockingIOError:
+                    continue
+                except (BrokenPipeError, ConnectionResetError):
+                    # A final response can already be queued on this same connection.
+                    break
+                if not count:
+                    raise ConnectionError('OTA socket closed while sending')
+                pending = pending[count:]
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError('Timed out waiting for OTA response')
+    sock.settimeout(remaining)
 
 
 def status(host, port, device):
@@ -158,16 +206,24 @@ def install(args):
                'next_partition': 'ota_1' if before['partition'] == 'ota_0' else 'ota_0'}
     save(args.receipt, receipt, create=True)
     try:
-        code, _ = exchange(args.host, args.port, 'POST', body=data, timeout=120, headers={
+        code, response_body = exchange(args.host, args.port, 'POST', body=data, timeout=120, headers={
             'Content-Type': 'application/octet-stream', 'Content-Length': str(len(data)),
             'X-OTA-Nonce': before['nonce'], 'X-OTA-SHA256': args.sha256, 'X-OTA-HMAC': token})
     except (OSError, http.client.HTTPException, ValueError) as exc:
         receipt.update(transfer='acknowledgement_unknown', transfer_error=str(exc))
     else:
         receipt.update(transfer='accepted' if code == 202 else 'rejected', http_status=code)
+        if code != 202:
+            try:
+                error = json.loads(response_body).get('error')
+            except (ValueError, UnicodeError, AttributeError):
+                error = None
+            if isinstance(error, str) and re.fullmatch('[a-z0-9_]{1,96}', error):
+                receipt['device_error'] = error
     save(args.receipt, receipt)
     if receipt['transfer'] == 'rejected':
-        raise ValueError(f'Board rejected OTA with HTTP {code}; see {args.receipt}')
+        reason = receipt.get('device_error', 'no error detail')
+        raise ValueError(f'Board rejected OTA with HTTP {code} ({reason}); see {args.receipt}')
     return confirm(args.receipt, args.timeout)
 
 

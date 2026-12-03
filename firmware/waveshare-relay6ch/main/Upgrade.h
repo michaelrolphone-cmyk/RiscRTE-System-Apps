@@ -37,7 +37,8 @@ inline void upgradeSetup(JsonObject policy, JsonObjectConst factory, JsonObject 
        matchesDigest(service["providers"], "c4d47f4c46b4f39c309f7dbb1cc0a6460967ed8d1ceb5b4f7d019328af4ee9ba") ||
        matchesDigest(service["providers"], "fd27a1e74a3a3eb503d0f04cec1d757cb664120b93466249aca7573584da9541") ||
        matchesDigest(service["providers"], "2915730dc96e1ebc9bdb2055ee9c2e3b03e56e0a45d9c8cb4722c78df1f0e62f") ||
-       matchesDigest(service["providers"], "5364512ebd3d52a74727cb5249cb7b7dbfbec084ad073b6e4d416318f9773879")) &&
+       matchesDigest(service["providers"], "5364512ebd3d52a74727cb5249cb7b7dbfbec084ad073b6e4d416318f9773879") ||
+       matchesDigest(service["providers"], "d437cd104362d6172a0d92f7727faefaf39b5b2da273017dadacf5aff96183c0")) &&
       matchesDigest(service["contracts"], "2e3fe7875d33e2ba17dfd56bec022a04f3721e8f1af24eba04148bfa676328f9"))
     service["providers"] = factory["service"]["providers"];
   restoreSubscriptions(policy["relay"].as<JsonObject>());

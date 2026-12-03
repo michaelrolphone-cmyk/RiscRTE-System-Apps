@@ -1,4 +1,4 @@
-# BiomeRTE Wi-Fi firmware for Waveshare ESP32-S3-Relay-6CH — 2.2.0
+# BiomeRTE Wi-Fi firmware for Waveshare ESP32-S3-Relay-6CH — 2.2.1
 
 This firmware registers the board's physical relays and locally timed output
 batches directly with BiomeRTE over Wi-Fi and HTTPS. The board can move between
@@ -246,8 +246,8 @@ policy and provider pins match the committed files before compiling the
 ESP32-S3 target.
 
 The firmware uses an 8 MiB flash layout, DIO at 40 MHz, internal RAM and no PSRAM. The preserving USB updater detects 8 or 16 MiB of physical flash, backs up the entire device, and verifies that bytes above the 8 MiB layout stay unchanged.
-The release package contains a factory bootstrap (2.2.0-usb), an OTA release
-application (2.2.0), both host tools and a digest manifest. The distinct
+The release package contains a factory bootstrap (2.2.1-usb), an OTA release
+application (2.2.1), both host tools and a digest manifest. The distinct
 image descriptors identify the serial and wireless installations independently.
 
 ### Migrate an enrolled factory-only board once
@@ -272,7 +272,34 @@ their own sectors between PHY and the factory application. Keep the key and
 protected backup on the maintenance host. The 8 MiB `*-initial.bin` image
 is exclusively for a blank board and replaces saved data.
 
-### Install future updates over station Wi-Fi
+### Update an enrolled 2.2.0 or later board over station Wi-Fi
+
+A board already running 2.2.0 or 2.2.0-usb has the OTA partitions and the
+per-device key. Use its retained key directly with the 2.2.1 release
+application. During maintenance, the 2.2.0 receiver needs its output stream
+to close before accepting an update. A 2.2.1 receiver also accepts an idle,
+neutral stream and still refuses active physical work. An HTTP 409 leaves the
+original image running. Reconcile the original receipt and board state before
+making a new transfer attempt.
+
+For a previously migrated board still running the 2.2.0-usb factory slot
+that cannot release its idle stream, the targeted USB refresh installs
+2.2.1-usb in the same factory slot. Use the original 2.2.0 release package
+and migration backup, the same device key, and a new private recovery directory.
+
+```sh
+python3 refresh_relay6ch_ota.py --original-package "$PREVIOUS_PACKAGE" \
+  --original-manifest-sha256 "$PREVIOUS_MANIFEST_SHA256" --migration-dir "$PRIVATE_BACKUP_DIR" \
+  --package "$PACKAGE" --manifest-sha256 "$MANIFEST_SHA256" --port "$BOARD_PORT" \
+  --mac "$EXPECTED_MAC" --host "$BOARD_IP" --key-file "$PRIVATE_RELAY_KEY" \
+  --recovery-dir "$PRIVATE_REFRESH_DIR"
+```
+
+The refresh checks the current Wi-Fi receiver, USB identity, installed factory
+image and OTA selection before writing. It preserves the bootloader, partition
+table, NVS, PHY, OTA selector, device key, and both application slots used by
+Wi-Fi updates. Use its `--verify-only` option to resume postboot observation.
+Then install the 2.2.1 production image over Wi-Fi using the command below.
 
 Use `ota_application.asset` and its full-file `sha256` from the verified
 release manifest. The receiver ID is `relay6ch.` followed by its twelve

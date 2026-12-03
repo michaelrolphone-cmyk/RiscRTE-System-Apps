@@ -102,6 +102,11 @@ void stationReport(char* body,size_t size){
  provider->publicIdentity(identity.to<JsonObject>());
  health["ready"]=provider->ready();
  health["hardware_ready"]=RelayBoard::ready(nullptr);
+ health["stream_connected"]=identity["stream_connected"];
+ health["commanded_mask"]=RelayBoard::streamOutput();
+ health["outputs_neutral"]=RelayBoard::safeToRestart();
+ health["command_or_fence_pending"]=provider->hasPhysicalWork();
+ health["contact_feedback"]=false;
  health["device"]=identity["device"];
  health["firmware"]=identity["firmware"];
  health["ota_port"]=3233;
@@ -155,6 +160,7 @@ extern "C" void app_main(){
  // Legacy endpoint failures must not interrupt independent native hardware.
  node->recovery={1,sizeof(node->recovery),nullptr,[](void*)->int32_t{return esp_task_wdt_reset()==ESP_OK?0:-1;},nullptr,[](void*){if(!connected()&&(!provider||!provider->outputsActive()))esp_restart();}};
  unsigned last=~0u;uint64_t report=0,buttonAt=0;bool buttonReleased=false,setupRequested=false;
+ bool outputPausedForOta=false;
  BiomeRelay::HttpSchedule schedule;
  for(;;){
   constexpr unsigned caps=MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT;node->memory={};auto& m=node->memory;m.struct_size=sizeof(m);m.internal_free=heap_caps_get_free_size(caps);m.internal_largest=heap_caps_get_largest_free_block(caps);m.dma_free=heap_caps_get_free_size(caps|MALLOC_CAP_DMA);m.dma_largest=heap_caps_get_largest_free_block(caps|MALLOC_CAP_DMA);m.stack_headroom=uxTaskGetStackHighWaterMark(nullptr);
@@ -180,16 +186,26 @@ extern "C" void app_main(){
   const bool stationOnline=!inSetup&&!apMode&&connected();
   const bool bootHealthy=node->loaded&&RelayBoard::ready(nullptr)&&!provider->retained()&&
                          node->phase!=Phase::Retained&&node->phase!=Phase::StorageBlocked;
-  const bool physicalWork=provider->hasPhysicalWork()||!RelayBoard::safeToRestart()||setupRequested;
+  bool physicalWork=provider->hasPhysicalWork()||setupRequested;
   const bool settled=!provider->busy()&&!node->net.token&&!node->journal.writeToken&&
                      !node->journal.reload&&node->phase!=Phase::Save&&!stagedBiomePending;
-  RelayOta::tick(stationOnline,bootHealthy,physicalWork,settled);
+  if(RelayOta::draining()&&stationOnline&&settled&&!physicalWork){
+   outputPausedForOta=provider->pauseIdleStream();
+   physicalWork=!outputPausedForOta;
+  }
+  // A request arriving between the checks above and tick cannot win custody
+  // until the owner has paused the same stream on a subsequent turn.
+  RelayOta::tick(stationOnline,bootHealthy,physicalWork,settled&&outputPausedForOta);
   if(RelayOta::held()){
    // The owner has witnessed quiescence. Do not claim or execute new work
    // until the OTA worker aborts or restarts into the verified inactive slot.
    esp_task_wdt_reset();
    vTaskDelay(pdMS_TO_TICKS(10));
    continue;
+  }
+  if(outputPausedForOta){
+   provider->resumeIdleStream();
+   outputPausedForOta=false;
   }
   const bool draining=RelayOta::draining();
   const bool hadNative=provider->busy();

@@ -44,6 +44,17 @@ int main(){
  s.revoke();assert(s.output(104)==0);
  assert(!s.accept(a,4,e,4,1,10000,10500,10001,104));
  assert(s.bind(a,5,e));assert(s.ackSequence==0);assert(!s.seen);
+ // Idle maintenance neither revokes the binding nor claims new controller
+ // sequences. After an aborted upload only genuinely fresh frames can apply.
+ s.maintenance=true;
+ assert(!s.accept(a,5,e,5,3,10002,10502,10003,107));
+ assert(s.sequence==0&&!s.seen&&s.bound);
+ s.detach();assert(s.maintenance);
+ assert(!s.accept(a,5,e,6,0,10003,10503,10004,108));
+ s.maintenance=false;
+ assert(s.accept(a,5,e,7,1,10004,10504,10005,109));
+ assert(s.sequence==7&&s.output(109)==1);
+
  for(int code:{403,404,409,410})assert(BiomeRelay::bindingInvalidated(code,true,false));
  for(int code:{404,409,410})assert(BiomeRelay::bindingInvalidated(code,false,true));
  for(int code:{200,401,429,500,502,503})assert(!BiomeRelay::bindingInvalidated(code,true,true));
