@@ -3,6 +3,7 @@
 #include "BiomeProvider.h"
 #include "HttpSchedule.h"
 #include "StationStatus.h"
+#include "RelayOta.h"
 #include "Upgrade.h"
 #include "Factory.h"
 #include "NativeHttp.h"
@@ -101,6 +102,10 @@ void stationReport(char* body,size_t size){
  provider->publicIdentity(identity.to<JsonObject>());
  health["ready"]=provider->ready();
  health["hardware_ready"]=RelayBoard::ready(nullptr);
+ health["device"]=identity["device"];
+ health["firmware"]=identity["firmware"];
+ health["ota_port"]=3233;
+ health["ota_enrolled"]=RelayOta::available();
  health["pairing"]=identity["pairing"];
  health["error"]=identity["error"];
  health["reset_reason"]=static_cast<int>(esp_reset_reason());
@@ -114,6 +119,7 @@ void fail(const char* why){ESP_LOGE("relay6ch","%s; outputs remain off, storage 
 }
 extern "C" void app_main(){
  ownerTask=xTaskGetCurrentTaskHandle();
+ RelayOta::armBootTrial();
  // Safe outputs precede Wi-Fi, flash journal loading and enrollment.
  if(!RelayBoard::begin())fail("board initialization failed");
  if(nvs_flash_init()!=ESP_OK||nvs_open("infra",NVS_READWRITE,&store)!=ESP_OK)fail("NVS unavailable; no automatic erase");
@@ -139,6 +145,7 @@ extern "C" void app_main(){
  if(!provider||!provider->begin(mac,*RiscCpu::NativeHttp::apiV2(),
     {nullptr,RelayBoard::ready,RelayBoard::execute,RelayBoard::poll,RelayBoard::cancel},now))
   fail("native provider journal or identity unavailable");
+ RelayOta::start(mac);
  // GPIO0 is the board's BOOT button. A hold after normal startup requests
  // setup; holding it during reset retains the chip's ROM download behavior.
  gpio_config_t button{};button.pin_bit_mask=1ULL<<GPIO_NUM_0;button.mode=GPIO_MODE_INPUT;button.pull_up_en=GPIO_PULLUP_ENABLE;button.pull_down_en=GPIO_PULLDOWN_DISABLE;button.intr_type=GPIO_INTR_DISABLE;
@@ -159,7 +166,7 @@ extern "C" void app_main(){
   }
   // Wait for physical I/O and active HTTP to settle before changing the radio.
   // Keep durable pending receipts intact so broken Wi-Fi can still be repaired.
-  if(setupRequested&&!provider->busy()&&!provider->outputsActive()&&!node->net.token&&
+  if(setupRequested&&!RelayOta::held()&&!RelayOta::draining()&&!provider->busy()&&!provider->outputsActive()&&!node->net.token&&
      !node->journal.writeToken&&!node->journal.reload&&node->phase!=Phase::Save&&node->phase<Phase::SetupStart){
    const int closed=stationClose(nullptr);
    if(closed==-2)node->retained();
@@ -170,8 +177,26 @@ extern "C" void app_main(){
    stationDiagnosticFault=true;
    ESP_LOGE("relay6ch","station diagnostics retained a socket; provider operation continues");
   }
+  const bool stationOnline=!inSetup&&!apMode&&connected();
+  const bool bootHealthy=node->loaded&&RelayBoard::ready(nullptr)&&!provider->retained()&&
+                         node->phase!=Phase::Retained&&node->phase!=Phase::StorageBlocked;
+  const bool physicalWork=provider->hasPhysicalWork()||!RelayBoard::safeToRestart()||setupRequested;
+  const bool settled=!provider->busy()&&!node->net.token&&!node->journal.writeToken&&
+                     !node->journal.reload&&node->phase!=Phase::Save&&!stagedBiomePending;
+  RelayOta::tick(stationOnline,bootHealthy,physicalWork,settled);
+  if(RelayOta::held()){
+   // The owner has witnessed quiescence. Do not claim or execute new work
+   // until the OTA worker aborts or restarts into the verified inactive slot.
+   esp_task_wdt_reset();
+   vTaskDelay(pdMS_TO_TICKS(10));
+   continue;
+  }
+  const bool draining=RelayOta::draining();
   const bool hadNative=provider->busy();
-  provider->tick(connected(),schedule.grantNative(node->net.token!=0,node->phase==Phase::Send,inSetup));
+  // New trial firmware must qualify before obtaining physical control. The
+  // existing Node journal still advances Wi-Fi onboarding during the trial.
+  if(!RelayOta::pendingTrial())
+   provider->tick(connected(),!draining&&schedule.grantNative(node->net.token!=0,node->phase==Phase::Send,inSetup));
   if(!hadNative&&provider->busy())schedule.openedNative();
   // A confirmed saved portal snapshot is retried until the native NVS journal
   // can accept it. Never apply uncommitted request-buffer contents.
@@ -179,7 +204,7 @@ extern "C" void app_main(){
    stagedBiomePending=false;stagedBiome.clear();
   }
   node->biomeTargetLocked|=provider->enrolled();
-  if(!provider->busy()){
+  if(!provider->busy()&&(!draining||node->net.token||node->journal.writeToken||node->journal.reload||node->phase==Phase::Save)){
    const bool hadNode=node->net.token!=0;node->advance();
    if(!hadNode&&node->net.token)schedule.openedNode();
   }else{
