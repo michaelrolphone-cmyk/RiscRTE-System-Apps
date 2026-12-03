@@ -79,12 +79,14 @@ int main(int argc,char** argv) {
     fake::delayed=[] {RelayOta::tick(true,true,true,false);};
     auto busy=request();send(busy);
     assert(busy.status=="409 Conflict"&&!fake::writes&&!RelayOta::held());
+    assert(readStatus()["last_update"]=="physical_work");
     send(busy);
     assert(busy.status=="403 Forbidden"); // signed challenge was consumed
 
     fake::delayed=[] {RelayOta::tick(true,true,false,false);};
     auto drainTimeout=request();send(drainTimeout);
     assert(drainTimeout.status=="409 Conflict"&&!fake::writes&&!RelayOta::draining());
+    assert(readStatus()["last_update"]=="drain_timeout");
     fake::delayed=[] {RelayOta::tick(true,true,false,true);};
 
     auto interrupted=request();
@@ -92,10 +94,12 @@ int main(int argc,char** argv) {
     send(interrupted);
     assert(interrupted.status=="422 Unprocessable Content"&&fake::aborts==1);
     assert(!RelayOta::held()&&fake::boot==fake::running);
+    assert(readStatus()["last_update"]=="body_receive_failed"&&readStatus()["flash_bytes_written"]==2600);
     auto corrupt=request();
     corrupt.body.back()^=1;
     send(corrupt);
     assert(fake::aborts==2&&fake::boot==fake::running);
+    assert(readStatus()["last_update"]=="digest_mismatch");
     fake::badImage=true;
     auto invalid=request();send(invalid);
     assert(invalid.status=="422 Unprocessable Content"&&!RelayOta::held()&&fake::boot==fake::running);

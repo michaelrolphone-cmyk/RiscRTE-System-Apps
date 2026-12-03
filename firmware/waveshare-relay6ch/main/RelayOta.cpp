@@ -18,7 +18,9 @@ namespace {
 constexpr char Log[] = "relay-ota";
 constexpr int64_t TrialUs = 120000000;
 constexpr int64_t TransferUs = 180000000;
-constexpr int64_t DrainUs = 10000000;
+// The native provider can already own a 30-second request when the invitation
+// arrives. Give it its existing timeout and bounded transport cleanup.
+constexpr int64_t DrainUs = (Infra::ServiceRequestTimeoutMs + 5000LL) * 1000;
 Admission gate;
 std::atomic<bool> trial{false}, station{false};
 esp_timer_handle_t trialTimer = nullptr;
@@ -32,6 +34,15 @@ int64_t retryAt = 0, healthySince = 0;
 // Single HTTP task owns the request, nonce and scratch buffer. The control
 // loop only observes atomic custody states and never performs network I/O here.
 uint8_t block[2048];
+const char* lastUpdate = "none";
+size_t flashBytes = 0;
+int lastError = 0;
+
+bool updateError(const char* reason, int error = 0) {
+    lastUpdate = reason;
+    lastError = error;
+    return false;
+}
 
 void randomHex(char out[33]) {
     uint8_t bytes[16];
@@ -61,13 +72,14 @@ esp_err_t status(httpd_req_t* req) {
     if (!station.load()) return reply(req, "503 Service Unavailable", "{\"error\":\"station_down\"}");
     const char* state = running->subtype == ESP_PARTITION_SUBTYPE_APP_FACTORY ? "factory" :
                         trial.load() ? "pending" : "accepted";
-    char body[420];
+    char body[544];
     snprintf(body, sizeof(body),
         "{\"protocol\":1,\"device\":\"%s\",\"version\":\"%s\",\"boot_id\":\"%s\","
         "\"nonce\":\"%s\",\"partition\":\"%s\",\"app_sha256\":\"%s\","
-        "\"trial\":\"%s\",\"enrolled\":%s}",
+        "\"trial\":\"%s\",\"enrolled\":%s,\"last_update\":\"%s\","
+        "\"flash_bytes_written\":%zu,\"update_error_code\":%d}",
         device, esp_app_get_description()->version, boot, nonce, running->label,
-        runningDigest, state, enrolled ? "true" : "false");
+        runningDigest, state, enrolled ? "true" : "false", lastUpdate, flashBytes, lastError);
     return reply(req, "200 OK", body);
 }
 
@@ -79,7 +91,9 @@ bool header(httpd_req_t* req, const char* name, char (&value)[N]) {
 
 bool receiveImage(httpd_req_t* req, const esp_partition_t* target, const uint8_t expected[32]) {
     esp_ota_handle_t handle;
-    if (esp_ota_begin(target, OTA_WITH_SEQUENTIAL_WRITES, &handle) != ESP_OK) return false;
+    esp_err_t result = esp_ota_begin(target, OTA_WITH_SEQUENTIAL_WRITES, &handle);
+    if (result != ESP_OK) return updateError("flash_begin_failed", result);
+    lastUpdate = "receiving";
     dtls_sha256_ctx hash;
     dtls_sha256_init(&hash);
     size_t remaining = req->content_len;
@@ -87,7 +101,16 @@ bool receiveImage(httpd_req_t* req, const esp_partition_t* target, const uint8_t
     while (remaining && station.load() && esp_timer_get_time() < deadline) {
         size_t limit = remaining < sizeof(block) ? remaining : sizeof(block);
         int count = httpd_req_recv(req, reinterpret_cast<char*>(block), limit);
-        if (count <= 0 || size_t(count) > limit || esp_ota_write(handle, block, count) != ESP_OK) break;
+        if (count <= 0 || size_t(count) > limit) {
+            esp_ota_abort(handle);
+            return updateError("body_receive_failed", count);
+        }
+        result = esp_ota_write(handle, block, count);
+        if (result != ESP_OK) {
+            esp_ota_abort(handle);
+            return updateError("flash_write_failed", result);
+        }
+        flashBytes += size_t(count);
         dtls_sha256_update(&hash, block, count);
         remaining -= count;
     }
@@ -95,15 +118,21 @@ bool receiveImage(httpd_req_t* req, const esp_partition_t* target, const uint8_t
     dtls_sha256_final(received, &hash);
     if (remaining || crypto_verify32(received, expected) != 0) {
         esp_ota_abort(handle);
-        return false;
+        return updateError(!remaining ? "digest_mismatch" :
+                           !station.load() ? "station_lost" : "transfer_timeout");
     }
     // esp_ota_end validates the ESP image and invalidates the handle on every outcome.
-    if (esp_ota_end(handle) != ESP_OK) return false;
+    result = esp_ota_end(handle);
+    if (result != ESP_OK) return updateError("invalid_image", result);
     esp_app_desc_t descriptor{};
-    if (esp_ota_get_partition_description(target, &descriptor) != ESP_OK ||
-        strncmp(descriptor.project_name, esp_app_get_description()->project_name,
-                sizeof(descriptor.project_name)) != 0) return false;
-    return esp_ota_set_boot_partition(target) == ESP_OK;
+    result = esp_ota_get_partition_description(target, &descriptor);
+    if (result != ESP_OK) return updateError("unreadable_descriptor", result);
+    if (strncmp(descriptor.project_name, esp_app_get_description()->project_name,
+                sizeof(descriptor.project_name)) != 0) return updateError("wrong_project");
+    result = esp_ota_set_boot_partition(target);
+    if (result != ESP_OK) return updateError("slot_selection_failed", result);
+    lastUpdate = "selected";
+    return true;
 }
 
 esp_err_t update(httpd_req_t* req) {
@@ -120,11 +149,19 @@ esp_err_t update(httpd_req_t* req) {
 
     // Consume an authorized challenge even if the board is currently busy.
     randomHex(nonce);
-    if (!gate.request()) return reply(req, "409 Conflict", "{\"error\":\"busy\"}");
+    lastUpdate = "awaiting_quiescence";
+    flashBytes = 0;
+    lastError = 0;
+    if (!gate.request()) {
+        lastUpdate = "busy";
+        return reply(req, "409 Conflict", "{\"error\":\"busy\"}");
+    }
     const int64_t deadline = esp_timer_get_time() + DrainUs;
     while (gate.draining() && station.load() && esp_timer_get_time() < deadline)
         vTaskDelay(pdMS_TO_TICKS(10));
     if (!gate.held()) {
+        lastUpdate = !station.load() ? "station_lost" :
+                     gate.get() == Gate::Denied ? "physical_work" : "drain_timeout";
         gate.release();
         return reply(req, "409 Conflict", "{\"error\":\"physical_work_or_busy\"}");
     }

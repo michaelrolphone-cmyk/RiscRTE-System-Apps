@@ -65,7 +65,7 @@ public:
                 if (strstr(input, "\r\n\r\n")) {
                     if (!strncmp(input, "GET /api/status HTTP/1.1\r\n", 26) ||
                         !strncmp(input, "GET /api/status HTTP/1.0\r\n", 26)) {
-                        char body[384]{};
+                        char body[544]{};
                         report(body, sizeof(body));
                         reply(200, body);
                     } else {

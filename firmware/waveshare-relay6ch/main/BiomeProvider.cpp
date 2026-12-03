@@ -400,8 +400,12 @@ bool Client::busy()const{return impl&&impl->busy();}
 bool Client::retained()const{return impl&&impl->retained;}
 bool Client::effectsBusy()const{return impl&&(impl->state.pending()||impl->state.active());}
 bool Client::hasPhysicalWork()const{
- return impl&&(effectsBusy()||impl->output.active()||!impl->pendingStream.isNull()||!impl->pendingFence.isNull());
+ // A pending attach proposal does not grant authority to execute an effect.
+ // New attaches stop during drain; a completed attach must pass pauseIfNeutral.
+ return impl&&(effectsBusy()||!impl->pendingFence.isNull());
 }
+bool Client::pauseIdleStream(){return impl&&impl->output.pauseIfNeutral();}
+void Client::resumeIdleStream(){if(impl)impl->output.resume();}
 bool Client::outputsActive()const{return impl&&impl->state.active();}
 bool Client::configured()const{return impl&&impl->configured();}
 bool Client::ready()const{return impl&&impl->ready();}
@@ -428,7 +432,7 @@ bool Client::acceptConfig(JsonObjectConst input){
 }
 void Client::publicIdentity(JsonObject out)const{
  if(!impl){out["error"]="provider_not_initialized";return;}
- out["device"]=impl->device;out["firmware"]=esp_app_get_description()->version;out["stream_connected"]=impl->output.active();out["resource"]=impl->config["resource"];out["site"]=impl->config["site"];
+ out["device"]=impl->device;out["firmware"]=esp_app_get_description()->version;out["stream_connected"]=impl->output.connected();out["resource"]=impl->config["resource"];out["site"]=impl->config["site"];
  out["url"]=impl->config["url"];out["configured"]=impl->configured();out["ready"]=impl->ready();
  const int phase=impl->keyPhase.load(std::memory_order_acquire);
  if(phase!=1){out["public_key"]=impl->publicKey;out["fingerprint"]=impl->actor;out["error"]=!impl->state.healthy&&impl->state.error[0]?impl->state.error:impl->error;}

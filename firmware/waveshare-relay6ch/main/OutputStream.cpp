@@ -100,16 +100,17 @@ struct OutputStream::State {
    return;
   } // No unsynchronized clock can authorize motion.
   const uint64_t utc=uint64_t(tv.tv_sec)*1000+tv.tv_usec/1000;
-  if(!intent.accept(msg["authority"]|"",msg["generation"],msg["epoch"]|"",msg["sequence"],
-      command.mask,uint64_t(msg["issued_at"].as<double>()*1000),uint64_t(msg["expires_at"].as<double>()*1000),utc,mono)){
-   if(mono-lastRejectedLog>=5000){lastRejectedLog=mono;ESP_LOGW("relay-stream","Intent rejected: binding, sequence or freshness; sequence=%llu age_ms=%lld remaining_ms=%lld",
-    (unsigned long long)msg["sequence"].as<uint64_t>(),
-    (long long)(int64_t(utc)-int64_t(msg["issued_at"].as<double>()*1000)),
-    (long long)(int64_t(msg["expires_at"].as<double>()*1000)-int64_t(utc)));}
-   return;
-  }
   {
    std::lock_guard<std::mutex> guard(ackMutex);
+   if(intent.maintenance)return;
+   if(!intent.accept(msg["authority"]|"",msg["generation"],msg["epoch"]|"",msg["sequence"],
+       command.mask,uint64_t(msg["issued_at"].as<double>()*1000),uint64_t(msg["expires_at"].as<double>()*1000),utc,mono)){
+    if(mono-lastRejectedLog>=5000){lastRejectedLog=mono;ESP_LOGW("relay-stream","Intent rejected: binding, sequence or freshness; sequence=%llu age_ms=%lld remaining_ms=%lld",
+     (unsigned long long)msg["sequence"].as<uint64_t>(),
+     (long long)(int64_t(utc)-int64_t(msg["issued_at"].as<double>()*1000)),
+     (long long)(int64_t(msg["expires_at"].as<double>()*1000)-int64_t(utc)));}
+    return;
+   }
    RelayBoard::streamDesired(intent.desired,intent.deadline,intent.sequence);
    preparedAt=0;
    if(command.challenge && adopt(command.claim)){
@@ -181,4 +182,21 @@ void OutputStream::close(){
 // An opening transport owns its attempt until the SDK reports a terminal event.
 // A provider poll must not tear down an in-flight TLS/WebSocket handshake.
 bool OutputStream::active()const{return state&&!state->failed.load();}
+bool OutputStream::connected()const{return state&&state->connected.load();}
+bool OutputStream::pauseIfNeutral(){
+ if(!state)return RelayBoard::safeToRestart();
+ // The data callback takes this lock before accepting any sequence and
+ // publishing its output. Keep the session attached without acknowledging
+ // frames received while the upload owns the board.
+ std::lock_guard<std::mutex> guard(state->ackMutex);
+ if(!RelayBoard::safeToRestart())return false;
+ state->intent.maintenance=true;
+ return true;
+}
+void OutputStream::resume(){
+ if(state){
+  std::lock_guard<std::mutex> guard(state->ackMutex);
+  state->intent.maintenance=false;
+ }
+}
 }

@@ -1,6 +1,6 @@
 {
   "format": "biomerte-capabilities/1",
-  "firmware": "biomerte-relay6ch/2.2.0",
+  "firmware": "biomerte-relay6ch/2.2.1",
   "transport": "https-signed-native-provider",
   "contracts": [
     {

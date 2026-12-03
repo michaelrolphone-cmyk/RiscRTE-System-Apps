@@ -55,7 +55,7 @@ class BootstrapTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.board = Board()
         self.old = bytes(self.board.data)
-        self.images = {0: image(1), ota.FACTORY: application('2.2.0-usb'), ota.TABLE: partition_table(ota.TARGET)}
+        self.images = {0: image(1), ota.FACTORY: application('2.2.1-usb'), ota.TABLE: partition_table(ota.TARGET)}
         self.args = (self.root, "30:ed:a0:d9:5f:24", "abcd")
 
     def run_install(self, **kwargs):
@@ -197,17 +197,17 @@ class BootstrapTests(unittest.TestCase):
             data = self.images[pos]
             (self.root/name).write_bytes(data)
             components.append(dict(asset=name, size_bytes=len(data), sha256=ota.sha(data), offset=pos))
-        usb = dict(components[-1], app_sha256=self.images[ota.FACTORY][-32:].hex(), version="2.2.0-usb")
+        usb = dict(components[-1], app_sha256=self.images[ota.FACTORY][-32:].hex(), version="2.2.1-usb")
         release = application()
         (self.root/"wifi.bin").write_bytes(release)
         wifi = dict(asset="wifi.bin", size_bytes=len(release), sha256=ota.sha(release),
-                    app_sha256=release[-32:].hex(), version="2.2.0")
-        manifest = dict(version="2.2.0", profile="waveshare-esp32-s3-relay-6ch", chip="esp32s3", flash_bytes=ota.LAYOUT_SIZE,
+                    app_sha256=release[-32:].hex(), version="2.2.1")
+        manifest = dict(version="2.2.1", profile="waveshare-esp32-s3-relay-6ch", chip="esp32s3", flash_bytes=ota.LAYOUT_SIZE,
                         components=components, usb_bootstrap=usb, ota_application=wifi)
         content = json.dumps(manifest).encode()
         (self.root/"flash-manifest.json").write_bytes(content)
         self.assertEqual(ota.load_release(self.root, ota.sha(content)), self.images)
-        for asset, version in ((usb, '2.2.0-usb'), (wifi, '2.2.0')):
+        for asset, version in ((usb, '2.2.1-usb'), (wifi, '2.2.1')):
             with self.subTest(component=version):
                 binary = self.root/asset["asset"]
                 original = binary.read_bytes()

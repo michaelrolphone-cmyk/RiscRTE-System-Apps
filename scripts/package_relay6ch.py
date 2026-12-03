@@ -13,7 +13,7 @@ from upload_relay6ch_ota import image_info
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = 'waveshare-esp32-s3-relay-6ch'
-VERSION = '2.2.0'
+VERSION = '2.2.1'
 PREFIX = 'biomerte-relay6ch-v' + VERSION
 
 
@@ -62,7 +62,7 @@ def main():
     for name in ('README.md', 'catalog.json', 'biomerte-capabilities.json', 'biomerte-setup.example.json',
                  'biomerte-controller-setup.json'):
         shutil.copy2(profile / name, out / name)
-    for name in ('bootstrap_relay6ch_ota.py', 'upload_relay6ch_ota.py'):
+    for name in ('bootstrap_relay6ch_ota.py', 'upload_relay6ch_ota.py', 'refresh_relay6ch_ota.py'):
         shutil.copy2(ROOT / 'scripts' / name, out / name)
     shutil.copy2(ROOT / 'LICENSE', out / 'SYSTEM-APPS-LICENSE')
     shutil.copy2(args.runtime / 'LICENSE', out / 'RUNTIME-LICENSE')
