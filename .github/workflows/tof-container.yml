@@ -12,6 +12,8 @@ on:
       - 'deploy/tof/**'
       - '.github/workflows/tof-container.yml'
   workflow_dispatch:
+# This public source workflow qualifies images only. The private
+# BiomeRTE-Container-Registry publisher owns all GHCR writes.
 permissions:
   contents: read
 concurrency:
@@ -19,7 +21,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   portable-image:
-    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main' || github.repository != 'michaelrolphone-cmyk/RiscRTE-System-Apps'
     strategy:
       fail-fast: false
       matrix:
@@ -46,8 +47,10 @@ jobs:
           ref: 26551e7b6acc9b3ed85370883d532b328f804f90
           path: .ci-deps/BiomeRTE
           persist-credentials: false
-      - name: Check streaming qualification logs
-        run: python -m unittest discover -s deploy/tof -p test_ci.py -v
+      - name: Check qualification and publication boundaries
+        run: |
+          python -m pip install PyYAML==6.0.3
+          python -m unittest discover -s deploy/tof -p 'test*.py' -v
       - name: Verify sources, build immutable image, and run isolated tests
         env:
           EXPECTED_PLATFORM: ${{ matrix.platform }}
@@ -72,134 +75,3 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 1
-
-  publish-private:
-    if: >-
-      github.repository == 'michaelrolphone-cmyk/RiscRTE-System-Apps' &&
-      github.ref == 'refs/heads/main' &&
-      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    env:
-      REGISTRY_OWNER: michaelrolphone-cmyk
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Check out reviewed shared host client
-        uses: actions/checkout@v4
-        with:
-          repository: michaelrolphone-cmyk/BiomeRTE
-          ref: 26551e7b6acc9b3ed85370883d532b328f804f90
-          path: .ci-deps/BiomeRTE
-          persist-credentials: false
-      - name: Check out reviewed common release tooling
-        uses: actions/checkout@v4
-        with:
-          repository: michaelrolphone-cmyk/BiomeRTE
-          ref: cbc7431ca432a6957b96cfd7ee2ef9cc17cc0740
-          path: .ci-deps/release-tools
-          persist-credentials: false
-      - name: Enable explicit ARM64 emulation
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
-        with:
-          platforms: arm64
-      - name: Check streaming qualification logs
-        run: python -m unittest discover -s deploy/tof -p test_ci.py -v
-      - name: Qualify both exact platform images before publication
-        run: |
-          for arch in amd64 arm64; do
-            python deploy/tof/ci.py \
-              --core-repo .ci-deps/BiomeRTE --platform "linux/$arch" \
-              --output "$RUNNER_TEMP/tof-$arch"
-          done
-      - name: Verify and combine exact qualified sources
-        run: |
-          python .ci-deps/release-tools/deploy/docker-services/images.py combine \
-            --lock "$RUNNER_TEMP/tof-amd64/images.lock.json" \
-            --lock "$RUNNER_TEMP/tof-arm64/images.lock.json" \
-            --output-dir "$RUNNER_TEMP/tof-release"
-          python - <<'PY'
-          import json, os, pathlib, shutil
-          root = pathlib.Path(os.environ['RUNNER_TEMP'])
-          expected_sha = os.environ['GITHUB_SHA']
-          source_lock = json.loads(pathlib.Path('deploy/tof/source-lock.json').read_text())
-          combined = json.loads((root / 'tof-release/images.lock.json').read_text())
-          if combined['source_commit'] != expected_sha or combined['source_url'] != source_lock['source_repository']:
-              raise ValueError('Qualified release source differs from this main run')
-          expected_platforms = {'linux/amd64', 'linux/arm64'}
-          if len(combined['images']) != 2 or {(x['id'], x['platform']) for x in combined['images']} != {('tof-coordinator', p) for p in expected_platforms}:
-              raise ValueError('Incomplete or unexpected ToF release platforms')
-          for item in combined['images']:
-              arch = item['platform'].split('/')[1]
-              folder = root / ('tof-' + arch)
-              proof = json.loads((folder / 'source-proof.json').read_text())
-              receipt = json.loads((folder / 'image-receipt.json').read_text())
-              if proof['source_revision'] != expected_sha or proof['source_repository'] != source_lock['source_repository'] or proof['core'] != source_lock['core']:
-                  raise ValueError('ToF primary or secondary source proof mismatch')
-              if receipt['source'] != proof or receipt['image_id'] != item['image_id'] or receipt['platform'] != item['platform'] or receipt['tests_exit_code'] != 0:
-                  raise ValueError('ToF qualification receipt mismatch')
-              if receipt['export_sha256'] != item['archive']['sha256'] or receipt['export_bytes'] != item['archive']['bytes']:
-                  raise ValueError('ToF qualification archive mismatch')
-              evidence = root / 'tof-release' / 'qualification' / arch
-              evidence.mkdir(parents=True)
-              for name in ('source-proof.json', 'image-receipt.json', 'build.log', 'tests.log'):
-                  shutil.copyfile(folder / name, evidence / name)
-          PY
-          python .ci-deps/release-tools/deploy/docker-services/images.py verify \
-            --lock "$RUNNER_TEMP/tof-release/images.lock.json"
-      - name: Require private registry packages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python .ci-deps/release-tools/deploy/docker-services/ghcr.py private \
-            --owner "$REGISTRY_OWNER" --image tof-coordinator \
-            --output "$RUNNER_TEMP/tof-release/private-before.json"
-      - name: Isolate ephemeral registry credentials
-        run: |
-          mkdir -p "$RUNNER_TEMP/tof-registry-auth"
-          printf 'DOCKER_CONFIG=%s/tof-registry-auth\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-      - name: Authenticate publication with this job's token
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-      - name: Publish qualified images through the common release tool
-        run: |
-          python .ci-deps/release-tools/deploy/docker-services/images.py publish \
-            --lock "$RUNNER_TEMP/tof-release/images.lock.json" \
-            --registry ghcr.io --namespace "$REGISTRY_OWNER"
-      - name: Verify private visibility and render an inert candidate
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python .ci-deps/release-tools/deploy/docker-services/ghcr.py private \
-            --owner "$REGISTRY_OWNER" --image tof-coordinator --require-existing \
-            --output "$RUNNER_TEMP/tof-release/private-after.json"
-          python .ci-deps/release-tools/deploy/docker-services/images.py render \
-            --lock "$RUNNER_TEMP/tof-release/images.lock.json" \
-            --image tof-coordinator --template deploy/tof/service.template.json \
-            --output "$RUNNER_TEMP/tof-release/service.prepared.json"
-      - name: Preserve publication and qualification metadata
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: tof-ghcr-release-${{ github.sha }}
-          path: |
-            ${{ runner.temp }}/tof-amd64/*.json
-            ${{ runner.temp }}/tof-amd64/*.log
-            ${{ runner.temp }}/tof-arm64/*.json
-            ${{ runner.temp }}/tof-arm64/*.log
-            ${{ runner.temp }}/tof-release/*.json
-            ${{ runner.temp }}/tof-release/qualification/**/*.json
-            ${{ runner.temp }}/tof-release/qualification/**/*.log
-          if-no-files-found: warn
-          retention-days: 30
-      - name: Remove ephemeral registry login
-        if: always()
-        run: docker logout ghcr.io
