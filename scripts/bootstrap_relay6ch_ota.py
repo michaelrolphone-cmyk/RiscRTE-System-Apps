@@ -15,7 +15,8 @@ from types import SimpleNamespace
 from upload_relay6ch_ota import image_info
 
 SECTOR = 0x1000
-FLASH_SIZE = 0x800000
+LAYOUT_SIZE = 0x800000
+FLASH_CAPACITIES = {"8MB": LAYOUT_SIZE, "16MB": 2 * LAYOUT_SIZE}
 TABLE = 0x8000
 FACTORY = 0x50000
 OTADATA = 0x4A000
@@ -92,7 +93,7 @@ def load_release(package, manifest_sha):
     require(sha(raw) == manifest_sha, "Release manifest differs from the supplied SHA-256")
     manifest = json.loads(raw)
     require(manifest["profile"] == "waveshare-esp32-s3-relay-6ch" and manifest["chip"] == "esp32s3"
-            and manifest["flash_bytes"] == FLASH_SIZE, "Wrong release profile or flash size")
+            and manifest["flash_bytes"] == LAYOUT_SIZE, "Wrong release profile or flash size")
     def checked(component):
         name = component["asset"]
         require(Path(name).name == name, "Invalid component filename")
@@ -161,8 +162,10 @@ class SerialFlash:
             self.esp = self.esp.run_stub()
             if baud != 115200:
                 self.esp.change_baud(baud)
-            require(esptool.detect_flash_size(self.esp) == "8MB", "Expected physical 8 MB flash")
-            self.esp.flash_set_parameters(FLASH_SIZE)
+            capacity = esptool.detect_flash_size(self.esp)
+            require(capacity in FLASH_CAPACITIES, "Expected physical 8 or 16 MiB flash")
+            self.flash_bytes = FLASH_CAPACITIES[capacity]
+            self.esp.flash_set_parameters(self.flash_bytes)
             # A disconnected device must be identified again before resuming.
             self.esp.WRITE_FLASH_ATTEMPTS = 1
             self.needs_recovery = False
@@ -171,9 +174,22 @@ class SerialFlash:
             raise
 
     def read(self, start, size):
-        return self.esp.read_flash(start, size)
+        # esptool 4 accumulates immutable bytes internally. Bound the work per
+        # transaction for full 16 MiB backups on small maintenance hosts.
+        blocks = []
+        for offset in range(start, start + size, 0x40000):
+            length = min(0x40000, start + size - offset)
+            data = self.esp.read_flash(offset, length)
+            require(len(data) == length, "Incomplete flash read at 0x%x" % offset)
+            blocks.append(data)
+        return b"".join(blocks)
 
     def write(self, start, data):
+        # Even on larger devices the authenticated package describes only the
+        # lower 8 MiB. No USB operation writes either the OTA slots or saved NVS.
+        limits = {0: TABLE, TABLE: SECTOR, OTADATA: 2 * SECTOR, KEY: SECTOR, FACTORY: LEGACY["factory"][3]}
+        require(start in limits and 0 < len(data) <= limits[start] and len(data) % SECTOR == 0,
+                "Write is outside the preserving migration sectors")
         source = io.BytesIO(data)
         source.name = "component-0x%x.bin" % start
         options = SimpleNamespace(chip="esp32s3", addr_filename=[(start, source)],
@@ -194,22 +210,28 @@ class SerialFlash:
 def migrate(board, images, key, root, mac, digest, backup_only=False, restore=False):
     state_path = root / "receipt.json"
     backup_path = root / "original-flash.bin"
+    capacity = board.flash_bytes
+    require(capacity in FLASH_CAPACITIES.values(), "Unsupported physical flash size")
     saved = state_path.exists()
     if saved:
         receipt = json.loads(state_path.read_text())
         require((receipt["mac"], receipt["release_manifest_sha256"]) == (mac, digest),
                 "Backup directory belongs to another receiver or release")
         original = backup_path.read_bytes()
-        require(len(original) == FLASH_SIZE and sha(original) == receipt["backup_sha256"], "Backup checksum mismatch")
+        require(capacity == receipt.get("physical_flash_bytes", LAYOUT_SIZE),
+                "Physical flash size differs from this migration's backup")
+        require(len(original) == capacity and sha(original) == receipt["backup_sha256"], "Backup checksum mismatch")
     else:
         require(not restore, "No migration to restore")
-        original = board.read(0, FLASH_SIZE)
-        require(len(original) == FLASH_SIZE, "Incomplete flash backup")
+        original = board.read(0, capacity)
+        require(len(original) == capacity, "Incomplete flash backup")
         require(entries(original[TABLE:TABLE + SECTOR]) == LEGACY,
                 "Running table differs from supported legacy layout; use existing receipt for interrupted migration")
         require(original[FACTORY] == 0xe9, "Missing original factory application")
         atomic(backup_path, original)
-        receipt = {"mac": mac, "release_manifest_sha256": digest, "backup_sha256": sha(original), "state": "backed_up"}
+        receipt = {"mac": mac, "release_manifest_sha256": digest, "backup_sha256": sha(original), "state": "backed_up",
+                   "physical_flash_bytes": capacity, "layout_flash_bytes": LAYOUT_SIZE,
+                   "upper_flash_bytes": capacity - LAYOUT_SIZE}
         save_state(state_path, receipt)
     if backup_only:
         require(receipt["state"] == "backed_up", "A migration already started; use its receipt")
@@ -231,8 +253,8 @@ def migrate(board, images, key, root, mac, digest, backup_only=False, restore=Fa
         return receipt
     if saved and receipt["state"] == "backed_up":
         # The board may have run between --backup-only and installation.
-        fresh = board.read(0, FLASH_SIZE)
-        require(len(fresh) == FLASH_SIZE and entries(fresh[TABLE:TABLE + SECTOR]) == LEGACY,
+        fresh = board.read(0, capacity)
+        require(len(fresh) == capacity and entries(fresh[TABLE:TABLE + SECTOR]) == LEGACY,
                 "Device layout changed since the original backup")
         if sha(fresh) != receipt["backup_sha256"]:
             # Save the new point-in-time snapshot under a separate immutable name.
@@ -243,13 +265,29 @@ def migrate(board, images, key, root, mac, digest, backup_only=False, restore=Fa
         original = fresh
     elif "write_backup_file" in receipt:
         original = (root / receipt["write_backup_file"]).read_bytes()
-        require(len(original) == FLASH_SIZE and sha(original) == receipt["write_backup_sha256"],
+        require(len(original) == capacity and sha(original) == receipt["write_backup_sha256"],
                 "Pre-write backup checksum mismatch")
-    # Keep the board in the same bootloader session for the protected-region check.
+    # A restore preserves even data written by the application since the USB
+    # installation. An interrupted write must still match its pre-write witness.
+    phase = "restoring" if restore else "writing"
     settings = board.read(0x9000, OTADATA - 0x9000)
+    if capacity > LAYOUT_SIZE:
+        if receipt["state"] == "backed_up":
+            # The original/fresh snapshot above was read in this same ROM session.
+            upper_hash = sha(memoryview(original)[LAYOUT_SIZE:])
+        else:
+            upper_hash = sha(board.read(LAYOUT_SIZE, capacity - LAYOUT_SIZE))
+        if receipt["state"] == phase and "before_upper_flash_sha256" in receipt:
+            require(upper_hash == receipt["before_upper_flash_sha256"],
+                    "Upper flash differs from the interrupted operation's pre-write witness")
+        receipt["before_upper_flash_sha256"] = upper_hash
+    if receipt["state"] == phase and "before_settings_sha256" in receipt:
+        require(sha(settings) == receipt["before_settings_sha256"],
+                "NVS or PHY differs from the interrupted operation's pre-write witness")
+    receipt["before_settings_sha256"] = sha(settings)
     segments = [(FACTORY, padded(images[FACTORY])), (OTADATA, b'\xff' * (2 * SECTOR)),
                 (KEY, padded(b'R6OTA001' + key)), (0, padded(images[0])), (TABLE, padded(images[TABLE]))]
-    receipt["state"] = "restoring" if restore else "writing"
+    receipt["state"] = phase
     save_state(state_path, receipt)
     for offset, data in segments:
         if restore:
@@ -258,6 +296,10 @@ def migrate(board, images, key, root, mac, digest, backup_only=False, restore=Fa
             board.write(offset, data)
             require(board.read(offset, len(data)) == data, "Readback failed at 0x%x" % offset)
     require(board.read(0x9000, OTADATA - 0x9000) == settings, "NVS or PHY changed during bootstrap")
+    if capacity > LAYOUT_SIZE:
+        after = sha(board.read(LAYOUT_SIZE, capacity - LAYOUT_SIZE))
+        require(after == receipt["before_upper_flash_sha256"], "Upper flash changed during bootstrap")
+        receipt["preserved_upper_flash_sha256"] = after
     receipt["preserved_storage_sha256"] = sha(settings)
     receipt["factory_app_sha256"] = sha(original[FACTORY:FACTORY+len(images[FACTORY])]) if restore else sha(images[FACTORY])
     receipt["partition_table_sha256"] = sha(board.read(TABLE, SECTOR))
