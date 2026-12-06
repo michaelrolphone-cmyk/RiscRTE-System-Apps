@@ -27,7 +27,7 @@ int mbedtls_md_hmac(const EVP_MD *md, const uint8_t *key, size_t size, const uin
   unsigned length;
   return HMAC(md, key, size, text, textSize, digest, &length) && length == 32 ? 0 : -1;
 }
-int holdLock;
+int outputLock;
 void portENTER_CRITICAL(int *) {}
 void portEXIT_CRITICAL(int *) {}
 bool updating, outputFault, pinsChanging;

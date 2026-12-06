@@ -2,8 +2,8 @@
 #include <stdint.h>
 
 namespace DifferentialDrive {
-// Button positions in the owner's two-column portal. Opposing inputs on a side
-// are two channels apart. Never overlap them, including during a reversal.
+// GPIO order on the paired-wheel drivetrain. The opposite direction on the
+// same side is two channels away and must be inactive before a reversal.
 enum Output : uint8_t {
   LeftForward = 1, RightForward = 2, LeftReverse = 4, RightReverse = 8
 };

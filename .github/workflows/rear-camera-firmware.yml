@@ -152,7 +152,9 @@ jobs:
       - name: Exercise the actual output executor and paired stream protocol
         env:
           BIOMERTE_REPO: .ci/biomerte
-        run: python test/rover_c3_drive/check_protocol.py
+        run: |
+          python test/rover_c3_drive/check_protocol.py
+          python test/rover_c3_drive/test_installer.py
       - name: Cross-build the C3 and verify USB and OTA images
         run: |
           pio run -d firmware/esp32c3-rover-drive
