@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - 'firmware/esp32cam-rear-lidar/**'
+      - 'firmware/esp32c3-rover-drive/**'
+      - 'firmware/rover-usb/**'
+      - 'firmware/waveshare-relay6ch/main/PlacementFence.h'
+      - 'test/rover_c3_drive/**'
       - 'firmware/esp32cam-rtsp-radio/overlay/src/**'
       - 'firmware/esp32cam-rtsp-radio/overlay/test/live_write_progress/**'
       - '.github/workflows/rear-camera-firmware.yml'
@@ -11,6 +15,10 @@ on:
     branches: ['main', 'work/rear-camera-lidar-*', 'fix/rear-camera-*']
     paths:
       - 'firmware/esp32cam-rear-lidar/**'
+      - 'firmware/esp32c3-rover-drive/**'
+      - 'firmware/rover-usb/**'
+      - 'firmware/waveshare-relay6ch/main/PlacementFence.h'
+      - 'test/rover_c3_drive/**'
       - 'firmware/esp32cam-rtsp-radio/overlay/src/**'
       - 'firmware/esp32cam-rtsp-radio/overlay/test/live_write_progress/**'
       - '.github/workflows/rear-camera-firmware.yml'
@@ -102,6 +110,16 @@ jobs:
           f=firmware/esp32cam-rear-lidar
           g++ -std=c++11 -I"$f/test_gimbal" -I"$f/gimbal/include" -I"$f/overlay/test/lidar_adapter/stubs" -I"$f/overlay/test/bno_optional/stubs" -I/tmp/rover-camera/.pio/libdeps/esp32cam_s3_wroom_n16r8/ArduinoJson/src "$f/test_gimbal/test_gimbal.cpp" "$f/gimbal/src/rover_gimbal.cpp" -o /tmp/gimbal-test
           /tmp/gimbal-test
+      - name: Package the S3 USB release with its installer and wiring table
+        run: |
+          python firmware/rover-usb/package.py --chip esp32s3 \
+            --revision "$GITHUB_SHA" --build /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8 \
+            --boot-app0 "$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" \
+            --board-notes firmware/esp32cam-rear-lidar/GIMBAL.md --archive /tmp/rover-gimbal-s3-usb.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rover-gimbal-s3-usb
+          path: /tmp/rover-gimbal-s3-usb.zip
       - uses: actions/upload-artifact@v4
         with:
           name: rover-gimbal-s3
@@ -110,3 +128,36 @@ jobs:
             /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/bootloader.bin
             /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/partitions.bin
             firmware/esp32cam-rear-lidar/GIMBAL.md
+
+  rover-drive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/BiomeRTE
+          ref: ad2947787664e993fc71a0662e8fe84e1f69ad0e
+          path: .ci/biomerte
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install platformio==6.1.19 intelhex==2.3.0 websockets==15.0.1 aiohttp
+          sudo apt-get update -qq
+          sudo apt-get install -y libcjson-dev
+      - name: Exercise the actual output executor and paired stream protocol
+        env:
+          BIOMERTE_REPO: .ci/biomerte
+        run: python test/rover_c3_drive/check_protocol.py
+      - name: Cross-build the C3 and verify USB and OTA images
+        run: |
+          pio run -d firmware/esp32c3-rover-drive
+          python firmware/rover-usb/package.py --chip esp32c3 \
+            --revision "$GITHUB_SHA" --build firmware/esp32c3-rover-drive/.pio/build/supermini \
+            --boot-app0 "$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" \
+            --board-notes firmware/esp32c3-rover-drive/README.md --archive /tmp/rover-drive-c3-usb.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rover-drive-c3-usb
+          path: /tmp/rover-drive-c3-usb.zip

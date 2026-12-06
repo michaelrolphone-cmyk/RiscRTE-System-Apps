@@ -85,7 +85,7 @@ int main() {
       continue;
     }
     uint8_t pins = intent.mask;
-    if (frame.managed ? !DifferentialDrive::mix(intent.mask, pins) : !DifferentialDrive::safeOutputs(pins)) {
+    if (!DifferentialDrive::mix(intent.mask, pins)) {
       std::cout << "{}" << std::endl;
       continue;
     }

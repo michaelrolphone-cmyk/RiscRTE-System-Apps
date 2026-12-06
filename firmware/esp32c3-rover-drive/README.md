@@ -23,7 +23,7 @@ The recovery access point is named Rover-Step. Send `PORTAL` over USB for its de
 
 The module creates its own RSA identity in NVS and submits a provider pairing request. `SOCKET` on USB returns the phase, resource and public fingerprint. Compare that fingerprint with the pending commissioning candidate before approving its provider scopes: cap.offer, provider.poll, cap.fenced, stream.attach, offer:device.outputs.stream:1 and resource:stepper.c3.146393940f28. The provider advertises a control lane, receives a leased TLS WebSocket grant, and accepts the managed server's neutral placement challenge before motion. Disconnect, reboot and OTA reset the active drive intent. Each authenticated frame has a UTC issue and expiry time, a strictly increasing sequence and a maximum one-second lifetime.
 
-The managed stream's `outputs.fenced_mask` uses four logical bits. Combinations describe chassis yaw while translating. The physical executor checks its applied GPIO mask before acknowledging the corresponding logical mask. Before managed adoption the commissioning field `outputs.mask` addresses physical channels in portal order. A zero mask stops either path. Conflicting directions are rejected.
+The managed stream's `outputs.fenced_mask` uses four logical bits. Combinations describe chassis yaw while translating. The physical executor checks its applied GPIO mask before acknowledging the corresponding logical mask. Before managed adoption the commissioning field `outputs.mask` uses the same logical inputs. A zero mask stops either path. Conflicting directions are rejected.
 
 | Managed input | Wire mask | Applied GPIO mask in portal order |
 | --- | ---: | ---: |
@@ -38,3 +38,5 @@ The managed stream's `outputs.fenced_mask` uses four logical bits. Combinations 
 | Reverse and right | 10 | 8 |
 
 Run `BIOMERTE_REPO=/path/to/BiomeRTE python3 test/rover_c3_drive/check_protocol.py` with the host dependencies, a C++ compiler and libcjson. This covers every four-bit input, direction-change deadtime and the actual server's fence exchange against the firmware codec. The firmware began with the owner's step-ota.9 source archive.
+
+The surveyed stationary-scan workflow brackets acquisitions with signed reads of `/api/drive-state` on the board’s mDNS hostname. Each fresh response attests the boot nonce, current physical outputs and a counter that increments at every electrical transition including local portal input. Opposing or expired inputs, a new boot, and incomplete reads cannot establish a continuous idle window. This describes motor commands, not wheel encoder feedback.

@@ -13,6 +13,8 @@
 #include <esp_wifi.h>
 #include <soc/gpio_sig_map.h>
 #include <esp_timer.h>
+#include <mbedtls/md.h>
+#include <time.h>
 #include "RoverSocket.h"
 #include "DifferentialDrive.h"
 
@@ -53,6 +55,9 @@ DNSServer dns;
 portMUX_TYPE holdLock = portMUX_INITIALIZER_UNLOCKED;
 Hold holds[STEP_COUNT];
 bool outputFault = false;
+uint64_t motionEpoch = 0;
+bool pinsChanging = false;
+char driveBootId[33] = {};
 bool updating = false;
 struct SocketOutput {
   bool live = false;
@@ -793,6 +798,13 @@ bool outputsReady() {
   return ready;
 }
 
+void notePinTransition() {
+  portENTER_CRITICAL(&holdLock);
+  ++motionEpoch;  // Includes captive portal, expiry, remote takeover, and reversal.
+  pinsChanging = true;
+  portEXIT_CRITICAL(&holdLock);
+}
+
 // The output task owns PWM and enforces each hold timeout even if HTTP stalls.
 void runOutputs(void *) {
   uint32_t applied[STEP_COUNT] = {};
@@ -824,6 +836,7 @@ void runOutputs(void *) {
     bool ok = true;
     for (uint8_t index = 0; index < STEP_COUNT; ++index) {
       if (applied[index] && (requested[index].id != applied[index] || remote != wasSocket[index])) {
+        notePinTransition();
         if (!stopStep(index)) { ok = false; break; }
         applied[index] = 0;
         reversal.stopped(index, esp_timer_get_time());
@@ -834,6 +847,7 @@ void runOutputs(void *) {
           !reversal.canStart(index, esp_timer_get_time())) continue;
       applied[index] = requested[index].id;
       wasSocket[index] = remote;
+      notePinTransition();
       ok = startStep(index, requested[index]);
     }
     if (!ok) {
@@ -855,6 +869,7 @@ void runOutputs(void *) {
     }
     portENTER_CRITICAL(&holdLock);
     socketOutput.hardwareMask = mask;
+    pinsChanging = false;
     if (!outputFault && remote && socketOutput.live && socketOutput.sequence == sequence &&
         mask == requestedMask && esp_timer_get_time() < socketOutput.deadlineUs) {
       socketOutput.applied = true;
@@ -1153,6 +1168,79 @@ void showVersion() {
   server.send(200, "application/json", response);
 }
 
+// LAN challenge/response. The host keeps only the domain-separated state
+// key; neither the OTA password nor a reusable bearer is sent over HTTP.
+void hexBytes(const uint8_t *bytes, size_t size, char *out) {
+  static const char digits[] = "0123456789abcdef";
+  for (size_t i = 0; i < size; ++i) {
+    *out++ = digits[bytes[i] >> 4];
+    *out++ = digits[bytes[i] & 15];
+  }
+  *out = 0;
+}
+
+bool stateHmac(const uint8_t *key, size_t size, const char *text, uint8_t digest[32]) {
+  const auto *md = mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
+  return md && mbedtls_md_hmac(md, key, size, reinterpret_cast<const uint8_t *>(text),
+                                strlen(text), digest) == 0;
+}
+
+bool verifyStateRequest(const String &challenge, uint8_t key[32]) {
+  if (!network.otaPassword[0] || challenge.length() != 43 || challenge[10] != '.') return false;
+  int64_t stamp = 0;
+  for (unsigned i = 0; i < 10; ++i) {
+    if (challenge[i] < '0' || challenge[i] > '9') return false;
+    stamp = stamp * 10 + challenge[i] - '0';
+  }
+  for (unsigned i = 11; i < 43; ++i) {
+    const char c = challenge[i];
+    if (!(c >= '0' && c <= '9') && !(c >= 'a' && c <= 'f')) return false;
+  }
+  const int64_t now = time(nullptr);
+  if (now < 1704067200 || stamp < now - 30 || stamp > now + 30) return false;
+  String auth = server.header("Authorization");
+  if (!auth.startsWith("RoverState ") || auth.length() != 75) return false;
+  uint8_t digest[32];
+  if (!stateHmac(reinterpret_cast<const uint8_t *>(network.otaPassword), strlen(network.otaPassword),
+                 "rover-drive-state-key-v1", key) ||
+      !stateHmac(key, 32, (String("read:") + challenge).c_str(), digest)) return false;
+  char expected[65];
+  hexBytes(digest, sizeof(digest), expected);
+  unsigned difference = 0;
+  for (unsigned i = 0; i < 64; ++i) difference |= auth[i + 11] ^ expected[i];
+  return difference == 0;
+}
+
+void showDriveState() {
+  server.sendHeader("Cache-Control", "no-store");
+  uint8_t key[32];
+  const String challenge = server.arg("challenge");
+  if (!verifyStateRequest(challenge, key)) {
+    server.send(403, "text/plain", "Drive state authorization required");
+    return;
+  }
+  portENTER_CRITICAL(&holdLock);
+  const bool ready = !outputFault && !updating && !pinsChanging;
+  const uint64_t epoch = motionEpoch;
+  const uint8_t mask = socketOutput.hardwareMask;
+  portEXIT_CRITICAL(&holdLock);
+  if (!ready) { server.send(503, "text/plain", "Output state changing or unavailable"); return; }
+  char text[220], proof[65], reply[260];
+  uint8_t digest[32];
+  snprintf(text, sizeof(text), "drive-state-v1\n%s\n%s\n%s\n%llu\n%u",
+           challenge.c_str(), RoverSocket::resourceId(), driveBootId,
+           static_cast<unsigned long long>(epoch), unsigned(mask));
+  if (!stateHmac(key, sizeof(key), text, digest)) {
+    server.send(503, "text/plain", "Drive state unavailable");
+    return;
+  }
+  hexBytes(digest, sizeof(digest), proof);
+  snprintf(reply, sizeof(reply), "{\"resource\":\"%s\",\"boot_id\":\"%s\",\"motion_epoch\":%llu,"
+           "\"physical_mask\":%u,\"proof\":\"%s\"}", RoverSocket::resourceId(), driveBootId,
+           static_cast<unsigned long long>(epoch), unsigned(mask), proof);
+  server.send(200, "application/json", reply);
+}
+
 void showSocketStatus() {
   char status[200];
   RoverSocket::status(status, sizeof(status));
@@ -1188,11 +1276,15 @@ void setup() {
     RoverSocket::begin({fenceSocket, finishSocketFence, commandSocket, neutralSocket, appliedSocket,
                         commandedSocketMask, outputsReady}, chipId);
   }
-  const char *headers[] = {"X-Rover-Control"};
-  server.collectHeaders(headers, 1);
+  uint8_t nonce[16];
+  esp_fill_random(nonce, sizeof(nonce));
+  hexBytes(nonce, sizeof(nonce), driveBootId);
+  const char *headers[] = {"X-Rover-Control", "Authorization"};
+  server.collectHeaders(headers, 2);
   server.on("/", HTTP_GET, showPortal);
   server.on("/control", HTTP_POST, handleControl);
   server.on("/version", HTTP_GET, showVersion);
+  server.on("/api/drive-state", HTTP_GET, showDriveState);
   server.on("/socket-status", HTTP_GET, showSocketStatus);
   server.onNotFound(redirectToPortal);
   server.begin();

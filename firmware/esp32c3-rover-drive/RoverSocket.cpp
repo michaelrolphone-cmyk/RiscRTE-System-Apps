@@ -381,7 +381,7 @@ Json offerArguments(const char *provider, const char *target) {
     setNumber(channel, "gpio", StepPins[bit]);
     cJSON_AddItemToArray(channels, channel);
   }
-  set(control, "desired", "Managed outputs.fenced_mask uses forward=1, reverse=2, left=4, right=8. Before managed adoption outputs.mask drives the listed GPIO channels.");
+  set(control, "desired", "Both outputs.fenced_mask and commissioning outputs.mask use forward=1, reverse=2, left=4, right=8.");
   setNumber(control, "duty_percent", 95);
   setNumber(control, "frequency_hz", 250);
   set(control, "mapping", "differential_drive");
@@ -705,8 +705,7 @@ class Socket {
   }
   void ack(bool applied, const PlacementIntent *confirmed = nullptr) {
     String wire = encodeAck(grant_->binding, applied, sequence_,
-                            applied ? mask_ : (candidate_.managed ? DifferentialDrive::logicalMask(outputs.commandedMask())
-                                                                 : outputs.commandedMask()),
+                            applied ? mask_ : DifferentialDrive::logicalMask(outputs.commandedMask()),
                             esp_timer_get_time() / 1000, confirmed);
     websocket_.sendTXT(wire);
   }
@@ -722,9 +721,7 @@ class Socket {
     if (!receiver_.accept(intent, utcNow(), remainingUs) ||
         version_ != fenceVersion.load() || paused.load()) return;
     uint8_t pins = intent.mask;
-    const bool valid = frame.managed ? DifferentialDrive::mix(intent.mask, pins)
-                                     : DifferentialDrive::safeOutputs(pins);
-    if (!valid) {
+    if (!DifferentialDrive::mix(intent.mask, pins)) {
       outputs.neutral();
       pending_ = false;
       return;
@@ -836,6 +833,8 @@ void begin(const Outputs &callbacks, uint64_t mac) {
   }
   setPhase("waiting-for-lan");
 }
+
+const char *resourceId() { return resource; }
 
 void suspend() {
   paused.store(true);

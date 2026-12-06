@@ -40,14 +40,15 @@ void vTaskDelay(unsigned);
 
 void vTaskDelay(unsigned) {
   assert(physical == socketOutput.hardwareMask);
+  assert(!pinsChanging);
   switch (tick++) {
     case 0:  // Local two-wheel forward -> managed full reverse
-      assert(physical == 3);
+      assert(physical == 3 && motionEpoch == 2);
       assert(commandSocket(12, nowUs + 20000, 1));
       break;
     case 1: case 2: case 3: case 4: assert(physical == 0); break;
     case 5:
-      assert(physical == 12 && appliedSocket(1, 12));
+      assert(physical == 12 && motionEpoch == 6 && appliedSocket(1, 12));
       // A conflicting raw input is rejected; no overlap on either side.
       assert(!commandSocket(5, nowUs + 20000, 2));
       assert(!commandSocket(10, nowUs + 20000, 2));
@@ -59,11 +60,11 @@ void vTaskDelay(unsigned) {
     case 11:
       assert(commandSocket(9, nowUs + 20000, 4)); break;
     case 12:
-      assert(physical == 9 && appliedSocket(4, 9));
+      assert(physical == 9 && motionEpoch == 10 && appliedSocket(4, 9));
       neutralSocket();
       break;
     case 13:
-      assert(physical == 0);
+      assert(physical == 0 && motionEpoch == 12);
       throw 1;
   }
   nowUs += 1000;

@@ -15,6 +15,7 @@ struct Outputs {
 };
 
 void begin(const Outputs &outputs, uint64_t efuseMac);
+const char *resourceId();
 void suspend();
 void resume();
 void status(char *destination, unsigned size);

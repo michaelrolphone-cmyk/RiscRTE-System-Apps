@@ -2,6 +2,8 @@
 Run with BIOMERTE_REPO pointing at BiomeRTE #301 or later, c++, and libcjson 1.x.
 """
 import asyncio
+import hashlib
+import hmac
 import ctypes.util
 import json
 import os
@@ -20,6 +22,31 @@ from biomerte.rover import Rover
 from bounded_drive_owner import CONTRACT, DriveOwner
 
 class Protocol(unittest.IsolatedAsyncioTestCase):
+    def test_signed_motion_readbacks_match_python_and_reject_invalid_challenges(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            sketch = (board / "SuperMiniStepPortal.ino").read_text()
+            (work / "motion_read.inc").write_text(sketch[sketch.index("void hexBytes("):sketch.index("void showSocketStatus()")])
+            subprocess.run(["c++", "-std=c++17", "-Wall", "-Werror", "-I", str(work),
+                            str(Path(__file__).with_name("motion_read_native.cpp")), "-lcrypto", "-o", str(work/"reader")], check=True)
+            key = hmac.digest(b"0123456789abcdef0123456789abcdef", b"rover-drive-state-key-v1", "sha256")
+            def read(challenge, valid=True, busy=False):
+                sig = hmac.new(key, ("read:"+challenge).encode(), hashlib.sha256).hexdigest() if valid else '0'*64
+                result = subprocess.check_output([str(work/"reader"), challenge, "RoverState " + sig, str(int(busy))], text=True)
+                code, body = result.split(maxsplit=1)
+                return int(code), body
+            challenge = "1800000080."+"1"*32
+            code, body = read(challenge)
+            self.assertEqual(code, 200)
+            response = json.loads(body)
+            self.assertEqual(response["motion_epoch"], 17)
+            self.assertEqual(response["physical_mask"], 3)
+            data = "\n".join(["drive-state-v1", challenge, response["resource"], response["boot_id"], "17", "3"])
+            self.assertEqual(response["proof"], hmac.new(key, data.encode(), hashlib.sha256).hexdigest())
+            self.assertEqual(read(challenge, valid=False)[0], 403)
+            self.assertEqual(read(challenge, busy=True)[0], 503)
+            self.assertEqual(read("1800000000."+"1"*32)[0], 403)
+
     def test_gpio_reversal_break_and_expiry_during_takeover(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
