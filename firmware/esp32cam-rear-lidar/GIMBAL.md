@@ -43,7 +43,11 @@ Program the bootloader at 0x0, partition table at 0x8000, private NVS at 0x9000,
 
 ## Gimbal operation and mapping
 
-The authenticated HTTP interface provides GET and POST at /api/gimbal. The sensor WebSocket accepts the same fields plus type=gimbal and a request id. Send pan_deg and tilt_deg together (whole degrees) for a manual aim, enabled=true to start a scan, or enabled=false to hold the current aim. On the commissioned rover, positive commanded pan moves the head right and positive tilt moves it down.
+The authenticated HTTP interface provides GET and POST at /api/gimbal. The sensor WebSocket accepts the same fields plus type=gimbal and a request id. Send pan_deg and tilt_deg together (whole degrees) for a manual aim, enabled=true to start a scan, or enabled=false to hold the current aim.
+
+With the commissioned rover facing forward, positive commanded pan turns the head toward the rover’s left. Positive commanded tilt points it down. The Rover GUI’s live camera view shows physical left and right. It mirrors the native JPEG horizontally for this mounting, so a landmark on the rover’s right appears on the left in the native JPEG.
+
+The VL53L5CX sends zones in native order. For zone `z`, the column is `z % 8` and the row is `z // 8`. With the head level and centered, increasing column points toward the rover’s left and increasing row points up. Use these directions when placing native ranges in the chassis frame. The GUI’s camera mirror applies only to image display.
 
 Release 1.0-front-gimbal.2 starts its scan at neutral and covers 169 distinct aims. Pan runs from −60° to +60° in 10° steps and tilt from −30° to +30° in 5° steps. The head sweeps back and forth along rows and returns along the boundary. Each of the 170 stops differs from its neighbor by one step on one axis, including the transition between cycles. A boundary pose is visited twice. Each position allows 1.2 s of settled dwell after the travel, settling and exposure guard. A complete cycle takes about 4½ minutes.
 
