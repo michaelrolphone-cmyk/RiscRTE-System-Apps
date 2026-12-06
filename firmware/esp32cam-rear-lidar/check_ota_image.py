@@ -10,7 +10,7 @@ from pathlib import Path
 
 def rear_release(reset_gpio38=False, spider_front_lidar=False, rover_gimbal=False):
     if rover_gimbal:
-        return '1.0-front-gimbal.1'
+        return '1.0-front-gimbal.2'
     variant = json.loads(Path(__file__).with_name("manifest.json").read_text())["variant"]
     return variant + ("-rst38" if reset_gpio38 else "") + ("-spider" if spider_front_lidar else "")
 
