@@ -50,7 +50,7 @@ jobs:
         run: |
           python -m pip install 'aiohttp>=3.9,<4' 'Pillow>=10,<13'
           python -m unittest discover -s firmware/esp32cam-rear-lidar -p 'test_qualify_viewer.py'
-      - run: python -m pip install platformio==6.1.19
+      - run: python -m pip install platformio==6.1.19 intelhex==2.3.0
       - run: python firmware/esp32cam-rear-lidar/prepare.py --output /tmp/rear-camera-build --build
       - name: Check spider light state across boot and NVS commit failure
         run: |
@@ -83,3 +83,30 @@ jobs:
             /tmp/rear-camera-build/.pio/build/esp32cam_s3_wroom_n16r8/bootloader.bin
             /tmp/rear-camera-build/.pio/build/esp32cam_s3_wroom_n16r8/partitions.bin
             firmware/esp32cam-rear-lidar/README.md
+  rover-gimbal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install platformio==6.1.19 intelhex==2.3.0
+      - name: Build the front camera and verify OTA partitions and image digest
+        run: |
+          python firmware/esp32cam-rear-lidar/prepare.py --rover-gimbal --output /tmp/rover-camera --build
+          python firmware/esp32cam-rear-lidar/check_ota_image.py /tmp/rover-camera --rover-gimbal
+      - name: Exercise the gimbal control and timestamped settling
+        run: |
+          f=firmware/esp32cam-rear-lidar
+          g++ -std=c++11 -I"$f/test_gimbal" -I"$f/gimbal/include" -I"$f/overlay/test/lidar_adapter/stubs" -I"$f/overlay/test/bno_optional/stubs" -I/tmp/rover-camera/.pio/libdeps/esp32cam_s3_wroom_n16r8/ArduinoJson/src "$f/test_gimbal/test_gimbal.cpp" "$f/gimbal/src/rover_gimbal.cpp" -o /tmp/gimbal-test
+          /tmp/gimbal-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rover-gimbal-s3
+          path: |
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/firmware.bin
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/bootloader.bin
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/partitions.bin
+            firmware/esp32cam-rear-lidar/GIMBAL.md

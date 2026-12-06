@@ -320,8 +320,12 @@ void begin(WebServer &server, bool (*authorize)()) {
     const uint32_t suffix = static_cast<uint32_t>(ESP.getEfuseMac());
     snprintf(legacyRangingSsid, sizeof(legacyRangingSsid), "C3-TOF-ROVER-REAR-%08lx",
              static_cast<unsigned long>(suffix));
+#ifdef ROVER_GIMBAL
+    strlcpy(receiverId, "rover-gimbal-s3", sizeof(receiverId));
+#else
     snprintf(receiverId, sizeof(receiverId), "rear-%012llx",
              static_cast<unsigned long long>(ESP.getEfuseMac()));
+#endif
     snprintf(bootId, sizeof(bootId), "%08lx%08lx",
              static_cast<unsigned long>(esp_random()), static_cast<unsigned long>(esp_random()));
     server.on("/api/ranging", HTTP_GET, handleSnapshot);

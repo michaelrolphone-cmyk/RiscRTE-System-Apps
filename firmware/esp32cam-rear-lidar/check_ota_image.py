@@ -7,7 +7,9 @@ import json
 from pathlib import Path
 
 
-def rear_release(reset_gpio38=False, spider_front_lidar=False):
+def rear_release(reset_gpio38=False, spider_front_lidar=False, rover_gimbal=False):
+    if rover_gimbal:
+        return '1.0-front-gimbal.1'
     variant = json.loads(Path(__file__).with_name("manifest.json").read_text())["variant"]
     return variant + ("-rst38" if reset_gpio38 else "") + ("-spider" if spider_front_lidar else "")
 
@@ -45,6 +47,7 @@ if __name__ == "__main__":
     parser.add_argument("--reset-gpio38", action="store_true", help="Check the GPIO38 reset profile")
     parser.add_argument("--spider-front-lidar", action="store_true")
     parser.add_argument("--require-bno-trial", action="store_true")
+    parser.add_argument("--rover-gimbal", action="store_true")
     args = parser.parse_args()
-    version = rear_release(args.reset_gpio38, args.spider_front_lidar) + ("-factory" if args.factory else "")
+    version = rear_release(args.reset_gpio38, args.spider_front_lidar, args.rover_gimbal) + ("-factory" if args.factory else "")
     check_image(args.build, version + ("-imu-trial" if args.require_bno_trial else ""))

@@ -1,5 +1,7 @@
 # Rear ESP32-S3-CAM with two VL53L5CX sensors
 
+The replacement driving rover uses the distinct [front gimbal hardware profile](GIMBAL.md).
+
 ## Optional BNO085 session recovery (1.0-rear.44)
 
 The adapter retries an identified BNO085 after 250 ms when a previously

@@ -1,4 +1,5 @@
 #include "rear_ota_recovery.h"
+#include "rear_pin_profile.h"
 #include "rear_ota_datagrams.h"
 #include "rear_boot_health.h"
 #include "bno_telemetry.h"
@@ -108,7 +109,7 @@ void hexEncode(char *out, const unsigned char *bytes, size_t size) {
 void formatStatus(char *json, size_t capacity) {
     const auto *running = esp_ota_get_running_partition();
     snprintf(json, capacity,
-             "{\"receiver_id\":\"%s\",\"camera_id\":\"rear\",\"firmware\":\"%s\","
+             "{\"receiver_id\":\"%s\",\"camera_id\":\"" ROVER_CAMERA_ROLE "\",\"firmware\":\"%s\","
              "\"boot_id\":\"%s\",\"running_partition\":\"%s\",\"ota_supported\":%s,"
              "\"ota_mode\":\"%s\",\"ota_datagrams\":%s,\"ota_trial\":\"%s\"}",
              receiver, APP_VERSION, bootId, running ? running->label : "unknown",
@@ -318,8 +319,12 @@ bool begin(const char *hostname, const char *ssid, const char *wifiPassword) {
     unsigned char random[16];
     esp_fill_random(random, sizeof(random));
     hexEncode(bootId, random, sizeof(random));
+#ifdef ROVER_GIMBAL
+    strlcpy(receiver, "rover-gimbal-s3", sizeof(receiver));
+#else
     snprintf(receiver, sizeof(receiver), "rear-%012llx",
              static_cast<unsigned long long>(ESP.getEfuseMac()));
+#endif
     recoveryMode = requested && ssid && ssid[0];
     // The Arduino Wi-Fi driver is initialized later in a normal IotWebConf boot.
     // Initialize lwIP before opening the independent maintenance socket.
