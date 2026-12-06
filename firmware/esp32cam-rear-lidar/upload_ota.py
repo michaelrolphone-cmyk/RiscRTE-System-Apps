@@ -442,7 +442,9 @@ def _install_attempt(host, receiver, image, expected_digest, release, path, *, r
             if time.monotonic() >= deadline:
                 raise
             time.sleep(2)
-    if before.get("firmware") == release:
+    # The gimbal is delivered as a standalone USB/OTA artifact. A version
+    # string alone cannot establish which exact build is currently running.
+    if receiver != "rover-gimbal-s3" and before.get("firmware") == release:
         print("Board already reports", release, before["running_partition"], before["boot_id"])
         accepted = _boot_accepted(release, before) and before.get("ota_mode", "normal") == "normal"
         if not accepted:

@@ -116,6 +116,9 @@ jobs:
             --revision "$GITHUB_SHA" --build /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8 \
             --boot-app0 "$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" \
             --board-notes firmware/esp32cam-rear-lidar/GIMBAL.md --archive /tmp/rover-gimbal-s3-usb.zip
+          unzip -q /tmp/rover-gimbal-s3-usb.zip -d /tmp/rover-s3-extracted
+          python /tmp/rover-s3-extracted/ota.py --help
+          python /tmp/rover-s3-extracted/check_ota_image.py /tmp/rover-s3-extracted --rover-gimbal
       - uses: actions/upload-artifact@v4
         with:
           name: rover-gimbal-s3-usb
@@ -157,6 +160,8 @@ jobs:
             --revision "$GITHUB_SHA" --build firmware/esp32c3-rover-drive/.pio/build/supermini \
             --boot-app0 "$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" \
             --board-notes firmware/esp32c3-rover-drive/README.md --archive /tmp/rover-drive-c3-usb.zip
+          unzip -q /tmp/rover-drive-c3-usb.zip -d /tmp/rover-c3-extracted
+          python /tmp/rover-c3-extracted/ota.py --help
       - uses: actions/upload-artifact@v4
         with:
           name: rover-drive-c3-usb

@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import struct
 import tempfile
@@ -18,6 +19,11 @@ def package(args):
         if (len(image) < 56 or image[0] != 0xe9 or int.from_bytes(image[12:14], "little") != chip_id or
                 image[23] != 1 or hashlib.sha256(image[:-32]).digest() != image[-32:]):
             raise ValueError("Bad ESP executable or wrong chip")
+    version_pattern = rb"rover-drive\.[0-9]+(?:[.-][a-z0-9]+)*" if args.chip == "esp32c3" else rb"[0-9]+\.[0-9]+-front-gimbal\.[0-9]+(?:[.-][a-z0-9]+)*"
+    releases = set(re.findall(rb"(?<![a-zA-Z0-9._-])(" + version_pattern + rb")\x00", app))
+    if len(releases) != 1:
+        raise ValueError("No unambiguous rover release identity in application")
+    release = releases.pop().decode("ascii")
     if len(boot) > 0x8000 or args.boot_app0.stat().st_size != 0x2000:
         raise ValueError("Boot images exceed release layout")
     table = (args.build / "partitions.bin").read_bytes()
@@ -42,11 +48,15 @@ def package(args):
         for name in ("bootloader.bin","partitions.bin","firmware.bin"):
             shutil.copyfile(args.build/name,d/name)
         shutil.copyfile(args.boot_app0,d/"boot_app0.bin")
-        shutil.copyfile(here/"install.py",d/"install.py")
+        for name in ("install.py", "ota.py"):
+            shutil.copyfile(here/name, d/name)
+        ota_source = here.parent/"esp32cam-rear-lidar"
+        for name in ("upload_ota.py", "check_ota_image.py", "rear_udp_ota.py"):
+            shutil.copyfile(ota_source/name, d/name)
         shutil.copyfile(here/"INSTALL.md",d/"INSTALL.md")
         shutil.copyfile(args.board_notes,d/"BOARD.md")
         hashes={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(d.glob("*.bin"))}
-        (d/"manifest.json").write_text(json.dumps(dict(chip=args.chip, source=args.revision,sha256=hashes),indent=2)+"\n")
+        (d/"manifest.json").write_text(json.dumps(dict(chip=args.chip, source=args.revision, release=release, sha256=hashes),indent=2)+"\n")
         (d/"SHA256SUMS").write_text("".join(f"{v}  {k}\n" for k,v in hashes.items()))
         args.archive.parent.mkdir(parents=True,exist_ok=True)
         with zipfile.ZipFile(args.archive, "w", zipfile.ZIP_DEFLATED) as z:

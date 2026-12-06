@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 
@@ -15,7 +16,9 @@ def rear_release(reset_gpio38=False, spider_front_lidar=False, rover_gimbal=Fals
 
 
 def check_image(build_dir, release, factory=False):
-    image = (build_dir / ".pio/build/esp32cam_s3_wroom_n16r8/firmware.bin").read_bytes()
+    packaged = (build_dir / "firmware.bin").is_file() and (build_dir / "manifest.json").is_file()
+    binary = "firmware.bin" if packaged else ".pio/build/esp32cam_s3_wroom_n16r8/firmware.bin"
+    image = (build_dir / binary).read_bytes()
     version = release + ("-factory" if factory else "")
     if len(image) < 56 or image[0] != 0xE9 or version.encode() + b"\0" not in image:
         raise ValueError(f"Missing ESP application header or rear version {version}")
@@ -28,10 +31,24 @@ def check_image(build_dir, release, factory=False):
     if image[23] != 1 or hashlib.sha256(image[:-32]).digest() != image[-32:]:
         raise ValueError("Incomplete or corrupt ESP application image")
 
-    partition_path = build_dir / "partitions/rear-ota.csv"
-    with partition_path.open() as source:
-        rows = [r for r in csv.reader(source) if r and not r[0].startswith("#")]
-    slots = {row[2]: (int(row[3], 0), int(row[4], 0)) for row in rows if row[1] == "app"}
+    if packaged:
+        slots = {}
+        table = (build_dir / "partitions.bin").read_bytes()
+        for offset in range(0, len(table), 32):
+            magic, kind, subtype, start, size = struct.unpack_from("<HBBII", table, offset)
+            if magic == 0xEBEB and table[offset+16:offset+32] == hashlib.md5(table[:offset]).digest():
+                break
+            if magic != 0x50AA:
+                raise ValueError("Invalid packaged ESP partition table")
+            if kind == 0 and subtype in (16, 17):
+                slots[f"ota_{subtype-16}"] = (start, size)
+        else:
+            raise ValueError("Packaged ESP partition checksum missing")
+    else:
+        partition_path = build_dir / "partitions/rear-ota.csv"
+        with partition_path.open() as source:
+            rows = [r for r in csv.reader(source) if r and not r[0].startswith("#")]
+        slots = {row[2]: (int(row[3], 0), int(row[4], 0)) for row in rows if row[1] == "app"}
     if set(slots) != {"ota_0", "ota_1"}:
         raise ValueError("The rear device requires two OTA slots")
     first, second = sorted(slots.values())
