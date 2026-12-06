@@ -120,7 +120,7 @@ void event(WStype_t type,uint8_t *payload,size_t length) {
         if (!request.containsKey("pan_deg") && !request.containsKey("tilt_deg") && !request.containsKey("enabled")) {
             auto pose=rover_gimbal::snapshot(esp_timer_get_time());
             out["ok"]=pose.valid;
-            rover_gimbal::write(out.createNestedObject("gimbal"),pose);
+            rover_gimbal::write(out.createNestedObject("gimbal"),pose,true);
         } else {
             out["ok"]=rover_gimbal::command(request.as<JsonObjectConst>(),out);
         }

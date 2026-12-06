@@ -43,7 +43,11 @@ Program the bootloader at 0x0, partition table at 0x8000, private NVS at 0x9000,
 
 ## Gimbal operation and mapping
 
-The authenticated HTTP interface provides GET and POST at /api/gimbal. The sensor WebSocket accepts the same fields plus type=gimbal and a request id. Send pan_deg and tilt_deg together (whole degrees), or send enabled=true to start the 25-direction sweep and enabled=false to hold the current direction. Positive pan is left viewed from behind the rover; positive tilt is up. Confirm this mounting convention with a small positive command before mapping. The operating limits are ±60° pan and ±30° tilt.
+The authenticated HTTP interface provides GET and POST at /api/gimbal. The sensor WebSocket accepts the same fields plus type=gimbal and a request id. Send pan_deg and tilt_deg together (whole degrees) for a manual aim, enabled=true to start a scan, or enabled=false to hold the current aim. On the commissioned rover, positive commanded pan moves the head right and positive tilt moves it down.
+
+Release 1.0-front-gimbal.2 starts its scan at neutral and covers 169 distinct aims. Pan runs from −60° to +60° in 10° steps and tilt from −30° to +30° in 5° steps. The head sweeps back and forth along rows and returns along the boundary. Each of the 170 stops differs from its neighbor by one step on one axis, including the transition between cycles. A boundary pose is visited twice. Each position allows 1.2 s of settled dwell after the travel, settling and exposure guard. A complete cycle takes about 4½ minutes.
+
+The authenticated gimbal status and command receipts include a raster object with the planned geometry and dwell. During a scan, step is the zero-based stop number starting at neutral. The mapper counts actual distinct settled LiDAR views independently. Repeating Start retains scan progress. A manual aim stops the scan.
 
 The firmware publishes the commanded angle, source, timestamp and settled state with each range sample. Settling includes movement time and one 200 ms integration period. A moving or temporally ambiguous exposure carries settled=false. Screw positions, horn indexing and gear backlash affect actual pointing. The sensors provide no gimbal angle feedback. Chassis-relative mounting offsets and angle calibration must come from the physical assembly.
 
