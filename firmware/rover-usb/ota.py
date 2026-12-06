@@ -99,8 +99,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="Read the live target without uploading")
     parser.add_argument("--profile", type=Path, default=usb.PROFILE)
     args = parser.parse_args()
-    chip = usb.image_manifest()
-    manifest = json.loads((usb.ROOT / "manifest.json").read_text())
+    manifest = usb.image_manifest()
+    chip = manifest["chip"]
     if args.profile.stat().st_mode & 0o077:
         raise ValueError("Private profile requires owner-only permissions")
     cfg = json.loads(args.profile.read_text())

@@ -26,7 +26,7 @@ def image_manifest():
     for name, expected in data["sha256"].items():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"{name} hash differs from its release manifest")
-    return chip
+    return data
 
 def camera_nvs(cfg, out):
     keys = [("rover-factory", [("ssid", "string", cfg["ssid"]), ("password", "string", cfg["wifi_password"]),
@@ -76,7 +76,13 @@ def write_receipt(name, data):
     os.replace(out.name, dest)
     return dest
 
-def provision_drive(port, cfg):
+def drive_release(line, expected):
+    info = re.fullmatch(r"STEP_INFO (rover-drive\.[^ ]+) [^ ]+ [^ ]+ [^ ]+", line)
+    if info and info[1] != expected:
+        raise ValueError(f"Connected drive reports {info[1]}; this installer expects {expected}")
+    return info is not None
+
+def provision_drive(port, cfg, expected):
     import serial
     cmd = "\t".join(["PROVISION", cfg["ssid"], cfg["wifi_password"], cfg["drive_ota_password"]]).encode() + b"\n"
     deadline = time.monotonic() + 50
@@ -88,7 +94,7 @@ def provision_drive(port, cfg):
                     if not announced:
                         dev.write(b"INFO\n")
                     line = dev.readline().strip()
-                    if not announced and line.startswith(b"STEP_INFO rover-drive."):
+                    if not announced and drive_release(line.decode("ascii", "replace"), expected):
                         dev.write(cmd)
                         dev.flush()
                         announced = True
@@ -104,12 +110,12 @@ DRIVE_RESOURCE = "stepper.c3.146393940f28"
 DRIVE_SCOPES = ["cap.offer", "provider.poll", "cap.fenced", "stream.attach",
                 "offer:device.outputs.stream:1", "resource:" + DRIVE_RESOURCE]
 
-def commission_drive(port):
+def commission_drive(port, expected):
     import serial
     deadline = time.monotonic() + 100
     next_check = 0
     fp = None
-    release = None
+    release_seen = False
     last_phase = None
     approved = False
     call = None
@@ -125,11 +131,10 @@ def commission_drive(port):
         try:
             with serial.Serial(port, 115200, timeout=0.75, write_timeout=2) as dev:
                 while time.monotonic() < deadline:
-                    dev.write(b"SOCKET\n" if release else b"INFO\n")
+                    dev.write(b"SOCKET\n" if release_seen else b"INFO\n")
                     line = dev.readline().decode("ascii", "replace").strip()
-                    if not release:
-                        info = re.fullmatch(r"STEP_INFO (rover-drive\.1) [^ ]+ [^ ]+ [^ ]+", line)
-                        if info: release = info[1]
+                    if not release_seen:
+                        release_seen = drive_release(line, expected)
                         time.sleep(0.25)
                         continue
                     state = re.fullmatch(r"STEP_SOCKET phase=([\w-]+) resource=([\w.]+) actor=([0-9a-f]{64}) connected=[01] clock=[01]", line)
@@ -142,7 +147,7 @@ def commission_drive(port):
                     args = {"fingerprint": fp, "scopes": DRIVE_SCOPES}
                     ready = state[1] in ("awaiting-control-session", "socket-connected")
                     data = {"source":"usb", "port":port, "resource":DRIVE_RESOURCE, "fingerprint":fp,
-                            "mac":"14:63:93:94:0f:28", "firmware":release, "observed_at":observed_at(),
+                            "mac":"14:63:93:94:0f:28", "firmware":expected, "observed_at":observed_at(),
                             "phase":state[1], "registered":ready, "operation":"pair.approve", "arguments":args}
                     if state[1] != last_phase:
                         write_receipt(receipt.name, data)
@@ -185,12 +190,13 @@ def main():
     if not args.prepare and not args.port:
         parser.error("Select --port or --prepare")
     os.umask(0o077)
-    chip=image_manifest()
+    manifest=image_manifest()
+    chip=manifest["chip"]
     if args.commission:
         if args.prepare or chip != "esp32c3" or not args.port:
             parser.error("--commission requires the C3 package and --port")
         usb_mac(chip, args.port)
-        return 0 if commission_drive(args.port) else 3
+        return 0 if commission_drive(args.port, manifest["release"]) else 3
     if args.profile.stat().st_mode & 0o077:
         raise ValueError("Private profile requires owner-only permissions")
     cfg=json.loads(args.profile.read_text())
@@ -214,13 +220,13 @@ def main():
         drive = chip == "esp32c3"
         write_receipt("drive-usb-flash.json" if drive else "camera-usb-flash.json",
                       {"source":"usb", "port":args.port, "mac":mac, "chip":chip, "observed_at":observed_at(),
-                       "firmware":"rover-drive.1" if drive else "1.0-front-gimbal.1",
+                       "firmware":manifest["release"],
                        "app_sha256":hashlib.sha256((ROOT/"firmware.bin").read_bytes()).hexdigest(),
                        "esptool_write_verified":True})
         if drive:
-            provision_drive(args.port,cfg)
+            provision_drive(args.port,cfg,manifest["release"])
             print("C3 USB write and Riverhouse provisioning confirmed.")
-            return 0 if commission_drive(args.port) else 3
+            return 0 if commission_drive(args.port, manifest["release"]) else 3
         print(f"USB write and provisioning complete for {chip}.")
 if __name__ == "__main__":
     sys.exit(main())

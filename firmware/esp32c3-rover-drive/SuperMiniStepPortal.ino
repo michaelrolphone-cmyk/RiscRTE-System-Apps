@@ -1,8 +1,7 @@
-// Differential drive, capture/replay portal and managed BiomeRTE output stream.
+// Differential drive controlled by the leased BiomeRTE output stream.
 #include <Arduino.h>
 #include <ArduinoOTA.h>
 #include <Preferences.h>
-#include <DNSServer.h>
 #include <WebServer.h>
 #include <WiFi.h>
 #include <driver/gpio.h>
@@ -10,7 +9,6 @@
 #include <esp_ota_ops.h>
 #include <esp_rom_gpio.h>
 #include <esp_system.h>
-#include <esp_wifi.h>
 #include <soc/gpio_sig_map.h>
 #include <esp_timer.h>
 #include <mbedtls/md.h>
@@ -19,41 +17,20 @@
 #include "DifferentialDrive.h"
 
 #ifndef ROVER_STEP_BUILD
-#define ROVER_STEP_BUILD "rover-drive.1"
+#define ROVER_STEP_BUILD "rover-drive.2"
 #endif
 constexpr char FIRMWARE_BUILD[] = ROVER_STEP_BUILD;
-constexpr char AP_NAME[] = "Rover-Step";
-char portalPassword[25] = {};
-const IPAddress NO_IP(0, 0, 0, 0);
-constexpr uint8_t AP_CHANNEL = 1;
-constexpr uint32_t AP_RETRY_MS = 5000;
 constexpr auto &STEP_PINS = RoverSocket::StepPins;
 constexpr uint8_t STEP_COUNT = sizeof(STEP_PINS) / sizeof(STEP_PINS[0]);
-constexpr uint32_t HOLD_TIMEOUT_MS = 600;
-constexpr uint32_t MIN_HZ = 50;
-constexpr uint32_t MAX_HZ = 5000;
-constexpr uint32_t DEFAULT_HZ = 250;
-constexpr uint32_t MIN_DUTY = 5;
-constexpr uint32_t MAX_DUTY = 95;
+constexpr uint32_t DRIVE_HZ = 250;
+constexpr uint32_t DRIVE_DUTY_PERCENT = 95;
 constexpr uint32_t DUTY_PERIOD = 4096;
 constexpr ledc_mode_t PWM_MODE = LEDC_LOW_SPEED_MODE;
 static_assert(STEP_COUNT <= LEDC_TIMER_MAX && STEP_COUNT <= LEDC_CHANNEL_MAX,
               "Each STEP output needs its own PWM timer and channel");
 
-struct Hold {
-  uint32_t id = 0;
-  uint32_t renewedAt = 0;
-  uint32_t frequency = DEFAULT_HZ;
-  uint32_t dutyPercent = 95;
-};
-
-bool expired(const Hold &command, uint32_t now);
-bool startStep(uint8_t index, const Hold &command);
-
 WebServer server(80);
-DNSServer dns;
-portMUX_TYPE holdLock = portMUX_INITIALIZER_UNLOCKED;
-Hold holds[STEP_COUNT];
+portMUX_TYPE outputLock = portMUX_INITIALIZER_UNLOCKED;
 bool outputFault = false;
 uint64_t motionEpoch = 0;
 bool pinsChanging = false;
@@ -70,10 +47,6 @@ struct SocketOutput {
   uint8_t hardwareMask = 0;
 };
 SocketOutput socketOutput;
-IPAddress portalIp;
-bool dnsReady = false;
-uint32_t lastApAttempt = 0;
-
 struct NetworkSettings {
   uint32_t format;
   char ssid[33];
@@ -87,586 +60,10 @@ static_assert(sizeof(NetworkSettings) == 136, "Preserve existing USB provisionin
 char otaHost[32] = {};
 uint32_t lastStationAttempt = 0;
 bool otaReady = false;
+bool stationOnline = false;
 char serialLine[152] = {};
 size_t serialLength = 0;
 bool serialOverflow = false;
-
-const char PORTAL[] PROGMEM = R"PORTAL(<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rover drive control</title>
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #101418; color: #f1f5f9; font: 16px system-ui, sans-serif; }
-  main { max-width: 30rem; margin: 0 auto; padding: 2rem 1rem; }
-  h1 { margin: 0 0 1.25rem; font-size: 1.65rem; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  label { display: grid; gap: .35rem; }
-  input, select, button { font: inherit; border: 1px solid #536473; border-radius: .65rem; }
-  input, select { width: 100%; padding: .65rem; background: #1c252e; color: inherit; }
-  button { min-height: 5.5rem; background: #233648; color: inherit; font-weight: 650;
-           touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  button:active, button[aria-pressed="true"] { background: #8be0cb; color: #102720; border-color: #8be0cb; }
-  button:focus-visible { outline: 2px solid #8be0cb; outline-offset: 3px; }
-  .sequences { border-top: 1px solid #536473; margin-top: 1.5rem; padding-top: 1rem; }
-  .sequences h2 { font-size: 1.25rem; margin: 0 0 .85rem; }
-  .sequence-actions { margin: .75rem 0; }
-  .sequence-actions button { min-height: 2.85rem; }
-  button:disabled { opacity: .46; }
-  #sequence-stop[data-running="true"] {
-    position: fixed; z-index: 2; bottom: 1rem; right: 1rem; padding: .6rem 1rem;
-    background: #712b32; border-color: #e38c96;
-  }
-  small { display: block; margin-top: .35rem; font-weight: 400; }
-  p { color: #bac8d3; }
-</style>
-</head>
-<body><main>
-<h1>Rover drive control</h1>
-<div class="grid">
-  <label>Frequency (Hz)<input id="hz" type="number" min="50" max="5000" value="250" required></label>
-  <label>Duty cycle (%)<input id="duty" type="number" min="5" max="95" value="95" required></label>
-</div>
-<p>Hold a direction on either or both sides. Release to stop that side.</p>
-<div class="grid">
-  <button data-channel="0" type="button" aria-pressed="false">Left forward<small>GPIO0</small></button>
-  <button data-channel="1" type="button" aria-pressed="false">Right forward<small>GPIO1</small></button>
-  <button data-channel="2" type="button" aria-pressed="false">Left reverse<small>GPIO3</small></button>
-  <button data-channel="3" type="button" aria-pressed="false">Right reverse<small>GPIO10</small></button>
-</div>
-<p id="status" role="status">Loading controls. If this message stays, open 192.168.4.1 in your browser.</p>
-<section class="sequences" aria-labelledby="sequence-title">
-<h2 id="sequence-title">Navigation sequences</h2>
-<label>Sequence name <input id="sequence-name" type="text" maxlength="80" placeholder="Optional name"></label>
-<div class="grid sequence-actions">
-  <button id="sequence-record" type="button" disabled>Record</button>
-  <button id="sequence-stop" type="button" disabled>Stop</button>
-</div>
-<label>Saved sequences <select id="sequence-list" disabled></select></label>
-<div class="grid sequence-actions">
-  <button id="sequence-replay" type="button" disabled>Replay</button>
-  <button id="sequence-delete" type="button" disabled>Delete</button>
-</div>
-<p id="sequence-status" role="status"></p>
-</section>
-</main>
-<script>
-(function () {
-  'use strict';
-
-  var frequency = document.getElementById('hz');
-  var duty = document.getElementById('duty');
-  var statusLine = document.getElementById('status');
-  var buttons = document.querySelectorAll('[data-channel]');
-  var gestures = new Array(buttons.length);
-  var lastError = '';
-  var sequenceName = document.getElementById('sequence-name');
-  var sequenceList = document.getElementById('sequence-list');
-  var sequenceStatus = document.getElementById('sequence-status');
-  var recordButton = document.getElementById('sequence-record');
-  var stopButton = document.getElementById('sequence-stop');
-  var replayButton = document.getElementById('sequence-replay');
-  var deleteButton = document.getElementById('sequence-delete');
-  var storage = null;
-  var sequencePrefix = 'rover-step:sequence:v1:';
-  var recording = null;
-  var draft = null;
-  var playback = null;
-  var saved = {};
-  var sequenceMessage = '';
-
-  function now() {
-    return window.performance && window.performance.now ? window.performance.now() : Date.now();
-  }
-
-  function controlsIdle() {
-    for (var i = 0; i < gestures.length; i++) {
-      if (gestures[i]) return false;
-    }
-    return true;
-  }
-
-  function validPwm(hz, percent) {
-    return hz >= 50 && hz <= 5000 && hz === Math.floor(hz) &&
-      percent >= 5 && percent <= 95 && percent === Math.floor(percent);
-  }
-
-  function validSequence(sequence) {
-    if (!sequence || typeof sequence.name !== 'string' || !sequence.name ||
-        typeof sequence.created !== 'number' || !isFinite(sequence.created) ||
-        !Array.isArray(sequence.events) || !sequence.events.length) return false;
-    var active = new Array(buttons.length);
-    var last = 0;
-    for (var i = 0; i < sequence.events.length; i++) {
-      var event = sequence.events[i];
-      if (!Array.isArray(event) || (event.length !== 2 && event.length !== 4)) return false;
-      var time = event[0];
-      var channel = event[1];
-      if (typeof time !== 'number' || !isFinite(time) || time < last ||
-          typeof channel !== 'number' || channel < 0 || channel >= active.length ||
-          channel !== Math.floor(channel)) return false;
-      if (event.length === 4) {
-        if (active[channel] || !validPwm(event[2], event[3])) return false;
-        active[channel] = true;
-      } else {
-        if (!active[channel]) return false;
-        active[channel] = false;
-      }
-      last = time;
-    }
-    return !active.some(function (value) { return value; });
-  }
-
-  function showSequenceControls() {
-    var selected = !!saved[sequenceList.value];
-    var running = !!(recording || playback);
-    recordButton.disabled = !storage || running || !controlsIdle();
-    recordButton.textContent = draft ? 'Save recording' : 'Record';
-    stopButton.disabled = !running || !!(recording && recording.finishing) ||
-      !!(playback && playback.stopping);
-    stopButton.textContent = recording ? 'Stop & save' : (playback ? 'Stop replay' : 'Stop');
-    stopButton.setAttribute('data-running', running ? 'true' : 'false');
-    replayButton.disabled = running || !controlsIdle() || !selected;
-    deleteButton.disabled = running || !selected;
-    sequenceName.disabled = running || !!draft || !storage;
-    sequenceList.disabled = running || !storage;
-    sequenceStatus.textContent = sequenceMessage;
-  }
-
-  function loadSequences(selectKey) {
-    var entries = [];
-    saved = {};
-    if (storage) {
-      try {
-        for (var i = 0; i < storage.length; i++) {
-          var key = storage.key(i);
-          if (!key || key.indexOf(sequencePrefix) !== 0) continue;
-          var sequence;
-          try { sequence = JSON.parse(storage.getItem(key)); } catch (_) { continue; }
-          if (!validSequence(sequence)) continue;
-          saved[key] = sequence;
-          entries.push(key);
-        }
-      } catch (_) {
-        storage = null;
-        saved = {};
-        entries = [];
-        sequenceMessage = 'Open this page in your regular browser to save sequences.';
-      }
-    }
-
-    entries.sort(function (a, b) { return saved[b].created - saved[a].created; });
-    sequenceList.textContent = '';
-    entries.forEach(function (key) {
-      var option = document.createElement('option');
-      var sequence = saved[key];
-      var duration = sequence.events[sequence.events.length - 1][0] / 1000;
-      option.value = key;
-      option.textContent = sequence.name + ' · ' + duration.toFixed(1) + ' s';
-      sequenceList.appendChild(option);
-    });
-    if (!entries.length) {
-      var empty = document.createElement('option');
-      empty.textContent = 'No saved sequences';
-      empty.value = '';
-      sequenceList.appendChild(empty);
-    }
-    sequenceList.value = saved[selectKey] ? selectKey : (entries[0] || '');
-    showSequenceControls();
-  }
-
-  function saveRecording() {
-    if (!draft || !storage) return;
-    var key;
-    try {
-      do {
-        key = sequencePrefix + draft.created + '-' + Math.random().toString(36).slice(2);
-      } while (storage.getItem(key) !== null);
-      storage.setItem(key, JSON.stringify(draft));
-    } catch (_) {
-      sequenceMessage = 'Could not save locally. Free browser storage and try Save recording again.';
-      showSequenceControls();
-      return;
-    }
-
-    sequenceMessage = 'Saved ' + draft.name + '.';
-    draft = null;
-    sequenceName.value = '';
-    loadSequences(key);
-  }
-
-  function startRecording() {
-    if (!storage || playback || recording || !controlsIdle()) return;
-    if (draft) { saveRecording(); return; }
-    var date = new Date();
-    recording = {
-      name: sequenceName.value.trim() || 'Sequence ' + date.toLocaleString(),
-      created: date.getTime(),
-      started: now(),
-      events: [],
-      finishing: false
-    };
-    sequenceMessage = 'Recording';
-    showSequenceControls();
-  }
-
-  function observeRecording(command, action) {
-    var trace = recording;
-    if (!trace || command.trace !== trace) return;
-    var previous = trace.events.length ? trace.events[trace.events.length - 1][0] : 0;
-    var elapsed = Math.max(previous, Math.round(now() - trace.started));
-    if (action === 'start') {
-      command.recorded = true;
-      trace.events.push([elapsed, command.channel, command.hz, command.duty]);
-    } else if (action === 'stop' && command.recorded) {
-      trace.events.push([elapsed, command.channel]);
-    }
-  }
-
-  function settleSequences(channel) {
-    if (recording && recording.finishing && controlsIdle()) {
-      var sequence = {name: recording.name, created: recording.created, events: recording.events};
-      recording = null;
-      if (validSequence(sequence)) {
-        draft = sequence;
-        saveRecording();
-      } else {
-        sequenceMessage = 'No movement recorded.';
-      }
-    }
-
-    if (playback && playback.stopping && controlsIdle()) {
-      sequenceMessage = playback.result;
-      playback = null;
-    } else if (playback && !playback.stopping && playback.waiting === channel) {
-      playback.waiting = -1;
-      replayNext(playback);
-    }
-    showSequenceControls();
-  }
-
-  function stopSequence() {
-    if (playback) { stopPlayback('Replay stopped.'); return; }
-    if (!recording || recording.finishing) return;
-    recording.finishing = true;
-    sequenceMessage = 'Stopping and saving…';
-    releaseAll();
-    settleSequences(-1);
-  }
-
-  function stopPlayback(message) {
-    if (!playback) return;
-    clearTimeout(playback.timer);
-    playback.stopping = true;
-    playback.result = message;
-    sequenceMessage = 'Stopping replay…';
-    releaseAll();
-    settleSequences(-1);
-  }
-
-  function interruptSequence(message) {
-    if (recording) {
-      recording = null;
-      sequenceMessage = 'Recording interrupted. Start a new recording to try again.';
-      releaseAll();
-    }
-    if (playback) stopPlayback(message);
-    showSequenceControls();
-  }
-
-  function scheduleReplay(run, delay) {
-    var slice = Math.min(delay, 2147483647);
-    run.timer = setTimeout(function () {
-      if (playback !== run || run.stopping) return;
-      if (delay > slice) scheduleReplay(run, delay - slice);
-      else replayNext(run);
-    }, slice);
-  }
-
-  function replayNext(run) {
-    if (playback !== run || run.stopping) return;
-    if (document.hidden) { stopPlayback('Replay stopped because the page was hidden.'); return; }
-    var event = run.events[run.index];
-    var channel = event[1];
-    var isStart = event.length === 4;
-    if (isStart && gestures[channel]) {
-      run.waiting = channel;
-      return;
-    }
-    run.index++;
-    if (isStart) {
-      press(buttons[channel], channel, 'replay', 0, event[2], event[3]);
-    } else {
-      release(gestures[channel]);
-    }
-    if (playback !== run || run.stopping) return;
-    if (run.index === run.events.length) {
-      run.stopping = true;
-      run.result = 'Replay complete.';
-      settleSequences(-1);
-    } else {
-      scheduleReplay(run, run.events[run.index][0] - event[0]);
-    }
-  }
-
-  function startReplay() {
-    var sequence = saved[sequenceList.value];
-    if (!sequence || recording || playback || !controlsIdle() || document.hidden) return;
-    playback = {events: sequence.events, index: 0, timer: 0, waiting: -1, stopping: false};
-    sequenceMessage = 'Replaying ' + sequence.name + '…';
-    scheduleReplay(playback, playback.events[0][0]);
-    showSequenceControls();
-  }
-
-  function deleteSequence() {
-    var key = sequenceList.value;
-    if (!storage || recording || playback || !saved[key]) return;
-    try {
-      storage.removeItem(key);
-      sequenceMessage = 'Deleted ' + saved[key].name + '.';
-      loadSequences('');
-    } catch (_) {
-      sequenceMessage = 'Could not delete the sequence.';
-      showSequenceControls();
-    }
-  }
-
-  function leavePage() {
-    if (recording) interruptSequence('Recording stopped because the page lost focus.');
-    if (playback) stopPlayback('Replay stopped because the page lost focus.');
-    releaseAll();
-  }
-
-  function setupSequences() {
-    try { storage = window.localStorage; } catch (_) { storage = null; }
-    sequenceMessage = storage ? 'Record a route or select a saved sequence.' :
-      'Open this page in your regular browser to save sequences.';
-    recordButton.addEventListener('click', startRecording);
-    stopButton.addEventListener('click', stopSequence);
-    replayButton.addEventListener('click', startReplay);
-    deleteButton.addEventListener('click', deleteSequence);
-    sequenceList.addEventListener('change', showSequenceControls);
-    loadSequences('');
-  }
-
-  function showStatus() {
-    var active = [];
-    var stopping = false;
-    for (var i = 0; i < gestures.length; i++) {
-      if (!gestures[i]) continue;
-      if (gestures[i].held) active.push(i + 1);
-      else stopping = true;
-    }
-    var state = active.length ? 'Holding STEP ' + active.join(', ') + '.' :
-      (stopping ? 'Stopping…' : 'Ready');
-    statusLine.textContent = lastError && !active.length && !stopping ?
-      lastError : state + (lastError ? ' ' + lastError : '');
-    showSequenceControls();
-  }
-
-  function showPressed(command, pressed) {
-    command.button.setAttribute('aria-pressed', pressed ? 'true' : 'false');
-  }
-
-  function send(command, action) {
-    var xhr = new XMLHttpRequest();
-    var finished = false;
-    command.pending = true;
-
-    function complete() {
-      if (finished) return;
-      finished = true;
-      command.pending = false;
-      var accepted = xhr.status === 204;
-      var name = 'STEP ' + (command.channel + 1);
-
-      if (action === 'stop') {
-        gestures[command.channel] = null;
-        if (accepted) {
-          observeRecording(command, action);
-        } else {
-          if (!lastError) lastError = name + ' stop was not acknowledged. Output times out automatically.';
-          interruptSequence('Replay stopped after a command failed.');
-        }
-        showStatus();
-        settleSequences(command.channel);
-        return;
-      }
-
-      if (accepted) observeRecording(command, action);
-      if (!accepted) {
-        lastError = xhr.status === 409 ? name + ' is already held. Release and press again.' :
-          (xhr.status === 403 ? 'Join Rover-Step and open 192.168.4.1 to control the outputs.' :
-          name + ' request failed. Release and press again.');
-        command.held = false;
-        showPressed(command, false);
-        interruptSequence('Replay stopped after a command failed.');
-        showStatus();
-      }
-
-      if (!command.held) {
-        send(command, 'stop');
-        return;
-      }
-
-      command.timer = setTimeout(function () { send(command, 'renew'); }, 120);
-    }
-
-    try {
-      xhr.open('POST', '/control', true);
-      xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-      xhr.setRequestHeader('X-Rover-Control', '1');
-      xhr.timeout = 350;
-      xhr.onload = complete;
-      xhr.onerror = complete;
-      xhr.ontimeout = complete;
-      xhr.onabort = complete;
-      xhr.send('action=' + action + '&id=' + command.id + '&channel=' + command.channel +
-               '&hz=' + command.hz + '&duty=' + command.duty);
-    } catch (_) {
-      complete();
-    }
-  }
-
-  function release(command) {
-    if (!command || !command.held) return;
-    command.held = false;
-    clearTimeout(command.timer);
-    showPressed(command, false);
-    showStatus();
-    if (!command.pending) send(command, 'stop');
-  }
-
-  function releaseAll() {
-    for (var i = 0; i < gestures.length; i++) release(gestures[i]);
-  }
-
-  function releaseInput(kind, id) {
-    for (var i = 0; i < gestures.length; i++) {
-      var command = gestures[i];
-      if (command && command.kind === kind && command.pointer === id) release(command);
-    }
-  }
-
-  function start(button, clientChannel, kind, id) {
-    if (playback || (recording && recording.finishing) || document.hidden) return false;
-    var hz = Number(frequency.value);
-    var percent = Number(duty.value);
-    if (!validPwm(hz, percent)) {
-      lastError = 'Use whole numbers: 50–5000 Hz and 5–95% duty.';
-      showStatus();
-      return false;
-    }
-
-    return press(button, clientChannel, kind, id, hz, percent);
-  }
-
-  function press(button, clientChannel, kind, id, hz, percent) {
-    if (gestures[clientChannel]) return false;
-    var command = {
-      trace: recording,
-      button: button,
-      kind: kind,
-      pointer: id,
-      id: Math.floor(Math.random() * 4294967295) + 1,
-      channel: clientChannel,
-      hz: hz,
-      duty: percent,
-      held: true,
-      pending: false,
-      timer: 0
-    };
-    gestures[clientChannel] = command;
-    lastError = '';
-    showPressed(command, true);
-    showStatus();
-    send(command, 'start');
-    return true;
-  }
-
-  function releasePointer(event) {
-    releaseInput('pointer', event.pointerId);
-  }
-
-  function releaseTouch(event) {
-    for (var i = 0; i < event.changedTouches.length; i++) {
-      releaseInput('touch', event.changedTouches[i].identifier);
-    }
-  }
-
-  function isHoldKey(event) {
-    return event.key === ' ' || event.key === 'Spacebar' || event.key === 'Enter';
-  }
-
-  function bind(button) {
-    var clientChannel = Number(button.getAttribute('data-channel'));
-    if (window.PointerEvent) {
-      button.addEventListener('pointerdown', function (event) {
-        if (event.button !== 0 && event.pointerType !== 'touch') return;
-        event.preventDefault();
-        if (start(button, clientChannel, 'pointer', event.pointerId) && button.setPointerCapture) {
-          try { button.setPointerCapture(event.pointerId); } catch (_) {}
-        }
-      });
-      button.addEventListener('lostpointercapture', releasePointer);
-    } else {
-      button.addEventListener('touchstart', function (event) {
-        event.preventDefault();
-        for (var i = 0; i < event.changedTouches.length; i++) {
-          var finger = event.changedTouches[i];
-          if (!finger.target || button.contains(finger.target)) {
-            start(button, clientChannel, 'touch', finger.identifier);
-            break;
-          }
-        }
-      }, {passive: false});
-      button.addEventListener('mousedown', function (event) {
-        if (event.button === 0) {
-          event.preventDefault();
-          start(button, clientChannel, 'mouse', 0);
-        }
-      });
-    }
-    button.addEventListener('keydown', function (event) {
-      if (!isHoldKey(event)) return;
-      event.preventDefault();
-      if (!event.repeat) start(button, clientChannel, 'key', 0);
-    });
-    function releaseKey() {
-      var command = gestures[clientChannel];
-      if (command && command.kind === 'key') release(command);
-    }
-    button.addEventListener('keyup', function (event) {
-      if (!isHoldKey(event)) return;
-      event.preventDefault();
-      releaseKey();
-    });
-    button.addEventListener('blur', releaseKey);
-    button.addEventListener('contextmenu', function (event) { event.preventDefault(); });
-  }
-
-  for (var i = 0; i < buttons.length; i++) bind(buttons[i]);
-  window.addEventListener('pointerup', releasePointer, true);
-  window.addEventListener('pointercancel', releasePointer, true);
-  window.addEventListener('touchend', releaseTouch, true);
-  window.addEventListener('touchcancel', releaseTouch, true);
-  window.addEventListener('mouseup', function () { releaseInput('mouse', 0); }, true);
-  window.addEventListener('blur', leavePage);
-  window.addEventListener('pagehide', leavePage);
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) leavePage();
-  });
-  setupSequences();
-  showStatus();
-}());
-</script>
-</body></html>)PORTAL";
-
-bool expired(const Hold &command, uint32_t now) {
-  return command.id != 0 && uint32_t(now - command.renewedAt) >= HOLD_TIMEOUT_MS;
-}
 
 bool driveStepLow(int pin) {
   const auto gpio = static_cast<gpio_num_t>(pin);
@@ -685,7 +82,7 @@ bool setupPwmTimers() {
   ledc_timer_config_t timer = {};
   timer.speed_mode = PWM_MODE;
   timer.duty_resolution = LEDC_TIMER_12_BIT;
-  timer.freq_hz = DEFAULT_HZ;
+  timer.freq_hz = DRIVE_HZ;
   timer.clk_cfg = LEDC_USE_APB_CLK;
   for (uint8_t index = 0; index < STEP_COUNT; ++index) {
     timer.timer_num = static_cast<ledc_timer_t>(index);
@@ -694,12 +91,11 @@ bool setupPwmTimers() {
   return true;
 }
 
-bool startStep(uint8_t index, const Hold &command) {
+bool startStep(uint8_t index) {
   const auto timer = static_cast<ledc_timer_t>(index);
   const auto output = static_cast<ledc_channel_t>(index);
-  if (ledc_set_freq(PWM_MODE, timer, command.frequency) != ESP_OK) return false;
 
-  // Only attach PWM to a STEP pin while that output is being held.
+  // Only attach PWM to a STEP pin while its managed direction is active.
   ledc_channel_config_t channel = {};
   channel.gpio_num = STEP_PINS[index];
   channel.speed_mode = PWM_MODE;
@@ -707,7 +103,7 @@ bool startStep(uint8_t index, const Hold &command) {
   channel.timer_sel = timer;
   if (ledc_channel_config(&channel) != ESP_OK) return false;
 
-  const uint32_t duty = (DUTY_PERIOD * command.dutyPercent + 50) / 100;
+  const uint32_t duty = (DUTY_PERIOD * DRIVE_DUTY_PERCENT + 50) / 100;
   return ledc_set_duty(PWM_MODE, output, duty) == ESP_OK &&
          ledc_update_duty(PWM_MODE, output) == ESP_OK;
 }
@@ -719,243 +115,141 @@ bool stopStep(uint8_t index) {
   return pwmStopped && gpioLow;
 }
 
-void clearHolds() {
-  portENTER_CRITICAL(&holdLock);
-  for (Hold &hold : holds) hold.id = 0;
-  socketOutput.live = false;
-  socketOutput.applied = false;
-  portEXIT_CRITICAL(&holdLock);
-}
-
 void neutralSocket() {
-  portENTER_CRITICAL(&holdLock);
+  portENTER_CRITICAL(&outputLock);
   socketOutput.live = false;
   socketOutput.applied = false;
-  portEXIT_CRITICAL(&holdLock);
+  portEXIT_CRITICAL(&outputLock);
 }
 
 bool fenceSocket() {
-  portENTER_CRITICAL(&holdLock);
+  portENTER_CRITICAL(&outputLock);
   socketOutput.fencing = true;
-  for (Hold &hold : holds) hold.id = 0;
   socketOutput.live = false;
   socketOutput.applied = false;
-  portEXIT_CRITICAL(&holdLock);
+  portEXIT_CRITICAL(&outputLock);
 
   bool ready = false;
   const int64_t deadline = esp_timer_get_time() + 100000;
   do {
     vTaskDelay(1);
-    portENTER_CRITICAL(&holdLock);
+    portENTER_CRITICAL(&outputLock);
     ready = !outputFault && socketOutput.hardwareMask == 0;
-    portEXIT_CRITICAL(&holdLock);
+    portEXIT_CRITICAL(&outputLock);
   } while (!ready && esp_timer_get_time() < deadline);
 
   return ready;
 }
 
 void finishSocketFence() {
-  portENTER_CRITICAL(&holdLock);
+  portENTER_CRITICAL(&outputLock);
   socketOutput.fencing = false;
-  portEXIT_CRITICAL(&holdLock);
+  portEXIT_CRITICAL(&outputLock);
 }
 
 bool commandSocket(uint8_t mask, int64_t deadlineUs, uint64_t sequence) {
-  portENTER_CRITICAL(&holdLock);
+  portENTER_CRITICAL(&outputLock);
   const bool allowed = DifferentialDrive::safeOutputs(mask) && !outputFault && !updating &&
                        !socketOutput.fencing && deadlineUs > esp_timer_get_time();
   if (allowed) {
-    for (Hold &hold : holds) hold.id = 0;
     socketOutput.live = true;
     socketOutput.mask = mask;
     socketOutput.sequence = sequence;
     socketOutput.deadlineUs = deadlineUs;
     socketOutput.applied = false;
   }
-  portEXIT_CRITICAL(&holdLock);
+  portEXIT_CRITICAL(&outputLock);
   return allowed;
 }
 
 uint8_t commandedSocketMask() {
-  portENTER_CRITICAL(&holdLock);
+  portENTER_CRITICAL(&outputLock);
   const uint8_t mask = socketOutput.hardwareMask;
-  portEXIT_CRITICAL(&holdLock);
+  portEXIT_CRITICAL(&outputLock);
   return mask;
 }
 
 bool appliedSocket(uint64_t sequence, uint8_t mask) {
-  portENTER_CRITICAL(&holdLock);
+  portENTER_CRITICAL(&outputLock);
   const bool applied = socketOutput.applied && socketOutput.appliedSequence == sequence &&
                        socketOutput.hardwareMask == mask && !outputFault;
-  portEXIT_CRITICAL(&holdLock);
+  portEXIT_CRITICAL(&outputLock);
   return applied;
 }
 
 bool outputsReady() {
-  portENTER_CRITICAL(&holdLock);
+  portENTER_CRITICAL(&outputLock);
   const bool ready = !outputFault;
-  portEXIT_CRITICAL(&holdLock);
+  portEXIT_CRITICAL(&outputLock);
   return ready;
 }
 
 void notePinTransition() {
-  portENTER_CRITICAL(&holdLock);
-  ++motionEpoch;  // Includes captive portal, expiry, remote takeover, and reversal.
+  portENTER_CRITICAL(&outputLock);
+  ++motionEpoch;  // Count every electrical transition, including stops and reversals.
   pinsChanging = true;
-  portEXIT_CRITICAL(&holdLock);
+  portEXIT_CRITICAL(&outputLock);
 }
 
-// The output task owns PWM and enforces each hold timeout even if HTTP stalls.
+// The output task owns PWM and enforces the stream deadline independently of network I/O.
 void runOutputs(void *) {
-  uint32_t applied[STEP_COUNT] = {};
-  bool wasSocket[STEP_COUNT] = {};
+  uint8_t applied = 0;
   DifferentialDrive::ReversalGuard reversal;
   for (;;) {
-    Hold requested[STEP_COUNT];
-    portENTER_CRITICAL(&holdLock);
-    const uint32_t now = millis();
+    portENTER_CRITICAL(&outputLock);
     if (socketOutput.live && esp_timer_get_time() >= socketOutput.deadlineUs) {
       socketOutput.live = false;
       socketOutput.applied = false;
     }
-    const bool remote = socketOutput.live;
-    const uint8_t requestedMask = socketOutput.mask;
+    const bool live = socketOutput.live;
+    const uint8_t requested = live ? socketOutput.mask : 0;
     const uint64_t sequence = socketOutput.sequence;
-    for (uint8_t index = 0; index < STEP_COUNT; ++index) {
-      if (expired(holds[index], now)) holds[index].id = 0;
-      if (remote) {
-        if (requestedMask & (1u << index)) requested[index].id = 1;
-      } else {
-        requested[index] = holds[index];
-      }
-    }
-    portEXIT_CRITICAL(&holdLock);
+    portEXIT_CRITICAL(&outputLock);
 
-    // Disable every obsolete channel before starting any new channel. This
-    // also covers a portal-to-socket takeover on opposite inputs.
+    // Stop every released direction before starting its opposite.
     bool ok = true;
-    for (uint8_t index = 0; index < STEP_COUNT; ++index) {
-      if (applied[index] && (requested[index].id != applied[index] || remote != wasSocket[index])) {
+    for (uint8_t index = 0; index < STEP_COUNT && ok; ++index) {
+      const uint8_t bit = 1u << index;
+      if ((applied & bit) && !(requested & bit)) {
         notePinTransition();
-        if (!stopStep(index)) { ok = false; break; }
-        applied[index] = 0;
-        reversal.stopped(index, esp_timer_get_time());
+        ok = stopStep(index);
+        if (ok) {
+          applied &= ~bit;
+          reversal.stopped(index, esp_timer_get_time());
+        }
       }
     }
-    for (uint8_t index = 0; ok && index < STEP_COUNT; ++index) {
-      if (applied[index] || !requested[index].id || applied[index ^ 2] ||
+    for (uint8_t index = 0; index < STEP_COUNT && ok; ++index) {
+      const uint8_t bit = 1u << index;
+      if ((applied & bit) || !(requested & bit) || (applied & (1u << (index ^ 2))) ||
           !reversal.canStart(index, esp_timer_get_time())) continue;
-      applied[index] = requested[index].id;
-      wasSocket[index] = remote;
       notePinTransition();
-      ok = startStep(index, requested[index]);
+      ok = startStep(index);
+      applied |= bit;  // A partial start must also be stopped on failure.
     }
     if (!ok) {
-      portENTER_CRITICAL(&holdLock);
+      portENTER_CRITICAL(&outputLock);
       outputFault = true;
       socketOutput.live = false;
       socketOutput.applied = false;
-      for (Hold &hold : holds) hold.id = 0;
-      portEXIT_CRITICAL(&holdLock);
+      portEXIT_CRITICAL(&outputLock);
       for (uint8_t index = 0; index < STEP_COUNT; ++index) {
-        if (applied[index]) stopStep(index);
+        if (applied & (1u << index)) stopStep(index);
         driveStepLow(STEP_PINS[index]);
-        applied[index] = 0;
       }
+      applied = 0;
     }
-    uint8_t mask = 0;
-    for (uint8_t index = 0; index < STEP_COUNT; ++index) {
-      if (applied[index]) mask |= 1u << index;
-    }
-    portENTER_CRITICAL(&holdLock);
-    socketOutput.hardwareMask = mask;
+    portENTER_CRITICAL(&outputLock);
+    socketOutput.hardwareMask = applied;
     pinsChanging = false;
-    if (!outputFault && remote && socketOutput.live && socketOutput.sequence == sequence &&
-        mask == requestedMask && esp_timer_get_time() < socketOutput.deadlineUs) {
+    if (!outputFault && live && socketOutput.live && socketOutput.sequence == sequence &&
+        applied == requested && esp_timer_get_time() < socketOutput.deadlineUs) {
       socketOutput.applied = true;
       socketOutput.appliedSequence = sequence;
     }
-    portEXIT_CRITICAL(&holdLock);
+    portEXIT_CRITICAL(&outputLock);
     vTaskDelay(1);
   }
-}
-
-bool readNumber(const char *name, uint32_t minValue, uint32_t maxValue, uint32_t &result) {
-  const String value = server.arg(name);
-  if (value.length() == 0 || value.length() > 10) return false;
-  uint64_t number = 0;
-  for (size_t i = 0; i < value.length(); ++i) {
-    const char digit = value[i];
-    if (digit < '0' || digit > '9') return false;
-    number = number * 10 + (digit - '0');
-  }
-  if (number < minValue || number > maxValue) return false;
-  result = static_cast<uint32_t>(number);
-  return true;
-}
-
-void handleControl() {
-  if (portalIp == NO_IP || server.client().localIP() != portalIp) {
-    server.send(403, "text/plain", "Connect to Rover-Step for motor control");
-    return;
-  }
-  if (server.header("X-Rover-Control") != "1") {
-    server.send(403, "text/plain", "Control header required");
-    return;
-  }
-  const String action = server.arg("action");
-  const bool start = action == "start";
-  const bool renew = action == "renew";
-  const bool stop = action == "stop";
-  uint32_t id, index, frequency, duty;
-  if ((!start && !renew && !stop) ||
-      !readNumber("id", 1, UINT32_MAX, id) ||
-      !readNumber("channel", 0, STEP_COUNT - 1, index) ||
-      !readNumber("hz", MIN_HZ, MAX_HZ, frequency) ||
-      !readNumber("duty", MIN_DUTY, MAX_DUTY, duty)) {
-    server.send(400, "text/plain", "Invalid control values");
-    return;
-  }
-
-  int status = 204;
-  portENTER_CRITICAL(&holdLock);
-  const uint32_t now = millis();
-  Hold &hold = holds[index];
-  if (expired(hold, now)) hold.id = 0;
-  const bool matches = hold.id == id;
-  if (stop) {
-    if (matches) hold.id = 0;
-  } else if (outputFault || updating) {
-    status = 503;
-  } else if (socketOutput.live || socketOutput.fencing) {
-    status = 409;
-  } else if (start && hold.id == 0 && (!holds[index ^ 2].id || expired(holds[index ^ 2], now))) {
-    hold.id = id;
-    hold.renewedAt = now;
-    hold.frequency = frequency;
-    hold.dutyPercent = duty;
-  } else if (renew && matches) {
-    hold.renewedAt = now;
-  } else {
-    status = 409;
-  }
-  portEXIT_CRITICAL(&holdLock);
-
-  server.send(status, "text/plain", status == 204 ? "" : "Control unavailable");
-}
-
-void showPortal() {
-  server.sendHeader("Cache-Control", "no-store");
-  server.send_P(200, "text/html; charset=utf-8", PORTAL);
-}
-
-void redirectToPortal() {
-  if (portalIp == NO_IP) {
-    server.send(503, "text/plain", "Access point starting");
-    return;
-  }
-  server.sendHeader("Location", String("http://") + portalIp.toString() + "/", true);
-  server.send(302, "text/plain", "");
 }
 
 void loadNetwork() {
@@ -1005,41 +299,6 @@ const char *runningSlot() {
   return running ? running->label : "unknown";
 }
 
-// Retrieve the recovery AP credential only over USB with PORTAL.
-void loadPortalPassword() {
-  Preferences prefs;
-  if (!prefs.begin("rover-step", false)) return;
-  if (prefs.getBytesLength("apKey") == sizeof(portalPassword) &&
-      prefs.getBytes("apKey", portalPassword, sizeof(portalPassword)) == sizeof(portalPassword) &&
-      strnlen(portalPassword, sizeof(portalPassword)) == sizeof(portalPassword) - 1) return;
-  uint32_t words[3];
-  esp_fill_random(words, sizeof(words));
-  snprintf(portalPassword, sizeof(portalPassword), "%08lx%08lx%08lx",
-           (unsigned long)words[0], (unsigned long)words[1], (unsigned long)words[2]);
-  if (prefs.putBytes("apKey", portalPassword, sizeof(portalPassword)) != sizeof(portalPassword))
-    portalPassword[0] = 0;
-}
-
-void showRadioStatus() {
-  wifi_config_t config = {};
-  uint8_t primary = 0;
-  wifi_second_chan_t secondary = WIFI_SECOND_CHAN_NONE;
-  int8_t power = 0;
-  uint8_t mac[6] = {};
-  const esp_err_t setup = esp_wifi_get_config(WIFI_IF_AP, &config);
-  const esp_err_t channel = esp_wifi_get_channel(&primary, &secondary);
-  const esp_err_t transmit = esp_wifi_get_max_tx_power(&power);
-  const esp_err_t address = esp_wifi_get_mac(WIFI_IF_AP, mac);
-  Serial.printf("STEP_RADIO config=%d channel_status=%d power_status=%d mac_status=%d "
-                "channel=%u tx_quarter_dbm=%d hidden=%u beacon_ms=%u "
-                "bssid=%02x:%02x:%02x:%02x:%02x:%02x stations=%u\n",
-                int(setup), int(channel), int(transmit), int(address), unsigned(primary),
-                int(power), unsigned(config.ap.ssid_hidden), unsigned(config.ap.beacon_interval),
-                unsigned(mac[0]), unsigned(mac[1]), unsigned(mac[2]),
-                unsigned(mac[3]), unsigned(mac[4]), unsigned(mac[5]),
-                unsigned(WiFi.softAPgetStationNum()));
-}
-
 void handleSerial() {
   for (size_t processed = 0; processed < sizeof(serialLine) && Serial.available(); ++processed) {
     const char byte = static_cast<char>(Serial.read());
@@ -1050,21 +309,17 @@ void handleSerial() {
         Serial.printf("STEP_INFO %s %s %s %s\n", FIRMWARE_BUILD,
                       WiFi.localIP().toString().c_str(), otaHost, runningSlot());
       } else if (!serialOverflow && strcmp(serialLine, "NET") == 0) {
-        Serial.printf("STEP_NET ap=%s ip=%s dns=%u mode=%u reset=%u\n",
-                      WiFi.softAPSSID().c_str(), portalIp.toString().c_str(),
-                      unsigned(dnsReady), unsigned(WiFi.getMode()), unsigned(esp_reset_reason()));
+        Serial.printf("STEP_NET sta=%s online=%u mode=%u reset=%u\n",
+                      WiFi.localIP().toString().c_str(), unsigned(WiFi.status() == WL_CONNECTED),
+                      unsigned(WiFi.getMode()), unsigned(esp_reset_reason()));
       } else if (!serialOverflow && strcmp(serialLine, "SOCKET") == 0) {
         char report[185];
         RoverSocket::status(report, sizeof(report));
         Serial.printf("STEP_SOCKET %s\n", report);
-      } else if (!serialOverflow && strcmp(serialLine, "PORTAL") == 0) {
-        Serial.printf("STEP_PORTAL %s %s\n", AP_NAME, portalPassword);
-      } else if (!serialOverflow && strcmp(serialLine, "RADIO") == 0) {
-        showRadioStatus();
       } else if (!serialOverflow && strncmp(serialLine, "PROVISION\t", 10) == 0) {
         if (provisionNetwork(serialLine + 10)) {
           RoverSocket::suspend();
-          clearHolds();
+          neutralSocket();
           Serial.println("STEP_PROVISION_OK");
           Serial.flush();
           delay(100);
@@ -1094,20 +349,20 @@ void startOta() {
   ArduinoOTA.setPassword(network.otaPassword);
   ArduinoOTA.setTimeout(4000);
   ArduinoOTA.onStart([] {
-    portENTER_CRITICAL(&holdLock);
+    portENTER_CRITICAL(&outputLock);
     updating = true;
-    portEXIT_CRITICAL(&holdLock);
+    portEXIT_CRITICAL(&outputLock);
     RoverSocket::suspend();
-    clearHolds();
+    neutralSocket();
     // Give the independent output task time to apply the stop before writing flash.
     delay(20);
     if (ArduinoOTA.getCommand() != U_FLASH) Update.abort();
   });
   ArduinoOTA.onError([](ota_error_t error) {
     if (Update.isRunning()) Update.abort();
-    portENTER_CRITICAL(&holdLock);
+    portENTER_CRITICAL(&outputLock);
     updating = false;
-    portEXIT_CRITICAL(&holdLock);
+    portEXIT_CRITICAL(&outputLock);
     RoverSocket::resume();
     Serial.printf("STEP_OTA_ERROR %u\n", static_cast<unsigned>(error));
   });
@@ -1115,56 +370,16 @@ void startOta() {
   otaReady = true;
 }
 
-void startAccessPoint() {
-  lastApAttempt = millis();
-  if (!portalPassword[0]) {
-    WiFi.mode(WIFI_STA);
-    return;
-  }
-  if (!WiFi.mode(network.ssid[0] ? WIFI_AP_STA : WIFI_AP)) {
-    Serial.println("STEP_AP_MODE_FAILED");
-    return;
-  }
-
-  // Limit peak RF current on the SuperMini before configuring the AP.
-  if (!WiFi.setTxPower(WIFI_POWER_8_5dBm)) Serial.println("STEP_AP_POWER_LIMIT_FAILED");
-  wifi_config_t config = {};
-  static_assert(sizeof(AP_NAME) <= sizeof(config.ap.ssid), "AP name is too long");
-  static_assert(sizeof(portalPassword) <= sizeof(config.ap.password), "AP password is too long");
-  memcpy(config.ap.ssid, AP_NAME, sizeof(AP_NAME));
-  memcpy(config.ap.password, portalPassword, sizeof(portalPassword));
-  config.ap.ssid_len = sizeof(AP_NAME) - 1;
-  config.ap.channel = AP_CHANNEL;
-  config.ap.authmode = WIFI_AUTH_WPA2_PSK;
-  config.ap.pairwise_cipher = WIFI_CIPHER_TYPE_CCMP;
-  config.ap.max_connection = 4;
-  config.ap.beacon_interval = 100;
-  const esp_err_t configured = esp_wifi_set_config(WIFI_IF_AP, &config);
-  if (configured != ESP_OK) {
-    Serial.printf("STEP_AP_CONFIG_FAILED %d\n", int(configured));
-    return;
-  }
-  portalIp = WiFi.softAPIP();
-  if (portalIp == NO_IP) {
-    Serial.println("STEP_AP_NO_ADDRESS");
-    return;
-  }
-  dnsReady = dns.start(53, "*", portalIp);
-  Serial.printf("STEP_AP %s %s dns=%u\n", AP_NAME,
-                portalIp.toString().c_str(), unsigned(dnsReady));
-}
-
 void showVersion() {
   server.sendHeader("Cache-Control", "no-store");
-  portENTER_CRITICAL(&holdLock);
+  portENTER_CRITICAL(&outputLock);
   const bool outputsReady = !outputFault;
-  portEXIT_CRITICAL(&holdLock);
+  portEXIT_CRITICAL(&outputLock);
   char response[232];
   snprintf(response, sizeof(response),
            "{\"build\":\"%s\",\"host\":\"%s\",\"slot\":\"%s\","
-           "\"ota_port\":%u,\"outputs_ready\":%s,\"ap_ip\":\"%s\"}", FIRMWARE_BUILD, otaHost,
-           runningSlot(), otaReady ? 3232 : 0, outputsReady ? "true" : "false",
-           portalIp.toString().c_str());
+           "\"ota_port\":%u,\"outputs_ready\":%s,\"ap_ip\":\"0.0.0.0\"}", FIRMWARE_BUILD, otaHost,
+           runningSlot(), otaReady ? 3232 : 0, outputsReady ? "true" : "false");
   server.send(200, "application/json", response);
 }
 
@@ -1219,11 +434,11 @@ void showDriveState() {
     server.send(403, "text/plain", "Drive state authorization required");
     return;
   }
-  portENTER_CRITICAL(&holdLock);
+  portENTER_CRITICAL(&outputLock);
   const bool ready = !outputFault && !updating && !pinsChanging;
   const uint64_t epoch = motionEpoch;
   const uint8_t mask = socketOutput.hardwareMask;
-  portEXIT_CRITICAL(&holdLock);
+  portEXIT_CRITICAL(&outputLock);
   if (!ready) { server.send(503, "text/plain", "Output state changing or unavailable"); return; }
   char text[220], proof[65], reply[260];
   uint8_t digest[32];
@@ -1248,6 +463,30 @@ void showSocketStatus() {
   server.send(200, "text/plain", status);
 }
 
+void startNetwork(uint64_t chipId) {
+  WiFi.persistent(false);
+  if (!network.ssid[0]) {
+    WiFi.mode(WIFI_OFF);
+    return;  // USB provisioning is available at all times.
+  }
+  snprintf(otaHost, sizeof(otaHost), "rover-step-%06lx",
+           static_cast<unsigned long>((chipId >> 24) & 0xffffff));
+  WiFi.setHostname(otaHost);
+  WiFi.mode(WIFI_STA);
+  WiFi.setTxPower(WIFI_POWER_8_5dBm);
+  WiFi.setAutoReconnect(true);
+  WiFi.begin(network.ssid, network.wifiPassword);
+  lastStationAttempt = millis();
+  RoverSocket::begin({fenceSocket, finishSocketFence, commandSocket, neutralSocket, appliedSocket,
+                      commandedSocketMask, outputsReady}, chipId);
+  const char *headers[] = {"Authorization"};
+  server.collectHeaders(headers, 1);
+  server.on("/version", HTTP_GET, showVersion);
+  server.on("/api/drive-state", HTTP_GET, showDriveState);
+  server.on("/socket-status", HTTP_GET, showSocketStatus);
+  server.begin();
+}
+
 void setup() {
   for (int pin : STEP_PINS) {
     if (!driveStepLow(pin)) outputFault = true;
@@ -1259,51 +498,32 @@ void setup() {
   }
 
   loadNetwork();
-  loadPortalPassword();
-  const uint64_t chipId = ESP.getEfuseMac();
-  snprintf(otaHost, sizeof(otaHost), "rover-step-%06lx",
-           static_cast<unsigned long>((chipId >> 24) & 0xffffff));
-  WiFi.persistent(false);
-  WiFi.setHostname(otaHost);
-  startAccessPoint();
-  if (network.ssid[0]) {
-    WiFi.setAutoReconnect(true);
-    WiFi.begin(network.ssid, network.wifiPassword);
-    lastStationAttempt = millis();
-  }
-  startOta();
-  if (network.ssid[0]) {
-    RoverSocket::begin({fenceSocket, finishSocketFence, commandSocket, neutralSocket, appliedSocket,
-                        commandedSocketMask, outputsReady}, chipId);
-  }
   uint8_t nonce[16];
   esp_fill_random(nonce, sizeof(nonce));
   hexBytes(nonce, sizeof(nonce), driveBootId);
-  const char *headers[] = {"X-Rover-Control", "Authorization"};
-  server.collectHeaders(headers, 2);
-  server.on("/", HTTP_GET, showPortal);
-  server.on("/control", HTTP_POST, handleControl);
-  server.on("/version", HTTP_GET, showVersion);
-  server.on("/api/drive-state", HTTP_GET, showDriveState);
-  server.on("/socket-status", HTTP_GET, showSocketStatus);
-  server.onNotFound(redirectToPortal);
-  server.begin();
-
+  startNetwork(ESP.getEfuseMac());
 }
 
 void loop() {
   handleSerial();
-  if (otaReady) ArduinoOTA.handle();
-  const uint32_t now = millis();
-  if (network.ssid[0] && WiFi.status() != WL_CONNECTED &&
-      uint32_t(now - lastStationAttempt) >= 30000) {
-    lastStationAttempt = now;
-    WiFi.reconnect();
+  if (network.ssid[0]) {
+    const bool connected = WiFi.status() == WL_CONNECTED;
+    if (connected != stationOnline) {
+      stationOnline = connected;
+      if (connected) {
+        startOta();  // Start mDNS and the OTA listener on a connected station.
+      } else if (otaReady) {
+        ArduinoOTA.end();
+        otaReady = false;
+      }
+    }
+    if (otaReady) ArduinoOTA.handle();
+    const uint32_t now = millis();
+    if (!connected && uint32_t(now - lastStationAttempt) >= 30000) {
+      lastStationAttempt = now;
+      WiFi.reconnect();
+    }
+    server.handleClient();
   }
-  if (portalIp == NO_IP && uint32_t(now - lastApAttempt) >= AP_RETRY_MS) {
-    startAccessPoint();
-  }
-  if (dnsReady) dns.processNextRequest();
-  server.handleClient();
   delay(1);
 }

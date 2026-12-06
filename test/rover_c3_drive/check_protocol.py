@@ -47,19 +47,29 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(read(challenge, busy=True)[0], 503)
             self.assertEqual(read("1800000000."+"1"*32)[0], 403)
 
-    def test_gpio_reversal_break_and_expiry_during_takeover(self):
+    def test_stream_only_gpio_reversal_expiry_and_disconnect(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             sketch = (board / "SuperMiniStepPortal.ino").read_text()
-            hold = sketch[sketch.index("struct Hold {"):sketch.index("bool expired(")]
-            state = sketch[sketch.index("Hold holds[STEP_COUNT]"):sketch.index("IPAddress portalIp;")]
-            (work / "drive_state.inc").write_text(hold + state)
+            state = sketch[sketch.index("bool outputFault ="):sketch.index("struct NetworkSettings")]
+            (work / "drive_state.inc").write_text(state)
             neutral = sketch[sketch.index("void neutralSocket() {"):sketch.index("bool fenceSocket() {")]
-            executor = sketch[sketch.index("bool commandSocket("):sketch.index("bool readNumber(")]
+            executor = sketch[sketch.index("bool commandSocket("):sketch.index("void loadNetwork(")]
             (work / "drive_executor.inc").write_text(neutral + executor)
             subprocess.run(["c++", "-std=c++17", "-Wall", "-Werror", "-I", str(board), "-I", str(work),
                             str(Path(__file__).with_name("output_native.cpp")), "-o", str(work/"outputs")], check=True)
             subprocess.run([str(work/"outputs")], check=True)
+
+    def test_only_maintenance_http_is_served_on_station(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            sketch = (board / "SuperMiniStepPortal.ino").read_text()
+            start = sketch[sketch.index("void startNetwork("):sketch.index("void setup()")]
+            loop = sketch[sketch.index("void loop()"):]
+            (work / "network.inc").write_text(start + loop)
+            subprocess.run(["c++", "-std=c++17", "-Wall", "-Werror", "-I", str(board), "-I", str(work),
+                            str(Path(__file__).with_name("network_native.cpp")), "-o", str(work/"network")], check=True)
+            subprocess.run([str(work/"network")], check=True)
 
     async def test_open_supersede_disconnect_reboot_and_failed_persistence(self):
         with tempfile.TemporaryDirectory() as tmp:
