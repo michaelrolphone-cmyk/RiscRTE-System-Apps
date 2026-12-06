@@ -111,6 +111,23 @@ class OtaReceiptTests(unittest.TestCase):
                           running_partition="app0")
         self.clock = SimulatedClock()
 
+    def test_gimbal_receiver_cannot_accept_a_rear_image(self):
+        with self.assertRaisesRegex(ValueError, "role"):
+            upload_ota.install(self.host, "rover-gimbal-s3", self.build, self.digest, self.release)
+        with self.assertRaisesRegex(ValueError, "role"):
+            upload_ota.install(self.host, self.receiver, self.build, self.digest, "1.0-front-gimbal.1")
+
+    def test_gimbal_ota_confirmation_requires_the_front_camera(self):
+        self.receiver = "rover-gimbal-s3"
+        self.release = "1.0-front-gimbal.1"
+        self.before.update(receiver_id=self.receiver, camera_id="front")
+        self.pending()
+        receipt = upload_ota._load_receipt(self.receipt)
+        observation = dict(self.after, receiver_id=self.receiver, camera_id="front",
+                           firmware=self.release, ota_trial="accepted")
+        self.assertTrue(upload_ota._confirmed(receipt, observation))
+        self.assertFalse(upload_ota._confirmed(receipt, dict(observation, camera_id="rear")))
+
     def install(self):
         return upload_ota.install(self.host, self.receiver, self.build, self.digest,
                                   self.release, receipt_path=self.receipt)

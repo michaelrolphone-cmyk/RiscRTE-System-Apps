@@ -1,0 +1,51 @@
+# Driving rover front gimbal
+
+Use the FORIOT ESP32-S3-CAM N16R8 target from the previous front camera, with 16 MB flash and 8 MB octal PSRAM. The XiaoR Geek B0DG8QCP58 pan/tilt assembly has two SG90-class servos. Center both horns with the camera facing forward and level. Aim the VL53L5CX straight ahead immediately below the camera. Keep the microSD slot empty because compatible boards connect its clock to GPIO39.
+
+| Connection | ESP32-S3 GPIO or rail |
+|---|---|
+| VL53L5CX SDA | GPIO41 |
+| VL53L5CX SCL | GPIO42 |
+| VL53L5CX LPn / LP | GPIO21 |
+| VL53L5CX power and ground | 3V3 and GND on a 3.3 V carrier |
+| VL53L5CX INT | Unconnected; firmware polls data-ready |
+| Pan servo signal | GPIO1 |
+| Tilt servo signal | GPIO39 |
+| Both servo red power leads | Regulated external 5 V servo rail |
+| Both servo brown/black ground leads | Servo rail ground, connected to ESP32 ground |
+
+The servo power rail must supply both servos under load. Use 3.3 V I²C levels. Follow the breakout schematic for I2C_RST (the SparkFun board has a pulldown). Camera SCCB uses its own hardware I²C controller. The ToF starts at 0x29 after power-on and moves to 0x2b. The program samples an 8×8 grid at 5 Hz. The camera requests 1280×720 JPEG at 5 fps. Video and range data have independent bounded outgoing sockets.
+
+## AHRS expansion
+
+Leave the following wiring unpopulated until the AHRS is selected. Mount a future body AHRS on the chassis. An AHRS on the moving bracket would measure both chassis and gimbal rotation.
+
+| Option | Future connections |
+|---|---|
+| Stratux AHRS v1.1 | Share GPIO41 SDA and GPIO42 SCL with ToF. Pi physical pin 3 = SDA, pin 5 = SCL. Power/ground follow the existing [Stratux board guide](../esp32cam-rtsp-radio/AHRS.md). Expected sensor addresses 0x68/69, 0x0c, 0x76/77. |
+| BNO08x SPI | Reserve SCK 14, MOSI/SA0 2, MISO/SDA 47, CS 40, INT 3, RST 38. Supply 3V3, GND, PS0 and PS1 high on the GY-BNO08x. GPIO3 is a strapping pin. Use the previously qualified GPIO38 reset wiring with the SD slot empty. |
+
+This image leaves the AHRS pins idle. Native USB GPIO19/20 and programming UART GPIO43/44 remain available.
+
+## Build, enrollment and update
+
+Install `platformio==6.1.19` and `intelhex==2.3.0` in the build environment. Run `python firmware/esp32cam-rear-lidar/prepare.py --rover-gimbal --output /tmp/rover-camera-build --build` from the repository. Verify it with `python firmware/esp32cam-rear-lidar/check_ota_image.py /tmp/rover-camera-build --rover-gimbal`.
+
+The firmware image contains no per-unit secrets. The USB installer writes an ESP NVS partition at 0x9000, size 0x5000. The following names are literal NVS namespaces and keys.
+
+| Namespace | Keys |
+|---|---|
+| rover-factory | ssid and password for the Wi-Fi station, admin for the HTTP user admin. Use a 12–31 byte admin secret. All three are strings. |
+| rover-push | host and token strings, port as u16. The sensor and JPEG workers authenticate to the Rover receiver on /sensors and /camera using the same token. |
+| rear-ota | key, a 64-character lowercase hex string used by the authenticated OTA recovery service. |
+
+Program the bootloader at 0x0, partition table at 0x8000, private NVS at 0x9000, OTA initialization image at 0xe000 and application at 0x10000. Keep per-unit NVS images private. Later updates use the app alone with the enrolled recovery key. Run `python firmware/esp32cam-rear-lidar/upload_ota.py HOST rover-gimbal-s3 BUILD_DIR IMAGE_SHA256 --rover-gimbal --recovery-key-file KEYFILE`. Successful verification requires the expected image, changed boot/partition and confirmed camera/sensor stream progress.
+
+## Gimbal operation and mapping
+
+The authenticated HTTP interface provides GET and POST at /api/gimbal. The sensor WebSocket accepts the same fields plus type=gimbal and a request id. Send pan_deg and tilt_deg together (whole degrees), or send enabled=true to start the 25-direction sweep and enabled=false to hold the current direction. Positive pan is left viewed from behind the rover; positive tilt is up. Confirm this mounting convention with a small positive command before mapping. The operating limits are ±60° pan and ±30° tilt.
+
+The firmware publishes the commanded angle, source, timestamp and settled state with each range sample. Settling includes movement time and one 200 ms integration period. A moving or temporally ambiguous exposure carries settled=false. Screw positions, horn indexing and gear backlash affect actual pointing. The sensors provide no gimbal angle feedback. Chassis-relative mounting offsets and angle calibration must come from the physical assembly.
+
+- [VL53L5CX breakout wiring](https://learn.sparkfun.com/tutorials/qwiic-tof-imager---vl53l5cx-hookup-guide/hardware-overview)
+- [Gimbal listing](https://www.amazon.com/dp/B0DG8QCP58)

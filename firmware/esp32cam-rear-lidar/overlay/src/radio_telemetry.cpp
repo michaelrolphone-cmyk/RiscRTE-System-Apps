@@ -3,6 +3,9 @@
 #include "radio_telemetry.h"
 #include "rear_health.h"
 #include "rear_pin_profile.h"
+#ifdef ROVER_GIMBAL
+#include "rover_gimbal.h"
+#endif
 #include "bno_telemetry.h"
 #include "rear_ranging.h"
 #include "sensor_push.h"
@@ -33,7 +36,7 @@ constexpr int SDA_PIN=41,SCL_PIN=42;
 constexpr int LPN[2]={1,21};
 constexpr uint8_t ADDRESS[2]={0x2a,0x2b};
 // These indices describe the physical LPn/address pair, independently of body facing.
-#ifdef REAR_SPIDER_FRONT_LIDAR
+#if defined(REAR_SPIDER_FRONT_LIDAR) || defined(ROVER_GIMBAL)
 constexpr int FIRST_FITTED_HEAD=1;
 #else
 constexpr int FIRST_FITTED_HEAD=0;
@@ -42,6 +45,9 @@ constexpr int UART_TX=rear_pins::peerTx,UART_RX=39;
 TwoWire sensorWire(SENSOR_BUS);
 HardwareSerial peer(2);
 struct Sample {
+#ifdef ROVER_GIMBAL
+ rover_gimbal::Pose pose;
+#endif
  bool ready=false,valid=false;
  uint64_t observed=0;
  uint32_t sequence=0,errors=0,retries=0;
@@ -144,7 +150,15 @@ void sensorTask(void *) {
      d.sample.distance[zone]=d.results->distance_mm[zone];
      d.sample.status[zone]=d.results->target_status[zone];
     }
-    d.lastRead=nowUs();d.sample.observed=d.lastRead;
+    d.sample.observed=nowUs();
+#ifdef ROVER_GIMBAL
+    d.sample.pose=rover_gimbal::snapshot(d.sample.observed);
+    // A late I2C read can contain an exposure from before a pan/tilt motion.
+    // Resume map eligibility on the next continuously observed sensor period.
+    if (!d.sample.valid || d.sample.observed - d.lastRead > 300000)
+     d.sample.pose.settled=false;
+#endif
+    d.lastRead=d.sample.observed;
     d.sample.valid=true;d.sample.ready=true;d.sample.error=nullptr;++d.sample.sequence;publish(i);
    } else if(nowUs()-d.lastRead>2000000)fail(i,"data_timeout");
   }
@@ -153,7 +167,7 @@ void sensorTask(void *) {
 }
 void writeIdentity(JsonObject out) {
  out["receiver_id"]=receiver;out["boot_id"]=boot;
- out["camera_id"]="rear";out["clock"]="esp_timer";
+ out["camera_id"]=ROVER_CAMERA_ROLE;out["clock"]="esp_timer";
 }
 void writeSensors(JsonObject out,uint64_t at) {
  Sample samples[2];
@@ -163,9 +177,14 @@ void writeSensors(JsonObject out,uint64_t at) {
  JsonArray array=out.createNestedArray("sensors");
  for(int i=FIRST_FITTED_HEAD;i<2;++i) {
   auto &s=samples[i];JsonObject row=array.createNestedObject();
+#ifdef ROVER_GIMBAL
+  row["id"]="front";row["facing"]="front";
+  rover_gimbal::write(row.createNestedObject("gimbal"),s.pose);
+#else
   if(FIRST_FITTED_HEAD==1){
    row["id"]="spider-tof-1";row["facing"]="front";
   }else row["id"]=i==0?"front":"rear";
+#endif
   row["address_7bit"]=ADDRESS[i];row["ready"]=s.ready;row["sequence"]=s.sequence;
   bool valid=copied && s.valid && rear_health::fresh(at,s.observed);
   row["valid"]=valid;row["resolution"]=64;
@@ -247,8 +266,13 @@ const char *resetReasonLabel(esp_reset_reason_t reason) {
 void sendStatus(WebServer &server,bool includeResetReason=false) {
  DynamicJsonDocument document(12288);JsonObject out=document.to<JsonObject>();
  writeIdentity(out);writeSensors(out.createNestedObject("lidar"),nowUs());
- writeLink(out.createNestedObject("uart"),nowUs());out["camera_independent"]=true;
+#ifdef ROVER_GIMBAL
+ rover_gimbal::write(out.createNestedObject("gimbal"),rover_gimbal::snapshot(nowUs()));
+#else
+ writeLink(out.createNestedObject("uart"),nowUs());
  bno_telemetry::writeJson(out.createNestedObject("bno"),nowUs());
+#endif
+ out["camera_independent"]=true;
  out["firmware"]=APP_VERSION;
  if(includeResetReason) {
   out["reset_reason_code"]=static_cast<int>(bootResetReason);
@@ -268,7 +292,12 @@ void begin(WebServer &server,bool (*authorize)()) {
  const char *headers[] = {"Content-Type"};
  server.collectHeaders(headers, 1);
  bootResetReason=esp_reset_reason();
+#ifdef ROVER_GIMBAL
+ strlcpy(receiver,"rover-gimbal-s3",sizeof(receiver));
+ rover_gimbal::begin(server,authorize);
+#else
  snprintf(receiver,sizeof(receiver),"rear-%012llx",static_cast<unsigned long long>(ESP.getEfuseMac()));
+#endif
  snprintf(boot,sizeof(boot),"%08lx%08lx",static_cast<unsigned long>(esp_random()),static_cast<unsigned long>(esp_random()));
  for(int i=FIRST_FITTED_HEAD;i<2;++i){pinMode(LPN[i],OUTPUT);digitalWrite(LPN[i],LOW);}
  snapshots=xSemaphoreCreateMutex();
@@ -278,19 +307,33 @@ void begin(WebServer &server,bool (*authorize)()) {
  server.on("/api/telemetry",HTTP_GET,[&server,authorize](){if(authorize())sendStatus(server);});
  server.on("/api/lidar",HTTP_GET,[&server,authorize](){if(authorize())sendStatus(server);});
  server.on("/api/rear",HTTP_GET,[&server,authorize](){if(authorize())sendStatus(server,true);});
+#ifndef ROVER_GIMBAL
  bno_telemetry::begin(server,authorize);
+#endif
  rear_ranging::begin(server,authorize);
  sensor_push::begin(server,authorize);
 }
-void loop(){}
-void pause(bool value){paused=value;bno_telemetry::pause(value);rear_ranging::pause(value);sensor_push::pause(value);}
+void loop(){
+#ifdef ROVER_GIMBAL
+ rover_gimbal::loop();
+#endif
+}
+void pause(bool value){
+#ifdef ROVER_GIMBAL
+ if(value)rover_gimbal::pause();
+#endif
+ paused=value;bno_telemetry::pause(value);rear_ranging::pause(value);sensor_push::pause(value);}
 bool writeFrameJson(JsonObject out,uint64_t captureUs,uint64_t sinceUs) {
  (void)sinceUs;
  out["schema"]="biome.capture.v1";writeIdentity(out);out["capture_clock"]="esp_timer";
  out["capture_monotonic_us"]=captureUs;out["frame_id"]=String(boot)+":"+String(static_cast<unsigned long long>(captureUs));
  writeSensors(out.createNestedObject("lidar"),captureUs);
+#ifdef ROVER_GIMBAL
+ rover_gimbal::write(out.createNestedObject("gimbal"),rover_gimbal::snapshot(captureUs));
+#else
  bno_telemetry::writeJson(out.createNestedObject("bno"),captureUs);
  writeLink(out.createNestedObject("uart"),nowUs());
+#endif
  rear_ranging::writeJson(out,captureUs);
  return true; // Optional peripherals are never a reason to reject an image.
 }

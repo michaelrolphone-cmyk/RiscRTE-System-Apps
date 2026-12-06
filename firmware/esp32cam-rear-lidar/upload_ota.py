@@ -107,6 +107,10 @@ def _http_state(host, recovery):
         client.close()
 
 
+def camera_role(receiver):
+    return "front" if receiver == "rover-gimbal-s3" else "rear"
+
+
 def board_state(host, expected_receiver, *, recovery=False):
     if recovery:
         try:
@@ -116,7 +120,7 @@ def board_state(host, expected_receiver, *, recovery=False):
     else:
         state = _http_state(host, recovery)
     if (not isinstance(state, dict)
-            or state.get("receiver_id") != expected_receiver or state.get("camera_id") != "rear"
+            or state.get("receiver_id") != expected_receiver or state.get("camera_id") != camera_role(expected_receiver)
             or state.get("running_partition") not in ("app0", "app1")
             or not isinstance(state.get("firmware"), str) or not state["firmware"]
             or not isinstance(state.get("boot_id"), str) or not state["boot_id"]
@@ -278,7 +282,7 @@ def _confirmed(receipt, state):
     return (
         isinstance(state, dict)
         and state.get("receiver_id") == receipt["receiver_id"]
-        and state.get("camera_id") == "rear"
+        and state.get("camera_id") == camera_role(receipt["receiver_id"])
         and state.get("ota_supported") is True
         and state.get("firmware") == receipt["expected_release"]
         and isinstance(state.get("boot_id"), str) and bool(state["boot_id"])
@@ -299,7 +303,7 @@ def _load_receipt(path):
         type(receipt.get("recovery_mode", False)) is not bool
         or not isinstance(before, dict)
         or before.get("receiver_id") != receipt.get("receiver_id")
-        or before.get("camera_id") != "rear" or before.get("ota_supported") is not True
+        or before.get("camera_id") != camera_role(receipt.get("receiver_id")) or before.get("ota_supported") is not True
         or not isinstance(before.get("firmware"), str) or not before["firmware"]
         or not isinstance(before.get("boot_id"), str) or not before["boot_id"]
         or before.get("running_partition") not in ("app0", "app1")
@@ -410,6 +414,8 @@ def send_image(host, image, password):
 
 
 def install(host, receiver, build, expected_digest, release, *, receipt_path=None, recovery_key=None):
+    if (receiver == "rover-gimbal-s3") != release.startswith("1.0-front-gimbal."):
+        raise ValueError("Camera role does not match the image")
     image = check_image(build, release)
     if hashlib.sha256(image).hexdigest() != expected_digest:
         raise ValueError("Build does not match the expected image SHA-256")
@@ -436,7 +442,9 @@ def _install_attempt(host, receiver, image, expected_digest, release, path, *, r
             if time.monotonic() >= deadline:
                 raise
             time.sleep(2)
-    if before.get("firmware") == release:
+    # The gimbal is delivered as a standalone USB/OTA artifact. A version
+    # string alone cannot establish which exact build is currently running.
+    if receiver != "rover-gimbal-s3" and before.get("firmware") == release:
         print("Board already reports", release, before["running_partition"], before["boot_id"])
         accepted = _boot_accepted(release, before) and before.get("ota_mode", "normal") == "normal"
         if not accepted:
@@ -504,15 +512,16 @@ def main(argv=None):
     mode.add_argument("--receipt", type=Path, help="New receipt path for this upload attempt")
     mode.add_argument("--verify-only", type=Path, metavar="RECEIPT",
                       help="Resume physical boot observation; never invite or upload")
+    parser.add_argument("--rover-gimbal", action="store_true", help="Update the front gimbal camera")
     args = parser.parse_args(argv)
     if args.verify_only:
-        if args.reset_gpio38 or args.spider_front_lidar or args.require_bno_trial or any(value is not None for value in (args.host, args.receiver, args.build, args.sha256, args.recovery_key_file)):
+        if args.rover_gimbal or args.reset_gpio38 or args.spider_front_lidar or args.require_bno_trial or any(value is not None for value in (args.host, args.receiver, args.build, args.sha256, args.recovery_key_file)):
             parser.error("--verify-only takes only a saved receipt, without upload arguments")
         confirmed = verify_receipt(args.verify_only)
     else:
         if any(value is None for value in (args.host, args.receiver, args.build, args.sha256)):
             parser.error("upload requires HOST RECEIVER_ID BUILD_DIR IMAGE_SHA256")
-        version = rear_release(args.reset_gpio38, args.spider_front_lidar) + ("-imu-trial" if args.require_bno_trial else "")
+        version = rear_release(args.reset_gpio38, args.spider_front_lidar, args.rover_gimbal) + ("-imu-trial" if args.require_bno_trial else "")
         recovery_key = None
         if args.recovery_key_file:
             recovery_key = args.recovery_key_file.read_text().strip()

@@ -1,4 +1,8 @@
 #include "sensor_push.h"
+#include "rear_pin_profile.h"
+#ifdef ROVER_GIMBAL
+#include "rover_gimbal.h"
+#endif
 #include "rear_ota_recovery.h"
 #include "stream_station_recovery.h"
 #include "settings.h"
@@ -54,7 +58,7 @@ size_t lastPacketBytes=0;
 uint64_t sequence=0;
 uint32_t sent=0,failed=0;
 
-#define CAMERA_SOCKET_ROLE "rear"
+#define CAMERA_SOCKET_ROLE ROVER_CAMERA_ROLE
 #define CAMERA_SOCKET_YIELD_BETWEEN_FRAGMENTS false
 #include "camera_websocket.inc"
 
@@ -68,7 +72,7 @@ void writePacket(JsonObject packet,bool streaming=true) {
     packet["wire_mode"] = "interleaved_fragments";
     packet["sampling_mode"] = "latest_mailbox";
     packet["delivery_mode"] = "continuous";
-    packet["camera_id"]="rear";
+    packet["camera_id"]=ROVER_CAMERA_ROLE;
     packet["schema"]="biome.sensor_tick.v1";
     packet["image_available"]=false;
     packet["capture_timestamp_semantics"]="sensor_snapshot_tick_no_camera_frame";
@@ -107,12 +111,29 @@ void event(WStype_t type,uint8_t *payload,size_t length) {
     DynamicJsonDocument request(1024);
     if(deserializeJson(request,payload,length)) return;
     const String kind=request["type"]|"";
+#ifdef ROVER_GIMBAL
+    if(kind=="gimbal") {
+        StaticJsonDocument<512> reply;
+        JsonObject out=reply.to<JsonObject>();
+        out["type"]="gimbal";
+        if(request["id"].is<const char *>()) out["id"]=request["id"];
+        if (!request.containsKey("pan_deg") && !request.containsKey("tilt_deg") && !request.containsKey("enabled")) {
+            auto pose=rover_gimbal::snapshot(esp_timer_get_time());
+            out["ok"]=pose.valid;
+            rover_gimbal::write(out.createNestedObject("gimbal"),pose);
+        } else {
+            out["ok"]=rover_gimbal::command(request.as<JsonObjectConst>(),out);
+        }
+        String encoded;serializeJson(reply,encoded);socket.sendTXT(encoded);
+    }
+#else
     if(kind=="bno") {
         StaticJsonDocument<512> reply;
         bno_telemetry::enqueueCommand(request.as<JsonObjectConst>(),reply.to<JsonObject>());
         reply["type"]="bno";
         String encoded;serializeJson(reply,encoded);socket.sendTXT(encoded);
     }
+#endif
     if(kind=="clock") {
         socket.noteClock(request["id"], received);
     }
@@ -347,7 +368,7 @@ void status() {
     d["camera_capture_width"]=cameraCaptureWidth.load();
     d["camera_capture_height"]=cameraCaptureHeight.load();
     d["rssi_dbm"]=WiFi.RSSI();d["channel"]=WiFi.channel();
-    d["transport"]="websocket_push";d["camera_id"]="rear";d["worker_ready"]=workerReady;d["paused"]=paused;d["configured"]=!current.host.isEmpty();
+    d["transport"]="websocket_push";d["camera_id"]=ROVER_CAMERA_ROLE;d["worker_ready"]=workerReady;d["paused"]=paused;d["configured"]=!current.host.isEmpty();
     d["host"]=current.host;d["port"]=current.port;d["connected"]=connected;
     d["sent"]=sent;d["failed"]=failed;
     d["delivery_mode"]="continuous";d["awaiting_ack"]=false;

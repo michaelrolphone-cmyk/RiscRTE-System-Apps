@@ -1,5 +1,11 @@
 #pragma once
 
+#ifdef ROVER_GIMBAL
+#define ROVER_CAMERA_ROLE "front"
+#else
+#define ROVER_CAMERA_ROLE "rear"
+#endif
+
 namespace rear_pins {
 constexpr int peerTx = 38;
 

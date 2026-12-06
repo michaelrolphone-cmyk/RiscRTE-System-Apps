@@ -10,7 +10,10 @@ def main():
  p.add_argument('--require-bno-trial',action='store_true',help='Require fresh BNO085 reports before accepting an OTA trial')
  p.add_argument('--reset-gpio38',action='store_true',help='Use GPIO38 for IMU reset with peer UART disabled and microSD slot empty')
  p.add_argument('--spider-front-lidar',action='store_true',help='Fit only the front spider VL53L5CX at 0x2b on LPn GPIO21')
+ p.add_argument('--rover-gimbal',action='store_true',help='Build the front FORIOT N16R8 pan/tilt rover camera with one VL53L5CX and USB NVS provisioning')
  a=p.parse_args()
+ if a.rover_gimbal and any((a.spider_front_lidar,a.reset_gpio38,a.require_bno_trial,a.provisioning_json,a.ota_key_file)):
+  p.error('--rover-gimbal uses its own hardware and private USB NVS profile')
  out=a.output.expanduser().absolute()
  source=ROOT.parents[1]
  manifest=json.loads((ROOT/'manifest.json').read_text())
@@ -37,7 +40,7 @@ def main():
  subprocess.run(['git','checkout','--quiet','--detach',UPSTREAM],cwd=out,check=True)
  subprocess.run(['git','apply','--check',str(base/'integration.patch')],cwd=out,check=True)
  subprocess.run(['git','apply','--whitespace=nowarn',str(base/'integration.patch')],cwd=out,check=True)
- for overlay in [base/'overlay',ROOT/'overlay']:
+ for overlay in [base/'overlay',ROOT/'overlay'] + ([ROOT/'gimbal'] if a.rover_gimbal else []):
   for f in overlay.rglob('*'):
    if f.is_file():
     target=out/f.relative_to(overlay);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,target)
@@ -49,7 +52,8 @@ def main():
  settings=out/'include/settings.h';s=settings.read_text()
  import re
  s=re.sub(r'#define APP_TITLE .*','#define APP_TITLE "ROVER-REAR-CAMERA"',s)
- version=rear_release(a.reset_gpio38, a.spider_front_lidar)+('-factory' if a.provisioning_json else '-usb' if a.ota_key_file else '')
+ version=rear_release(a.reset_gpio38, a.spider_front_lidar, a.rover_gimbal)+('-factory' if a.provisioning_json else '-usb' if a.ota_key_file else '')
+ if a.rover_gimbal:s=s.replace('ROVER-REAR-CAMERA','ROVER-GIMBAL-S3')
  if a.require_bno_trial:version+='-imu-trial'
  s=re.sub(r'#define APP_VERSION .*','#define APP_VERSION "'+version+'"',s)
  for name,value in (('DEFAULT_FRAME_SIZE','"HD (1280x720)"'),('DEFAULT_FRAME_DURATION','200')):
@@ -58,6 +62,8 @@ def main():
  s=re.sub(r'#define WIFI_SSID .*','#define WIFI_SSID "Rover-Rear-Camera"',s);settings.write_text(s)
  ini=out/'platformio.ini';s=ini.read_text()
  s=s.replace('build_flags =','board_build.partitions = partitions/rear-ota.csv\nextra_scripts =\n  pre:patch_bno_library.py\n  pre:patch_lidar_library.py\n  pre:patch_websocket_library.py\n  pre:check_tcp_diagnostic_sdk.py\n\nbuild_flags =\n  -D VL53L5CX_NB_TARGET_PER_ZONE=1')
+ if a.rover_gimbal:
+  s=s.replace('  -D VL53L5CX_NB_TARGET_PER_ZONE=1','  -D VL53L5CX_NB_TARGET_PER_ZONE=1\n  -D ROVER_GIMBAL=1\n  -D REAR_BNO_RESET_GPIO38=1')
  if a.reset_gpio38:
   s=s.replace('  -D VL53L5CX_NB_TARGET_PER_ZONE=1','  -D VL53L5CX_NB_TARGET_PER_ZONE=1\n  -D REAR_BNO_RESET_GPIO38=1')
  if a.spider_front_lidar:
@@ -76,6 +82,16 @@ def main():
  if a.spider_front_lidar:
   subprocess.run(['git','apply',str(ROOT/'camera-light.patch')],cwd=out,check=True)
  subprocess.run(['git','apply','--whitespace=nowarn',str(ROOT/'live-write-progress.patch')],cwd=out,check=True)
+ if a.rover_gimbal:
+  main=out/'src/main.cpp'
+  marker='  const bool savedConfigLoaded = iotWebConf.init();'
+  body=main.read_text()
+  if body.count(marker)!=1:raise ValueError('Unexpected USB provisioning entry point')
+  body=body.replace(marker,marker+'\n#include "rover_factory.inc"')
+  # USB installs require the per-unit HMAC key. Keep public fallback OTA closed.
+  body=body.replace('if (!rear_ota_recovery::enrolled()) setup_ota();','')
+  body=body.replace('if (!rear_ota_recovery::enrolled()) ArduinoOTA.handle();','')
+  main.write_text(body)
  if a.ota_key_file:
   key=a.ota_key_file.expanduser().read_text().strip()
   if not re.fullmatch(r'[a-f0-9]{64}',key):raise ValueError('OTA key must be 64 lowercase hex digits')
