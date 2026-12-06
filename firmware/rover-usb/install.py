@@ -2,6 +2,7 @@
 """Install one driving rover module over a named USB serial port."""
 import argparse
 import csv
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -55,6 +56,26 @@ def esptool(chip, port, *args, capture=False):
     return subprocess.run([sys.executable, "-m", "esptool", "--chip", chip, "--port", port, *args],
                           check=True, capture_output=capture, text=True)
 
+def usb_mac(chip, port):
+    output = esptool(chip, port, "read_mac", capture=True).stdout.lower()
+    found = re.search(r"mac:\s*((?:[0-9a-f]{2}:){5}[0-9a-f]{2})\b", output)
+    if not found:
+        raise RuntimeError("Unable to establish physical USB MAC")
+    if chip == "esp32c3" and found[1] != "14:63:93:94:0f:28":
+        raise ValueError("The connected C3 does not match the commissioned drive MAC")
+    return found[1]
+
+def observed_at():
+    return datetime.now(timezone.utc).isoformat()
+
+def write_receipt(name, data):
+    dest = PROFILE.with_name(name)
+    dest.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", dir=dest.parent, delete=False) as out:
+        json.dump(data, out, indent=2)
+    os.replace(out.name, dest)
+    return dest
+
 def provision_drive(port, cfg):
     import serial
     cmd = "\t".join(["PROVISION", cfg["ssid"], cfg["wifi_password"], cfg["drive_ota_password"]]).encode() + b"\n"
@@ -88,6 +109,8 @@ def commission_drive(port):
     deadline = time.monotonic() + 100
     next_check = 0
     fp = None
+    release = None
+    last_phase = None
     approved = False
     call = None
     approval_id = uuid.uuid4().hex
@@ -102,8 +125,13 @@ def commission_drive(port):
         try:
             with serial.Serial(port, 115200, timeout=0.75, write_timeout=2) as dev:
                 while time.monotonic() < deadline:
-                    dev.write(b"SOCKET\n")
+                    dev.write(b"SOCKET\n" if release else b"INFO\n")
                     line = dev.readline().decode("ascii", "replace").strip()
+                    if not release:
+                        info = re.fullmatch(r"STEP_INFO (rover-drive\.1) [^ ]+ [^ ]+ [^ ]+", line)
+                        if info: release = info[1]
+                        time.sleep(0.25)
+                        continue
                     state = re.fullmatch(r"STEP_SOCKET phase=([\w-]+) resource=([\w.]+) actor=([0-9a-f]{64}) connected=[01] clock=[01]", line)
                     if not state or state[2] != DRIVE_RESOURCE:
                         time.sleep(0.25)
@@ -114,11 +142,11 @@ def commission_drive(port):
                     args = {"fingerprint": fp, "scopes": DRIVE_SCOPES}
                     ready = state[1] in ("awaiting-control-session", "socket-connected")
                     data = {"source":"usb", "port":port, "resource":DRIVE_RESOURCE, "fingerprint":fp,
+                            "mac":"14:63:93:94:0f:28", "firmware":release, "observed_at":observed_at(),
                             "phase":state[1], "registered":ready, "operation":"pair.approve", "arguments":args}
-                    if not receipt.exists() or json.loads(receipt.read_text()) != data:
-                        with tempfile.NamedTemporaryFile("w",dir=receipt.parent,delete=False) as out:
-                            json.dump(data,out,indent=2)
-                        os.replace(out.name,receipt)
+                    if state[1] != last_phase:
+                        write_receipt(receipt.name, data)
+                        last_phase = state[1]
                     if ready:
                         print(f"Signed output offer confirmed by {DRIVE_RESOURCE}. Physical fingerprint {fp}.")
                         return True
@@ -161,9 +189,7 @@ def main():
     if args.commission:
         if args.prepare or chip != "esp32c3" or not args.port:
             parser.error("--commission requires the C3 package and --port")
-        actual = esptool(chip, args.port, "read_mac", capture=True).stdout.lower()
-        if not re.search(r"mac:\s*14:63:93:94:0f:28\b", actual):
-            raise ValueError("The connected C3 does not match the commissioned drive MAC")
+        usb_mac(chip, args.port)
         return 0 if commission_drive(args.port) else 3
     if args.profile.stat().st_mode & 0o077:
         raise ValueError("Private profile requires owner-only permissions")
@@ -182,13 +208,16 @@ def main():
         if args.prepare:
             print(f"Verified {chip} release images and provisioning inputs.")
             return
-        if chip == "esp32c3":
-            actual=esptool(chip, args.port, "read_mac", capture=True).stdout.lower()
-            if not re.search(r"mac:\s*14:63:93:94:0f:28\b", actual):
-                raise ValueError("The connected C3 does not match the commissioned drive MAC")
+        mac = usb_mac(chip, args.port)
         segments=[arg for offset,path in sorted(offsets.items()) for arg in (hex(offset),str(path))]
         esptool(chip,args.port,"write_flash",*segments)
-        if chip=="esp32c3":
+        drive = chip == "esp32c3"
+        write_receipt("drive-usb-flash.json" if drive else "camera-usb-flash.json",
+                      {"source":"usb", "port":args.port, "mac":mac, "chip":chip, "observed_at":observed_at(),
+                       "firmware":"rover-drive.1" if drive else "1.0-front-gimbal.1",
+                       "app_sha256":hashlib.sha256((ROOT/"firmware.bin").read_bytes()).hexdigest(),
+                       "esptool_write_verified":True})
+        if drive:
             provision_drive(args.port,cfg)
             print("C3 USB write and Riverhouse provisioning confirmed.")
             return 0 if commission_drive(args.port) else 3
