@@ -1,4 +1,5 @@
 #include "rover_diagnostics.h"
+#include "rover_panic_record.h"
 #include "rover_diagnostic_build.h"
 #include <Arduino.h>
 #include <esp_attr.h>
@@ -6,11 +7,14 @@
 #include <esp_system.h>
 
 namespace rover_diagnostics {
+RTC_NOINIT_ATTR volatile rover_panic_record::Record panicRetained;
+DRAM_ATTR volatile uint32_t panicArmed = 0, panicBusy = 0, panicBinding = 0;
 namespace {
 using namespace rover_diagnostic_record;
 RTC_NOINIT_ATTR volatile Retained retained;
 Retained previous{};
 Header current{};
+rover_panic_record::Record previousPanic{};
 bool previousValid = false, started = false;
 int resetReason = 0;
 bool retainedReset(int reason) {
@@ -50,7 +54,10 @@ void writeIdentity(JsonObject out, const Header& header) {
 void begin(const char* bootId, int reason) {
   if (started) return;
   started = true; resetReason = reason;
+  panicArmed = 0; panicBusy = 0;
   previous = snapshot(retained);
+  previousPanic = rover_panic_record::snapshot(panicRetained);
+  panicRetained.committed = 0; barrier();
   previousValid = retainedReset(reason) && valid(previous.header);
   // Missing/invalid build identity must not relabel old RTC records.
   if (!parseHex(bootId, current.boot, 2) ||
@@ -67,6 +74,8 @@ void begin(const char* bootId, int reason) {
   }
   initialize(retained, current);
   current = snapshot(retained).header;
+  panicBinding = current.checksum;
+  barrier(); panicArmed = 1;
 }
 void mark(Lane lane, Phase phase, int32_t arg0, int32_t arg1) {
   rover_diagnostic_record::mark(retained, lane, phase,
@@ -92,6 +101,28 @@ void write(JsonObject out) {
                           resetReason == ESP_RST_PANIC ? "panic" :
                           resetReason == ESP_RST_SW ? "software" :
                           resetReason == ESP_RST_DEEPSLEEP ? "deep_sleep" : "watchdog";
+  JsonObject panic = prior.createNestedObject("panic");
+  const bool panicValid = resetReason == ESP_RST_INT_WDT &&
+                          rover_panic_record::valid(previous.header, previousPanic);
+  panic["valid"] = panicValid;
+  if (panicValid) {
+    panic["schema"] = "rover.panic.context/1";
+    panic["interpretation"] = "interrupted_cpu_context_not_complete_backtrace";
+    panic["core"] = previousPanic.core;
+    panic["exception"] = "interrupt_watchdog";
+    panic["pseudo_excause"] = true;
+    constexpr const char* registers[] = {
+      "pc", "ps", "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",
+      "a8", "a9", "a10", "a11", "a12", "a13", "a14", "a15", "sar",
+      "exccause", "excvaddr", "lbeg", "lend", "lcount"
+    };
+    JsonObject values = panic.createNestedObject("registers");
+    for (size_t i = 0; i != rover_panic_record::registerCount; ++i)
+      values[registers[i]] = previousPanic.registers[i];
+  } else {
+    panic["reason"] = resetReason == ESP_RST_INT_WDT ?
+      "unwritten_torn_or_unqualified_panic_record" : "reset_is_not_interrupt_watchdog";
+  }
   constexpr const char* names[] = {"gimbal", "tof", "camera"};
   JsonObject lanes = prior.createNestedObject("lanes");
   for (size_t i = 0; i != laneCount; ++i) {

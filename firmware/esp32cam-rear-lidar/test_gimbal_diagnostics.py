@@ -16,12 +16,14 @@ def main():
         common = ["c++", "-std=c++11", "-Wall", "-Wextra", "-Werror",
                   "-I", str(root / "test_gimbal"),
                   "-I", str(root / "test_gimbal/diagnostic_stubs"),
+                  "-I", str(root / "test_gimbal/panic_stubs"),
                   "-I", str(root / "gimbal/include"),
                   "-isystem", str(root / "overlay/test/lidar_adapter/stubs"),
                   "-isystem", str(root / "overlay/test/bno_optional/stubs"),
                   "-I", str(args.arduinojson)]
         for name, sources in (
             ("records", [root / "test_gimbal/test_diagnostics.cpp"]),
+            ("panic", [root / "test_gimbal/test_panic.cpp"]),
             ("raster", [root / "test_gimbal/test_gimbal.cpp", root / "gimbal/src/rover_gimbal.cpp"]),
         ):
             binary = Path(directory) / name

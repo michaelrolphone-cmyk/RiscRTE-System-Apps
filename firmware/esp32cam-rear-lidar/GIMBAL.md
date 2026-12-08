@@ -61,6 +61,18 @@ Markers use fixed RTC words with checksums and commit barriers. Gimbal markers r
 
 A marker identifies the last entered instrumented operation; `idle` means the last instrumented call returned. Neither proves the faulting program counter or that the task/system was idle: an interrupt or another core may be responsible. Preserve the exact ELF and capture the existing 115200-baud panic/backtrace output when available. The current partition table has no core-dump partition. Do not treat a phase alone as a causal diagnosis or disable the interrupt watchdog.
 
+### Optional interrupted-context capture (`.3-diag2`)
+
+This candidate adds an IWDT-only RTC record at the guarded IDF 4.4.7 `esp_panic_handler` boundary. The SDK has already selected the offending core and stalled its peer. An IRAM wrapper validates aligned internal-RAM spans for the panic description and Xtensa exception frame, checks that the IWDT pseudo cause agrees with the core, and stores PC, PS, A0–A15, SAR, EXCCAUSE, EXCVADDR and loop registers. It does not walk the stack or dereference saved register values. The SDK leaves `panic_info_t.addr` unset for this pseudo exception, so the captured PC comes from `XtExcFrame.pc`.
+
+The 124-byte RTC record commits last, carries a checksum bound to the existing exact boot/source/ELF header, and preserves the first panic entry. `/api/rear` reports it only after an interrupt-watchdog reset with a valid matching prior header. Unwritten, torn, corrupt, mismatched and cold-boot records remain unavailable. A fault before initialization, before this SDK boundary, or during the copy can still produce no usable record. The captured PC identifies the interrupted context, not necessarily the origin of a lock dependency or the complete causal backtrace.
+
+The wrapper always delegates to the original handler with the original argument and preserves its reset/debug-return behavior; the Xtensa windowed ABI can express that final delegation as call plus return. No watchdog, partition, GPIO, scan or normal streaming policy changes are made. All panic-path operations are fixed loads, arithmetic and stores without clocks, allocation, I/O or locks.
+
+`check_panic_capture.py` binds the private ABI to exact SDK/archive bytes and checks the **finished firmware ELF**, including the SDK-to-wrapper call, the sole wrapper-to-original call, IRAM code and literal pools, and RTC/DRAM storage. It rejects additional undefined helper dependencies. It writes `panic-capture-link.json` after a successful link. Keep this receipt with the exact ELF/map/disassembly.
+
+`test_gimbal_diagnostics.py` exercises the actual hook with controlled panic inputs and confirms original-handler delegation, frame validation, first-entry retention, integrity and boot separation. `test_panic_link.py --reference-elf <verified-ELF> --reference-sha256 <hash>` additionally compiles for the real S3 and links the actual pinned SDK panic objects in a **non-runnable boundary fixture**, rejecting unwrapped calls, wrong storage and extra helpers. That fixture is not an application or a substitute for the finished firmware gate or an observed hardware panic.
+
 The firmware publishes the commanded angle, source, timestamp and settled state with each range sample. Settling includes movement time and one 200 ms integration period. A moving or temporally ambiguous exposure carries settled=false. Screw positions, horn indexing and gear backlash affect actual pointing. The sensors provide no gimbal angle feedback. Chassis-relative mounting offsets and angle calibration must come from the physical assembly.
 
 - [VL53L5CX breakout wiring](https://learn.sparkfun.com/tutorials/qwiic-tof-imager---vl53l5cx-hookup-guide/hardware-overview)

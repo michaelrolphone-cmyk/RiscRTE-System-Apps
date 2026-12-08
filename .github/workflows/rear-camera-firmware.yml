@@ -114,6 +114,11 @@ jobs:
         run: |
           build=/tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8
           test -s "$build/firmware.elf"
+          test -s "$build/panic-capture-link.json"
+          read -r elf_hash ignored_path < <(sha256sum "$build/firmware.elf")
+          python firmware/esp32cam-rear-lidar/test_panic_link.py \
+            --reference-elf "$build/firmware.elf" --reference-sha256 "$elf_hash" \
+            > "$build/panic-link-negative-controls.json"
           "$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-objdump" -d -l "$build/firmware.elf" > "$build/firmware.disassembly.txt"
           "$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-nm" -n -S "$build/firmware.elf" > "$build/firmware.symbols.txt"
           cp /tmp/rover-camera/include/rover_diagnostic_build.h "$build/rover_diagnostic_build.h"
@@ -145,6 +150,9 @@ jobs:
             /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/rover_diagnostic_build.h
             /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/source-revision.txt
             /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/build-sha256.txt
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/panic-capture-link.json
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/panic-link-negative-controls.json
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/src/rover_panic_hook.cpp.o
             /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/bootloader.bin
             /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/partitions.bin
             firmware/esp32cam-rear-lidar/GIMBAL.md

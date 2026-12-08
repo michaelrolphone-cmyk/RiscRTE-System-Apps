@@ -64,6 +64,7 @@ def main():
  s=s.replace('build_flags =','board_build.partitions = partitions/rear-ota.csv\nextra_scripts =\n  pre:patch_bno_library.py\n  pre:patch_lidar_library.py\n  pre:patch_websocket_library.py\n  pre:check_tcp_diagnostic_sdk.py\n\nbuild_flags =\n  -D VL53L5CX_NB_TARGET_PER_ZONE=1')
  if a.rover_gimbal:
   s=s.replace('  -D VL53L5CX_NB_TARGET_PER_ZONE=1','  -D VL53L5CX_NB_TARGET_PER_ZONE=1\n  -D ROVER_GIMBAL=1\n  -D REAR_BNO_RESET_GPIO38=1')
+  s=s.replace('  pre:check_tcp_diagnostic_sdk.py', '  pre:check_tcp_diagnostic_sdk.py\n  pre:check_panic_capture.py')
  if a.reset_gpio38:
   s=s.replace('  -D VL53L5CX_NB_TARGET_PER_ZONE=1','  -D VL53L5CX_NB_TARGET_PER_ZONE=1\n  -D REAR_BNO_RESET_GPIO38=1')
  if a.spider_front_lidar:
@@ -136,6 +137,8 @@ def main():
  shutil.copyfile(ROOT/'patch_lidar_library.py',out/'patch_lidar_library.py')
  shutil.copyfile(ROOT/'patch_websocket_library.py',out/'patch_websocket_library.py')
  shutil.copyfile(ROOT/'check_tcp_diagnostic_sdk.py',out/'check_tcp_diagnostic_sdk.py')
+ if a.rover_gimbal:
+  shutil.copyfile(ROOT/'check_panic_capture.py',out/'check_panic_capture.py')
  # Resolve the pinned dependency, then bind the rear-only safety fixes to exact bytes.
  subprocess.run(['pio','pkg','install','-d',str(out),'-e','esp32cam_s3_wroom_n16r8'],check=True)
  from patch_bno_library import apply as patch_bno_library
