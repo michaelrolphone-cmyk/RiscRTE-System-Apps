@@ -96,6 +96,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -109,10 +110,20 @@ jobs:
         run: |
           f=firmware/esp32cam-rear-lidar
           python "$f/test_gimbal_diagnostics.py" --arduinojson /tmp/rover-camera/.pio/libdeps/esp32cam_s3_wroom_n16r8/ArduinoJson/src
+      - name: Retain exact watchdog symbolization evidence
+        run: |
+          build=/tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8
+          test -s "$build/firmware.elf"
+          "$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-objdump" -d -l "$build/firmware.elf" > "$build/firmware.disassembly.txt"
+          "$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-nm" -n -S "$build/firmware.elf" > "$build/firmware.symbols.txt"
+          cp /tmp/rover-camera/include/rover_diagnostic_build.h "$build/rover_diagnostic_build.h"
+          git rev-parse HEAD > "$build/source-revision.txt"
+          grep -q '^#define ROVER_DIAGNOSTIC_SOURCE_DIRTY 0$' "$build/rover_diagnostic_build.h"
+          sha256sum "$build/firmware.bin" "$build/firmware.elf" "$build/partitions.bin" > "$build/build-sha256.txt"
       - name: Package the S3 USB release with its installer and wiring table
         run: |
           python firmware/rover-usb/package.py --chip esp32s3 \
-            --revision "$GITHUB_SHA" --build /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8 \
+            --revision "$(git rev-parse HEAD)" --build /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8 \
             --boot-app0 "$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" \
             --board-notes firmware/esp32cam-rear-lidar/GIMBAL.md --archive /tmp/rover-gimbal-s3-usb.zip
           unzip -q /tmp/rover-gimbal-s3-usb.zip -d /tmp/rover-s3-extracted
@@ -127,6 +138,13 @@ jobs:
           name: rover-gimbal-s3
           path: |
             /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/firmware.bin
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/firmware.elf
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/firmware.map
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/firmware.disassembly.txt
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/firmware.symbols.txt
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/rover_diagnostic_build.h
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/source-revision.txt
+            /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/build-sha256.txt
             /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/bootloader.bin
             /tmp/rover-camera/.pio/build/esp32cam_s3_wroom_n16r8/partitions.bin
             firmware/esp32cam-rear-lidar/GIMBAL.md
