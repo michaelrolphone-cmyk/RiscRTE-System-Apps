@@ -5,6 +5,10 @@
 #include "rear_pin_profile.h"
 #ifdef ROVER_GIMBAL
 #include "rover_gimbal.h"
+#include "rover_diagnostics.h"
+#define TOF_DIAGNOSTIC(phase, head, sequence) rover_diagnostics::mark(rover_diagnostics::Lane::Tof, rover_diagnostics::Phase::phase, head, sequence)
+#else
+#define TOF_DIAGNOSTIC(phase, head, sequence) ((void)0)
 #endif
 #include "bno_telemetry.h"
 #include "rear_ranging.h"
@@ -132,20 +136,36 @@ bool initialize(int i) {
  d.ready=true;d.sample.ready=true;d.sample.error=nullptr;d.lastRead=nowUs();publish(i);return true;
 }
 void sensorTask(void *) {
+ TOF_DIAGNOSTIC(TofBus,0,0);
  bool busReady=sensorWire.begin(SDA_PIN,SCL_PIN,400000);
  sensorWire.setTimeOut(10);
+ TOF_DIAGNOSTIC(Idle,0,0);
  while(true) {
   if(paused){vTaskDelay(pdMS_TO_TICKS(20));continue;}
   if(!busReady) {
+   TOF_DIAGNOSTIC(TofBus,0,0);
    busReady=sensorWire.begin(SDA_PIN,SCL_PIN,400000);sensorWire.setTimeOut(10);
+   TOF_DIAGNOSTIC(Idle,0,0);
    vTaskDelay(pdMS_TO_TICKS(100));continue;
   }
   for(int i=FIRST_FITTED_HEAD;i<2 && !paused;++i) {
    auto &d=devices[i];
-   if(!d.ready){if(rear_health::due(millis(),d.retryAt))initialize(i);continue;}
-   if(!d.driver.isConnected()){fail(i,"connection_lost");continue;}
-   if(d.driver.isDataReady()) {
-    if(!d.driver.getRangingData(d.results)){fail(i,"read_failed");continue;}
+   if(!d.ready){if(rear_health::due(millis(),d.retryAt)) {
+    TOF_DIAGNOSTIC(TofInitialize,i,d.sample.sequence);initialize(i);
+    TOF_DIAGNOSTIC(Idle,i,d.sample.sequence);
+   }continue;}
+   TOF_DIAGNOSTIC(TofConnected,i,d.sample.sequence);
+   const bool connected=d.driver.isConnected();
+   TOF_DIAGNOSTIC(Idle,i,d.sample.sequence);
+   if(!connected){fail(i,"connection_lost");continue;}
+   TOF_DIAGNOSTIC(TofReady,i,d.sample.sequence);
+   const bool dataReady=d.driver.isDataReady();
+   TOF_DIAGNOSTIC(Idle,i,d.sample.sequence);
+   if(dataReady) {
+    TOF_DIAGNOSTIC(TofRead,i,d.sample.sequence);
+    const bool received=d.driver.getRangingData(d.results);
+    TOF_DIAGNOSTIC(Idle,i,d.sample.sequence);
+    if(!received){fail(i,"read_failed");continue;}
     for(int zone=0;zone<64;++zone) {
      d.sample.distance[zone]=d.results->distance_mm[zone];
      d.sample.status[zone]=d.results->target_status[zone];
@@ -277,6 +297,9 @@ void sendStatus(WebServer &server,bool includeResetReason=false) {
  if(includeResetReason) {
   out["reset_reason_code"]=static_cast<int>(bootResetReason);
   out["reset_reason"]=resetReasonLabel(bootResetReason);
+#ifdef ROVER_GIMBAL
+  rover_diagnostics::write(out.createNestedObject("diagnostics"));
+#endif
  }
  rear_ranging::writeJson(out,nowUs());out["ota_supported"]=esp_ota_get_next_update_partition(nullptr)!=nullptr;
  const esp_partition_t *running=esp_ota_get_running_partition();
@@ -292,13 +315,14 @@ void begin(WebServer &server,bool (*authorize)()) {
  const char *headers[] = {"Content-Type"};
  server.collectHeaders(headers, 1);
  bootResetReason=esp_reset_reason();
+ snprintf(boot,sizeof(boot),"%08lx%08lx",static_cast<unsigned long>(esp_random()),static_cast<unsigned long>(esp_random()));
 #ifdef ROVER_GIMBAL
  strlcpy(receiver,"rover-gimbal-s3",sizeof(receiver));
+ rover_diagnostics::begin(boot,static_cast<int>(bootResetReason));
  rover_gimbal::begin(server,authorize);
 #else
  snprintf(receiver,sizeof(receiver),"rear-%012llx",static_cast<unsigned long long>(ESP.getEfuseMac()));
 #endif
- snprintf(boot,sizeof(boot),"%08lx%08lx",static_cast<unsigned long>(esp_random()),static_cast<unsigned long>(esp_random()));
  for(int i=FIRST_FITTED_HEAD;i<2;++i){pinMode(LPN[i],OUTPUT);digitalWrite(LPN[i],LOW);}
  snapshots=xSemaphoreCreateMutex();
  if(snapshots)lidarWorker=xTaskCreate(sensorTask,"rear-lidar",8192,nullptr,1,nullptr)==pdPASS;

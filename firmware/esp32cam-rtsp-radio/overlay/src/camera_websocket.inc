@@ -1,5 +1,10 @@
 // Independently paced JPEG connection. Socket I/O never runs on the sensor worker.
 // Capture on the Arduino loop to serialize with camera initialization and OTA.
+#ifdef ROVER_GIMBAL
+#define CAMERA_DIAGNOSTIC(phase) rover_diagnostics::mark(rover_diagnostics::Lane::Camera, rover_diagnostics::Phase::phase)
+#else
+#define CAMERA_DIAGNOSTIC(phase) ((void)0)
+#endif
 #ifndef CAMERA_SOCKET_YIELD_BETWEEN_FRAGMENTS
 #define CAMERA_SOCKET_YIELD_BETWEEN_FRAGMENTS false
 #endif
@@ -136,7 +141,9 @@ void captureForSocket(uint32_t intervalMs) {
     lastCapture = millis();
     ++cameraCaptureAttempts;
     const uint32_t captureStartMs = millis();
+    CAMERA_DIAGNOSTIC(CameraGet);
     camera_fb_t *fb = esp_camera_fb_get();
+    CAMERA_DIAGNOSTIC(Idle);
     cameraLastCaptureDurationMs.store(millis() - captureStartMs);
     if (!fb) { ++cameraCaptureFailures; return; }
     if (fb->format == PIXFORMAT_JPEG && fb->len) {
@@ -145,10 +152,13 @@ void captureForSocket(uint32_t intervalMs) {
         cameraCaptureWidth.store(fb->width);
         cameraCaptureHeight.store(fb->height);
         const uint64_t captureUs = static_cast<uint64_t>(fb->timestamp.tv_sec) * 1000000ULL + fb->timestamp.tv_usec;
+        CAMERA_DIAGNOSTIC(CameraMetadata);
         Document metadata(131072);
         JsonObject packet = metadata.to<JsonObject>();
         if (!captureUs || !radio_telemetry::writeFrameJson(packet, captureUs, captureUs)) {
+            CAMERA_DIAGNOSTIC(CameraReturn);
             esp_camera_fb_return(fb);
+            CAMERA_DIAGNOSTIC(Idle);
             return;
         }
         packet["camera_id"] = CAMERA_SOCKET_ROLE;
@@ -160,14 +170,18 @@ void captureForSocket(uint32_t intervalMs) {
         if (!metadata.overflowed()) {
             const size_t size = measureJson(metadata);
             const size_t length = 4 + size + fb->len;
+            CAMERA_DIAGNOSTIC(CameraAllocate);
             uint8_t *buffer = static_cast<uint8_t *>(heap_caps_malloc(
                 WEBSOCKETS_MAX_HEADER_SIZE + length, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
             if (buffer) {
                 uint8_t *body = buffer + WEBSOCKETS_MAX_HEADER_SIZE;
                 body[0] = size >> 24; body[1] = size >> 16;
                 body[2] = size >> 8; body[3] = size;
+                CAMERA_DIAGNOSTIC(CameraSerialize);
                 serializeJson(metadata, reinterpret_cast<char *>(body + 4), size + 1);
+                CAMERA_DIAGNOSTIC(CameraCopy);
                 memcpy(body + 4 + size, fb->buf, fb->len);
+                CAMERA_DIAGNOSTIC(CameraQueue);
                 CameraMessage frame{buffer, length, captureUs, session};
                 if (xQueueSend(cameraMailbox, &frame, 0) != pdTRUE) {
                     CameraMessage old{};
@@ -180,5 +194,8 @@ void captureForSocket(uint32_t intervalMs) {
             }
         }
     }
+    CAMERA_DIAGNOSTIC(CameraReturn);
     esp_camera_fb_return(fb);
+    CAMERA_DIAGNOSTIC(Idle);
 }
+#undef CAMERA_DIAGNOSTIC

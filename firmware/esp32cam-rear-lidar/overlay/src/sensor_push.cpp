@@ -2,6 +2,7 @@
 #include "rear_pin_profile.h"
 #ifdef ROVER_GIMBAL
 #include "rover_gimbal.h"
+#include "rover_diagnostics.h"
 #endif
 #include "rear_ota_recovery.h"
 #include "stream_station_recovery.h"

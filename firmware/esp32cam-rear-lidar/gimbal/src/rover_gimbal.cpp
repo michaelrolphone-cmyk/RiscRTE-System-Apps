@@ -1,4 +1,5 @@
 #include "rover_gimbal.h"
+#include "rover_diagnostics.h"
 #include <Arduino.h>
 #include <esp_timer.h>
 #include <freertos/semphr.h>
@@ -52,8 +53,11 @@ int pulseTicks(int angle) {
 void setPose(int p, int t, bool initial = false) {
   if (!initial && p == pan && t == tilt) return;
   const int travel = initial ? 120 : std::max(abs(p - pan), abs(t - tilt));
+  rover_diagnostics::mark(rover_diagnostics::Lane::Gimbal, rover_diagnostics::Phase::PanWrite, p, t);
   ledcWrite(panChannel, pulseTicks(p));
+  rover_diagnostics::mark(rover_diagnostics::Lane::Gimbal, rover_diagnostics::Phase::TiltWrite, p, t);
   ledcWrite(tiltChannel, pulseTicks(t));
+  rover_diagnostics::mark(rover_diagnostics::Lane::Gimbal, rover_diagnostics::Phase::Idle, p, t);
   pan = p; tilt = t;
   changedUs = esp_timer_get_time();
   usableAfterUs = changedUs + travel * 6000 + 150000 + integrationUs;

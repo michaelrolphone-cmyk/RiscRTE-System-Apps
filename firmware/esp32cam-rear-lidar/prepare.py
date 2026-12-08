@@ -83,6 +83,10 @@ def main():
   subprocess.run(['git','apply',str(ROOT/'camera-light.patch')],cwd=out,check=True)
  subprocess.run(['git','apply','--whitespace=nowarn',str(ROOT/'live-write-progress.patch')],cwd=out,check=True)
  if a.rover_gimbal:
+  # Bind RTC diagnostics to this source checkout and exact compiled ELF.
+  revision=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()
+  dirty=bool(subprocess.check_output(['git','-C',str(source),'status','--porcelain','--','firmware/esp32cam-rear-lidar','firmware/esp32cam-rtsp-radio'],text=True).strip())
+  (out/'include/rover_diagnostic_build.h').write_text('#pragma once\n#define ROVER_DIAGNOSTIC_SOURCE_REVISION "'+revision+'"\n#define ROVER_DIAGNOSTIC_SOURCE_DIRTY '+str(int(dirty))+'\n')
   main=out/'src/main.cpp'
   marker='  const bool savedConfigLoaded = iotWebConf.init();'
   body=main.read_text()

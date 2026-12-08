@@ -1,4 +1,5 @@
 #include "rover_gimbal.h"
+#include "rover_diagnostics.h"
 #include <Arduino.h>
 #include <freertos/semphr.h>
 #include <cassert>
@@ -11,12 +12,19 @@ uint64_t testNowUs = 1000000;
 TestSemaphore testSnapshotMutex;
 int pwm[8], pins[8], writes;
 bool authorized = true;
+rover_diagnostics::Phase lastPhase = rover_diagnostics::Phase::Idle;
+void rover_diagnostics::mark(Lane lane, Phase phase, int32_t, int32_t) {
+  assert(lane == Lane::Gimbal); lastPhase = phase;
+}
 double ledcSetup(int channel, int hz, int bits) {
   assert((channel == 6 || channel == 7) && hz == 50 && bits == 14);
   return hz;
 }
 void ledcAttachPin(int pin, int channel) { pins[channel] = pin; }
-void ledcWrite(int channel, unsigned duty) { pwm[channel] = duty; ++writes; }
+void ledcWrite(int channel, unsigned duty) {
+  assert(lastPhase == (channel == 6 ? rover_diagnostics::Phase::PanWrite : rover_diagnostics::Phase::TiltWrite));
+  pwm[channel] = duty; ++writes;
+}
 bool auth() { return authorized; }
 
 int main() {

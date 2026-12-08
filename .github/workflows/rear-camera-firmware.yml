@@ -108,8 +108,7 @@ jobs:
       - name: Exercise the gimbal control and timestamped settling
         run: |
           f=firmware/esp32cam-rear-lidar
-          g++ -std=c++11 -I"$f/test_gimbal" -I"$f/gimbal/include" -I"$f/overlay/test/lidar_adapter/stubs" -I"$f/overlay/test/bno_optional/stubs" -I/tmp/rover-camera/.pio/libdeps/esp32cam_s3_wroom_n16r8/ArduinoJson/src "$f/test_gimbal/test_gimbal.cpp" "$f/gimbal/src/rover_gimbal.cpp" -o /tmp/gimbal-test
-          /tmp/gimbal-test
+          python "$f/test_gimbal_diagnostics.py" --arduinojson /tmp/rover-camera/.pio/libdeps/esp32cam_s3_wroom_n16r8/ArduinoJson/src
       - name: Package the S3 USB release with its installer and wiring table
         run: |
           python firmware/rover-usb/package.py --chip esp32s3 \

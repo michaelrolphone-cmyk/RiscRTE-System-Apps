@@ -53,6 +53,14 @@ Release 1.0-front-gimbal.2 starts its scan at neutral and covers 169 distinct ai
 
 The authenticated gimbal status and command receipts include a raster object with the planned geometry and dwell. During a scan, step is the zero-based stop number starting at neutral. The mapper counts actual distinct settled LiDAR views independently. Repeating Start retains scan progress. A manual aim stops the scan.
 
+### Watchdog diagnostics
+
+Release `1.0-front-gimbal.3-diag1` preserves the `.2` raster, servo timing, watchdog settings, partitions and private enrollment. Authenticated `GET /api/rear` adds `diagnostics` (`rover.gimbal.diagnostics/1`). Its current identity includes the same stream boot ID, source revision/dirty flag and exact ELF SHA-256. After a qualifying reset, the immutable previous snapshot includes its own boot/build identity and independently checked gimbal, ToF and camera operation markers. The first diagnostic boot normally has no qualified previous record.
+
+Markers use fixed RTC words with checksums and commit barriers. Gimbal markers run under the existing servo mutex; ToF and capture each have a separate single task owner. Marker writes allocate nothing, add no locks or I/O, and do not read a clock. Unwritten, torn or corrupted records remain unavailable. Power-on, brownout, external and unknown resets do not qualify retained data.
+
+A marker identifies the last entered instrumented operation; `idle` means the last instrumented call returned. Neither proves the faulting program counter or that the task/system was idle: an interrupt or another core may be responsible. Preserve the exact ELF and capture the existing 115200-baud panic/backtrace output when available. The current partition table has no core-dump partition. Do not treat a phase alone as a causal diagnosis or disable the interrupt watchdog.
+
 The firmware publishes the commanded angle, source, timestamp and settled state with each range sample. Settling includes movement time and one 200 ms integration period. A moving or temporally ambiguous exposure carries settled=false. Screw positions, horn indexing and gear backlash affect actual pointing. The sensors provide no gimbal angle feedback. Chassis-relative mounting offsets and angle calibration must come from the physical assembly.
 
 - [VL53L5CX breakout wiring](https://learn.sparkfun.com/tutorials/qwiic-tof-imager---vl53l5cx-hookup-guide/hardware-overview)
