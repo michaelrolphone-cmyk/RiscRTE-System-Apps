@@ -4,7 +4,11 @@ from pathlib import Path
 import shutil
 import subprocess
 VERSION = '1.5.32'
-def selected_version(args):return '1.5.34' if getattr(args,'shared_text_input',False) else '1.5.33' if getattr(args,'source_handoff',False) else VERSION
+def selected_version(args):
+    # The resident shared editor supersedes the hand-linked X4 1.5.38 package.
+    if getattr(args, 'shared_text_policy', False) and getattr(args, 'shared_text_input', False):
+        return '1.5.39' if getattr(args, 'resident_shell_client', False) else '1.5.35'
+    return '1.5.34' if getattr(args,'shared_text_input',False) else '1.5.33' if getattr(args,'source_handoff',False) else VERSION
 MODULES = ('WebDavCore','WebDavVolume','WebDavProperties','WebDavSession','WebDavDigest','WebDavSharing','PortableFileSharing')
 
 def options(parser):
