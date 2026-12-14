@@ -9,14 +9,77 @@
   "icon": "solid:f019",
   "requires": [],
   "optional": [
-    {"capability":"ui.scene","api":1},
-    {"capability":"software.update.apps","api":1},
-    {"capability":"software.installed-apps","api":1},
-    {"capability":"storage.volume","api":1},
-    {"capability":"storage.key-value","api":1},
-    {"capability":"net.wifi","api":1},
-    {"capability":"runtime.realtime","api":1},
-    {"capability":"telemetry.broadcast","api":1},
-    {"capability":"contexts.service","api":1}
+    {
+      "capability": "ui.scene",
+      "api": 1
+    },
+    {
+      "capability": "software.update.apps",
+      "api": 1
+    },
+    {
+      "capability": "software.installed-apps",
+      "api": 1
+    },
+    {
+      "capability": "storage.volume",
+      "api": 1
+    },
+    {
+      "capability": "storage.key-value",
+      "api": 1
+    },
+    {
+      "capability": "net.wifi",
+      "api": 1
+    },
+    {
+      "capability": "runtime.realtime",
+      "api": 1
+    },
+    {
+      "capability": "telemetry.broadcast",
+      "api": 1
+    },
+    {
+      "capability": "contexts.service",
+      "api": 1
+    },
+    {
+      "capability": "rtc.clock",
+      "api": 2
+    },
+    {
+      "capability": "time.civil",
+      "api": 1
+    },
+    {
+      "capability": "storage.shared-data",
+      "api": 1
+    },
+    {
+      "capability": "storage.key-value.atomic",
+      "api": 1
+    },
+    {
+      "capability": "storage.preferences",
+      "api": 1
+    },
+    {
+      "capability": "board.battery",
+      "api": 1
+    },
+    {
+      "capability": "alarm.service",
+      "api": 1
+    },
+    {
+      "capability": "display.output",
+      "api": 1
+    },
+    {
+      "capability": "app.catalog",
+      "api": 1
+    }
   ]
 }

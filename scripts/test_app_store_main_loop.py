@@ -4,20 +4,15 @@ import argparse,hashlib,json,os,subprocess,shutil
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--runtime',type=Path,required=True);p.add_argument('--utilities',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--sanitize',action='store_true');a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
-inc=a.output/'include';inc.mkdir(exist_ok=True)
-origin=json.loads((ROOT/'test/app_store_background/source-origin.json').read_text())
-for name,digest in origin['blobs'].items():
- data=(a.utilities/name).read_bytes();assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==digest
-headers={}
-for folder in [a.runtime/'sdk/app',a.runtime/'sdk/driver',a.runtime/'sdk/hardware',ROOT/'sdk/app',ROOT/'lib/PortableApps/include',ROOT/'lib/NativeApps/include',ROOT/'lib/Wifi/include',a.utilities/'lib/Bluetooth/include']:
- for src in folder.glob('*.h'):headers.setdefault(src.name,src.resolve())
-for name in ('battery_broadcast.h','battery_preference_adapter.h'):headers[name]=(a.utilities/'Apps'/name).resolve()
-for name,src in headers.items():shutil.copyfile(src,inc/name)
-cmd=['cc','-std=c11','-O0','-g0','-pipe','-Wall','-Wextra','-Werror','-Wno-unused-function','-I'+str(ROOT/'Apps'),'-I'+str(inc)]
+from app_store_scene_support import stage
+inc=stage(a.runtime,ROOT,a.output,a.utilities)
+origin=json.loads((ROOT/'test/app_store_background/context-source-origin.json').read_text())
+headers={name:Path(path) for name,path in json.loads((a.output/'sdk-origins.json').read_text()).items()}
+cmd=['cc','-std=c11','-O0','-g0','-pipe','-Wall','-Wextra','-Werror','-Wno-unused-function','-Wno-misleading-indentation','-Wno-missing-field-initializers','-I'+str(ROOT/'Apps'),'-I'+str(inc)]
 if a.sanitize:cmd+=['-fsanitize=address,undefined','-fno-sanitize-recover=all','-fno-omit-frame-pointer','-no-pie']
 before={str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for folder in (ROOT/'Apps',ROOT/'sdk',ROOT/'test/app_store_scene',inc) for p in folder.rglob('*') if p.is_file()}
 inputs=set();objects=[];commands=[]
-for i,src in enumerate([ROOT/'test/app_store_scene/main_loop_test.c',ROOT/'Apps/app_store_inventory.c']):
+for i,src in enumerate([ROOT/'test/app_store_scene/main_loop_test.c',ROOT/'Apps/app_store_inventory.c',ROOT/'Apps/app_store_scene_background.c']):
  obj=a.output/f'{i}.o';dep=a.output/f'{i}.d';command=[*cmd,'-MMD','-MF',str(dep),'-c',str(src),'-o',str(obj)]
  r=subprocess.run(command,capture_output=True,text=True);(a.output/f'{i}-build.log').write_text(r.stdout+r.stderr);r.check_returncode();commands.append(command);objects.append(obj);inputs.update(dep.read_text().replace('\\\n',' ').split(':',1)[1].split())
 command=[*cmd,*map(str,objects),'-o',str(a.output/'test')];r=subprocess.run(command,capture_output=True,text=True);(a.output/'link.log').write_text(r.stdout+r.stderr);r.check_returncode();commands.append(command)

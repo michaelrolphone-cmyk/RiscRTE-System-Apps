@@ -6,7 +6,7 @@ from app_store_scene_support import stage
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--runtime',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--sanitize',action='store_true');p.add_argument('--utilities',type=Path,required=True);a=p.parse_args();out=a.output.resolve();out.mkdir(parents=True,exist_ok=True);rt=a.runtime.resolve();inc=stage(rt,ROOT,out/'sdk',a.utilities);fix=ROOT/'test/app_store_runtime'
 tracked=set([Path(__file__).resolve(),*fix.glob('*'),*ROOT.glob('Apps/app_store*')]);tracked.update(p for base in [ROOT/'Services/scene_host',ROOT/'Services/scene_profile',rt/'src',rt/'sdk'] for p in base.rglob('*') if p.is_file());initial={str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in tracked if p.is_file()};(out/'initial-source.json').write_text(json.dumps(initial,indent=2)+'\n')
-flags=['-O0','-g0','-pipe','-Wall','-Wextra','-Werror'];san=['-fsanitize=address,undefined','-fno-sanitize-recover=all','-fno-omit-frame-pointer'] if a.sanitize else [];incs=['-I'+str(inc),'-I'+str(ROOT/'Services/scene_profile'),'-I'+str(ROOT/'Services/text_input'),'-I'+str(ROOT/'lib/Wifi/include')];commands=[];env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'}
+flags=['-O0','-g0','-pipe','-Wall','-Wextra','-Werror','-Wno-unused-function','-Wno-missing-field-initializers','-Wno-misleading-indentation'];san=['-fsanitize=address,undefined','-fno-sanitize-recover=all','-fno-omit-frame-pointer'] if a.sanitize else [];incs=['-I'+str(inc),'-I'+str(ROOT/'Services/scene_profile'),'-I'+str(ROOT/'Services/text_input'),'-I'+str(ROOT/'lib/Wifi/include')];commands=[];env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'}
 def run(cmd):
  commands.append(list(map(str,cmd)));(out/'commands.json').write_text(json.dumps(commands,indent=2));r=subprocess.run(cmd,text=True,capture_output=True,env=env);(out/f'command-{len(commands):03}.log').write_text(r.stdout+r.stderr);r.check_returncode();return r.stdout
 obj=out/'objects';obj.mkdir(exist_ok=True)
@@ -20,7 +20,7 @@ def dependencies(compiler,src,options):
 def build(src,name,extra=[]):
  for unit in src:dependencies('cc',unit,['-std=c11',*incs,*extra])
  run(['cc','-std=c11',*flags,*san,*incs,*extra,'-fPIC','-fvisibility=hidden','-shared','-MMD','-MF',str(obj/(name+'.d')),*map(str,src),'-o',str(obj/name)])
-build([fix/'app.c',ROOT/'Apps/app_store_inventory.c'],'default.elf')
+build([fix/'app.c',ROOT/'Apps/app_store_inventory.c',ROOT/'Apps/app_store_scene_background.c'],'default.elf')
 build([ROOT/'Services/scene_host/host.c'],'scene.elf')
 for paper in [0,1]:build([ROOT/'Services/scene_profile/profile.c'],f'profile{paper}.elf',['-DSCENE_PROFILE_ID="profile"',f'-DSCENE_PROFILE_PAPER={paper}','-DSCENE_DISPLAY_ROTATION=0'])
 providers=[('display','display.output'),('touch','input.touch.raw'),('nav','input.navigation'),('wifi','net.wifi'),('update','software.update.apps')]

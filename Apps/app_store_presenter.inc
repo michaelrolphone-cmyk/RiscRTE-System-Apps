@@ -1,7 +1,7 @@
 /* Copied semantic App Store presentation. Geometry, touch and rendering belong
  * exclusively to ui.scene. Main owns provider calls and irreversible intents. */
 #include "RiscSceneComponentsV1.h"
-enum { ASP_CHECK=1,ASP_PREVIOUS,ASP_NEXT,ASP_CANCEL,ASP_CONFIRM,ASP_RESTART,ASP_BACK,ASP_OPEN,ASP_RETRY_NETWORK,ASP_REVIEW,ASP_SOURCE,ASP_SELECT_BASE=256 };
+enum { ASP_CHECK=1,ASP_PREVIOUS,ASP_NEXT,ASP_CANCEL,ASP_CONFIRM,ASP_RESTART,ASP_BACK,ASP_OPEN,ASP_RETRY_NETWORK,ASP_REVIEW,ASP_SOURCE,ASP_CONTEXT_DISMISS,ASP_SELECT_BASE=256 };
 #define ASP_PAGE_ROWS 8u
 typedef struct {unsigned mode,page,count,selected;software_update_row_v1 row;bool can_launch,retry_network,modal,feed_available,feed_enabled;bool available[ASP_PAGE_ROWS];} app_store_presenter_view;
 static app_store_presenter_view asp_candidate,asp_presented;
@@ -19,6 +19,7 @@ static void asp_text(risc_components_document_v1*d,const char*label,const char*t
 static void asp_button(risc_components_document_v1*d,const char*label,unsigned action,bool header){(void)asp_node(d,header?RISC_COMPONENT_HEADER_ACTION:RISC_SCENE_ACTION,label,"",action);}
 static unsigned asp_mode(void){
  if(asc.terminal)return 5;
+ if(as_context_message_pending)return 6;
  if(asc.restart_pending)return 4;
  if(asc.cleanup_pending)return 3;
  if(asc.confirming)return 2;
@@ -36,6 +37,7 @@ static void asp_build(risc_components_document_v1*d){
  unsigned mode=asp_mode();if(mode!=2||asc.selected!=asp_presented.selected||!asc_same_row(&asc.selected_row,&asp_presented.row))asp_confirmation=false;asp_candidate=(app_store_presenter_view){.mode=mode,.page=asc.page,.count=asc.status.count,.selected=asc.selected,.row=asc.selected_row,.modal=asp_confirmation,.feed_available=as_feed_available,.feed_enabled=as_feed_enabled,.can_launch=as_can_launch,.retry_network=asc.network_wait&&!asc.connecting&&!asc.radio_owned};
  d->screen_key=1u+(asp_confirmation?65536u:0u)+mode*256u+(mode==0?asc.page:mode==2?asc.selected:0u);
  if(mode==5){asp_text(d,"Session retained","Restart required; no further operations are safe");return;}
+ if(mode==6){d->cancel_action=ASP_CONTEXT_DISMISS;asp_text(d,"Context message",as_context_message);asp_button(d,"Dismiss",ASP_CONTEXT_DISMISS,false);return;}
  if(asc.message[0]&&!(mode==2&&asp_confirmation))asp_text(d,"Status",asc.message);
  if(mode==4){asp_text(d,"Activation",asc.status.state==SOFTWARE_UPDATE_ACTIVATION_UNKNOWN?"Activation uncertain; restart required":"Activation confirmed; restart required");asp_button(d,"Restart device",ASP_RESTART,false);return;}
  if(mode==3){asp_text(d,"Cleanup","Previous operation must finish closing before another action");asp_button(d,"Retry cleanup",ASP_CANCEL,false);return;}
@@ -88,6 +90,7 @@ static void asp_commit(void){asp_presented=asp_candidate;}
 static bool asp_action(uint32_t action){
  if(!asc_live(&asc)||asp_mode()!=asp_presented.mode)return false;
  unsigned mode=asp_presented.mode;
+ if(mode==6)return action==ASP_CONTEXT_DISMISS||action==ASP_BACK;
  if(action==ASP_BACK)return mode<=3;
  if(action==ASP_CANCEL)return mode==1||mode==2||mode==3;
  if(action==ASP_RESTART)return mode==4;

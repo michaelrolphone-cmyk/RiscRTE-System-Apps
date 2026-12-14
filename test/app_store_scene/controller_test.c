@@ -4,6 +4,8 @@
 #include "app_store_controller.h"
 static app_store_controller asc;
 static bool as_can_launch,as_feed_available,as_feed_enabled;
+static bool as_context_message_pending;
+static char as_context_message[33];
 static char as_selected_identity[96],as_selected_version[64],as_selected_route[193];
 #include "app_store_presenter.inc"
 static risc_runtime_api_v1 runtime,replacement;
