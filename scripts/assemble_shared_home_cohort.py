@@ -168,7 +168,46 @@ def validate_grant_substitutions(oldgrants,newgrants,substitutions,manifest,avai
  if any(g not in newgrants and g not in removed for g in oldgrants):raise ValueError('Existing grant removed without explicit substitution')
  return removed
 
-def overlay(before, before_sd, plan, elf, common, packages):
+def validate_resident_authority_delta(oldgrants,newgrants,delta,manifest,available,elf):
+ """Retire a converted foreground's obsolete authority without inventing a facade.
+
+ This is deliberately separate from provider substitutions: the new resident
+ application no longer implements the retired capabilities. Namespace maps and
+ stored data remain untouched. New namespace-bearing authority needs a separate
+ owning migration; this transition only adds existing provider selections.
+ """
+ from check_resident_ui_cohort import elf_file,resident_descriptor
+ if not isinstance(delta,dict) or set(delta)!={'retired','added'}:
+  raise ValueError('Explicit retired/added resident authority required')
+ if resident_descriptor(elf_file(elf,'Resident authority update'),'Resident authority update')!=2:
+  raise ValueError('Resident authority update requires a compiled foreground')
+ def keys(rows):
+  if not isinstance(rows,list) or any(not isinstance(row,dict) for row in rows):
+   raise ValueError('Invalid resident authority ledger')
+  result=[encode(row) for row in rows]
+  if len(result)!=len(set(result)):raise ValueError('Duplicate resident authority grant')
+  return set(result)
+ oldkeys,newkeys=keys(oldgrants),keys(newgrants)
+ if keys(delta['retired'])!=oldkeys-newkeys or keys(delta['added'])!=newkeys-oldkeys:
+  raise ValueError('Resident authority ledger differs from exact grant delta')
+ declared=declarations(manifest,'requires')|declarations(manifest,'optional')
+ for grant in delta['retired']:
+  if (grant.get('capability'),grant.get('api')) in declared:
+   raise ValueError('Resident authority cannot retire a still-declared capability')
+ for grant in delta['added']:
+  if set(grant)!={'capability','api','instance_id'}:
+   raise ValueError('New namespace-bearing resident authority needs an owning migration')
+  if (not isinstance(grant['capability'],str) or not grant['capability'] or
+      type(grant['api']) is not int or grant['api']<=0 or
+      type(grant['instance_id']) is not int or grant['instance_id']<0):
+   raise ValueError('Invalid added resident authority grant')
+  key=(grant['capability'],grant['api'])
+  if key not in declared:raise ValueError('Added resident authority is not declared')
+  if (*key,grant['instance_id']) not in available:
+   raise ValueError('Added resident authority provider absent')
+ return copy.deepcopy(delta)
+
+def overlay(before, before_sd, plan, elf, common, packages, *, foreground_update=False):
  original=inventory(before,before_sd)
  if plan['inventory_sha256']!=fingerprint(original):raise ValueError('Reviewed inventory differs')
  if not elf.startswith(b'\x7fELF'):raise ValueError('Home is not an ELF')
@@ -188,6 +227,11 @@ def overlay(before, before_sd, plan, elf, common, packages):
   if alias.get('role')!='controller':raise ValueError('Only reviewed controller routes may receive Home ELF')
   if old.get('id')=='twatch-clock-return':raise ValueError('Clock return trampoline must remain unchanged')
   if old.get('type')!='application':raise ValueError('Alias is not an installed application')
+  authority_delta=alias.get('resident_authority_delta')
+  if 'resident_authority_delta' in alias:
+   if not foreground_update:raise ValueError('Resident authority delta is only valid for an independent application update')
+   if alias.get('grant_substitutions'):raise ValueError('Resident authority delta cannot be combined with facade substitutions')
+   if not isinstance(authority_delta,dict):raise ValueError('Explicit retired/added resident authority required')
   # Preserve installed IDs, labels, icons, launch paths and all unrelated metadata.
   new=copy.deepcopy(old)
   for key in ('requires','optional','entry','architecture','version'):
@@ -224,7 +268,7 @@ def overlay(before, before_sd, plan, elf, common, packages):
    oldgrants=a.pop('grants',[]);newgrants=b.pop('grants',[])
    if storage=='sd':a['image_source']['path']=destination
    if not same_json(a,b):raise ValueError('Only explicit grant and external destination changes are permitted')
-   grant_checks.append((oldgrants,newgrants,alias.get('grant_substitutions',[])))
+   grant_checks.append((oldgrants,newgrants,alias.get('grant_substitutions',[]),authority_delta))
    if len({encode(g) for g in newgrants})!=len(newgrants):raise ValueError('Duplicate grant')
    boot['app_capabilities'][boot['app_capabilities'].index(oldrow)]=copy.deepcopy(newrow)
  # Provider packages and exact binding rows come only from the reviewed plan.
@@ -277,8 +321,11 @@ def overlay(before, before_sd, plan, elf, common, packages):
   out[path]=mbytes;provider_paths.update((path,binary))
  available=providers(out,boot)
  binding_rows={row['manifest']:row.get('bindings',[]) for row in boot.get('drivers',[])}
- for oldgrants,newgrants,substitutions in grant_checks:
-  validate_grant_substitutions(oldgrants,newgrants,substitutions,common,available,binding_rows)
+ for oldgrants,newgrants,substitutions,authority_delta in grant_checks:
+  if authority_delta is not None:
+   validate_resident_authority_delta(oldgrants,newgrants,authority_delta,common,available,elf)
+  else:
+   validate_grant_substitutions(oldgrants,newgrants,substitutions,common,available,binding_rows)
  # Top-level namespace maps and every unrelated app/driver field are unchanged.
  out['boot.json']=encode(boot)
  for name in before:
@@ -303,11 +350,31 @@ def overlay(before, before_sd, plan, elf, common, packages):
   alias={key:copy.deepcopy(item[key]) for key in ('manifest','route','original_policy_rows','policy_rows')}
   alias['role']='controller'
   alias['grant_substitutions']=copy.deepcopy(item.get('grant_substitutions',[]))
+  if 'resident_authority_delta' in item:
+   alias['resident_authority_delta']=copy.deepcopy(item['resident_authority_delta'])
   subplan={'inventory_sha256':fingerprint(inventory(out,sd)),'aliases':[alias]}
-  out,sd,subreceipt=overlay(out,sd,subplan,abytes,new,packages)
+  out,sd,subreceipt=overlay(out,sd,subplan,abytes,new,packages,foreground_update=True)
+  mirror=item.get('external_manifest')
+  if mirror is not None:
+   if not isinstance(mirror,dict) or set(mirror)!={'path','before_sha256'} or route['storage']!='sd':
+    raise ValueError('Explicit installed external manifest baseline required')
+   path=safe(mirror['path'])
+   if path!=str(PurePosixPath(route['path']).parent/'manifest.json'):
+    raise ValueError('External application manifest is outside its selected directory')
+   for row in json.loads(out['boot.json']).get('app_capabilities',[]):
+    other=row.get('image_source',{}).get('path')
+    if row.get('manifest')!=name and other and PurePosixPath(other).parent==PurePosixPath(path).parent:
+     raise ValueError('External application directory is shared by another route')
+   if path not in sd or digest(sd[path])!=mirror['before_sha256']:
+    raise ValueError('External application manifest baseline differs')
+   if not same_json(json.loads(sd[path]),old):
+    raise ValueError('External application manifest differs from installed declaration')
+   sd[path]=out[name]
   external_routes.extend(subreceipt['external_routes'])
   updates.append({'manifest':name,'elf_sha256':digest(abytes),'package_manifest_sha256':digest(mbytes),
-                  'installed_manifest_sha256':digest(out[name])})
+                  'installed_manifest_sha256':digest(out[name]),
+                  **({'resident_authority_delta':copy.deepcopy(item['resident_authority_delta'])} if 'resident_authority_delta' in item else {}),
+                  **({'external_manifest':{**mirror,'after_sha256':digest(out[name])}} if mirror is not None else {})})
  resident_policy=None
  if 'resident_policy' in plan:
   resident_policy=plan['resident_policy']
