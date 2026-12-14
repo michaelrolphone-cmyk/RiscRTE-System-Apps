@@ -46,6 +46,8 @@ def run():
  '--shared-radio-source',a.watch/'apps/clock/quick_radios.c','--shared-view-output',out/'overview','--output-dir',out/'overview-stage']
  overview=list(map(str,[sys.executable,ROOT/'scripts/build_paper_clock.py',*host]));commands.append(overview)
  subprocess.run(overview,check=True,env=dict(os.environ,NATIVE_APP_CC=str(cc)))
+ from shared_home_objects import verify_shared_quick_sources
+ shared_quick=verify_shared_quick_sources(json.loads((out/'faces/view.json').read_text()),json.loads((out/'overview/view.json').read_text()))
  # The common front controller must use one staged Runtime identity too.
  # Quoted includes in PortableHomeBoot must not reopen its frozen local copy.
  common_sdk=out/'common-sdk';shutil.copytree(a.runtime/'sdk/app',common_sdk)
@@ -95,7 +97,7 @@ def run():
  if len(declarations)>32 or len({d['capability'] for d in declarations})!=len(declarations):raise ValueError('Common declaration capacity/identity mismatch')
  (out/'default.json').write_text(json.dumps(manifest,indent=2)+'\n')
  raw=elf.read_bytes();digest=hashlib.sha256(raw).hexdigest()
- receipt={'schema':1,'version':'1.0.0','shared_elf':digest,'size_bytes':len(raw),'views':['native-faces','overview-retained-desk'],'commands':commands,'imports':sorted(imports),'exports':sorted(actual),'compiler':version,'compiler_sha256':hashlib.sha256(compiler.read_bytes()).hexdigest(),'linker_sha256':hashlib.sha256(linker.read_bytes()).hexdigest(),'compaction':compaction,'physical_testing':False,'common_sdk_receipt_sha256':hashlib.sha256((out/'common-sdk.json').read_bytes()).hexdigest(),'manifest_sha256':hashlib.sha256((out/'default.json').read_bytes()).hexdigest(),'manifest_source_sha256':hashlib.sha256(manifest_path.read_bytes()).hexdigest(),'declared_capabilities':len(declarations)}
+ receipt={'schema':1,'version':'1.0.0','shared_elf':digest,'size_bytes':len(raw),'views':['native-faces','overview-retained-desk'],'commands':commands,'imports':sorted(imports),'exports':sorted(actual),'compiler':version,'compiler_sha256':hashlib.sha256(compiler.read_bytes()).hexdigest(),'linker_sha256':hashlib.sha256(linker.read_bytes()).hexdigest(),'compaction':compaction,'physical_testing':False,'common_sdk_receipt_sha256':hashlib.sha256((out/'common-sdk.json').read_bytes()).hexdigest(),'manifest_sha256':hashlib.sha256((out/'default.json').read_bytes()).hexdigest(),'manifest_source_sha256':hashlib.sha256(manifest_path.read_bytes()).hexdigest(),'declared_capabilities':len(declarations),'shared_quick_source_sha256':shared_quick}
  (out/'build.json').write_text(json.dumps(receipt,indent=2)+'\n')
  print('Complete shared Home target structural/import/export qualification PASS',digest,len(raw))
 if __name__=='__main__':run()

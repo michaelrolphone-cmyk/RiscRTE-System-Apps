@@ -1,11 +1,49 @@
 """Compile a complete semantic view into a namespaced relocatable object.
-This is one application, not embedded secondary ELFs. Existing view recipes
-supply their exact sources/feature flags; no device-target profile is accepted.
+This is one application, not embedded secondary ELFs. View recipes retain their
+feature flags and adapters; shared Home owns their Quick controller sources.
+Ordinary frozen view builds do not import this shared-only helper.
 """
 import hashlib,json,pathlib,subprocess
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+QUICK_SOURCES=('quick_actions.c','quick_render.c','quick_session.c')
+
+def canonical_quick_sources(sources):
+ """Select one owning Quick source per component without modifying a recipe."""
+ sources=[pathlib.Path(source) for source in sources]
+ records={}
+ for name in QUICK_SOURCES:
+  matches=[index for index,source in enumerate(sources) if source.name==name]
+  if len(matches)!=1:raise ValueError('Shared Home requires exactly one Quick source '+name)
+  index=matches[0];requested=sources[index]
+  selected=(ROOT/'lib/PortableApps/src'/name).resolve()
+  if not selected.is_file():raise ValueError('Missing canonical shared Home Quick source '+name)
+  sources[index]=selected
+  records[name]={'requested':str(requested),'selected':str(selected),'sha256':hashlib.sha256(selected.read_bytes()).hexdigest()}
+ return sources,records
+
+def verify_shared_quick_sources(faces,overview):
+ """Bind both materialized view receipts to the same current owning sources."""
+ identity={}
+ for prefix,receipt in (('home_faces_',faces),('home_overview_',overview)):
+  if receipt.get('prefix')!=prefix:raise ValueError('Unexpected shared Home view receipt')
+  selected=receipt.get('canonical_quick_sources',{})
+  if set(selected)!=set(QUICK_SOURCES):raise ValueError('Incomplete shared Home Quick source receipt')
+  for name in QUICK_SOURCES:
+   source=(ROOT/'lib/PortableApps/src'/name).resolve();digest=hashlib.sha256(source.read_bytes()).hexdigest()
+   record=selected[name]
+   commands=[command for command in receipt.get('commands',[]) if '-c' in command and str(source) in command]
+   if record.get('selected')!=str(source) or record.get('sha256')!=digest or receipt.get('sources',{}).get(str(source))!=digest or len(commands)!=1:
+    raise ValueError('Shared Home Quick source identity differs for '+prefix+name)
+   identity[source.relative_to(ROOT).as_posix()]=digest
+ return identity
+
 def emit_view(compiler,output,prefix,flags,includes,sources):
  output=pathlib.Path(output);output.mkdir(parents=True,exist_ok=False)
  if prefix not in ('home_faces_','home_overview_'):raise ValueError('semantic view prefix required')
+ # Watch's --shared-system imports this helper only for --shared-view-output.
+ # Resolve its pinned staged copies here; its ordinary build and staging tree
+ # remain untouched. Both semantic views compile the same controller sources.
+ sources,quick_sources=canonical_quick_sources(sources)
  compiler=str(compiler);tool=compiler.removesuffix('gcc')
  # Optimize within each complete semantic view, then materialize ordinary ELF
  # before namespacing. Never rename or combine compiler IR across views.
@@ -38,7 +76,7 @@ def emit_view(compiler,output,prefix,flags,includes,sources):
  for dep in output.glob('*.d'):
   text=dep.read_text().replace('\\\n',' ')
   dependencies.update(pathlib.Path(p) for p in text.split(':',1)[1].split() if pathlib.Path(p).is_file())
- receipt={'optimization':'per-view-lto-materialized-nolto-rel','compiled_headers_sha256':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(dependencies)},'prefix':prefix,'commands':commands,'defined_symbols':names,'undefined_symbols':unresolved.splitlines(),'object_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'sources':{str(p):hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in sources},'compiler':subprocess.check_output([compiler,'--version'],text=True)}
+ receipt={'optimization':'per-view-lto-materialized-nolto-rel','compiled_headers_sha256':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(dependencies)},'prefix':prefix,'commands':commands,'defined_symbols':names,'undefined_symbols':unresolved.splitlines(),'object_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'sources':{str(p):hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in sources},'canonical_quick_sources':quick_sources,'compiler':subprocess.check_output([compiler,'--version'],text=True)}
  (output/'view.json').write_text(json.dumps(receipt,indent=2)+'\n');return target
 
 def emit_command(command,output,prefix):
