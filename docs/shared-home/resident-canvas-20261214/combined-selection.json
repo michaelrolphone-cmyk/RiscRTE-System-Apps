@@ -1,0 +1,187 @@
+{
+  "hardware_tested": false,
+  "home_build_sha256": "e653cf83119048fc429d6700d21fb35dde689c1cc382355a7c9d7270cb8dd753",
+  "home_elf_sha256": "f31d8d8ccf973b3be579fffa3da901ded9a31394a4026373357f5e940ea7683b",
+  "home_provider_source_commit": "dee5b48411dd296a6fd7a108224f4d85d32cc7a5",
+  "old_home_elf_sha256": "caff6c3cfde080baaeadfc9e8d13b1ef8e3eff7dc4c49a19f01aaf235494e145",
+  "original_mapping_count": 23,
+  "parent_plan": "/workspace/scratch/54ebd8356555/validation/stopwatch-resident-delta/plan-final.json",
+  "parent_plan_sha256": "c02e85854c38031e7fc64676fbe4619724974d41f6835d2ab4c8b339d8daa166",
+  "plan_sha256": "726040bba4f450833c35baacb4486abae9f8b1f7543d232afa46c97aa39b4f6d",
+  "preservation": {
+    "watch": {
+      "all_applications_resident": false,
+      "app_updates_roles_storage_grants_routes_unchanged": true,
+      "baseline_inventory_sha256": "90b53a1fb3a6ed857bbc91bfd1415345c604f85b972c96006b5ab12cc9b83fa2",
+      "boot_bytes_unchanged": true,
+      "candidate_inventory_sha256": "7816c55377dfc02463406e3e116128e251c53079fb76cf9ca93b8edf8ae85fe9",
+      "changed_internal": [
+        "default.elf",
+        "default.json",
+        "home-input/driver.elf",
+        "home-input/manifest.json",
+        "home-raster/driver.elf",
+        "home-raster/manifest.json"
+      ],
+      "changed_sd": [],
+      "foreground_count": 5,
+      "host": "default.elf",
+      "legacy_count": 20,
+      "other_file_bytes_unchanged": true,
+      "prior_candidate_inventory_sha256": "c5c9151b4853758701e81fc0e7624ffb6a8d8cdf3a0e45a473e120685f2f5169"
+    },
+    "wave": {
+      "all_applications_resident": false,
+      "app_updates_roles_storage_grants_routes_unchanged": true,
+      "baseline_inventory_sha256": "af5df479f657487b40235786b5ae567b913a41453c9338a918fd98579b0ff696",
+      "boot_bytes_unchanged": true,
+      "candidate_inventory_sha256": "2de86a8387b47691d109bbd96726a98e29639e357f29749414ce502fe086bdf3",
+      "changed_internal": [
+        "default.elf",
+        "default.json",
+        "home-input/driver.elf",
+        "home-input/manifest.json",
+        "home-raster/driver.elf",
+        "home-raster/manifest.json"
+      ],
+      "changed_sd": [],
+      "foreground_count": 5,
+      "host": "default.elf",
+      "legacy_count": 21,
+      "other_file_bytes_unchanged": true,
+      "prior_candidate_inventory_sha256": "7d475ace966b2774368541234e0890dad525a34d3880c665e757670fe43db743"
+    },
+    "x4": {
+      "all_applications_resident": false,
+      "app_updates_roles_storage_grants_routes_unchanged": true,
+      "baseline_inventory_sha256": "e1976fe9ebccb08b7f77425146e088d27db4e3bd2e9d8fdbdb58e62e3b5b4a67",
+      "boot_bytes_unchanged": true,
+      "candidate_inventory_sha256": "7ed814c12ec1511a401e0b662e43ccc138cc4296a0f6f95fedbe7375bf63a655",
+      "changed_internal": [
+        "default.elf",
+        "default.json",
+        "home-input/driver.elf",
+        "home-input/manifest.json",
+        "home-raster/driver.elf",
+        "home-raster/manifest.json"
+      ],
+      "changed_sd": [],
+      "foreground_count": 24,
+      "host": "default.elf",
+      "legacy_count": 3,
+      "other_file_bytes_unchanged": true,
+      "prior_candidate_inventory_sha256": "ae6fcbba626f6f72d2e5d33a3713191f678263556668640c8a4f206f21c9b22e"
+    }
+  },
+  "product_admission": false,
+  "provider_selection_changes": {
+    "watch": [
+      {
+        "after": {
+          "elf_sha256": "7639d07d37c4972238c54fc07877dc771d2538502dda4dcf8ac9f0e3dc734327",
+          "manifest_sha256": "1b4a91141ca7c5185196c71382a71c3fd1b360c0042cc77233e17c69b717813b"
+        },
+        "before": {
+          "elf_sha256": "94558a8852a24c6059ee5810725c8a843deba1ff0f06b5a04f733663ba664d87",
+          "manifest_sha256": "166c02df41a3cef2b6f15c855b30925650d2a8b30e534bac0b08b653fb0ec1c7"
+        },
+        "manifest": "home-raster/manifest.json",
+        "package": "raster"
+      },
+      {
+        "after": {
+          "elf_sha256": "d2432a737e2289f016c9ea8b23da827122602c6a5aa03b9019c4d8fdbd74359a",
+          "manifest_sha256": "d959d48be9e21f7aedb652d93ea3ede74cbd8d9bd78bf9f7aaf73c48aa3dc013"
+        },
+        "before": {
+          "elf_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+          "manifest_sha256": "4e1cf0043f1dcd33e05b4d060800134316e5b362ac3eab9bbe5c51f7815c8fb5"
+        },
+        "manifest": "home-input/manifest.json",
+        "package": "input-touch"
+      }
+    ],
+    "wave": [
+      {
+        "after": {
+          "elf_sha256": "7639d07d37c4972238c54fc07877dc771d2538502dda4dcf8ac9f0e3dc734327",
+          "manifest_sha256": "1b4a91141ca7c5185196c71382a71c3fd1b360c0042cc77233e17c69b717813b"
+        },
+        "before": {
+          "elf_sha256": "94558a8852a24c6059ee5810725c8a843deba1ff0f06b5a04f733663ba664d87",
+          "manifest_sha256": "166c02df41a3cef2b6f15c855b30925650d2a8b30e534bac0b08b653fb0ec1c7"
+        },
+        "manifest": "home-raster/manifest.json",
+        "package": "raster"
+      },
+      {
+        "after": {
+          "elf_sha256": "d2432a737e2289f016c9ea8b23da827122602c6a5aa03b9019c4d8fdbd74359a",
+          "manifest_sha256": "d959d48be9e21f7aedb652d93ea3ede74cbd8d9bd78bf9f7aaf73c48aa3dc013"
+        },
+        "before": {
+          "elf_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+          "manifest_sha256": "4e1cf0043f1dcd33e05b4d060800134316e5b362ac3eab9bbe5c51f7815c8fb5"
+        },
+        "manifest": "home-input/manifest.json",
+        "package": "input-touch"
+      }
+    ],
+    "x4": [
+      {
+        "after": {
+          "elf_sha256": "7639d07d37c4972238c54fc07877dc771d2538502dda4dcf8ac9f0e3dc734327",
+          "manifest_sha256": "1b4a91141ca7c5185196c71382a71c3fd1b360c0042cc77233e17c69b717813b"
+        },
+        "before": {
+          "elf_sha256": "94558a8852a24c6059ee5810725c8a843deba1ff0f06b5a04f733663ba664d87",
+          "manifest_sha256": "166c02df41a3cef2b6f15c855b30925650d2a8b30e534bac0b08b653fb0ec1c7"
+        },
+        "manifest": "home-raster/manifest.json",
+        "package": "raster"
+      },
+      {
+        "after": {
+          "elf_sha256": "d2432a737e2289f016c9ea8b23da827122602c6a5aa03b9019c4d8fdbd74359a",
+          "manifest_sha256": "5f3acbde6e3ca790d184fc3e34ac01bf30a3af80a1776b8f8db598551af4c6fb"
+        },
+        "before": {
+          "elf_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+          "manifest_sha256": "9450b9718b2427c2a4d497f209b67af13b4bf124c91c9582f9a908c166299974"
+        },
+        "manifest": "home-input/manifest.json",
+        "package": "input"
+      }
+    ]
+  },
+  "schema": 1,
+  "shared_apps": {
+    "calculator": {
+      "watch": "calculator.json",
+      "wave": "calculator.json",
+      "x4": "calculator.json"
+    },
+    "contexts": {
+      "watch": "contexts.json",
+      "wave": "contexts.json",
+      "x4": "contexts.json"
+    },
+    "files": {
+      "watch": "file_browser.json",
+      "wave": "file_browser.json",
+      "x4": "file_browser.json"
+    },
+    "lists": {
+      "watch": "lists.json",
+      "wave": "lists.json",
+      "x4": "lists.json"
+    },
+    "stopwatch": {
+      "watch": "stopwatch.json",
+      "wave": "stopwatch.json",
+      "x4": "stopwatch.json"
+    }
+  },
+  "tool_source_commit": "ca6ba36ed6c054a90264c34edc1d60fc374e94c5",
+  "tool_source_tree": "f5b4db75019d52df6408463629290653b60fb15f"
+}

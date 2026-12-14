@@ -1,0 +1,1063 @@
+{
+  "observedAt": "2026-12-14T08:57:49.128368+00:00",
+  "cases": [
+    {
+      "test": "geometry",
+      "scenario": null,
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/geometry_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/geometry"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/geometry"
+      ],
+      "stdout": "12 geometry profile cases and refusal/captured-drag checks passed\n",
+      "stderr": "",
+      "binary_sha256": "57a1cd246b449578c60a81de7a1f9a77cf6a7cb23682c9c87ba64197afcadd4e"
+    },
+    {
+      "test": "geometry",
+      "scenario": null,
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/geometry_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/geometry-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/geometry-san"
+      ],
+      "stdout": "12 geometry profile cases and refusal/captured-drag checks passed\n",
+      "stderr": "",
+      "binary_sha256": "d5cf04c1adfd1c6a05a44353473b011b71f556a6c7ea16fc7aa83986a2e345b7"
+    },
+    {
+      "test": "frames",
+      "scenario": null,
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/frames_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/frames"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/frames"
+      ],
+      "stdout": "Actual display-table lease/refusal/custody/polarity checks passed\n",
+      "stderr": "",
+      "binary_sha256": "7fb561d2551e3e602029ba3f65fa813e1b6a84da77c2cc8776e922fce27088f4"
+    },
+    {
+      "test": "frames",
+      "scenario": null,
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/frames_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/frames-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/frames-san"
+      ],
+      "stdout": "Actual display-table lease/refusal/custody/polarity checks passed\n",
+      "stderr": "",
+      "binary_sha256": "06454ed054952fd1a64129bd76b0a1d0a67489d40ff2585159f1b5f9582ceb06"
+    },
+    {
+      "test": "provider",
+      "scenario": null,
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/provider_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/provider"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/provider"
+      ],
+      "stdout": "Capability-table open/geometry/no-touch/input-cut/quiesce/close checks passed\n",
+      "stderr": "",
+      "binary_sha256": "ed4da150741462aa81a9a523587b8f118dad0e57bfcefb303c626569e9d6b730"
+    },
+    {
+      "test": "provider",
+      "scenario": null,
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/provider_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/provider-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/provider-san"
+      ],
+      "stdout": "Capability-table open/geometry/no-touch/input-cut/quiesce/close checks passed\n",
+      "stderr": "",
+      "binary_sha256": "f56f9afd98cc511aeaf3c8e61f161062e2681734b39798c37001f02a8cddb03e"
+    },
+    {
+      "test": "authority",
+      "scenario": null,
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/authority_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/authority"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/authority"
+      ],
+      "stdout": "Seventeen callback authority-revocation paths preserve custody and stop calls/frees\n",
+      "stderr": "",
+      "binary_sha256": "03afabc004c4edbbdf0e11d81e09509e646ab44eb405883277cf1fbc49e546aa"
+    },
+    {
+      "test": "authority",
+      "scenario": null,
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/authority_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/authority-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/authority-san"
+      ],
+      "stdout": "Seventeen callback authority-revocation paths preserve custody and stop calls/frees\n",
+      "stderr": "",
+      "binary_sha256": "2f671b0c542b0ef9d2a4086bdee3a0081b1ac604444333f38909729d592b63ff"
+    },
+    {
+      "test": "entry",
+      "scenario": null,
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/entry_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/entry"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/entry"
+      ],
+      "stdout": "Sixteen native entry profile combinations, dependency refusal and Runtime authority fence passed\n",
+      "stderr": "",
+      "binary_sha256": "7a8a9ed9e2aad6118653f43d9dba8d72ecec640f7a0986012d650e268efcff81"
+    },
+    {
+      "test": "entry",
+      "scenario": null,
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/entry_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/entry-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/entry-san"
+      ],
+      "stdout": "Sixteen native entry profile combinations, dependency refusal and Runtime authority fence passed\n",
+      "stderr": "",
+      "binary_sha256": "dfd03611d69b0e59b41490cf656c1b31a01fc8eca1fbc86a56721df4bac43809"
+    },
+    {
+      "test": "adaptive",
+      "scenario": null,
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/adaptive_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/adaptive"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/adaptive"
+      ],
+      "stdout": "Adaptive RGB565: all65536 colors exact, explicit monochrome intent, grayscale monotonicity, 40 native geometry/rotation/format cases PASS\n",
+      "stderr": "",
+      "binary_sha256": "e9ab7bb927340a5c91a1072ae62af717be0e3177d150ddf9ff37b23f8f4460ad"
+    },
+    {
+      "test": "adaptive",
+      "scenario": null,
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/adaptive_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/adaptive-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/adaptive-san"
+      ],
+      "stdout": "Adaptive RGB565: all65536 colors exact, explicit monochrome intent, grayscale monotonicity, 40 native geometry/rotation/format cases PASS\n",
+      "stderr": "",
+      "binary_sha256": "0440a25bee08e9ba9d312eac126b3464dc0b01d81588b35cfaceaf070df87c20"
+    },
+    {
+      "test": "presentation",
+      "scenario": null,
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/presentation_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/presentation"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/presentation"
+      ],
+      "stdout": "Canvas presentation: existing base API preserved,8 rotated color/mono seed/repaint cases, same native lease, no seed refresh, semantic quality+damage, refusal retry and cancellation PASS\n",
+      "stderr": "",
+      "binary_sha256": "0c24e5f0b1f059df55de1c922ec924ecdbcd022106427212403cd8d8eb620501"
+    },
+    {
+      "test": "presentation",
+      "scenario": null,
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/presentation_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/presentation-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/presentation-san"
+      ],
+      "stdout": "Canvas presentation: existing base API preserved,8 rotated color/mono seed/repaint cases, same native lease, no seed refresh, semantic quality+damage, refusal retry and cancellation PASS\n",
+      "stderr": "",
+      "binary_sha256": "1437a611739b56ff830c7be38a3c0695db4dff9cd5ea94be85714521364889f9"
+    },
+    {
+      "test": "orientation",
+      "scenario": null,
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/orientation_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/orientation"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/orientation"
+      ],
+      "stdout": "Canvas semantic orientation:72 shape/base/orientation/reverse cases, exact raster transform, physical touch basis, idle-only mutation and input gaps PASS\n",
+      "stderr": "",
+      "binary_sha256": "8155fa19551067dfd4d8975ca6eca3491a1b335359a5cd095ffb6cf9edb9eec0"
+    },
+    {
+      "test": "orientation",
+      "scenario": null,
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/orientation_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/orientation-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/orientation-san"
+      ],
+      "stdout": "Canvas semantic orientation:72 shape/base/orientation/reverse cases, exact raster transform, physical touch basis, idle-only mutation and input gaps PASS\n",
+      "stderr": "",
+      "binary_sha256": "515f7a69563af05fe5b7f83ce000bbc0ee9fc3e25546636e2a59d9bd58727b4f"
+    },
+    {
+      "test": "snapshot",
+      "scenario": null,
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/snapshot_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/snapshot"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/snapshot"
+      ],
+      "stdout": "Canvas completed snapshot:8 logical encoding/rotation cases, exact completed pixels, unchanged refusal/padding, no native lease/submit and stale revision rejection PASS\n",
+      "stderr": "",
+      "binary_sha256": "924c62f6cff48aebbea0954367323a4432cc073decdea188b4d49256eedc9ba3"
+    },
+    {
+      "test": "snapshot",
+      "scenario": null,
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/snapshot_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/snapshot-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/snapshot-san"
+      ],
+      "stdout": "Canvas completed snapshot:8 logical encoding/rotation cases, exact completed pixels, unchanged refusal/padding, no native lease/submit and stale revision rejection PASS\n",
+      "stderr": "",
+      "binary_sha256": "69a6dfa9afaba2433fc38b73c14fc543d8b03b587f720f5f6d4557c5a652f5c1"
+    },
+    {
+      "test": "input_binding",
+      "scenario": null,
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/input_binding_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/input_binding"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/input_binding"
+      ],
+      "stdout": "Canvas split input:complete raster path without input callbacks, dependency-bound foreground activation, idempotent ownership and exact deactivation PASS\n",
+      "stderr": "",
+      "binary_sha256": "c7e8c66fcbb46232b9ac415c29bfeb6ea1ef403d809dec14fb89dc1e287874e7"
+    },
+    {
+      "test": "input_binding",
+      "scenario": null,
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/input_binding_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/input_binding-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/input_binding-san"
+      ],
+      "stdout": "Canvas split input:complete raster path without input callbacks, dependency-bound foreground activation, idempotent ownership and exact deactivation PASS\n",
+      "stderr": "",
+      "binary_sha256": "d7aff227e0cd2385ce98c23a64f17e148277f8849b819eea567cd55d3aab21e0"
+    },
+    {
+      "test": "sessions",
+      "scenario": null,
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions"
+      ],
+      "stdout": "Canvas sessions: RGB/MONO1 shared Home/foreground binding, pending/lease exclusion, isolated geometry, stable identities and aggregate retained custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "ffe4bf456b3d023357c66adc402419700ace6112bb4b85684f78dbc8528871d6"
+    },
+    {
+      "test": "sessions",
+      "scenario": null,
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions-san"
+      ],
+      "stdout": "Canvas sessions: RGB/MONO1 shared Home/foreground binding, pending/lease exclusion, isolated geometry, stable identities and aggregate retained custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "4b3c2d98607c52fb1336025fa6f4a077ff77a35a5adfec8fb80431c2cb7a1c2f"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "0",
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power",
+        "0"
+      ],
+      "stdout": "Canvas multi-session power mode 0: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "cc32bf1bab93e0f01b3f9a95b9d445657e1002005c8517b7690cd403b1dda978"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "1",
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power",
+        "1"
+      ],
+      "stdout": "Canvas multi-session power mode 1: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "cc32bf1bab93e0f01b3f9a95b9d445657e1002005c8517b7690cd403b1dda978"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "2",
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power",
+        "2"
+      ],
+      "stdout": "Canvas multi-session power mode 2: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "cc32bf1bab93e0f01b3f9a95b9d445657e1002005c8517b7690cd403b1dda978"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "3",
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power",
+        "3"
+      ],
+      "stdout": "Canvas multi-session power mode 3: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "cc32bf1bab93e0f01b3f9a95b9d445657e1002005c8517b7690cd403b1dda978"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "4",
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power",
+        "4"
+      ],
+      "stdout": "Canvas multi-session power mode 4: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "cc32bf1bab93e0f01b3f9a95b9d445657e1002005c8517b7690cd403b1dda978"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "5",
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power",
+        "5"
+      ],
+      "stdout": "Canvas multi-session power mode 5: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "cc32bf1bab93e0f01b3f9a95b9d445657e1002005c8517b7690cd403b1dda978"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "6",
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power",
+        "6"
+      ],
+      "stdout": "Canvas multi-session power mode 6: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "cc32bf1bab93e0f01b3f9a95b9d445657e1002005c8517b7690cd403b1dda978"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "7",
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power",
+        "7"
+      ],
+      "stdout": "Canvas multi-session power mode 7: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "cc32bf1bab93e0f01b3f9a95b9d445657e1002005c8517b7690cd403b1dda978"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "0",
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "0"
+      ],
+      "stdout": "Canvas multi-session power mode 0: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "bf52d5d8565024451abac1d161f6f72b478845ce0b5a5beae5e7986491bfb756"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "1",
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "1"
+      ],
+      "stdout": "Canvas multi-session power mode 1: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "bf52d5d8565024451abac1d161f6f72b478845ce0b5a5beae5e7986491bfb756"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "2",
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "2"
+      ],
+      "stdout": "Canvas multi-session power mode 2: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "bf52d5d8565024451abac1d161f6f72b478845ce0b5a5beae5e7986491bfb756"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "3",
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "3"
+      ],
+      "stdout": "Canvas multi-session power mode 3: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "bf52d5d8565024451abac1d161f6f72b478845ce0b5a5beae5e7986491bfb756"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "4",
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "4"
+      ],
+      "stdout": "Canvas multi-session power mode 4: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "bf52d5d8565024451abac1d161f6f72b478845ce0b5a5beae5e7986491bfb756"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "5",
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "5"
+      ],
+      "stdout": "Canvas multi-session power mode 5: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "bf52d5d8565024451abac1d161f6f72b478845ce0b5a5beae5e7986491bfb756"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "6",
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "6"
+      ],
+      "stdout": "Canvas multi-session power mode 6: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "bf52d5d8565024451abac1d161f6f72b478845ce0b5a5beae5e7986491bfb756"
+    },
+    {
+      "test": "sessions_power",
+      "scenario": "7",
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "-fsanitize=address,undefined"
+      ],
+      "argv": [
+        "/tmp/canvas-provider-tests-fd89ci10/sessions_power-san",
+        "7"
+      ],
+      "stdout": "Canvas multi-session power mode 7: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS\n",
+      "stderr": "",
+      "binary_sha256": "bf52d5d8565024451abac1d161f6f72b478845ce0b5a5beae5e7986491bfb756"
+    }
+  ],
+  "source_sha256": {
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host/host.c": "0a7ec65616766e4e45adba6c419945c2a54eb15b147bc30b3fc55c5edd5e92c6",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host/canvas_geometry.h": "457d3d2eb1e046726906ae5f177ddd1c61898eef16b7049e81cca72d7a6b400f",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host/canvas_provider.h": "b76bf6209a8ca35338d2f345e719abbd3f6dd1b50de45a76a8fb9ec172494cb9",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host/manifest-raster.json": "1b4a91141ca7c5185196c71382a71c3fd1b360c0042cc77233e17c69b717813b",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host/manifest.json": "bee8573d0267b68eafa099a9a9aada39f17c0708dc271963ed560d089fcc24dd",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host/canvas_frames.h": "d5bcc750b7b3dfbdea9cb5a8b1e6fe5b37c5d6328dc14a03b4d1554e1483203c",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host/canvas_snapshot.h": "f8228b65ccffadb0f90b261ab3fc7ad2a790d306500c9161267e38646de93916",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_host/canvas_sessions.h": "ef9d006207b88217bc1e63f2a78213f7ef6b076a8d4df5b82b683f6424fbdd54",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_test.c": "6ce4c9a80c0b2a9e9ca393f63f47b34becd1cf2d5462fec6789767a2dbf96e85",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/frames_test.c": "79089b81c481fb522fd4d782aa90d927f2148ed331066a88e8c38b161d27061c",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/authority_test.c": "b183a2ce793b893c42ab2c2e0cf7909657fd7946c7145ad8db97268525a14947",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/input_binding_test.c": "7bc132bf9715528128225c129badbfe0869b5c8df2a7e56b8e95545d3f7b46d2",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/adaptive_test.c": "b2eb67667722b4d836713e05cfe617e3b3e371fc732dc8988234ba321113332b",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/presentation_test.c": "a3a0b20bbb7448ad8ec99098dd703ac5c77f64af687f2047a2352f1348dd669a",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/entry_test.c": "2237c25f9d42a89934f95ebe08993d20db151b8e3064a3b848b1faa6d75d1ef8",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/sessions_power_test.c": "c0cf9218e99a0c2f8c9ece97c75c7661adcd50fde7d182db6d1cd5691e37bb22",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/snapshot_test.c": "2ba4b1d42ec473c850e0c9dd81b069a5d6017593073f8449579d585a3ef1f018",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/test_linker_padding.py": "d160ff2ba8085a6ba9d460b7985f5329c9a5a29d97fefd5c0cbbd34fcfb8ee0e",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/orientation_test.c": "0d4ee5d1c2df5ee4f8ebb56a899499b42b04f5eaa274c9a23a18f87837ab6e45",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/geometry_test.c": "f025ef4b8af11cda77836ffaf6c008a6f1a6d9aca79deca7fcbca4f344441097",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/canvas_provider/provider_test.c": "1a36b01ca3e5b7a10a33bbce429cbb505cc66b3181ffef1e2acc25befcd33265",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app/RiscCanvasV1.h": "7ebaa25f43bb37a07326db82228dab5adeb3a54e176fde5e47e17d9ceb3c1b91",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app/RiscDisplayHistoryV1.h": "a0f08be05166a45a77a0cc0a472dc1982ccdced57dedc84f473efcc248a0f408",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/sdk/app/RiscCanvasInputV1.h": "5aa8f01d2ce3f14850e4f1a909eb07f13fe9e0d5e137d9a9588058b4ef03cbf1",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/Services/canvas_input/input.c": "4b075d31aacbfdaa20b72abe818b05a128eee5187e639b8b3d3a18ebcbbe7116",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/scripts/test_canvas_provider.py": "024331271ac4f126fa5117937c453c5a2dc2b819d372e56954751e9b1e1b14ee",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include/PortableSafeViewport.h": "ff5c3b0d74ed5f44161020d95ffe70eddb644b2d01e6ac2226627b452a03070e",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include/RiscDisplayOutputV1.h": "11e747aecadcdfd0b37c79d057208ca9249714cb7482ca32b4a7a3296648c619",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include/RiscTouchV1.h": "fe18fab3ac20fda95747388f1428408b7795e5da3511c7a9fff07c16ddfd2c7d",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include/RiscInputNavigationV1.h": "2644754feb7238d066908658ac9d4fe25537d4d5e424a6aef1365fabea600a26",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include/RiscProviderV2.h": "2935d83493a411e19ee98b8c7e805b86f4adf98c6bde66fd031df7cc379bdc17",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/lib/PortableApps/include/RiscRuntimeV1.h": "6e114c69b4de04a8faa254d89e92143b11549824f53d63b8e75d7e09cd216387"
+  },
+  "scope": "Host lower-capability fixtures; no physical device acceptance."
+}

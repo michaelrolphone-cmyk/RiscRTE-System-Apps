@@ -1,0 +1,1145 @@
+{
+  "all_applications_resident": false,
+  "complete_cohort_gate_required": true,
+  "hardware_tested": false,
+  "native_dependency_closure_verified": false,
+  "product_admission": false,
+  "products": {
+    "watch": {
+      "all_applications_resident": false,
+      "application_count": 26,
+      "applications": {
+        "alarms.json": {
+          "manifest_sha256": "9c98588928bcb88db939f123a2967a5c3390b6f729f73846acdbff00ac912b1f",
+          "path": "alarms.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "alarms.elf",
+              "sha256": "c2c0294e0e3abb196215c91d508a2b23a2588d4ec6f0f03e31635a2f7ac758a2",
+              "storage": "internal"
+            }
+          ]
+        },
+        "app_store.json": {
+          "manifest_sha256": "31dbb5acdc2ea8af019c5bde155f8b9f39fc700233dd42360981aaf815dfc4c3",
+          "path": "app_store.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "app_store.elf",
+              "sha256": "9f8df97f5bda7c86ff77f0e0a03f84016c65b079f1f3648cf612c408738e28da",
+              "storage": "internal"
+            }
+          ]
+        },
+        "audio_spectrum.json": {
+          "manifest_sha256": "3307b5a79070317954ae6c4012df8213a7371f897bf1f793b4270ed5675caaba",
+          "path": "audio_spectrum.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "audio_spectrum.elf",
+              "sha256": "914eb41db2494643a903f2af55a100f11f9866c6f668ff835602588ef17d0a31",
+              "storage": "internal"
+            }
+          ]
+        },
+        "battery.json": {
+          "manifest_sha256": "01120c9f8ddfeaf033618941b3c87dfd018678dc89cf70b8c5a72f2ffac00ab6",
+          "path": "battery.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "battery.elf",
+              "sha256": "fdcb36ebee771f968c6febe53e1817a712276cd5c54752ad8250b8ecf32c1c6c",
+              "storage": "internal"
+            }
+          ]
+        },
+        "ble_buttons.json": {
+          "manifest_sha256": "914e51ab3e0acde142454524351272d60207378d341a466068d194e101a830fc",
+          "path": "ble_buttons.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "ble_buttons.elf",
+              "sha256": "1572c24d52d7e68af5acf6e921f02b2941e7e4302e3f33bc167299dfcac37277",
+              "storage": "internal"
+            }
+          ]
+        },
+        "ble_scanner.json": {
+          "manifest_sha256": "a7fb1101bf7efe3d11a7598759be7a00060667277c38f866f8e5088cfe6f98c3",
+          "path": "ble_scanner.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "ble_scanner.elf",
+              "sha256": "fad13e4863ab34be7a7aca6f3b020a6e5c33766b78d48299e6ba6712f899787b",
+              "storage": "internal"
+            }
+          ]
+        },
+        "ble_touchpad.json": {
+          "manifest_sha256": "e3fd2e2acfb663d5cf0f95a5e3e4abd08122c5b495ba0130f278fb40d01963bd",
+          "path": "ble_touchpad.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "ble_touchpad.elf",
+              "sha256": "592da9c9f1c5a666dd9be187e93dbcd30612207611bd6068107134612264a0b3",
+              "storage": "internal"
+            }
+          ]
+        },
+        "bringup.json": {
+          "manifest_sha256": "51525ccc798256bd0ed55f56dc1b1f56aeb5f2fa93aa24abaf45bae81559efa9",
+          "path": "bringup.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "bringup.elf",
+              "sha256": "ca2e30237ceee4b218faf8ec94ca9286fd97cf7be09d0fce3ca8a2eab88c6216",
+              "storage": "internal"
+            }
+          ]
+        },
+        "calculator.json": {
+          "manifest_sha256": "7ad9849a832bfcfe8e02462ea0cde4c9fefcd8190d9f5bb416f43acd413a05f1",
+          "path": "calculator.elf",
+          "role": "foreground",
+          "routes": [
+            {
+              "path": "calculator.elf",
+              "quick_renderers": [],
+              "sha256": "6d45421d2a93312e1a4c1b1eb6e2922df2ba4b01f061d34571747e7be790f4a5",
+              "storage": "internal",
+              "symbol_evidence_sha256": "6d45421d2a93312e1a4c1b1eb6e2922df2ba4b01f061d34571747e7be790f4a5"
+            }
+          ]
+        },
+        "clock.json": {
+          "manifest_sha256": "d6c9a742b4466e2dd95d89e6731a3d6fb6594e8f98b338d9de450ba21c86ba37",
+          "path": "clock.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "clock.elf",
+              "sha256": "cfd7de71d1949e415ba6662862feba4733e384258670ec73760425436d3fcde1",
+              "storage": "internal"
+            }
+          ]
+        },
+        "contexts.json": {
+          "manifest_sha256": "432121d023585450625b0d9711016b2f66a9c1baac08a37e50b9c41f9fcf8a56",
+          "path": "contexts.elf",
+          "role": "foreground",
+          "routes": [
+            {
+              "path": "contexts.elf",
+              "quick_renderers": [],
+              "sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4",
+              "storage": "internal",
+              "symbol_evidence_sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4"
+            }
+          ]
+        },
+        "countdown.json": {
+          "manifest_sha256": "e262550a971cfbe0f9ad688eec99c02413c776a192a3f75d1181ff1ae6462547",
+          "path": "countdown.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "countdown.elf",
+              "sha256": "999b92b831125fe5772022113f0330cb8b2f1d2da7079484c8b3e28130c17160",
+              "storage": "internal"
+            }
+          ]
+        },
+        "default.json": {
+          "manifest_sha256": "5c07de918db07635c566eb618935f1c3ec1d2c8eb422c3e969b613da634864c5",
+          "path": "default.elf",
+          "role": "host",
+          "routes": [
+            {
+              "path": "default.elf",
+              "quick_renderers": [
+                "home_faces_pqa_render",
+                "home_overview_pqa_render"
+              ],
+              "sha256": "f31d8d8ccf973b3be579fffa3da901ded9a31394a4026373357f5e940ea7683b",
+              "storage": "internal",
+              "symbol_evidence_sha256": "59087dfac8a25e5643bb75b97151ea6ff6e383ca0fec0580db96c132a6ba12bf"
+            }
+          ]
+        },
+        "file_browser.json": {
+          "manifest_sha256": "6b2f23d8c61208140b4aa89c95b7a0008d0a70e229522d9a0938f22387eadef4",
+          "path": "file_browser.elf",
+          "role": "foreground",
+          "routes": [
+            {
+              "path": "file_browser.elf",
+              "quick_renderers": [],
+              "sha256": "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94",
+              "storage": "internal",
+              "symbol_evidence_sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9"
+            }
+          ]
+        },
+        "frequency_generator.json": {
+          "manifest_sha256": "d949acb983646b1dd305d2420baff5df2112fcc1923085b880adbaa338a171b8",
+          "path": "frequency_generator.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "frequency_generator.elf",
+              "sha256": "e787608d77eccece1086b41754131609d33a6cd720ddce55c7ebeafe0f6ff5fa",
+              "storage": "internal"
+            }
+          ]
+        },
+        "lists.json": {
+          "manifest_sha256": "23f404989386af0ddd61bfcfc220a5031e8375365846c15e291a31ef83197519",
+          "path": "lists.elf",
+          "role": "foreground",
+          "routes": [
+            {
+              "path": "lists.elf",
+              "quick_renderers": [],
+              "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c",
+              "storage": "internal",
+              "symbol_evidence_sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c"
+            }
+          ]
+        },
+        "lora_messages.json": {
+          "manifest_sha256": "2c63f3eb4e9d2c96c8adbfc77c0d01a91969ff8cfc0ae7a36d4eed22075ad70c",
+          "path": "lora_messages.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "lora_messages.elf",
+              "sha256": "4b653784cd5c932d9c444e2ac2b5def35928cdc1a12cabfc14b5434fab60e5a1",
+              "storage": "internal"
+            }
+          ]
+        },
+        "model_viewer.json": {
+          "manifest_sha256": "2abea87f2614cd24bc4aa0914520ff65b4ca2142dc736fdc77d109e53f0d9314",
+          "path": "model_viewer.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "model_viewer.elf",
+              "sha256": "d428454bdc6a2a238aa04b61abe9662197b6cac82c0ba3045015c53ad3837a89",
+              "storage": "internal"
+            }
+          ]
+        },
+        "ota_update.json": {
+          "manifest_sha256": "b9ae2b64689a49c027c74b683ab438549f49c234ad8415974bc2f0d1d545bf50",
+          "path": "ota_update.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "ota_update.elf",
+              "sha256": "d8117c690a5b9c866a7cdf6397b7c125e4fef398302231c62d0a30478a60eaef",
+              "storage": "internal"
+            }
+          ]
+        },
+        "points_in_time.json": {
+          "manifest_sha256": "07d94c48d95e125e95479ed359f8aa1f60afab684296cfe09d03f251db1940ba",
+          "path": "points_in_time.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "points_in_time.elf",
+              "sha256": "f9995e275e2d13b145016fc4def6e2eb65349a1cdb3ad22a6eb5297aa525255c",
+              "storage": "internal"
+            }
+          ]
+        },
+        "settings.json": {
+          "manifest_sha256": "d0b30f4842b9aec163dac48b0e9c8f555979018a2c3e853840b092dbb6c1ad34",
+          "path": "settings.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "settings.elf",
+              "sha256": "fa1c87a1e971d1d64a5d65d8e655d898bbd227a42364f639517ff53ea2966e3e",
+              "storage": "internal"
+            }
+          ]
+        },
+        "springboard.json": {
+          "manifest_sha256": "ce2cdb2832e83a1e29afd7ca5b9a24ee9cabac3143e226fb89e60c26f782c255",
+          "path": "springboard.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "springboard.elf",
+              "sha256": "29bf77aca08bc794e379a50e333a5d0193bbcf2a8fd8c138616cb1a15640e200",
+              "storage": "internal"
+            }
+          ]
+        },
+        "stopwatch.json": {
+          "manifest_sha256": "d62380cabc348dcfdbe4ed6569636720d42ed13b77071a16abcd23247e00b694",
+          "path": "stopwatch.elf",
+          "role": "foreground",
+          "routes": [
+            {
+              "path": "stopwatch.elf",
+              "quick_renderers": [],
+              "sha256": "3efa24cda8ce071fa8ce4345052d26a13d3180c24647e7b1b7d43aa6627d3384",
+              "storage": "internal",
+              "symbol_evidence_sha256": "3efa24cda8ce071fa8ce4345052d26a13d3180c24647e7b1b7d43aa6627d3384"
+            }
+          ]
+        },
+        "timecard.json": {
+          "manifest_sha256": "b554c7673b251ceee4bc23b1141aa6704eef41defaa14c1db6c65a12449cb0ca",
+          "path": "timecard.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "timecard.elf",
+              "sha256": "8c71c8fe6c45a4582a7f1c3d881fa4e4189b5dfd7d0be35cba81d0f374e6d3ad",
+              "storage": "internal"
+            }
+          ]
+        },
+        "waterfall.json": {
+          "manifest_sha256": "97818c980aa72f948f76f93fe5a0a00b2d121e823032f4d3e0fe9946a2900f8b",
+          "path": "waterfall.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "waterfall.elf",
+              "sha256": "2ea64e7e52452ffa5a94cf31a70f3d8ac951da272a1e8c730c48322196c4a479",
+              "storage": "internal"
+            }
+          ]
+        },
+        "wifi_settings.json": {
+          "manifest_sha256": "cb1547703aca540dca05272f52a513a4e5efe44a001254b035506fcdee0ca14b",
+          "path": "wifi_settings.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "wifi_settings.elf",
+              "sha256": "9d44fa73b99dad6fc2c58b82cd75838ae917d4a9caae19eca56a7b1e677c18b6",
+              "storage": "internal"
+            }
+          ]
+        }
+      },
+      "checked_ui_bindings": [
+        {
+          "api": 1,
+          "capability": "display.output",
+          "instance_id": 0,
+          "manifest": "display-power/manifest.json",
+          "provider": "panel/manifest.json",
+          "provider_instance_id": 5,
+          "selection": "unique"
+        },
+        {
+          "api": 1,
+          "capability": "input.touch.raw",
+          "instance_id": 0,
+          "manifest": "home-input/manifest.json",
+          "provider": "touch/manifest.json",
+          "provider_instance_id": 6,
+          "selection": "explicit"
+        },
+        {
+          "api": 1,
+          "capability": "ui.canvas.raster",
+          "instance_id": 0,
+          "manifest": "home-input/manifest.json",
+          "provider": "home-raster/manifest.json",
+          "provider_instance_id": 0,
+          "selection": "explicit"
+        },
+        {
+          "api": 1,
+          "capability": "display.output",
+          "instance_id": 0,
+          "manifest": "home-raster/manifest.json",
+          "provider": "panel/manifest.json",
+          "provider_instance_id": 5,
+          "selection": "explicit"
+        },
+        {
+          "api": 1,
+          "capability": "ui.presentation-profile",
+          "instance_id": 0,
+          "manifest": "home-raster/manifest.json",
+          "provider": "ui-profile/manifest.json",
+          "provider_instance_id": 0,
+          "selection": "explicit"
+        },
+        {
+          "api": 1,
+          "capability": "ui.scene",
+          "instance_id": 0,
+          "manifest": "text-input/manifest.json",
+          "provider": "ui-scene/manifest.json",
+          "provider_instance_id": 0,
+          "selection": "unique"
+        },
+        {
+          "api": 1,
+          "capability": "display.output",
+          "instance_id": 0,
+          "manifest": "ui-scene/manifest.json",
+          "provider": "panel/manifest.json",
+          "provider_instance_id": 5,
+          "selection": "unique"
+        },
+        {
+          "api": 1,
+          "capability": "input.touch.raw",
+          "instance_id": 0,
+          "manifest": "ui-scene/manifest.json",
+          "provider": "touch/manifest.json",
+          "provider_instance_id": 6,
+          "selection": "unique"
+        },
+        {
+          "api": 1,
+          "capability": "ui.presentation-profile",
+          "instance_id": 0,
+          "manifest": "ui-scene/manifest.json",
+          "provider": "ui-profile/manifest.json",
+          "provider_instance_id": 0,
+          "selection": "unique"
+        },
+        {
+          "api": 1,
+          "capability": "display.output",
+          "instance_id": 0,
+          "manifest": "viewer-canvas/manifest.json",
+          "provider": "panel/manifest.json",
+          "provider_instance_id": 5,
+          "selection": "explicit"
+        },
+        {
+          "api": 1,
+          "capability": "input.touch.raw",
+          "instance_id": 0,
+          "manifest": "viewer-canvas/manifest.json",
+          "provider": "touch/manifest.json",
+          "provider_instance_id": 6,
+          "selection": "explicit"
+        },
+        {
+          "api": 1,
+          "capability": "ui.presentation-profile",
+          "instance_id": 0,
+          "manifest": "viewer-canvas/manifest.json",
+          "provider": "ui-profile/manifest.json",
+          "provider_instance_id": 0,
+          "selection": "explicit"
+        }
+      ],
+      "checked_ui_providers": [
+        {
+          "instance_id": 0,
+          "manifest": "display-power/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "home-input/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "home-policy/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "home-raster/manifest.json"
+        },
+        {
+          "instance_id": 5,
+          "manifest": "panel/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "powerkey/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "text-input/manifest.json"
+        },
+        {
+          "instance_id": 6,
+          "manifest": "touch/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "ui-profile/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "ui-scene/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "viewer-canvas/manifest.json"
+        }
+      ],
+      "driver_count": 41,
+      "foreground_count": 5,
+      "host": "default.json",
+      "inventory_sha256": {
+        "after": "01a3965c9dced2461af5384d45d556efbfa4f866c1c0e306e38e1e4cb07039d2",
+        "after_sd": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "before": "64ccfe20d67ce61a2f05d0847d35d8d41f7364f6ca9a4e53130e9139e0f4cdbe",
+        "before_sd": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      },
+      "legacy_exceptions": [
+        "alarms.elf",
+        "app_store.elf",
+        "audio_spectrum.elf",
+        "battery.elf",
+        "ble_buttons.elf",
+        "ble_scanner.elf",
+        "ble_touchpad.elf",
+        "bringup.elf",
+        "clock.elf",
+        "countdown.elf",
+        "frequency_generator.elf",
+        "lora_messages.elf",
+        "model_viewer.elf",
+        "ota_update.elf",
+        "points_in_time.elf",
+        "settings.elf",
+        "springboard.elf",
+        "timecard.elf",
+        "waterfall.elf",
+        "wifi_settings.elf"
+      ],
+      "native_dependency_closure_verified": false,
+      "target_execution": false,
+      "unavailable_preferred_images": []
+    },
+    "wave": {
+      "all_applications_resident": false,
+      "application_count": 27,
+      "applications": {
+        "alarms.json": {
+          "manifest_sha256": "0977a98cbf3c799ca13a89a9c6adce473b8f7538738c9148b019bcda03c02011",
+          "path": "alarms.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/alarms/alarms.elf",
+              "sha256": "7f5cb21cff86d3f993a42dc1e254aa568590aa6488c5217acd6bd899b67b3862",
+              "storage": "external"
+            }
+          ]
+        },
+        "app_store.json": {
+          "manifest_sha256": "70b061e9e9e4d8ad5e1c9f746a8050aac383da9cd094f9f61e132876ccbda04e",
+          "path": "app_store.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/app_store/app_store.elf",
+              "sha256": "88ad0a2cbe8f701c97bb7ae1aabf003a6a1d9463a5d12638381938d2ec99cf6c",
+              "storage": "external"
+            }
+          ]
+        },
+        "audio_spectrum.json": {
+          "manifest_sha256": "9da67204acf8972424ce08609e427ef3f040a1cafa0ed259895a6b8a3d17117b",
+          "path": "audio_spectrum.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/audio_spectrum/audio_spectrum.elf",
+              "sha256": "40739fbad6fd30a4f3576e87fc6c59de3e56ca1cf03da9a9ff1f3e5a6febd557",
+              "storage": "external"
+            }
+          ]
+        },
+        "battery.json": {
+          "manifest_sha256": "d02c27407a5ab4461812e080b98262f49953d72524e8a7878ba8b05568c81934",
+          "path": "battery.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/battery/battery.elf",
+              "sha256": "175ed277dea6149f97457a4d44fdf7ab87a63f9024e36e0a2a50553864d19d8c",
+              "storage": "external"
+            }
+          ]
+        },
+        "ble_buttons.json": {
+          "manifest_sha256": "95c2d0e393abffb9323fbb99723ccf419cb05a4fafc72608779ff6ba23369b68",
+          "path": "ble_buttons.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/ble_buttons/ble_buttons.elf",
+              "sha256": "b3f4633d8bc0d0612d6410eae3f41d8c66a0586025f076a26dd0f277cac7232d",
+              "storage": "external"
+            }
+          ]
+        },
+        "ble_scanner.json": {
+          "manifest_sha256": "3d0e90790f3e397290ece11fea507a92304b1addf0c565ca0d096993d812c5bf",
+          "path": "ble_scanner.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/ble_scanner/ble_scanner.elf",
+              "sha256": "f35588453de3bd03a778fe362625af49e57f7d2efde7d890e8ab10ef778a8b01",
+              "storage": "external"
+            }
+          ]
+        },
+        "ble_touchpad.json": {
+          "manifest_sha256": "7ae6d7eeee2a895bdf914652ce9d3b8456c6ed8bb0c02b4405dc7d3f74cbc640",
+          "path": "ble_touchpad.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/ble_touchpad/ble_touchpad.elf",
+              "sha256": "a6518bf99d966b4bfefae02fd3f55a214f0ddc4ca9518090c34ee8506f80778e",
+              "storage": "external"
+            }
+          ]
+        },
+        "bringup.json": {
+          "manifest_sha256": "51525ccc798256bd0ed55f56dc1b1f56aeb5f2fa93aa24abaf45bae81559efa9",
+          "path": "bringup.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/watch-bringup/bringup.elf",
+              "sha256": "ca2e30237ceee4b218faf8ec94ca9286fd97cf7be09d0fce3ca8a2eab88c6216",
+              "storage": "external"
+            }
+          ]
+        },
+        "calculator.json": {
+          "manifest_sha256": "7ad9849a832bfcfe8e02462ea0cde4c9fefcd8190d9f5bb416f43acd413a05f1",
+          "path": "calculator.elf",
+          "role": "foreground",
+          "routes": [
+            {
+              "path": "Apps/calculator/calculator.elf",
+              "quick_renderers": [],
+              "sha256": "6d45421d2a93312e1a4c1b1eb6e2922df2ba4b01f061d34571747e7be790f4a5",
+              "storage": "external",
+              "symbol_evidence_sha256": "6d45421d2a93312e1a4c1b1eb6e2922df2ba4b01f061d34571747e7be790f4a5"
+            }
+          ]
+        },
+        "clock.json": {
+          "manifest_sha256": "03b4da54072f12b743e406beaa47bb1ae83df9e684d1bd645e8b1cf7538dc1ea",
+          "path": "clock.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "clock.elf",
+              "sha256": "cfd7de71d1949e415ba6662862feba4733e384258670ec73760425436d3fcde1",
+              "storage": "internal"
+            }
+          ]
+        },
+        "contexts.json": {
+          "manifest_sha256": "432121d023585450625b0d9711016b2f66a9c1baac08a37e50b9c41f9fcf8a56",
+          "path": "contexts.elf",
+          "role": "foreground",
+          "routes": [
+            {
+              "path": "Apps/contexts/contexts.elf",
+              "quick_renderers": [],
+              "sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4",
+              "storage": "external",
+              "symbol_evidence_sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4"
+            }
+          ]
+        },
+        "countdown.json": {
+          "manifest_sha256": "7f3571ae3429bae2baf5eaf43c79e75a64048d872a1f340b8fa121ed9f63d148",
+          "path": "countdown.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/countdown/countdown.elf",
+              "sha256": "220aff0aedb28dfe4a50d6e57cc49d521381018cc8d0ceaca7bda60efd92b548",
+              "storage": "external"
+            }
+          ]
+        },
+        "default.json": {
+          "manifest_sha256": "5c07de918db07635c566eb618935f1c3ec1d2c8eb422c3e969b613da634864c5",
+          "path": "default.elf",
+          "role": "host",
+          "routes": [
+            {
+              "path": "default.elf",
+              "quick_renderers": [
+                "home_faces_pqa_render",
+                "home_overview_pqa_render"
+              ],
+              "sha256": "f31d8d8ccf973b3be579fffa3da901ded9a31394a4026373357f5e940ea7683b",
+              "storage": "internal",
+              "symbol_evidence_sha256": "59087dfac8a25e5643bb75b97151ea6ff6e383ca0fec0580db96c132a6ba12bf"
+            }
+          ]
+        },
+        "file_browser.json": {
+          "manifest_sha256": "71d5473a30ef0fa81e6fdb616f6f30baf8216b19d14711ae6d6ccb0c20a15725",
+          "path": "file_browser.elf",
+          "role": "foreground",
+          "routes": [
+            {
+              "path": "Apps/file_browser/file_browser.elf",
+              "quick_renderers": [],
+              "sha256": "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94",
+              "storage": "external",
+              "symbol_evidence_sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9"
+            }
+          ]
+        },
+        "frequency_generator.json": {
+          "manifest_sha256": "40490fecf44c65b1d23ba068fc2512f2b4caa411844e20c6a5a8ff040680a024",
+          "path": "frequency_generator.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/frequency_generator/frequency_generator.elf",
+              "sha256": "d14c37dc9c0ec736a61fa14ae846dec47525b46da9ad1bb21266d48a663fc87c",
+              "storage": "external"
+            }
+          ]
+        },
+        "lists.json": {
+          "manifest_sha256": "23f404989386af0ddd61bfcfc220a5031e8375365846c15e291a31ef83197519",
+          "path": "lists.elf",
+          "role": "foreground",
+          "routes": [
+            {
+              "path": "Apps/lists/lists.elf",
+              "quick_renderers": [],
+              "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c",
+              "storage": "external",
+              "symbol_evidence_sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c"
+            }
+          ]
+        },
+        "lora_messages.json": {
+          "manifest_sha256": "fe1ad46d6dfcdd19ccb27e9e620a817e21684526034e0d53baf54019c658d3ac",
+          "path": "lora_messages.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/lora_messages/lora_messages.elf",
+              "sha256": "81877ba548ae0c45f4ebbbe71c53753159a4b3a28282ac9ce3c5ef63ad90c0f5",
+              "storage": "external"
+            }
+          ]
+        },
+        "model_viewer.json": {
+          "manifest_sha256": "2abea87f2614cd24bc4aa0914520ff65b4ca2142dc736fdc77d109e53f0d9314",
+          "path": "model_viewer.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/model_viewer/model_viewer.elf",
+              "sha256": "d428454bdc6a2a238aa04b61abe9662197b6cac82c0ba3045015c53ad3837a89",
+              "storage": "external"
+            }
+          ]
+        },
+        "ota_update.json": {
+          "manifest_sha256": "eb8dadcf8e139259b6ee03aa8d6c0ceb90f606f42980b0ef76ef4ac7eb5a32ec",
+          "path": "ota_update.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/ota_update/ota_update.elf",
+              "sha256": "45f09839daf9de92bea24bca5c7d8575ffb6eb59d5b29027e092d33b7a18bec9",
+              "storage": "external"
+            }
+          ]
+        },
+        "points_in_time.json": {
+          "manifest_sha256": "d1ed3edbb5c709c4860f151f71309b7fe664eb4cc6a957196498a07f575ae118",
+          "path": "points_in_time.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/points_in_time/points_in_time.elf",
+              "sha256": "16b1cd9bfd84b22adcdfc924ae46f591b1c146dddab82437770ff2d33f87f8aa",
+              "storage": "external"
+            }
+          ]
+        },
+        "settings.json": {
+          "manifest_sha256": "2c6b227cd67dd388c947bf1983b74fd325c35bdcd97e0c5f257fdd778654d26d",
+          "path": "settings.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "settings.elf",
+              "sha256": "a7558b3bd2cd0c2a0edee95e4a8a69477a63772e8300e33e8e7332a2558f8d41",
+              "storage": "internal"
+            }
+          ]
+        },
+        "springboard.json": {
+          "manifest_sha256": "b1af20c3db60b9fe90febd9791245eb168256fcbd8a237d63972868ec73b72c1",
+          "path": "springboard.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "springboard.elf",
+              "sha256": "e6b9e0739f8dda47a8ecf4f326c6e1afc0d90386415a91c9ef86889a310bc69b",
+              "storage": "internal"
+            }
+          ]
+        },
+        "stopwatch.json": {
+          "manifest_sha256": "d62380cabc348dcfdbe4ed6569636720d42ed13b77071a16abcd23247e00b694",
+          "path": "stopwatch.elf",
+          "role": "foreground",
+          "routes": [
+            {
+              "path": "Apps/stopwatch/stopwatch.elf",
+              "quick_renderers": [],
+              "sha256": "3efa24cda8ce071fa8ce4345052d26a13d3180c24647e7b1b7d43aa6627d3384",
+              "storage": "external",
+              "symbol_evidence_sha256": "3efa24cda8ce071fa8ce4345052d26a13d3180c24647e7b1b7d43aa6627d3384"
+            }
+          ]
+        },
+        "timecard.json": {
+          "manifest_sha256": "f3c077757b1a739634e4d04b7dc07d85683bec290e5e0c22e80e40f55b26a634",
+          "path": "timecard.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/timecard/timecard.elf",
+              "sha256": "bc94c5e4cda24b725e43f7e860bf43a6ebc4387459e06e8c97c7ef41c740667a",
+              "storage": "external"
+            }
+          ]
+        },
+        "usb_sd_transfer.json": {
+          "manifest_sha256": "10933f57269e64ccaaa0174fbc25cb1c5a63430dbbc1b51a858a48eebc910268",
+          "path": "usb_sd_transfer.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/usb_sd_transfer/usb_sd_transfer.elf",
+              "sha256": "6cfbd343633677a2498456d2a6664632ed83f2c7e6f966c7cba4349bfbc28e86",
+              "storage": "external"
+            }
+          ]
+        },
+        "waterfall.json": {
+          "manifest_sha256": "ffe5a2ce5eb94996aeca71327a10afbd2cd38c3482840070873e13aa0c77efff",
+          "path": "waterfall.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "Apps/waterfall/waterfall.elf",
+              "sha256": "5543af60434887b0d3b63ba0560c6ccc3445cfe4bd9713d154bbb7897e621b5c",
+              "storage": "external"
+            }
+          ]
+        },
+        "wifi_settings.json": {
+          "manifest_sha256": "fed946946d58f7e9fbb10bad11e49575e0aa3e4f65bb1cec8ab74550a65e91dd",
+          "path": "wifi_settings.elf",
+          "role": "preserved-legacy",
+          "routes": [
+            {
+              "path": "wifi_settings.elf",
+              "sha256": "25a5b8c1f36f4c9ea4edf7a6bcae5b890264a646bbbd2bca37e8c153c5233247",
+              "storage": "internal"
+            }
+          ]
+        }
+      },
+      "checked_ui_bindings": [
+        {
+          "api": 1,
+          "capability": "display.output",
+          "instance_id": 0,
+          "manifest": "display-power/manifest.json",
+          "provider": "display/manifest.json",
+          "provider_instance_id": 5,
+          "selection": "unique"
+        },
+        {
+          "api": 1,
+          "capability": "input.touch.raw",
+          "instance_id": 0,
+          "manifest": "home-input/manifest.json",
+          "provider": "touch/manifest.json",
+          "provider_instance_id": 6,
+          "selection": "explicit"
+        },
+        {
+          "api": 1,
+          "capability": "ui.canvas.raster",
+          "instance_id": 0,
+          "manifest": "home-input/manifest.json",
+          "provider": "home-raster/manifest.json",
+          "provider_instance_id": 0,
+          "selection": "explicit"
+        },
+        {
+          "api": 1,
+          "capability": "display.output",
+          "instance_id": 0,
+          "manifest": "home-raster/manifest.json",
+          "provider": "display/manifest.json",
+          "provider_instance_id": 5,
+          "selection": "explicit"
+        },
+        {
+          "api": 1,
+          "capability": "ui.presentation-profile",
+          "instance_id": 0,
+          "manifest": "home-raster/manifest.json",
+          "provider": "scene-profile/manifest.json",
+          "provider_instance_id": 0,
+          "selection": "explicit"
+        },
+        {
+          "api": 1,
+          "capability": "ui.scene",
+          "instance_id": 0,
+          "manifest": "text-input/manifest.json",
+          "provider": "ui-scene/manifest.json",
+          "provider_instance_id": 0,
+          "selection": "unique"
+        },
+        {
+          "api": 1,
+          "capability": "display.output",
+          "instance_id": 0,
+          "manifest": "ui-scene/manifest.json",
+          "provider": "display/manifest.json",
+          "provider_instance_id": 5,
+          "selection": "unique"
+        },
+        {
+          "api": 1,
+          "capability": "input.touch.raw",
+          "instance_id": 0,
+          "manifest": "ui-scene/manifest.json",
+          "provider": "touch/manifest.json",
+          "provider_instance_id": 6,
+          "selection": "unique"
+        },
+        {
+          "api": 1,
+          "capability": "ui.presentation-profile",
+          "instance_id": 0,
+          "manifest": "ui-scene/manifest.json",
+          "provider": "scene-profile/manifest.json",
+          "provider_instance_id": 0,
+          "selection": "unique"
+        },
+        {
+          "api": 1,
+          "capability": "display.output",
+          "instance_id": 0,
+          "manifest": "viewer-canvas/manifest.json",
+          "provider": "display/manifest.json",
+          "provider_instance_id": 5,
+          "selection": "explicit"
+        },
+        {
+          "api": 1,
+          "capability": "input.touch.raw",
+          "instance_id": 0,
+          "manifest": "viewer-canvas/manifest.json",
+          "provider": "touch/manifest.json",
+          "provider_instance_id": 6,
+          "selection": "explicit"
+        },
+        {
+          "api": 1,
+          "capability": "ui.presentation-profile",
+          "instance_id": 0,
+          "manifest": "viewer-canvas/manifest.json",
+          "provider": "scene-profile/manifest.json",
+          "provider_instance_id": 0,
+          "selection": "explicit"
+        }
+      ],
+      "checked_ui_providers": [
+        {
+          "instance_id": 0,
+          "manifest": "display-power/manifest.json"
+        },
+        {
+          "instance_id": 5,
+          "manifest": "display/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "home-input/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "home-policy/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "home-raster/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "powerkey/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "scene-profile/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "text-input/manifest.json"
+        },
+        {
+          "instance_id": 6,
+          "manifest": "touch/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "ui-scene/manifest.json"
+        },
+        {
+          "instance_id": 0,
+          "manifest": "viewer-canvas/manifest.json"
+        }
+      ],
+      "driver_count": 43,
+      "foreground_count": 5,
+      "host": "default.json",
+      "inventory_sha256": {
+        "after": "dbad2dae15ca6bfeab9c49a8d027090feb105a40b114fd958303b8842bd722de",
+        "after_sd": "38095806e953947088ee5fa73dfe6c88b6acb4f8590875eed619a77e4272e3bb",
+        "before": "63819f1eb078fb4cc6fe270a322eb1a92268096f5c03d436ceff82aabe15b5e7",
+        "before_sd": "41f2692030e1c140a6d6e2ed449fe6a96f3321bb7f40dfa2582c308c1796a3b1"
+      },
+      "legacy_exceptions": [
+        "alarms.elf",
+        "app_store.elf",
+        "audio_spectrum.elf",
+        "battery.elf",
+        "ble_buttons.elf",
+        "ble_scanner.elf",
+        "ble_touchpad.elf",
+        "bringup.elf",
+        "clock.elf",
+        "countdown.elf",
+        "frequency_generator.elf",
+        "lora_messages.elf",
+        "model_viewer.elf",
+        "ota_update.elf",
+        "points_in_time.elf",
+        "settings.elf",
+        "springboard.elf",
+        "timecard.elf",
+        "usb_sd_transfer.elf",
+        "waterfall.elf",
+        "wifi_settings.elf"
+      ],
+      "native_dependency_closure_verified": false,
+      "target_execution": false,
+      "unavailable_preferred_images": []
+    }
+  },
+  "qualified_lanes": [
+    "watch",
+    "wave"
+  ],
+  "schema": 1,
+  "scope": "Historical Watch/Wave structural composition with current Home1.0.1/canvas0.4.1/input0.1.1 and reviewed Calculator/Stopwatch",
+  "shared_binaries": {
+    "base_ui": {
+      "manifests": {
+        "watch": "default.json",
+        "wave": "default.json"
+      },
+      "sha256": "f31d8d8ccf973b3be579fffa3da901ded9a31394a4026373357f5e940ea7683b"
+    },
+    "calculator": {
+      "manifests": {
+        "watch": "calculator.json",
+        "wave": "calculator.json"
+      },
+      "sha256": "6d45421d2a93312e1a4c1b1eb6e2922df2ba4b01f061d34571747e7be790f4a5"
+    },
+    "contexts": {
+      "manifests": {
+        "watch": "contexts.json",
+        "wave": "contexts.json"
+      },
+      "sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4"
+    },
+    "files": {
+      "manifests": {
+        "watch": "file_browser.json",
+        "wave": "file_browser.json"
+      },
+      "sha256": "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94"
+    },
+    "lists": {
+      "manifests": {
+        "watch": "lists.json",
+        "wave": "lists.json"
+      },
+      "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c"
+    },
+    "stopwatch": {
+      "manifests": {
+        "watch": "stopwatch.json",
+        "wave": "stopwatch.json"
+      },
+      "sha256": "3efa24cda8ce071fa8ce4345052d26a13d3180c24647e7b1b7d43aa6627d3384"
+    }
+  },
+  "shared_identity_coverage": {
+    "watch": {
+      "unclaimed_foreground_manifests": [],
+      "verified_foreground_manifests": [
+        "calculator.json",
+        "contexts.json",
+        "file_browser.json",
+        "lists.json",
+        "stopwatch.json"
+      ]
+    },
+    "wave": {
+      "unclaimed_foreground_manifests": [],
+      "verified_foreground_manifests": [
+        "calculator.json",
+        "contexts.json",
+        "file_browser.json",
+        "lists.json",
+        "stopwatch.json"
+      ]
+    }
+  },
+  "symbol_evidence_scope": "Known loaded Quick symbol/asset families in explicitly supplied link originals; original completeness and source provenance remain owning-build obligations.",
+  "target_execution": false,
+  "unqualified_lanes": [
+    "x4"
+  ]
+}
