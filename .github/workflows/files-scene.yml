@@ -1,7 +1,7 @@
 name: Shared Files qualification
 on:
   pull_request:
-    paths: ['Apps/files_scene*', 'test/files*/**', 'scripts/*files*', 'lib/RemoteFiles/**', '.github/workflows/files-scene.yml']
+    paths: ['Apps/files_scene*', 'test/files*/**', 'scripts/*files*', 'docs/files-retained-inputs.json', 'lib/RemoteFiles/**', '.github/workflows/files-scene.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -184,13 +184,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir qualification/inputs
-          gh api repos/michaelrolphone-cmyk/RiscRTE-T-Watch-S3/actions/artifacts/13066458995/zip > qualification/inputs/watch.zip
-          gh api repos/michaelrolphone-cmyk/RiscRTE-Wavshare-S3-Touch-AMOLED-2.06/actions/artifacts/13062911920/zip > qualification/inputs/wave.zip
-          gh api repos/michaelrolphone-cmyk/RiscRTE-T-Watch-S3/actions/artifacts/13063884087/zip > qualification/inputs/watchrtc.zip
-          gh api repos/michaelrolphone-cmyk/RiscRTE-Wavshare-S3-Touch-AMOLED-2.06/actions/artifacts/13064145956/zip > qualification/inputs/wavertc.zip
-          gh api -H 'Accept: application/octet-stream' repos/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/assets/648840942 > qualification/inputs/x4-store.bin
-          gh api -H 'Accept: application/octet-stream' repos/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/assets/648840698 > qualification/inputs/x4-sd.zip
+          python CurrentSystem/scripts/test_recover_files_inputs.py
+          mkdir -p archives qualification/logs
+          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304741273 > qualification/logs/original-input-artifact.json
+          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/46247145199 > qualification/logs/original-input-run.json
+          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304741273/zip > archives/original-files-inputs.zip
+          python CurrentSystem/scripts/recover_files_inputs.py --archive archives/original-files-inputs.zip --artifact-metadata qualification/logs/original-input-artifact.json --run-metadata qualification/logs/original-input-run.json --output qualification/inputs > qualification/logs/original-input-recovery.json
           python System/scripts/test_files_linked_identity.py
           python System/scripts/test_derive_files_product_authority.py
           python System/scripts/derive_files_product_authority.py --inputs qualification/inputs --bootfs-tools Bootfs/scripts --output qualification/original-product-authority.json
@@ -227,4 +226,4 @@ jobs:
           path: qualification/
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
