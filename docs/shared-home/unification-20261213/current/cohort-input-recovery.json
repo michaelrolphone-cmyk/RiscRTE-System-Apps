@@ -1,0 +1,82 @@
+{
+  "current_source_qualified": false,
+  "files_restored": 944,
+  "native_dependency_closure_verified": false,
+  "products": {
+    "watch": {
+      "after": {
+        "files": 127,
+        "sha256": "64ccfe20d67ce61a2f05d0847d35d8d41f7364f6ca9a4e53130e9139e0f4cdbe"
+      },
+      "after-sd": {
+        "files": 0,
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      },
+      "before": {
+        "files": 125,
+        "sha256": "8c444736cf5c95f23c9868aa58da68b89c303ab1b98bcfa82a848026ffcbc0d0"
+      },
+      "before-sd": {
+        "files": 0,
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    },
+    "wave": {
+      "after": {
+        "files": 113,
+        "sha256": "63819f1eb078fb4cc6fe270a322eb1a92268096f5c03d436ceff82aabe15b5e7"
+      },
+      "after-sd": {
+        "files": 45,
+        "sha256": "41f2692030e1c140a6d6e2ed449fe6a96f3321bb7f40dfa2582c308c1796a3b1"
+      },
+      "before": {
+        "files": 111,
+        "sha256": "70b5b94528dc246f0cdf526bd32149da34c5aaaf7cb90b8614c436442e975d91"
+      },
+      "before-sd": {
+        "files": 45,
+        "sha256": "4ff41731bca9c6593445133fd1675d7d8992edc2cc94f113d7b7ce4eb8248626"
+      }
+    },
+    "x4": {
+      "after": {
+        "files": 109,
+        "sha256": "ede7f2297d4c88c4681bcf67333980246d03af28f4f5a0098aee06d0de893256"
+      },
+      "after-sd": {
+        "files": 77,
+        "sha256": "73c0ab39bf450137419646d8c91865ef43c2384d07db73d186a86ee4d722e33b"
+      },
+      "before": {
+        "files": 107,
+        "sha256": "90543e3eb8df89fd410d3f6606ba1b50b4c14c49caee890ee726857656ffd06a"
+      },
+      "before-sd": {
+        "files": 77,
+        "sha256": "2cba3e95b0a2495285d519fddbb11924623b8b8316223ae2b84c30dcc792572e"
+      }
+    }
+  },
+  "resident_ui_verified": false,
+  "schema": 1,
+  "scope": "Exact retained delivered inputs only; historical gaps and policy preserved.",
+  "source": {
+    "artifact_url": "https://api.github.com/repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304622067",
+    "bytes": 166323326,
+    "created_at": "2026-11-29T09:24:58Z",
+    "expires_at": "2027-02-27T09:23:10Z",
+    "head_branch": "integration/pr223-pr225-20261115",
+    "head_sha": "8980029779021aa0acde4a2113b212389204a3c0",
+    "id": 15304622067,
+    "name": "preserved-shared-app-cohort-8980029779021aa0acde4a2113b212389204a3c0",
+    "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+    "repository_id": 1389548572,
+    "run_id": 46247145319,
+    "run_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/46247145319",
+    "sha256": "059af73cb89fad7ea2106c3c9833b5f245e4418285ec7ac7a7fea3e48f2edbce",
+    "workflow_id": 404372229,
+    "workflow_path": ".github/workflows/shared-home-complete.yml"
+  },
+  "target_execution": false
+}

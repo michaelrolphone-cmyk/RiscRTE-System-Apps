@@ -1,7 +1,7 @@
 name: Complete shared Home ELF
 on:
   pull_request:
-    paths: ['Apps/shared_home.c', 'Apps/shared_home.json', 'scripts/test_shared_home_manifest.py', 'lib/PortableApps/src/PortableHome*.c', 'scripts/build_shared_home.py', 'scripts/build_home_dependencies.py', 'scripts/stage_home_native_dependencies.py', 'scripts/test_stage_home_native_dependencies.py', 'scripts/join_home_packages.py', 'scripts/build_home_delivery.py', 'scripts/archive_home_evidence.py', 'scripts/verify_home_owning_ci.py', 'scripts/stage_home_x4_bridge.py', 'scripts/test_stage_home_x4_bridge.py', 'scripts/test_home_overview_adapter_compile.py', 'scripts/shared_home_sdk.py', 'scripts/test_shared_home_sdk.py', 'scripts/test_shared_home_common_sdk.py', 'scripts/prepare_home_cohort_plan.py', 'scripts/compact_home_dependency_packages.py', 'scripts/stage_home_published_dependencies.py', 'docs/shared-home/**', 'scripts/shared_home_objects.py', 'scripts/test_shared_home_quick_sources.py', 'scripts/check_resident_ui_cohort.py', 'scripts/test_resident_ui_cohort.py', 'scripts/compose_shared_app_cohort.py', 'scripts/test_shared_app_cohort.py', 'scripts/assemble_shared_home_cohort.py', 'scripts/test_shared_home_cohort.py', 'scripts/prepare_delivered_app_cohort.py', 'scripts/build_paper_clock.py', 'lib/PortableApps/include/PortableAlarm*.h', 'scripts/test_home_alarm_facade_client.py', 'test/native_apps/portable_alarm_v2_test.c', 'scripts/test_home_points_custody.py', 'test/native_apps/home_points_custody_test.c', 'scripts/test_home_crash_bindings.py', 'scripts/test_home_product_admission.py', 'scripts/test_home_admission_binding.py', 'scripts/publish_home_shared.py', 'scripts/test_publish_home_shared.py', '.github/workflows/shared-home-complete.yml']
+    paths: ['Apps/shared_home.c', 'Apps/shared_home.json', 'scripts/test_shared_home_manifest.py', 'lib/PortableApps/src/PortableHome*.c', 'scripts/build_shared_home.py', 'scripts/build_home_dependencies.py', 'scripts/stage_home_native_dependencies.py', 'scripts/test_stage_home_native_dependencies.py', 'scripts/join_home_packages.py', 'scripts/build_home_delivery.py', 'scripts/archive_home_evidence.py', 'scripts/verify_home_owning_ci.py', 'scripts/stage_home_x4_bridge.py', 'scripts/test_stage_home_x4_bridge.py', 'scripts/test_home_overview_adapter_compile.py', 'scripts/shared_home_sdk.py', 'scripts/test_shared_home_sdk.py', 'scripts/test_shared_home_common_sdk.py', 'scripts/prepare_home_cohort_plan.py', 'scripts/compact_home_dependency_packages.py', 'scripts/stage_home_published_dependencies.py', 'docs/shared-home/**', 'scripts/shared_home_objects.py', 'scripts/test_shared_home_quick_sources.py', 'scripts/check_resident_ui_cohort.py', 'scripts/test_resident_ui_cohort.py', 'scripts/compose_shared_app_cohort.py', 'scripts/test_shared_app_cohort.py', 'scripts/assemble_shared_home_cohort.py', 'scripts/test_shared_home_cohort.py', 'scripts/prepare_delivered_app_cohort.py', 'scripts/recover_delivered_app_cohort.py', 'scripts/test_recover_delivered_app_cohort.py', 'scripts/recover_home_dependency_inputs.py', 'scripts/test_recover_home_dependency_inputs.py', 'scripts/build_paper_clock.py', 'lib/PortableApps/include/PortableAlarm*.h', 'scripts/test_home_alarm_facade_client.py', 'test/native_apps/portable_alarm_v2_test.c', 'scripts/test_home_points_custody.py', 'test/native_apps/home_points_custody_test.c', 'scripts/test_home_crash_bindings.py', 'scripts/test_home_product_admission.py', 'scripts/test_home_admission_binding.py', 'scripts/publish_home_shared.py', 'scripts/test_publish_home_shared.py', '.github/workflows/shared-home-complete.yml']
 permissions:
   contents: read
 jobs:
@@ -64,6 +64,8 @@ jobs:
         run: |
           python3 -m pip install pyelftools==0.32
           python3 System/scripts/test_shared_home_quick_sources.py
+          python3 System/scripts/test_recover_delivered_app_cohort.py
+          python3 System/scripts/test_recover_home_dependency_inputs.py
           python3 System/scripts/test_resident_ui_cohort.py
           python3 System/scripts/test_shared_app_cohort.py
           python3 System/scripts/test_shared_home_cohort.py
@@ -130,17 +132,19 @@ jobs:
         run: |
           python scripts/test_shared_app_cohort.py
           python scripts/test_shared_home_cohort.py
-      - name: Retrieve exact completed app qualification archives
+          python scripts/test_recover_delivered_app_cohort.py
+      - name: Recover exact delivered inputs from retained owning workflow
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p archives
-          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/13118207859/zip > archives/files.zip
-          gh api repos/michaelrolphone-cmyk/RiscRTE-Productivity/actions/artifacts/13120780374/zip > archives/lists.zip
-          gh api repos/michaelrolphone-cmyk/RiscRTE-Utilities/actions/artifacts/13122108650/zip > archives/viewer.zip
-          python scripts/prepare_delivered_app_cohort.py --archives archives --output cohort
-          python scripts/assemble_shared_home_cohort.py --cohort cohort/composed --inventory-output cohort/home-authority-inventory.json
+          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304622067 > archives/retained-cohort-artifact.json
+          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/46247145319 > archives/retained-cohort-run.json
+          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304622067/zip > archives/retained-cohort.zip
+          python scripts/recover_delivered_app_cohort.py --archive archives/retained-cohort.zip --artifact-metadata archives/retained-cohort-artifact.json --run-metadata archives/retained-cohort-run.json --output cohort | tee archives/retained-cohort-recovery.json
+          mkdir -p cohort/recovery
+          cp archives/retained-cohort-artifact.json archives/retained-cohort-run.json archives/retained-cohort-recovery.json cohort/recovery/
           cat cohort/home-authority-inventory.json
       - uses: actions/upload-artifact@v4
         if: always()
@@ -153,6 +157,7 @@ jobs:
             cohort/inventory.json
             cohort/baseline-inventory.json
             cohort/home-authority-inventory.json
+            cohort/recovery/
           include-hidden-files: true
           if-no-files-found: error
   admission-harness:
@@ -363,14 +368,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Retrieve exact owning qualified singleton providers
+      - name: Recover exact retained owning singleton providers
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api repos/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/actions/artifacts/13144852409/zip > "$RUNNER_TEMP/x4-bridge.zip"
+          mkdir -p archives
           python3 scripts/test_stage_home_x4_bridge.py
-          python3 scripts/stage_home_x4_bridge.py --archive "$RUNNER_TEMP/x4-bridge.zip" --output out/x4
+          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304238104 > archives/retained-artifact.json
+          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/46247145319 > archives/retained-run.json
+          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304238104/zip > archives/retained-input.zip
+          python3 scripts/recover_home_dependency_inputs.py --family x4-bridge --archive archives/retained-input.zip --artifact-metadata archives/retained-artifact.json --run-metadata archives/retained-run.json --output out | tee archives/retained-input-recovery.json
+          mkdir -p out/retained-input-custody
+          cp archives/retained-artifact.json archives/retained-run.json archives/retained-input-recovery.json out/retained-input-custody/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -396,18 +406,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 scripts/verify_home_owning_ci.py --lock docs/shared-home/owning-qualification.json --output out/owning-ci.json
           mkdir -p archives
-          python3 - <<'PY' > "$RUNNER_TEMP/native-artifacts.txt"
-          import json
-          for lane,row in json.load(open('docs/shared-home/native-dependencies.json')).items():
-              print(lane,row['artifact']['repository'],row['artifact']['id'])
-          PY
-          while read -r lane repository artifact; do
-            gh api "repos/$repository/actions/artifacts/$artifact/zip" > "archives/$lane.zip"
-          done < "$RUNNER_TEMP/native-artifacts.txt"
-          python3 scripts/stage_home_native_dependencies.py --archives archives --lock docs/shared-home/native-dependencies.json --output out/native
-          python3 scripts/stage_home_upgrade_qualification.py --lock docs/shared-home/upgrade-qualification.json --output out/upgrade
+          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304716228 > archives/retained-artifact.json
+          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/46247145319 > archives/retained-run.json
+          gh api repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304716228/zip > archives/retained-input.zip
+          python3 scripts/recover_home_dependency_inputs.py --family native --archive archives/retained-input.zip --artifact-metadata archives/retained-artifact.json --run-metadata archives/retained-run.json --output out | tee archives/retained-input-recovery.json
+          python3 scripts/verify_home_owning_ci.py --lock docs/shared-home/owning-qualification.json --output out/owning-ci.json
+          mkdir -p out/retained-input-custody
+          cp archives/retained-artifact.json archives/retained-run.json archives/retained-input-recovery.json out/retained-input-custody/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -510,6 +516,8 @@ jobs:
           pio pkg install --global --tool 'espressif/toolchain-xtensa-esp32s3@8.4.0+2021r2-patch5'
           mkdir -p closure/application closure/dependencies closure/qualification
           cp incoming/home/target/{default.elf,default.json,build.json} closure/application/
+          mkdir -p closure/application/debug
+          cp incoming/home/target/debug/default.elf closure/application/debug/
           cp -a incoming/home/source closure/source
           cp -a incoming/built/dependencies closure/dependencies/built
           cp -a incoming/published/published closure/dependencies/published
@@ -517,6 +525,10 @@ jobs:
           cp -a incoming/native/native closure/dependencies/native
           cp -a incoming/native/upgrade closure/upgrade
           cp incoming/native/owning-ci.json closure/qualification/
+          cp incoming/native/historical-owning-ci.json closure/qualification/
+          cp -a incoming/native/retained-input-custody closure/qualification/native-input-custody
+          cp -a incoming/x4/retained-input-custody closure/qualification/x4-input-custody
+          cp -a incoming/cohort/recovery closure/qualification/cohort-input-custody
           python3 System/scripts/join_home_packages.py --built closure/dependencies/built --published closure/dependencies/published --x4 closure/dependencies/x4 --native closure/dependencies/native --output closure/raw-packages
           python3 System/scripts/compact_home_dependency_packages.py --packages closure/raw-packages --watch Watch --compiler "$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc" --output closure/packages
       - name: Preserve product metadata and pack original fixed-size stores

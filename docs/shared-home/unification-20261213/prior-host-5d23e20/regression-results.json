@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-14T06:00:31.946649+00:00",
+  "local_source_revision": "5d23e20b31ecb992220521326475b12b5a54138c",
+  "source_tree": "bbe12afbee6b6c8f9ebfbe742b81063aabbdd959",
+  "source_sha256": {
+    "scripts/compose_shared_app_cohort.py": "63d2dc392dd3d0dae97aaca33ff63f71343ec48b3baae67f3e4df2446c3c4cb4",
+    "scripts/assemble_shared_home_cohort.py": "f822bfd8d500364ef83e2b02a36bb188a3a67d5a05310dc53fe321f691b10bec",
+    "scripts/check_resident_ui_cohort.py": "13c3f521f920b7409a40b89ea48c653d7baeb33264ae7d8bc6f2e8948d1eca01",
+    "scripts/compact_current_elf.py": "07936b7ccbc53809ef8d907b19d434b047e4b7e4a2a8501bd32bd9465f691d55",
+    "scripts/shared_home_objects.py": "8570158d6f773ad6c8dcea7e8695b8b51fc6ab849db6dd2efdd70dd668d33576",
+    "scripts/build_shared_home.py": "3c5859c3ef755760ea1b6eb1682b4db262d65cb974be529028dc8416740405fb"
+  },
+  "dependencies": {
+    "python": "Python 3.12.16",
+    "pyelftools": "0.32",
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0"
+  },
+  "results": [
+    {
+      "script": "scripts/test_shared_app_cohort.py",
+      "script_sha256": "f2b195adfda18949f12ff98d60c431a3d301a6bbefcbe4cd74184556138b5ad0",
+      "command": [
+        "python3",
+        "scripts/test_shared_app_cohort.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.112,
+      "log": "shared_app_cohort.log",
+      "log_sha256": "07d31b3aea1587629c3a6cfa6de0d62b7eed8293246cbc6c1890812814c2aaf0"
+    },
+    {
+      "script": "scripts/test_shared_home_cohort.py",
+      "script_sha256": "1ffc403463e1fa3a8dbc277d2a826a9ab76fd13afc2886d6d962bc46efe00b6a",
+      "command": [
+        "python3",
+        "scripts/test_shared_home_cohort.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.127,
+      "log": "shared_home_cohort.log",
+      "log_sha256": "717b977f6612c0db4b1bbb44381c3deb0409ee49ffe66db6f761e9b50d8431f2"
+    },
+    {
+      "script": "scripts/test_resident_ui_cohort.py",
+      "script_sha256": "6269036b1598c9eed91e8cc734fab6b8b57a3b19a94d0a88ab49828e1b74a87a",
+      "command": [
+        "python3",
+        "scripts/test_resident_ui_cohort.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.135,
+      "log": "resident_ui_cohort.log",
+      "log_sha256": "a6d0b28937f502fbea9ff9300e621abc60034e26823fb26f7f3cc4ab621bf4f0"
+    },
+    {
+      "script": "scripts/test_shared_home_quick_sources.py",
+      "script_sha256": "0ec91d88f231df702d6e9d61e070065ae9282fd1417e329400f5415625c11c87",
+      "command": [
+        "python3",
+        "scripts/test_shared_home_quick_sources.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.06,
+      "log": "shared_home_quick_sources.log",
+      "log_sha256": "d078e72f73e11910487e52d7061a36c443c4c39c85357bd1b7073505032a32fb"
+    }
+  ],
+  "scope": {
+    "host_tests": true,
+    "target_elf_build_included": false,
+    "emulator_execution": false,
+    "physical_test": false,
+    "current_product_installation": false
+  },
+  "limitations": [
+    "Real ELF fixtures use host architecture. Native target builds have a separate receipt.",
+    "This receipt does not establish complete catalog migration or product activation."
+  ]
+}

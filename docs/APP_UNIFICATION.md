@@ -179,6 +179,8 @@ python3 scripts/test_shared_app_cohort.py
 python3 scripts/test_shared_home_cohort.py
 python3 scripts/test_resident_ui_cohort.py
 python3 scripts/test_shared_home_quick_sources.py
+python3 scripts/test_recover_delivered_app_cohort.py
+python3 scripts/test_recover_home_dependency_inputs.py
 ```
 
 These checks compile real host ELF fixtures and exercise the actual shared-view
@@ -187,3 +189,35 @@ The [reconciliation baseline](shared-home/unification-20261213/baseline/source-r
 records the separately tested merge tree, dependency identity, commands and
 retained logs for the existing scene/input/Home/canvas suites. Subsequent changes
 have their own test receipts; they do not inherit that earlier source identity.
+
+The [current host regression receipt](shared-home/unification-20261213/current/regression-results.json)
+records 123 passing cases, including exact retained-input recovery. The
+[native Home receipt](shared-home/unification-20261213/current/native-home-qualification.json)
+records two complete Xtensa builds with identical 1,003,928-byte output, and
+the [native provider receipt](shared-home/unification-20261213/current/native-provider-qualification.json)
+records ten provider packages and exact-repeat checks. Those native builds use
+the source tree at the canonical Quick source change, before the later
+composition and recovery tooling changes. They do not claim current catalog
+adoption, emulator execution, installation or physical acceptance.
+
+## Recovering qualification inputs
+
+Seven original Actions artifact URLs used by the existing pipeline return HTTP
+404. The successful owning System workflow retained exact copies of the
+delivered cohort, X4 bridge providers and native firmware/upgrade inputs.
+Recovery verifies the enclosing artifact/run identity, whole-archive hash,
+member inventory and every retained payload hash against committed locks. It
+also checks the original owning source locks and qualification records. No
+application or provider bytes are regenerated or silently substituted.
+
+The native recovery keeps its old CI receipt as `historical-owning-ci.json`.
+The current workflow separately rereads the owning runs and jobs to produce
+`owning-ci.json`. Historical success does not qualify the current source.
+Metadata and recovery receipts travel with the resulting composition evidence.
+
+The retained Actions inputs expire on February 27, 2027. This repairs the
+currently broken input path, but durable preservation remains required. The
+published Home release does not contain the complete pre-Home cohort or all
+original qualification inputs. It must not be treated as an interchangeable
+baseline. The recovered Watch/Waveshare resident-policy and original-ELF gaps
+remain explicit in the [composition qualification record](shared-home/unification-20261213/RESIDENT_COMPOSITION.md).

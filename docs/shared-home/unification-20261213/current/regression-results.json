@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-14T06:30:49.021768+00:00",
+  "local_source_revision": "f5b2381287bfd12c4aed13ea280960fb3e6a3bb5",
+  "source_tree": "4b662993776c714978547caec5df51816b199dfe",
+  "source_sha256": {
+    "scripts/compose_shared_app_cohort.py": "63d2dc392dd3d0dae97aaca33ff63f71343ec48b3baae67f3e4df2446c3c4cb4",
+    "scripts/assemble_shared_home_cohort.py": "f822bfd8d500364ef83e2b02a36bb188a3a67d5a05310dc53fe321f691b10bec",
+    "scripts/check_resident_ui_cohort.py": "7b8c41c7be55619fe1b8638bc4dd7360417950f1421d2ba0902d343f7bfcd0a5",
+    "scripts/compact_current_elf.py": "07936b7ccbc53809ef8d907b19d434b047e4b7e4a2a8501bd32bd9465f691d55",
+    "scripts/shared_home_objects.py": "8570158d6f773ad6c8dcea7e8695b8b51fc6ab849db6dd2efdd70dd668d33576",
+    "scripts/build_shared_home.py": "3c5859c3ef755760ea1b6eb1682b4db262d65cb974be529028dc8416740405fb",
+    "scripts/recover_delivered_app_cohort.py": "e38f5ac0360eef571de73ad86d83c7ac4a47de0d9973273f0053f7a6984fe41c",
+    "scripts/recover_home_dependency_inputs.py": "88dc85bd41fa97a87d09537c1002b971768558ecd4cf159f67dff59f07ece400"
+  },
+  "dependencies": {
+    "python": "Python 3.12.16",
+    "pyelftools": "0.32",
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0"
+  },
+  "results": [
+    {
+      "script": "scripts/test_shared_app_cohort.py",
+      "script_sha256": "f2b195adfda18949f12ff98d60c431a3d301a6bbefcbe4cd74184556138b5ad0",
+      "command": [
+        "python3",
+        "scripts/test_shared_app_cohort.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.088,
+      "log": "shared_app_cohort.log",
+      "log_sha256": "9236bc32ab70cbe00d83da674654ed10e4d456c753878383a1bed4d233e68042"
+    },
+    {
+      "script": "scripts/test_shared_home_cohort.py",
+      "script_sha256": "1ffc403463e1fa3a8dbc277d2a826a9ab76fd13afc2886d6d962bc46efe00b6a",
+      "command": [
+        "python3",
+        "scripts/test_shared_home_cohort.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.117,
+      "log": "shared_home_cohort.log",
+      "log_sha256": "d0d2abe46899f5bc93eae47b960d3e4a91168e3bf540ae15eb25ebfb8f1720e5"
+    },
+    {
+      "script": "scripts/test_resident_ui_cohort.py",
+      "script_sha256": "787e228d6102c167bb0e81e91fd7f6c5bb370383a4d1cbfec51eb1a815b3031c",
+      "command": [
+        "python3",
+        "scripts/test_resident_ui_cohort.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.827,
+      "log": "resident_ui_cohort.log",
+      "log_sha256": "72719fd17168ba07e381b12b642a8454b8790b18c473f37d6bccadb0ea6e88a4"
+    },
+    {
+      "script": "scripts/test_shared_home_quick_sources.py",
+      "script_sha256": "0ec91d88f231df702d6e9d61e070065ae9282fd1417e329400f5415625c11c87",
+      "command": [
+        "python3",
+        "scripts/test_shared_home_quick_sources.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.83,
+      "log": "shared_home_quick_sources.log",
+      "log_sha256": "f5c5766f4c13ba1ad215547a0017e1874fa69eee08017a63284719239a30bc4d"
+    },
+    {
+      "script": "scripts/test_recover_delivered_app_cohort.py",
+      "script_sha256": "5caf44edeb4fe0f20db89907bd1b80438cba67a69e502292e633700019eb04e0",
+      "command": [
+        "python3",
+        "scripts/test_recover_delivered_app_cohort.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.235,
+      "log": "recover_delivered_app_cohort.log",
+      "log_sha256": "bfd31e5c8f9cc43e5d861880939f6c7777301f997f71c33c4bcb06b284b98da7"
+    },
+    {
+      "script": "scripts/test_recover_home_dependency_inputs.py",
+      "script_sha256": "68aff4fb518e9a4eb333f52f5e9aa7ead2bed04e2a5b768650bf511c8732bd99",
+      "command": [
+        "python3",
+        "scripts/test_recover_home_dependency_inputs.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.509,
+      "log": "recover_home_dependency_inputs.log",
+      "log_sha256": "b3d8dc6b1ee57e645854c0b32dd59954d417aadb4ae6272eb72a9992ca542bcf"
+    }
+  ],
+  "scope": {
+    "host_tests": true,
+    "target_elf_build_included": false,
+    "emulator_execution": false,
+    "physical_test": false,
+    "current_product_installation": false
+  },
+  "limitations": [
+    "Host architecture ELF fixtures; native target builds have separate receipts.",
+    "Tests do not establish complete catalog migration or active product selection."
+  ]
+}

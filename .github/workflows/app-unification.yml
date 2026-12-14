@@ -9,6 +9,12 @@ on:
       - 'scripts/check_resident_ui_cohort.py'
       - 'scripts/test_resident_ui_cohort.py'
       - 'scripts/compact_current_elf.py'
+      - 'scripts/recover_delivered_app_cohort.py'
+      - 'scripts/test_recover_delivered_app_cohort.py'
+      - 'docs/shared-home/delivered-cohort-retained-input.json'
+      - 'scripts/recover_home_dependency_inputs.py'
+      - 'scripts/test_recover_home_dependency_inputs.py'
+      - 'docs/shared-home/dependency-retained-inputs.json'
       - 'scripts/shared_home_objects.py'
       - 'scripts/build_shared_home.py'
       - 'scripts/test_shared_home_quick_sources.py'
@@ -35,7 +41,7 @@ jobs:
           set -euo pipefail
           mkdir -p out
           git rev-parse HEAD > out/source.txt
-          for suite in shared_app_cohort shared_home_cohort resident_ui_cohort shared_home_quick_sources; do
+          for suite in shared_app_cohort shared_home_cohort resident_ui_cohort shared_home_quick_sources recover_delivered_app_cohort recover_home_dependency_inputs; do
             python3 "scripts/test_${suite}.py" 2>&1 | tee "out/${suite}.log"
           done
       - uses: actions/upload-artifact@v4
