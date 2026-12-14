@@ -1,0 +1,209 @@
+[
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/app_store/app_store.elf",
+    "app": "app_store.elf",
+    "bytes": 206208,
+    "sha256": "de05ce2f5bf9ca1b0be2a80d89bf5915eb01b132da57f1ed6b41d7ac49fd9500",
+    "deployed_sha256": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/contexts/contexts.elf",
+    "app": "contexts.elf",
+    "bytes": 231296,
+    "sha256": "3b94ad9294f04897a0004db52ac77c48f38ec39dca4698fab198c758eb098fd3",
+    "deployed_sha256": "60890de25747a929841df28346a21214b4509934261e2a1e21e0f008d37ce7a9",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/stopwatch/stopwatch.elf",
+    "app": "stopwatch.elf",
+    "bytes": 211344,
+    "sha256": "89bcb2dda5d781c2aba4d9ac6acf4e0e2e775b7b46ccab6f9c2112b91980de39",
+    "deployed_sha256": "38815777c30764737436e806922f80632353c58c4248ea8dfc59b3dc4c4b75aa",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/wifi_settings/wifi_settings.elf",
+    "app": "wifi_settings.elf",
+    "bytes": 231832,
+    "sha256": "6dbe654ef1153cf491756a1afa613bc23800c8972f25c511d8c3641af99c3f57",
+    "deployed_sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/points_in_time/points_in_time.elf",
+    "app": "points_in_time.elf",
+    "bytes": 402008,
+    "sha256": "520a3aef80cc82c17f6bfb1a42e1a7b3e37086c4d060cbbf6b2b1e46ea76e132",
+    "deployed_sha256": "cbc08f8c5846967b7c9cdc5cae4f832e2a0ec7c8a3534d565eebef804ae92a2d",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/settings/settings.elf",
+    "app": "settings.elf",
+    "bytes": 226164,
+    "sha256": "f3e44072db2d840bd42bffbaed2ce1057c7669fb4d6e552ff72f270a173d72d3",
+    "deployed_sha256": "1c4914ed12749cb076019dd255c40939d73a6be10f1eda069c4e5d68b48148b7",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/usb_sd_transfer/usb_sd_transfer.elf",
+    "app": "usb_sd_transfer.elf",
+    "bytes": 115848,
+    "sha256": "ab90d1376aef596b8ad71c0b27e5e44579dcf4c3a799fa678eaeddf41d2f9f86",
+    "deployed_sha256": "cfff8f91f169cd555b5f7613c1f860cfd6b22619c528396d28c662d0fc97e6d6",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/ble_buttons/ble_buttons.elf",
+    "app": "ble_buttons.elf",
+    "bytes": 228884,
+    "sha256": "298a5452df4216b1d86772ddd89de88294af9b5df33ac29a245847f55f6c6e7b",
+    "deployed_sha256": "2f0e6e69182b9a71a35471a35093ff69b2b26955c87032132650ed7d4895d1fd",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/ble_scanner/ble_scanner.elf",
+    "app": "ble_scanner.elf",
+    "bytes": 231300,
+    "sha256": "3f41ac4f713e60fe0dd723f342a18f990ca47188e0ad228478ca312073e089dc",
+    "deployed_sha256": "2fd57fe781737b6203f7d35479152825e8c636705e0284594007c0f260c2754c",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/countdown/countdown.elf",
+    "app": "countdown.elf",
+    "bytes": 212712,
+    "sha256": "19a8f065e7d6ebb457feb3936c4d9226dbc1cbaf1e454a9b92992ef823af8c92",
+    "deployed_sha256": "3bcc882c7e85c5c45dc54f45fb02fe4f51d972d759e2c13b83c2d07ad58f7e84",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/file_browser/file_browser.elf",
+    "app": "file_browser.elf",
+    "bytes": 257808,
+    "sha256": "2c2eb7b96d955c9107a07268bb386401dd5bd30b22d7ac16d1c095953ce09970",
+    "deployed_sha256": "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/alarms/alarms.elf",
+    "app": "alarms.elf",
+    "bytes": 218520,
+    "sha256": "870a2f9adda9ef64ae62ae98b0d61846df37f1868224552e49e0e70712adeafc",
+    "deployed_sha256": "073379c9c7ad88bdf4e2c7bb2110db69fc46e593940912047809b101e82bb11e",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/calculator/calculator.elf",
+    "app": "calculator.elf",
+    "bytes": 206724,
+    "sha256": "13c631ece892bb72e68434dfbc81d45959d8f85c24384ac615eecbbe122ea3a4",
+    "deployed_sha256": "b18e7746b475ef4fb965b4aeb84ee1d56d52ccf608f7c708adf02a2566fbd2d3",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/ota_update/ota_update.elf",
+    "app": "ota_update.elf",
+    "bytes": 206216,
+    "sha256": "4ac4bed9dbbbed006bcb87bb11e5baa831b4c0c47766ca80f97f88c0ee7c0194",
+    "deployed_sha256": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/battery/battery.elf",
+    "app": "battery.elf",
+    "bytes": 211316,
+    "sha256": "7f62e983abf1d6f51cd8dce15bf9b8827fc624be5e378bf40ac3494c8fea510d",
+    "deployed_sha256": "321ab1330e5850f697d615f6e505b0821ce6ccd2cc6cd070cb47241b6cbc188f",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/springboard/springboard.elf",
+    "app": "springboard.elf",
+    "bytes": 223020,
+    "sha256": "bc4c83aa9f6cb6aeef0690886cb0daf4e2086d5373ac15d81d9eab2ef187f488",
+    "deployed_sha256": "934807fc30336ab97eebec63657cb62102d0f836fba19f29c144284bd377a5e0",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/timecard/timecard.elf",
+    "app": "timecard.elf",
+    "bytes": 249180,
+    "sha256": "0bc7b6337b9cb166aa394c8aa75f57ed53731c570213c2116ce50ada6c3fd61d",
+    "deployed_sha256": "9a03a9a97bdcfc90c50f5ef6c5b54e2b0d5e8d810ff2d58ed3d67308e3c17b53",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/ble_touchpad/ble_touchpad.elf",
+    "app": "ble_touchpad.elf",
+    "bytes": 228780,
+    "sha256": "d31f288a18e7c2934d338d4555d801d62de268a460d18687927f7b4cb279ab98",
+    "deployed_sha256": "4138f2364aca210d02a81dc7427c1665fa1ba89af1c76650b39e851b704550ec",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "X4-0.1.57-Wifi-UI-source-and-proof.tar.gz",
+    "member": "x4-wifi-ui-delivery-057/inputs/modules/waterfall/waterfall.elf",
+    "app": "waterfall.elf",
+    "bytes": 342912,
+    "sha256": "ad720ecf917e088001781251292f8671b10974eb2f4241f7988f7c2a9b32568f",
+    "deployed_sha256": "f670dc7ec2194a80a75057d818f87314d76721f3b0e811af4994568ef0618ac1",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "BLE-Buttons-0.1.22-Watch-X4-source-and-proof.tar.gz",
+    "member": "./targets/target-watch/ble_touchpad.elf",
+    "app": "ble_touchpad.elf",
+    "bytes": 184164,
+    "sha256": "f447cb25135d033b864adbc64e0ce137044b47a8e8c3793865954e24abc8badc",
+    "deployed_sha256": "4138f2364aca210d02a81dc7427c1665fa1ba89af1c76650b39e851b704550ec",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "BLE-Buttons-0.1.22-Watch-X4-source-and-proof.tar.gz",
+    "member": "./targets/target-watch/ble_buttons.elf",
+    "app": "ble_buttons.elf",
+    "bytes": 185928,
+    "sha256": "28e08dad6c753fbb7f2100e6cb1f8a685cff33dd471f68576bba3b10a5439707",
+    "deployed_sha256": "2f0e6e69182b9a71a35471a35093ff69b2b26955c87032132650ed7d4895d1fd",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "BLE-Buttons-0.1.22-Watch-X4-source-and-proof.tar.gz",
+    "member": "./targets/target-x4/ble_buttons/ble_buttons.elf",
+    "app": "ble_buttons.elf",
+    "bytes": 228812,
+    "sha256": "636ad9240c55ec0c1ee59cda76d636018c57d7eab876ef6bec995e28173b7b78",
+    "deployed_sha256": "2f0e6e69182b9a71a35471a35093ff69b2b26955c87032132650ed7d4895d1fd",
+    "same_loaded_evidence": false
+  },
+  {
+    "archive": "BLE-Buttons-0.1.22-Watch-X4-source-and-proof.tar.gz",
+    "member": "./targets/target-x4/ble_touchpad/ble_touchpad.elf",
+    "app": "ble_touchpad.elf",
+    "bytes": 228780,
+    "sha256": "d31f288a18e7c2934d338d4555d801d62de268a460d18687927f7b4cb279ab98",
+    "deployed_sha256": "4138f2364aca210d02a81dc7427c1665fa1ba89af1c76650b39e851b704550ec",
+    "same_loaded_evidence": false
+  }
+]

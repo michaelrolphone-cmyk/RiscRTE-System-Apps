@@ -1,0 +1,36 @@
+{
+  "app": "obd_dashboard",
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/obd-source/UtilitiesProduction/scripts/build_obd_dashboard.py",
+    "--runtime",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/scanner-source/Runtime",
+    "--system",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/obd-source/SystemProduction",
+    "--drivers",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/obd-source/Drivers",
+    "--output",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/obd_dashboard-rebuild"
+  ],
+  "sources": {
+    "Utilities": "a9c6dfea6800676bc272c118cab80c6c41e45c9a",
+    "System": "f4b30f8ebcc6d8cb905c8e90c91b1691acbe8165",
+    "Runtime": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70",
+    "Drivers": "3a1b31c6d2cc90d7f082dd13d20ff7df77bd127c"
+  },
+  "owning_recipe_sha256": "a622b869870aaf6e838bd7ef25865dca023a15dea39d34ff04b1c186ca94c0ce",
+  "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+  "exit_code": 0,
+  "log_sha256": "e5fb58ef80a0e44ff32f175b63f381b578b56c3386feaba96ed7d39cb6bce460",
+  "hardware_tested": false,
+  "original_path": "validation/x4-original-provenance/obd_dashboard-rebuild/obd_dashboard.elf",
+  "original_bytes": 77504,
+  "original_sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c",
+  "selected_sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c",
+  "byte_identical_to_selected": true,
+  "resident_role": 2,
+  "quick_ownership": {
+    "symbol_evidence_sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c",
+    "quick_renderers": []
+  }
+}

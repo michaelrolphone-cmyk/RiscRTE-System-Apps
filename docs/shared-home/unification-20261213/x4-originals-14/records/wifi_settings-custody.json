@@ -1,0 +1,28 @@
+{
+  "schema": "retained-x4-wifi-original-custody-v1",
+  "app": "wifi_settings",
+  "method": "Published owning .113 build record declares direct full-link output matching selected bytes; all316 recorded source files match the published producer commit.",
+  "archive": {
+    "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/download/test-t051-wifi-0.1.113/t051-verification.zip",
+    "bytes": 27271,
+    "sha256": "d890ec41661506698a173a3ffd28df1ab81d494c734fd9a618f714eff3f004c0",
+    "published_sums_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/download/test-t051-wifi-0.1.113/SHA256SUMS",
+    "sums_sha256": "6eec2bc5079c457a3986399d4453c392760b757bea68e9d6f8706ef90fe9e6b7"
+  },
+  "retained_build_record_sha256": "ae9f46b96db2a96be4a38b9b8b454eb9613dbf0171b5f110abfc13a82cf33ca0",
+  "recorded_local_commit": "8a5ef23480b7711e68fd2d72e9a43cad4a2e2ddc",
+  "recorded_working_tree_dirty": true,
+  "published_producer_commit": "de3f6bdbcd8fc1e12d419c8ab624803b736a522f",
+  "published_source_check_sha256": "8d1ff074deecb9a3550070285b879964ad12980050854dc68a575d881136a1c6",
+  "checked_source_files": 316,
+  "original_path": "validation/x4-original-provenance/adoption-replay-springboard/packages/resident-originals/wifi_settings.owner-full.elf",
+  "original_bytes": 260116,
+  "original_sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662",
+  "deployed_sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662",
+  "quick_ownership": {
+    "symbol_evidence_sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662",
+    "quick_renderers": []
+  },
+  "candidate_bytes_changed": false,
+  "hardware_tested": false
+}

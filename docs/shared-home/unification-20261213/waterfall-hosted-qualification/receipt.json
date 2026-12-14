@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+  "head": "3326ee2c762e726edf5a7439139a68d6a910d35c",
+  "tree": "2eead668f8aba5461874ded4b0cbb48855a0a9eb",
+  "component": {
+    "run": 49244971798,
+    "job": 151500485815,
+    "conclusion": "success",
+    "exact_head_checkout": true,
+    "native_bytes": 244876,
+    "native_sha256": "d2bd6cfc6c5921b44447516f9054470472067a1e3241b030dbdff98c19c5c1c2",
+    "original_bytes": 387364,
+    "original_sha256": "97f2e38f2d3dd9294266d2a417e31676901df530382acf53fc2d1afb2a4560a6",
+    "repeat_identical": true,
+    "host_scenarios": {
+      "normal": 72,
+      "sanitized": 72
+    },
+    "runtime_admissions": 4,
+    "artifact": {
+      "id": 16730223890,
+      "bytes": 918231,
+      "sha256": "6e429c37baa9810d5b7bd29cd05673270fb2fd006cc21f55ae152fdeb5712105"
+    }
+  },
+  "rf_stage": {
+    "run": 49244971700,
+    "job": 151500485024,
+    "conclusion": "success",
+    "checkout": "61c8c8d0b564e9c4fe709c8581946c567cacce29",
+    "tested_tree": "2eead668f8aba5461874ded4b0cbb48855a0a9eb",
+    "tested_tree_identical_to_head": true,
+    "immutable_profiles": 9,
+    "historical_literal_equal": false,
+    "local_failure_retained": true
+  },
+  "logs": {
+    "component.log": "6975e8835ef143aaf496d92c24422cb2cfa2140a13d06a2136e4100a329af8fa",
+    "rf-stage.log": "ff6211de878242ff7960c708e123b2bab3f7791b444ede3313060b66bf19fb24"
+  },
+  "product_selection_qualified": false,
+  "target_instruction_execution": false,
+  "hardware_tested": false
+}

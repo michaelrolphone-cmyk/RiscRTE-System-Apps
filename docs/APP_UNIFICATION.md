@@ -166,6 +166,22 @@ sources compiled under each view's existing feature flags. They live in the
 single base UI artifact. This is common source ownership, not a claim that the
 two internal adapters or compiled machine-code copies have already become one.
 
+## Current measured adoption work
+
+The [catalog checkpoint](shared-home/unification-20261213/catalog-knowledge-20261214.json)
+records the published Calculator selection, exact Lists source reconstruction,
+and current resident-only Waterfall component. It separates source, loader,
+component, complete product and physical outcomes. The actual shared canvas
+handoff is being corrected under its own regression; callback-only component
+success is not evidence that Home and a foreground can share a provider.
+
+The [fourteen-original custody record](shared-home/unification-20261213/x4-originals-14/README.md)
+and [Timecard/Buttons addendum](shared-home/unification-20261213/x4-originals-timecard-buttons/README.md)
+bind retained full symbols to sixteen unchanged X4 application images. Root
+independently checked their loaded sections, symbols, relocations, resident roles
+and Quick ownership. Settings and the other disclosed originals remain missing;
+the unchanged complete assembler still refuses that incomplete evidence.
+
 ## Reproducible source checks
 
 The `App unification contracts` workflow runs independent migration composition,

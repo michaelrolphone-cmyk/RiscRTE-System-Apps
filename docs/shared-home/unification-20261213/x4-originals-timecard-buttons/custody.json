@@ -1,0 +1,133 @@
+{
+  "schema": "retained-x4-original-addendum-v1",
+  "scope": "Two additional original symbol inputs; selected bytes, role policy and product source remain unchanged.",
+  "base_checkpoint_originals": 14,
+  "base_checkpoint_archive_sha256": "3ce1c63cafcb1bfb93c5e1eb6ca7cc2413a41423ab062682c5e20632ceb52870",
+  "additional_originals": [
+    {
+      "app": "timecard",
+      "method": "Exact owning compiler command and all103 recorded target dependency hashes replayed; original retained before compaction.",
+      "original_bytes": 269200,
+      "original_sha256": "d0386b180859f446dafdb6dd36b6068bf7a3cb9efaed68ac9c1a14003d11b349",
+      "selected_bytes": 175412,
+      "selected_sha256": "9a03a9a97bdcfc90c50f5ef6c5b54e2b0d5e8d810ff2d58ed3d67308e3c17b53",
+      "sources": {
+        "system-apps": "fd4b1e52fe2a49c3c4c22f9ccd4c98a91f88afa0",
+        "utilities": "4beb9778d300ec9f6b18448e1ec86317e063c98c",
+        "productivity": "164ea8c4f8bace10148bcfd9b9dcdd97e9fc8e75",
+        "runtime": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70",
+        "watch": "089868395268b696c05651c33816345bfe0425df"
+      },
+      "verified_dependencies": 103,
+      "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+      "compacted_byte_identical_to_selected": true,
+      "loaded_sections_symbols_relocations_equal": true,
+      "resident_role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "d0386b180859f446dafdb6dd36b6068bf7a3cb9efaed68ac9c1a14003d11b349",
+        "quick_renderers": []
+      },
+      "candidate_bytes_changed": false,
+      "hardware_tested": false,
+      "records": {
+        "timecard-reconstruction.json": {
+          "path": "records/timecard-reconstruction.json",
+          "sha256": "38bc81c73ce7383d25efb609b83b9439d8d0aa79a215fd7b69337d73a870c026"
+        },
+        "timecard-owning-record.json": {
+          "path": "records/timecard-owning-record.json",
+          "sha256": "2e1b426e391d766f3a05f6d8a94af0e45cfff20400fe973ca2071a9908baf816"
+        }
+      },
+      "original_file": "originals/timecard.elf",
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO",
+        "commit": "a5f62ecca6ed83bf4998c2426ace5155e75ba6ab",
+        "path": "minimal/scripts/build_timecard_policy.py"
+      }
+    },
+    {
+      "app": "ble_buttons",
+      "method": "Exact owning .117 compiler command and all76 recorded source/SDK hashes replayed; original retained before compaction.",
+      "original_bytes": 234628,
+      "original_sha256": "1bed2f46345d7fd16b7472ab3c2c615037c9df8aa25cc90c4e51267e4651b8ac",
+      "selected_bytes": 159340,
+      "selected_sha256": "2f0e6e69182b9a71a35471a35093ff69b2b26955c87032132650ed7d4895d1fd",
+      "sources": {
+        "System": "5b28172e979b5f008da19e9a00a3b98e35937974",
+        "Utilities": "bc60efe2e3936d5821ea89a2349a4d09438ebc93",
+        "retained_sdk_product": "a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d"
+      },
+      "verified_dependencies": 76,
+      "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+      "compacted_byte_identical_to_selected": true,
+      "loaded_sections_symbols_relocations_equal": true,
+      "resident_role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "1bed2f46345d7fd16b7472ab3c2c615037c9df8aa25cc90c4e51267e4651b8ac",
+        "quick_renderers": []
+      },
+      "candidate_bytes_changed": false,
+      "hardware_tested": false,
+      "records": {
+        "ble_buttons-reconstruction.json": {
+          "path": "records/ble_buttons-reconstruction.json",
+          "sha256": "4121ada2e789e0bb33db84aaa9ebde5dbff7553a3a84fe49996a97ada9680909"
+        },
+        "ble_buttons-owning-record.json": {
+          "path": "records/ble_buttons-owning-record.json",
+          "sha256": "1e24742bea31507f6c61222397bb623ebb7d7bf3d4d0a6781d04b70f7eb22120"
+        }
+      },
+      "original_file": "originals/ble_buttons.elf",
+      "owning_compile_record_archive": {
+        "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/download/test-t039-buttons-0.1.117/x4-0.1.117-T039-Evidence-and-Components.zip",
+        "bytes": 189675,
+        "sha256": "80cd4e0a74bb12d10a2995a89e3bf2257b7e5575c62a60931d5aee0b555651d2",
+        "published_sums_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/download/test-t039-buttons-0.1.117/SHA256SUMS",
+        "sums_sha256": "3d1ac824c1b6b8ed387587fdcfa56fc61c2ccc3848a166250fa1eef1f1af1a2d"
+      }
+    }
+  ],
+  "total_new_originals_verified": 16,
+  "known_unresolved_selected_originals": [
+    {
+      "app": "settings.elf",
+      "storage": "internal",
+      "route": "settings.elf",
+      "bytes": 153132,
+      "sha256": "1c4914ed12749cb076019dd255c40939d73a6be10f1eda069c4e5d68b48148b7"
+    },
+    {
+      "app": "battery.elf",
+      "storage": "internal",
+      "route": "battery.elf",
+      "bytes": 147036,
+      "sha256": "321ab1330e5850f697d615f6e505b0821ce6ccd2cc6cd070cb47241b6cbc188f"
+    },
+    {
+      "app": "ota_update.elf",
+      "storage": "internal",
+      "route": "ota_update.elf",
+      "bytes": 214692,
+      "sha256": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175"
+    },
+    {
+      "app": "app_store.elf",
+      "storage": "internal",
+      "route": "app_store.elf",
+      "bytes": 220588,
+      "sha256": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1"
+    },
+    {
+      "app": "ebook_reader.elf",
+      "storage": "external",
+      "route": "Apps/ebook-reader/ebook_reader.elf",
+      "bytes": 1918724,
+      "sha256": "395eb0ad04b1c86b26f713b2c82e7d3f2a7a26dd802778bf4d355a5b55b351b2"
+    }
+  ],
+  "first_unchanged_gate_failure": "x4/settings.elf internal: missing explicit original symbol evidence for Quick ownership",
+  "full_product_admission": false,
+  "hardware_tested": false
+}
