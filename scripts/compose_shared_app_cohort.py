@@ -4,7 +4,7 @@ Each input is a hosted qualification's products directory containing lane/before
 and lane/after inventories. Conflicting edits are errors, never last-writer-wins.
 Archive identities must be checked by the owning workflow before extraction.
 """
-import argparse, copy, hashlib, io, json, zipfile
+import argparse, copy, hashlib, io, json, re, zipfile
 from pathlib import Path, PurePosixPath
 
 def safe(name):
@@ -49,13 +49,77 @@ def merge_rows(original, current, proposed, key, instances=False):
  order += [identity(r) for r in proposed if identity(r) not in order and identity(r) in now]
  return [now[k] for k in order]
 
+def resident_roles(policy):
+ """Index the public resident policy by executable, including role changes.
+
+ This is composition validation. Final ELF/provider/capacity admission remains
+ the product's responsibility; no resident role or grant is inferred here.
+ """
+ if not isinstance(policy,dict) or not {'api','host','foreground'}<=set(policy) or set(policy)-{'api','host','foreground','legacy'}:
+  raise ValueError('Invalid resident shell policy fields')
+ if type(policy['api']) is not int or policy['api']!=1:
+  raise ValueError('Unsupported resident shell policy API')
+ def path(value):
+  if not isinstance(value,str) or len(value)>192 or not re.fullmatch(r'[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*',value) or value=='.' or str(PurePosixPath(value))!=value:
+   raise ValueError('Invalid resident executable path')
+  return safe(value)
+ host=path(policy['host']);roles={host:'host'}
+ for role in ('foreground','legacy'):
+  rows=policy.get(role,[])
+  if not isinstance(rows,list) or (role=='foreground' and not rows):
+   raise ValueError('Invalid resident '+role+' list')
+  for name in rows:
+   name=path(name)
+   if name in roles:raise ValueError('Duplicate or overlapping resident role '+name)
+   roles[name]=role
+ return roles
+
+def merge_resident_policy(original,current,proposed):
+ """Compose independent app migrations; refuse conflicting ownership edits.
+
+ A legacy-to-foreground move is one role edit, not two unrelated list edits.
+ This prevents combining a deletion in one candidate with an incompatible
+ conversion in another, and keeps the single host identity explicit.
+ """
+ old=resident_roles(original) if original is not None else {}
+ now=resident_roles(current);new=resident_roles(proposed)
+ for name in set(old)|set(new):
+  if old.get(name)==new.get(name):continue
+  if now.get(name)!=old.get(name) and now.get(name)!=new.get(name):
+   raise ValueError('Conflicting resident role '+name)
+  if name in new:now[name]=new[name]
+  else:now.pop(name,None)
+ hosts=[name for name,role in now.items() if role=='host']
+ if len(hosts)!=1:raise ValueError('Resident policy must retain exactly one host')
+ out={'api':1,'host':hosts[0]}
+ for role in ('foreground','legacy'):
+  # Preserve installed order and append newly adopted apps in candidate order.
+  order=[name for name in current.get(role,[]) if now.get(name)==role]
+  order += [name for name in proposed.get(role,[]) if now.get(name)==role and name not in order]
+  # An explicit removal of an empty optional list remains a removal. When
+  # another migration supplies members the list is necessarily present.
+  present='legacy' in current
+  if ('legacy' in proposed)!=('legacy' in (original or {})):
+   present='legacy' in proposed
+  if role=='foreground' or order or present:
+   out[role]=order
+ resident_roles(out)
+ return out
+
 def merge_boot(original,current,proposed):
  old=json.loads(original);now=json.loads(current);new=json.loads(proposed)
+ # Validate before Python equality can alias JSON true/1 in an unchanged row.
+ for boot in (old,now,new):
+  if 'resident_shell' in boot:resident_roles(boot['resident_shell'])
  for key in set(old)|set(new):
   if old.get(key)==new.get(key):continue
   if key in ('drivers','app_capabilities'):
    now[key]=merge_rows(old.get(key,[]),now.get(key,[]),new.get(key,[]),'manifest',instances=(key=='drivers'))
+  elif key=='resident_shell' and key in now and key in new:
+   if key in old:resident_roles(old[key])
+   now[key]=merge_resident_policy(old.get(key),now[key],new[key])
   elif now.get(key)==old.get(key) or now.get(key)==new.get(key):
+   if key=='resident_shell' and key in new:resident_roles(new[key])
    if key in new:now[key]=copy.deepcopy(new[key])
    else:now.pop(key,None)
   else:raise ValueError('Conflicting boot field '+key)
