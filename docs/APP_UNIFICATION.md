@@ -190,8 +190,8 @@ historical selection uses the new Home/raster/input with Contexts, Files, Lists,
 Calculator and Stopwatch. Watch/Wave structural checks pass while preserving
 their 20/21 explicit legacy apps. The full assembler still refuses missing X4
 Settings original evidence before creating delivery output. The production Home
-test uses an actual foreground canvas client; actual Waterfall and Stopwatch
-application-to-Home cycles remain separate qualification boundaries.
+test uses an actual foreground canvas client. The separate actual Waterfall
+application-to-Home cycle remains an unqualified boundary.
 
 [Stopwatch selection](shared-home/STOPWATCH_RESIDENT_SELECTION.md) reuses the
 unchanged shared controller and semantic view. Every participating route selects
@@ -202,6 +202,24 @@ fixed historical-record cases cover namespace additions/removals, malformed
 records, ambiguous writes and handoff fencing. The owning actual Runtime/scene
 tests cover paper, Watch and AMOLED; these are host executions, not target
 instruction or device tests.
+
+The [joined Home/Stopwatch integration](shared-home/STOPWATCH_HOME_INTEGRATION.md)
+now executes the actual Runtime, unchanged Stopwatch and Scene, production
+overview Home at 480x800 MONO1, and native-faces Home at 240x240 and 466x466
+RGB565. All three profiles pass normally and with ASan/UBSan, including an
+independent replay. A physical top swipe opens the base Controls; Back dismisses
+it into the same running model/navigation, and a later Home event exits the
+foreground. Exactly one intended saved-state write occurs, with the separate raw
+record unchanged. The fixture uses deterministic physical endpoints and focused
+Home startup, so full boot, optional service paths and physical sleep/wake remain
+separate. The native target binaries and product selection are unchanged.
+
+[Hosted qualification at e8eaa4cc](shared-home/hosted-e8eaa4cc-20261214/README.md)
+independently passes the provider suite, 166 source contracts, Stopwatch's
+existing-state Runtime cases, repeated native Home and ten production
+Home/Runtime cases. Its default product assembly still fails explicit Watch
+resident-shell policy before later original checks. The later joined
+Home/Stopwatch fixture is not retroactively attributed to that hosted run.
 
 The [fourteen-original custody record](shared-home/unification-20261213/x4-originals-14/README.md),
 [Timecard/Buttons addendum](shared-home/unification-20261213/x4-originals-timecard-buttons/README.md),
