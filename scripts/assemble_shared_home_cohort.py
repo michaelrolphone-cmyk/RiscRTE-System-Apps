@@ -382,14 +382,31 @@ def pack_candidate(directory,entries,sd,size,build,read_image):
          'sd_archive_sha256':digest(path.read_bytes()),'packing':packing,
          'store_roundtrip':True,'sd_roundtrip':True}
 
-def run(cohort,plan_path,home,packages,output,inputs=None,bootfs_tools=None,encoded_storage=False):
- if output.exists():raise ValueError('Output exists')
- plan=json.loads(plan_path.read_text())
+def read_home_package(home):
+ """Use the same complete Home receipt for planning and final assembly."""
  elf=(home/'default.elf').read_bytes();common=json.loads((home/'default.json').read_text())
  build=json.loads((home/'build.json').read_text())
  if build.get('shared_elf')!=digest(elf) or set(build.get('views',[]))!={'native-faces','overview-retained-desk'}:
   raise ValueError('Missing complete dual-view Home build receipt; alias shims are not Home')
  if build.get('manifest_sha256')!=digest((home/'default.json').read_bytes()):raise ValueError('Home manifest receipt differs')
+ return elf,common,build
+
+def add_home_symbol_evidence(home,build,elf,symbol_evidence):
+ symbol_evidence=dict(symbol_evidence)
+ original_home=home/'debug/default.elf'
+ if original_home.is_file():
+  original=original_home.read_bytes()
+  if build.get('compaction',{}).get('before_sha256')!=digest(original):
+   raise ValueError('Original Home symbol evidence receipt differs')
+  if digest(elf) in symbol_evidence and symbol_evidence[digest(elf)]!=original:
+   raise ValueError('Conflicting Home symbol evidence')
+  symbol_evidence[digest(elf)]=original
+ return symbol_evidence
+
+def run(cohort,plan_path,home,packages,output,inputs=None,bootfs_tools=None,encoded_storage=False):
+ if output.exists():raise ValueError('Output exists')
+ plan=json.loads(plan_path.read_text())
+ elf,common,build=read_home_package(home)
  if bool(inputs)!=bool(bootfs_tools):raise ValueError('Both original inputs and pinned bootfs tools required')
  packing=packing_inputs(inputs,bootfs_tools,cohort) if inputs else None
  results={};prepared={};resident_products={}
@@ -405,15 +422,8 @@ def run(cohort,plan_path,home,packages,output,inputs=None,bootfs_tools=None,enco
  resident_spec=plan.get('resident_ui',{})
  if not isinstance(resident_spec,dict) or not set(resident_spec)<={'symbol_evidence','shared_apps'}:
   raise ValueError('Invalid resident_ui plan')
- symbol_evidence=load_symbol_evidence(resident_spec.get('symbol_evidence',{}),packages)
- original_home=home/'debug/default.elf'
- if original_home.is_file():
-  original=original_home.read_bytes()
-  if build.get('compaction',{}).get('before_sha256')!=digest(original):
-   raise ValueError('Original Home symbol evidence receipt differs')
-  if digest(elf) in symbol_evidence and symbol_evidence[digest(elf)]!=original:
-   raise ValueError('Conflicting Home symbol evidence')
-  symbol_evidence[digest(elf)]=original
+ symbol_evidence=add_home_symbol_evidence(home,build,elf,
+  load_symbol_evidence(resident_spec.get('symbol_evidence',{}),packages))
  resident_ui=check_cohort(resident_products,resident_spec.get('shared_apps'),symbol_evidence)
  output.mkdir(parents=True)
  # Retain exact gate inputs so offline replay does not mistake the cumulative
