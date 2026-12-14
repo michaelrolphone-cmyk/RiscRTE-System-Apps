@@ -170,10 +170,38 @@ two internal adapters or compiled machine-code copies have already become one.
 
 The [catalog checkpoint](shared-home/unification-20261213/catalog-knowledge-20261214.json)
 records the published Calculator selection, exact Lists source reconstruction,
-and current resident-only Waterfall component. It separates source, loader,
-component, complete product and physical outcomes. The actual shared canvas
-handoff is being corrected under its own regression; callback-only component
-success is not evidence that Home and a foreground can share a provider.
+and current resident-only Waterfall component. Its frozen observations remain
+separate from the later qualifications below.
+
+The [resident canvas correction](shared-home/RESIDENT_CANVAS_OWNERSHIP.md)
+now gives Home and foregrounds separate logical sessions with one active physical
+display/input owner. Quiescence preserves each view while relinquishing physical
+ownership. Sleep preparation reserves that ownership for one session, stale
+completion cannot release another reservation, and an uncertain lower-provider
+outcome prevents further shared I/O. The exact former production source fails
+the new handoff regression before the correction. The corrected source passes
+38 normal/sanitized provider programs and ten actual Runtime/production overview
+Home scenarios. Physical endpoints are controlled doubles.
+
+The [combined qualification](shared-home/resident-canvas-20261214/qualification.json)
+records two identical Home 1.0.1 target builds, ten provider repeat builds, twelve
+original/compact Runtime ELF admission sets, and independent review. Its combined
+historical selection uses the new Home/raster/input with Contexts, Files, Lists,
+Calculator and Stopwatch. Watch/Wave structural checks pass while preserving
+their 20/21 explicit legacy apps. The full assembler still refuses missing X4
+Settings original evidence before creating delivery output. The production Home
+test uses an actual foreground canvas client; actual Waterfall and Stopwatch
+application-to-Home cycles remain separate qualification boundaries.
+
+[Stopwatch selection](shared-home/STOPWATCH_RESIDENT_SELECTION.md) reuses the
+unchanged shared controller and semantic view. Every participating route selects
+the same full 16,956-byte executable. The preservation-only storage contract
+requires exactly the existing key-value namespace permissions, preserving the
+separate 20-byte raw-clock and UTC records. Thirty selection regressions and
+fixed historical-record cases cover namespace additions/removals, malformed
+records, ambiguous writes and handoff fencing. The owning actual Runtime/scene
+tests cover paper, Watch and AMOLED; these are host executions, not target
+instruction or device tests.
 
 The [fourteen-original custody record](shared-home/unification-20261213/x4-originals-14/README.md),
 [Timecard/Buttons addendum](shared-home/unification-20261213/x4-originals-timecard-buttons/README.md),
