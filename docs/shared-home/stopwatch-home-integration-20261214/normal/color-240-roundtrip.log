@@ -1,0 +1,21 @@
+same Stopwatch invocation elapsed=459090 running=1 writes=1 controls_ms=840
+actual Home -> Stopwatch -> Controls -> same running Stopwatch -> Home PASS 240x240 format=5 host_frames=2 controls_frames=25 child_frames=8
+Runtime: RTE_APP phase=entry
+event=1 value=1 role=1 time=67 frames=1 writes=0
+event=8 value=1 role=0 time=69 frames=1 writes=0
+Runtime: RTE_APP phase=entry
+Stopwatch dispatch reason=7 closed_session=0
+Stopwatch dispatch reason=7 result=0
+event=5 value=1 role=2 time=2506 frames=6 writes=1
+Stopwatch dispatch reason=2 closed_session=0
+Stopwatch dispatch reason=2 result=0
+event=6 value=0 role=2 time=3346 frames=31 writes=1
+Stopwatch dispatch reason=7 closed_session=0
+Stopwatch dispatch reason=7 result=0
+Stopwatch return terminal=0 loaded=1 uncertain=0 running=1 resident=1 session=0 elapsed=459090 notice=RUNNING
+Runtime: RTE_APP phase=returned
+event=9 value=1 role=0 time=4696 frames=34 writes=1
+event=10 value=1 role=0 time=4696 frames=34 writes=1
+event=2 value=1 role=1 time=4696 frames=34 writes=1
+event=3 value=1 role=1 time=4720 frames=35 writes=1
+Runtime: RTE_APP phase=returned

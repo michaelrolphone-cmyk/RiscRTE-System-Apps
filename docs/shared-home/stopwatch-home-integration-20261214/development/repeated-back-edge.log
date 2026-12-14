@@ -1,0 +1,9 @@
+Runtime: RTE_APP phase=entry
+event=1 value=1 role=1 time=67 frames=1 writes=0
+event=8 value=1 role=0 time=69 frames=1 writes=0
+Runtime: RTE_APP phase=entry
+Stopwatch dispatch reason=7 closed_session=0
+Stopwatch dispatch reason=7 result=0
+event=5 value=1 role=2 time=2506 frames=6 writes=1
+Stopwatch dispatch reason=2 closed_session=0
+runtime-test: /workspace/scratch/54ebd8356555/system-stopwatch-resident-integration/test/resident_app_delta/stopwatch_home_runtime.cpp:135: main(int, char**)::<lambda(uint32_t)>: Assertion `milliseconds<60000' failed.
