@@ -210,9 +210,16 @@ bind retained full symbols to eighteen unchanged X4 application images. Root
 independently checked the selected files, original relationship, resident roles
 and Quick ownership. The two updater rebuilds reproduce their entire selected
 files exactly; their original public source and SDK blobs were also independently
-verified. Settings, Battery and Reader still lack the required original evidence.
-The unchanged complete assembler continues to refuse that incomplete inventory;
-the first failure remains Settings and no product output is written.
+verified. The separate [Reader addendum](shared-home/unification-20261213/x4-originals-reader/README.md)
+supplies a nineteenth qualified symbol input. Its public-source reconstruction
+passes the unchanged loaded-image and ownership checks; every section except
+nonallocated `.xt.prop` is identical, including the full symbol table. The 1,310
+differing metadata bytes remain intact, so this is not a claim of whole-file
+historical reproduction. Independent root review verifies all 5,703 source blobs
+and nineteen indexed records. The selected Reader image is unchanged.
+Settings and Battery still lack required original evidence. The most recent
+complete assembler execution refused Settings before output creation; Reader's
+separate custody addendum does not claim a new complete-product execution.
 
 ## Reproducible source checks
 

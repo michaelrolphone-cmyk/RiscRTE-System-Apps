@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "reviewer": "root",
+  "status": "passed",
+  "checker_source": "0f537a5fc407e47dbf0f5b5fb6f32fb8fe2c3ba6",
+  "custody_sha256": "4ab3f95f1306db46726f34525fdc947647a12ef6a71541e109a5f49cb8f09587",
+  "records_hashes_verified": 19,
+  "selected_bytes": 1918724,
+  "selected_sha256": "395eb0ad04b1c86b26f713b2c82e7d3f2a7a26dd802778bf4d355a5b55b351b2",
+  "symbol_input_bytes": 1918724,
+  "symbol_input_sha256": "4bb62c0a4d5ae63c41168ff9ec8ae233f782d918414d3ff861cde3342b7b228f",
+  "whole_file_identical": false,
+  "loaded_semantics_identical": true,
+  "selected_image_changed": false,
+  "resident_role": 2,
+  "quick_ownership": {
+    "symbol_evidence_sha256": "4bb62c0a4d5ae63c41168ff9ec8ae233f782d918414d3ff861cde3342b7b228f",
+    "quick_renderers": []
+  },
+  "remaining_differences": [
+    {
+      "section": ".xt.prop",
+      "allocated": false,
+      "differing_bytes": 1310
+    }
+  ],
+  "source_checks": {
+    "Productivity": {
+      "revision": "8f04e1bcb26c801e63ca57bf4bd95428c693d514",
+      "tree": "c006cc5178a19a769057db503580cfe2bcabed1d",
+      "verified_git_blobs": 337
+    },
+    "System": {
+      "revision": "c2889adff2a06bcd6c6207f11fbd0795fbbd99fa",
+      "tree": "6046e7a65d0ea1f97f8821be65154199eb4012bf",
+      "verified_git_blobs": 1874
+    },
+    "Runtime": {
+      "revision": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70",
+      "tree": "f5b403c185b18d2ac89f2e0d2d8783b9369a44b0",
+      "verified_git_blobs": 1530
+    },
+    "CrossPoint": {
+      "revision": "3607ea7bb95d65b4cf3edf1aa89b2b0970985793",
+      "tree": "19a3def6ca836b6fed18a5594af5bbcdfb1e82ae",
+      "verified_git_blobs": 920
+    },
+    "CrossPoint/freeink-sdk": {
+      "revision": "425d200a8ea447326b4b9696e4e47dc84ad9d7f6",
+      "tree": "31d7c76148c12e2111ea9d159e4271fa87075b98",
+      "verified_git_blobs": 890
+    },
+    "png": {
+      "revision": "9a9c585fd39d148c5517597b02ce490e0fdb1bb4",
+      "tree": "01bdd18f5016944604f9b6272cccb41f1fbd2295",
+      "verified_git_blobs": 64
+    },
+    "jpeg": {
+      "revision": "86282979224c8a32fd51e091ed5a35b0c699a52b",
+      "tree": "fb067541fcb86401710cbbb4a6e06390e6da149a",
+      "verified_git_blobs": 88
+    }
+  },
+  "full_product_admission": false,
+  "hardware_tested": false
+}
