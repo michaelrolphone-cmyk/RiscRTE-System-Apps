@@ -1,0 +1,198 @@
+{
+  "contexts": {
+    "gate_result": {
+      "manifest_sha256": "432121d023585450625b0d9711016b2f66a9c1baac08a37e50b9c41f9fcf8a56",
+      "path": "contexts.elf",
+      "role": "foreground",
+      "routes": [
+        {
+          "path": "contexts.elf",
+          "quick_renderers": [],
+          "sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4",
+          "storage": "internal",
+          "symbol_evidence_sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4"
+        }
+      ]
+    },
+    "kind": "owning direct-link producer output, no strip/compaction stage",
+    "link_builder": {
+      "path": "scripts/scene_build.py",
+      "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+      "revision": "30923eed576cd8d8caf3bbec131e6675ce029a06",
+      "sha256": "33c1b852d3a171181602458df2ec4b8d6869c5d613c2ad6a7d3f4c938e2c1233",
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/blob/30923eed576cd8d8caf3bbec131e6675ce029a06/scripts/scene_build.py"
+    },
+    "original": {
+      "bytes": 98884,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/packages/resident-originals/contexts.link.elf",
+      "sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4"
+    },
+    "retained_receipts": {
+      "build.json": {
+        "bytes": 47086,
+        "path": "/workspace/scratch/54ebd8356555/validation/shared-home-assembly/published/receipts/contexts/build.json",
+        "sha256": "03cadb36218b164251536fd1692d83e3e4dcf609205ee959d2a085292f597ea7"
+      },
+      "delivery.json": {
+        "bytes": 48621,
+        "path": "/workspace/scratch/54ebd8356555/validation/shared-home-assembly/published/receipts/contexts/delivery.json",
+        "sha256": "8a3dd80398c7e8beb36bb16d4597e610255af5abee6fbdc838d4c6ea7a643cbf"
+      },
+      "qualification.json": {
+        "bytes": 638127,
+        "path": "/workspace/scratch/54ebd8356555/validation/shared-home-assembly/published/receipts/contexts/qualification.json",
+        "sha256": "e706c5ac87cb2046a39bfb767535e8af3ce374948060e7b0102e5e43b52c951d"
+      },
+      "source-lock.json": {
+        "bytes": 215,
+        "path": "/workspace/scratch/54ebd8356555/validation/shared-home-assembly/published/receipts/contexts/source-lock.json",
+        "sha256": "0af0a3b86b2af4df8a50ea5e511b050e749308962de0ff8731c037db16fafb7d"
+      }
+    },
+    "source": {
+      "path": "scripts/build_contexts_shared.py",
+      "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+      "revision": "aa8b601a91367d65c06028d8dddfa79048191268",
+      "sha256": "15ab7e09c03c804956b2411aa69f666e4d2997515cd7e95ad1a80469eb318317",
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities/blob/aa8b601a91367d65c06028d8dddfa79048191268/scripts/build_contexts_shared.py"
+    },
+    "source_lock": {
+      "commits": {
+        "runtime": "13eca114cb58469cf6004fafc3da84fbd9d29beb",
+        "system": "30923eed576cd8d8caf3bbec131e6675ce029a06",
+        "utilities": "aa8b601a91367d65c06028d8dddfa79048191268"
+      },
+      "schema": 1
+    }
+  },
+  "files": {
+    "artifact_identity": {
+      "archive": "/workspace/scratch/54ebd8356555/validation/files-input-recovery/retained-files-15304741273.zip",
+      "archive_bytes": 502354168,
+      "archive_sha256": "b91fad61b5963872dad1947ddc494fb66328c6c34ab2066b17b1be1111ba0c7b",
+      "members": {
+        "source/System.head": {
+          "bytes": 41,
+          "sha256": "ed196540c2d64fa8818ff97a2563de1c5dd9a153426fc2faae8796ec935b5945"
+        },
+        "source/Utilities.head": {
+          "bytes": 41,
+          "sha256": "3042e86cad3e9971449f5281a8280022d22b8314e1c768752d0fcc79e709219d"
+        },
+        "target/file_browser.elf": {
+          "bytes": 250020,
+          "sha256": "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94"
+        },
+        "target/file_browser.full.elf": {
+          "bytes": 391232,
+          "sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9"
+        },
+        "target/link-receipt.json": {
+          "bytes": 8335,
+          "sha256": "c0a55fd8ace4d2f1fba51acabfddabf785ca9e65dad256db8e9094b6573dd92c"
+        }
+      },
+      "reconstructed_elf_bytes_exactly_match_retained_owner_artifact": true,
+      "schema": 1
+    },
+    "fresh_reconstruction": {
+      "bytes": 4677,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/files-original-reconstruction/reconstruction.json",
+      "sha256": "bc0df2b1615c06637fef50ed3f70c1d301ca947d7f0e2820557f7cacb66a18ad"
+    },
+    "full_original": {
+      "bytes": 391232,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/packages/resident-originals/file_browser.full.elf",
+      "sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9"
+    },
+    "gate_result": {
+      "manifest_sha256": "6b2f23d8c61208140b4aa89c95b7a0008d0a70e229522d9a0938f22387eadef4",
+      "path": "file_browser.elf",
+      "role": "foreground",
+      "routes": [
+        {
+          "path": "file_browser.elf",
+          "quick_renderers": [],
+          "sha256": "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94",
+          "storage": "internal",
+          "symbol_evidence_sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9"
+        }
+      ]
+    },
+    "kind": "retained owner original plus exact independent reconstruction",
+    "link_receipt": {
+      "bytes": 9367,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/files-original-reconstruction/target/link-receipt.json",
+      "sha256": "0b8a49ab5f9832e6e54ff9c01eab97c1f467f6c7d72bacad4f48e42ebadf742a"
+    },
+    "retained_verification": {
+      "bytes": 1058,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/files-retained-original-verification.json",
+      "sha256": "62cc4f9d6ff545e0fb00a58d8698d310683c39348b7fee2c8d22050859fd2627"
+    }
+  },
+  "hardware_tested": false,
+  "lists": {
+    "canonical_original": {
+      "bytes": 41524,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/packages/resident-originals/lists.owner-full.elf",
+      "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c"
+    },
+    "delivery_declaration": {
+      "path": "docs/LISTS_SHARED_DELIVERY.md",
+      "repository": "michaelrolphone-cmyk/RiscRTE-Productivity",
+      "revision": "13a0363d1e9c701d24b76edb80041c803abb71f5",
+      "sha256": "ca5f4aa1cfc8ceadda3b757f5cc98a7a0c92f50da0390a9b7b34c1a41f34ad11",
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-Productivity/blob/13a0363d1e9c701d24b76edb80041c803abb71f5/docs/LISTS_SHARED_DELIVERY.md"
+    },
+    "gate_result": {
+      "manifest_sha256": "23f404989386af0ddd61bfcfc220a5031e8375365846c15e291a31ef83197519",
+      "path": "lists.elf",
+      "role": "foreground",
+      "routes": [
+        {
+          "path": "lists.elf",
+          "quick_renderers": [],
+          "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c",
+          "storage": "internal",
+          "symbol_evidence_sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c"
+        }
+      ]
+    },
+    "kind": "owning declaration of unchanged original complete X4 ELF, retained canonical product bytes; not a reproduced link build",
+    "nonmatching_attempts_used_as_original_evidence": false,
+    "nonmatching_optional_reconstruction_attempts": [
+      {
+        "bytes": 33192,
+        "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/lists-original-reconstruction/target/lists/lists.elf",
+        "sha256": "716458214fe30123c186d1972a6950332820f5922397a7a506b3802edffbb582"
+      },
+      {
+        "bytes": 33192,
+        "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/lists-original-reconstruction/cohort-sdk/lists/lists.elf",
+        "sha256": "dfb10951c8edc470dd7ef81d377e4faa2e0ca8cabba6a3772422924e9ecf2bb0"
+      }
+    ],
+    "original_qualification_archive": {
+      "artifact_id": 13120780374,
+      "availability": "GitHub404; original archive not recovered; deletion versus expiration unspecified",
+      "sha256": "e47768fe5cb6977c9b4db617eb7d3729cfdd1f24c6756abe3a779e6a15a2851a"
+    },
+    "owning_declared_process": "Verify four pinned product inputs, choose original X4 complete41524B image with Xtensa metadata, compare loaded semantics with Watch/Wave, write unchanged canonical bytes as lists.elf and identical lists.full.elf, no compaction step.",
+    "producer": {
+      "path": "scripts/package_shared_lists.py",
+      "repository": "michaelrolphone-cmyk/RiscRTE-Productivity",
+      "revision": "13a0363d1e9c701d24b76edb80041c803abb71f5",
+      "sha256": "120a05722f57a339447d13f164c8a14a8c48dfefe84860b6a6cc2591da3c952e",
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-Productivity/blob/13a0363d1e9c701d24b76edb80041c803abb71f5/scripts/package_shared_lists.py"
+    },
+    "retained_cohort_lineage": {
+      "bytes": 621,
+      "path": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/sources.json",
+      "sha256": "4472ad85206acea795ec34b238f660643d2a2207723610aa9518410d531cfa69"
+    }
+  },
+  "recorded_at_utc": "2026-12-14T07:36:43.489774+00:00",
+  "schema": 1,
+  "scope": "Explicit original-symbol custody for historical Watch/Waveshare first-adoption qualification; owning provenance is a reviewed assertion, not authenticated by symbol table shape."
+}

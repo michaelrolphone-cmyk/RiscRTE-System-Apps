@@ -1,0 +1,356 @@
+Stopwatch preserved running state through controls elapsed=1566
+actual Runtime Home resident 240x240 demand PASS homes=2 legacy=1 child-unloads=1 controls=1 frames=184 power-key=0
+LIFE module=0 event=1 time=23 phase=99
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=KEY-CAPABILITY
+Runtime: WATCH_KEY acquire=missing instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+TOUCH OPEN time=23 phase=99 gesture=0
+Runtime: WATCH_KEY arming=start interval-ms=250
+Runtime: WATCH_CLOCK ready crown=enabled
+Runtime: RTE_APP phase=returned
+Home witness exit=1783 terminal=0 enabled=1 continued=0
+LIFE module=0 event=2 time=2455 phase=0
+LIFE module=0 event=3 time=2455 phase=0
+Runtime: RTE_APP phase=entry
+LIFE module=2 event=1 time=2456 phase=0
+LIFE module=2 event=2 time=2456 phase=0
+Runtime: RTE_APP phase=returned
+LIFE module=0 event=1 time=2480 phase=0
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=KEY-CAPABILITY
+Runtime: WATCH_KEY acquire=missing instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+LIFE module=1 event=1 time=2481 phase=99
+Runtime: RTE_APP phase=entry
+TOUCH OPEN time=2503 phase=1 gesture=0
+NAV phase=1 age=222 pressed=32 complete=110
+NAV phase=1 age=372 pressed=2 complete=110
+TOUCH OPEN time=3203 phase=1 gesture=1
+TOUCH OPEN time=4069 phase=2 gesture=1
+NAV phase=3 age=400 pressed=256 complete=184
+Runtime: RTE_APP phase=returned
+Stopwatch witness ui=0x7f5ff2d2c4e0 terminal=0 loaded=1 notice=RUNNING
+RESULT writes=1 running=1 controls=1 subscriptions=3 phase=3 controls_frames=72
+LIFE module=1 event=2 time=4469 phase=3
+LIFE module=1 event=3 time=4469 phase=3
+TOUCH OPEN time=4469 phase=3 gesture=1
+Runtime: RTE_APP phase=returned
+Home witness exit=1491 terminal=0 enabled=1 continued=1
+LIFE module=0 event=2 time=4469 phase=3
+LIFE module=0 event=3 time=4469 phase=3
+
+Stopwatch preserved running state through controls elapsed=1766
+actual Runtime Home resident 240x240 demand PASS homes=2 legacy=1 child-unloads=1 controls=1 frames=185 power-key=1
+LIFE module=0 event=1 time=23 phase=99
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=POWER-CAPABILITY
+Runtime: WATCH_KEY acquire=present instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+TOUCH OPEN time=23 phase=99 gesture=0
+Runtime: WATCH_KEY arming=start interval-ms=250
+Runtime: WATCH_CLOCK ready crown=enabled
+Runtime: RTE_APP phase=returned
+Home witness exit=1783 terminal=0 enabled=1 continued=0
+LIFE module=0 event=2 time=2455 phase=0
+LIFE module=0 event=3 time=2455 phase=0
+Runtime: RTE_APP phase=entry
+LIFE module=2 event=1 time=2456 phase=0
+LIFE module=2 event=2 time=2456 phase=0
+Runtime: RTE_APP phase=returned
+LIFE module=0 event=1 time=2480 phase=0
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=POWER-CAPABILITY
+Runtime: WATCH_KEY acquire=present instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+LIFE module=1 event=1 time=2481 phase=99
+Runtime: RTE_APP phase=entry
+TOUCH OPEN time=2503 phase=1 gesture=0
+NAV phase=1 age=222 pressed=32 complete=110
+NAV phase=1 age=372 pressed=2 complete=110
+TOUCH OPEN time=3203 phase=1 gesture=1
+TOUCH OPEN time=4069 phase=2 gesture=1
+Runtime: WATCH_KEY stage=resident-poll
+Runtime: WATCH_KEY receipt=long-held
+Runtime: RTE_APP phase=returned
+Stopwatch witness ui=0x7fddd383a4e0 terminal=0 loaded=1 notice=RUNNING
+RESULT writes=1 running=1 controls=1 subscriptions=3 phase=3 controls_frames=72
+LIFE module=1 event=2 time=4619 phase=3
+LIFE module=1 event=3 time=4619 phase=3
+TOUCH OPEN time=4619 phase=3 gesture=1
+Runtime: RTE_APP phase=returned
+Home witness exit=1491 terminal=0 enabled=1 continued=1
+LIFE module=0 event=2 time=4619 phase=3
+LIFE module=0 event=3 time=4619 phase=3
+
+Stopwatch preserved running state through controls elapsed=1566
+actual Runtime Home resident 240x240 retained-providers PASS homes=2 legacy=1 child-unloads=1 controls=1 frames=184 power-key=0
+LIFE module=0 event=1 time=23 phase=99
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=KEY-CAPABILITY
+Runtime: WATCH_KEY acquire=missing instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+TOUCH OPEN time=23 phase=99 gesture=0
+Runtime: WATCH_KEY arming=start interval-ms=250
+Runtime: WATCH_CLOCK ready crown=enabled
+Runtime: RTE_APP phase=returned
+Home witness exit=1783 terminal=0 enabled=1 continued=0
+LIFE module=0 event=2 time=2455 phase=0
+LIFE module=0 event=3 time=2455 phase=0
+Runtime: RTE_APP phase=entry
+LIFE module=2 event=1 time=2456 phase=0
+LIFE module=2 event=2 time=2456 phase=0
+Runtime: RTE_APP phase=returned
+LIFE module=0 event=1 time=2480 phase=0
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=KEY-CAPABILITY
+Runtime: WATCH_KEY acquire=missing instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+LIFE module=1 event=1 time=2481 phase=99
+Runtime: RTE_APP phase=entry
+TOUCH OPEN time=2503 phase=1 gesture=0
+NAV phase=1 age=222 pressed=32 complete=110
+NAV phase=1 age=372 pressed=2 complete=110
+TOUCH OPEN time=3203 phase=1 gesture=1
+TOUCH OPEN time=4069 phase=2 gesture=1
+NAV phase=3 age=400 pressed=256 complete=184
+Runtime: RTE_APP phase=returned
+Stopwatch witness ui=0x7f1e28d6d4e0 terminal=0 loaded=1 notice=RUNNING
+RESULT writes=1 running=1 controls=1 subscriptions=3 phase=3 controls_frames=72
+LIFE module=1 event=2 time=4469 phase=3
+LIFE module=1 event=3 time=4469 phase=3
+TOUCH OPEN time=4469 phase=3 gesture=1
+Runtime: RTE_APP phase=returned
+Home witness exit=1491 terminal=0 enabled=1 continued=1
+LIFE module=0 event=2 time=4469 phase=3
+LIFE module=0 event=3 time=4469 phase=3
+
+Stopwatch preserved running state through controls elapsed=1766
+actual Runtime Home resident 240x240 retained-providers PASS homes=2 legacy=1 child-unloads=1 controls=1 frames=185 power-key=1
+LIFE module=0 event=1 time=23 phase=99
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=POWER-CAPABILITY
+Runtime: WATCH_KEY acquire=present instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+TOUCH OPEN time=23 phase=99 gesture=0
+Runtime: WATCH_KEY arming=start interval-ms=250
+Runtime: WATCH_CLOCK ready crown=enabled
+Runtime: RTE_APP phase=returned
+Home witness exit=1783 terminal=0 enabled=1 continued=0
+LIFE module=0 event=2 time=2455 phase=0
+LIFE module=0 event=3 time=2455 phase=0
+Runtime: RTE_APP phase=entry
+LIFE module=2 event=1 time=2456 phase=0
+LIFE module=2 event=2 time=2456 phase=0
+Runtime: RTE_APP phase=returned
+LIFE module=0 event=1 time=2480 phase=0
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=POWER-CAPABILITY
+Runtime: WATCH_KEY acquire=present instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+LIFE module=1 event=1 time=2481 phase=99
+Runtime: RTE_APP phase=entry
+TOUCH OPEN time=2503 phase=1 gesture=0
+NAV phase=1 age=222 pressed=32 complete=110
+NAV phase=1 age=372 pressed=2 complete=110
+TOUCH OPEN time=3203 phase=1 gesture=1
+TOUCH OPEN time=4069 phase=2 gesture=1
+Runtime: WATCH_KEY stage=resident-poll
+Runtime: WATCH_KEY receipt=long-held
+Runtime: RTE_APP phase=returned
+Stopwatch witness ui=0x7f1b9328d4e0 terminal=0 loaded=1 notice=RUNNING
+RESULT writes=1 running=1 controls=1 subscriptions=3 phase=3 controls_frames=72
+LIFE module=1 event=2 time=4619 phase=3
+LIFE module=1 event=3 time=4619 phase=3
+TOUCH OPEN time=4619 phase=3 gesture=1
+Runtime: RTE_APP phase=returned
+Home witness exit=1491 terminal=0 enabled=1 continued=1
+LIFE module=0 event=2 time=4619 phase=3
+LIFE module=0 event=3 time=4619 phase=3
+
+Stopwatch preserved running state through controls elapsed=1566
+actual Runtime Home resident 410x502 demand PASS homes=2 legacy=1 child-unloads=1 controls=1 frames=183 power-key=0
+LIFE module=0 event=1 time=23 phase=99
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=KEY-CAPABILITY
+Runtime: WATCH_KEY acquire=missing instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+TOUCH OPEN time=23 phase=99 gesture=0
+Runtime: WATCH_KEY arming=start interval-ms=250
+Runtime: WATCH_CLOCK ready crown=enabled
+Runtime: RTE_APP phase=returned
+Home witness exit=1783 terminal=0 enabled=1 continued=0
+LIFE module=0 event=2 time=2455 phase=0
+LIFE module=0 event=3 time=2455 phase=0
+Runtime: RTE_APP phase=entry
+LIFE module=2 event=1 time=2456 phase=0
+LIFE module=2 event=2 time=2456 phase=0
+Runtime: RTE_APP phase=returned
+LIFE module=0 event=1 time=2480 phase=0
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=KEY-CAPABILITY
+Runtime: WATCH_KEY acquire=missing instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+LIFE module=1 event=1 time=2481 phase=99
+Runtime: RTE_APP phase=entry
+TOUCH OPEN time=2503 phase=1 gesture=0
+NAV phase=1 age=222 pressed=32 complete=110
+NAV phase=1 age=372 pressed=2 complete=110
+TOUCH OPEN time=3203 phase=1 gesture=1
+TOUCH OPEN time=4069 phase=2 gesture=1
+NAV phase=3 age=400 pressed=256 complete=183
+Runtime: RTE_APP phase=returned
+Stopwatch witness ui=0x7f291e83a4e0 terminal=0 loaded=1 notice=RUNNING
+RESULT writes=1 running=1 controls=1 subscriptions=3 phase=3 controls_frames=72
+LIFE module=1 event=2 time=4469 phase=3
+LIFE module=1 event=3 time=4469 phase=3
+TOUCH OPEN time=4469 phase=3 gesture=1
+Runtime: RTE_APP phase=returned
+Home witness exit=1491 terminal=0 enabled=1 continued=1
+LIFE module=0 event=2 time=4469 phase=3
+LIFE module=0 event=3 time=4469 phase=3
+
+Stopwatch preserved running state through controls elapsed=2166
+actual Runtime Home resident 410x502 demand PASS homes=2 legacy=1 child-unloads=1 controls=1 frames=184 power-key=1
+LIFE module=0 event=1 time=23 phase=99
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=POWER-CAPABILITY
+Runtime: WATCH_KEY acquire=present instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+TOUCH OPEN time=23 phase=99 gesture=0
+Runtime: WATCH_KEY arming=start interval-ms=250
+Runtime: WATCH_CLOCK ready crown=enabled
+Runtime: RTE_APP phase=returned
+Home witness exit=1783 terminal=0 enabled=1 continued=0
+LIFE module=0 event=2 time=2455 phase=0
+LIFE module=0 event=3 time=2455 phase=0
+Runtime: RTE_APP phase=entry
+LIFE module=2 event=1 time=2456 phase=0
+LIFE module=2 event=2 time=2456 phase=0
+Runtime: RTE_APP phase=returned
+LIFE module=0 event=1 time=2480 phase=0
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=POWER-CAPABILITY
+Runtime: WATCH_KEY acquire=present instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+LIFE module=1 event=1 time=2481 phase=99
+Runtime: RTE_APP phase=entry
+TOUCH OPEN time=2503 phase=1 gesture=0
+NAV phase=1 age=222 pressed=32 complete=110
+NAV phase=1 age=372 pressed=2 complete=110
+TOUCH OPEN time=3203 phase=1 gesture=1
+TOUCH OPEN time=4069 phase=2 gesture=1
+Runtime: WATCH_KEY stage=resident-poll
+Runtime: WATCH_KEY receipt=long-held
+Runtime: RTE_APP phase=returned
+Stopwatch witness ui=0x7fe943b884e0 terminal=0 loaded=1 notice=RUNNING
+RESULT writes=1 running=1 controls=1 subscriptions=3 phase=3 controls_frames=72
+LIFE module=1 event=2 time=5019 phase=3
+LIFE module=1 event=3 time=5019 phase=3
+TOUCH OPEN time=5019 phase=3 gesture=1
+Runtime: RTE_APP phase=returned
+Home witness exit=1491 terminal=0 enabled=1 continued=1
+LIFE module=0 event=2 time=5019 phase=3
+LIFE module=0 event=3 time=5019 phase=3
+
+Stopwatch preserved running state through controls elapsed=1566
+actual Runtime Home resident 410x502 retained-providers PASS homes=2 legacy=1 child-unloads=1 controls=1 frames=183 power-key=0
+LIFE module=0 event=1 time=23 phase=99
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=KEY-CAPABILITY
+Runtime: WATCH_KEY acquire=missing instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+TOUCH OPEN time=23 phase=99 gesture=0
+Runtime: WATCH_KEY arming=start interval-ms=250
+Runtime: WATCH_CLOCK ready crown=enabled
+Runtime: RTE_APP phase=returned
+Home witness exit=1783 terminal=0 enabled=1 continued=0
+LIFE module=0 event=2 time=2455 phase=0
+LIFE module=0 event=3 time=2455 phase=0
+Runtime: RTE_APP phase=entry
+LIFE module=2 event=1 time=2456 phase=0
+LIFE module=2 event=2 time=2456 phase=0
+Runtime: RTE_APP phase=returned
+LIFE module=0 event=1 time=2480 phase=0
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=KEY-CAPABILITY
+Runtime: WATCH_KEY acquire=missing instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+LIFE module=1 event=1 time=2481 phase=99
+Runtime: RTE_APP phase=entry
+TOUCH OPEN time=2503 phase=1 gesture=0
+NAV phase=1 age=222 pressed=32 complete=110
+NAV phase=1 age=372 pressed=2 complete=110
+TOUCH OPEN time=3203 phase=1 gesture=1
+TOUCH OPEN time=4069 phase=2 gesture=1
+NAV phase=3 age=400 pressed=256 complete=183
+Runtime: RTE_APP phase=returned
+Stopwatch witness ui=0x7fb57a0524e0 terminal=0 loaded=1 notice=RUNNING
+RESULT writes=1 running=1 controls=1 subscriptions=3 phase=3 controls_frames=72
+LIFE module=1 event=2 time=4469 phase=3
+LIFE module=1 event=3 time=4469 phase=3
+TOUCH OPEN time=4469 phase=3 gesture=1
+Runtime: RTE_APP phase=returned
+Home witness exit=1491 terminal=0 enabled=1 continued=1
+LIFE module=0 event=2 time=4469 phase=3
+LIFE module=0 event=3 time=4469 phase=3
+
+Stopwatch preserved running state through controls elapsed=2166
+actual Runtime Home resident 410x502 retained-providers PASS homes=2 legacy=1 child-unloads=1 controls=1 frames=184 power-key=1
+LIFE module=0 event=1 time=23 phase=99
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=POWER-CAPABILITY
+Runtime: WATCH_KEY acquire=present instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+TOUCH OPEN time=23 phase=99 gesture=0
+Runtime: WATCH_KEY arming=start interval-ms=250
+Runtime: WATCH_CLOCK ready crown=enabled
+Runtime: RTE_APP phase=returned
+Home witness exit=1783 terminal=0 enabled=1 continued=0
+LIFE module=0 event=2 time=2455 phase=0
+LIFE module=0 event=3 time=2455 phase=0
+Runtime: RTE_APP phase=entry
+LIFE module=2 event=1 time=2456 phase=0
+LIFE module=2 event=2 time=2456 phase=0
+Runtime: RTE_APP phase=returned
+LIFE module=0 event=1 time=2480 phase=0
+Runtime: RTE_APP phase=entry
+Runtime: WATCH_CLOCK sleep=failed stage=POWER-CAPABILITY
+Runtime: WATCH_KEY acquire=present instance=unique
+Runtime: WATCH_KEY sleep-capabilities=missing
+Runtime: WATCH_CLOCK mode=hybrid
+LIFE module=1 event=1 time=2481 phase=99
+Runtime: RTE_APP phase=entry
+TOUCH OPEN time=2503 phase=1 gesture=0
+NAV phase=1 age=222 pressed=32 complete=110
+NAV phase=1 age=372 pressed=2 complete=110
+TOUCH OPEN time=3203 phase=1 gesture=1
+TOUCH OPEN time=4069 phase=2 gesture=1
+Runtime: WATCH_KEY stage=resident-poll
+Runtime: WATCH_KEY receipt=long-held
+Runtime: RTE_APP phase=returned
+Stopwatch witness ui=0x7f769c75a4e0 terminal=0 loaded=1 notice=RUNNING
+RESULT writes=1 running=1 controls=1 subscriptions=3 phase=3 controls_frames=72
+LIFE module=1 event=2 time=5019 phase=3
+LIFE module=1 event=3 time=5019 phase=3
+TOUCH OPEN time=5019 phase=3 gesture=1
+Runtime: RTE_APP phase=returned
+Home witness exit=1491 terminal=0 enabled=1 continued=1
+LIFE module=0 event=2 time=5019 phase=3
+LIFE module=0 event=3 time=5019 phase=3
+

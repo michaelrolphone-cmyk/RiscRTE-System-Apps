@@ -178,6 +178,7 @@ python3 -m pip install pyelftools==0.32
 python3 scripts/test_shared_app_cohort.py
 python3 scripts/test_shared_home_cohort.py
 python3 scripts/test_resident_ui_cohort.py
+python3 scripts/test_home_resident_adoption.py
 python3 scripts/test_shared_home_quick_sources.py
 python3 scripts/test_recover_delivered_app_cohort.py
 python3 scripts/test_recover_home_dependency_inputs.py
@@ -267,3 +268,30 @@ These are implemented and published source increments, not a completed catalog
 migration. Existing Watch/Wave descriptor-less applications, product boot
 policy, original ELF custody, later private-source reconciliation, installed
 lifecycle and hardware checks remain explicit work.
+
+## Explicit first resident adoption and repaired Files qualification
+
+The [first-adoption implementation](shared-home/RESIDENT_FIRST_ADOPTION.md)
+now qualifies an explicit resident policy for the exact retained Watch and
+Waveshare inventories. It preserves their 22 and 23 legacy applications and
+selects only the already converted Contexts, Files and Lists foregrounds.
+The normal generator output is unchanged. The opt-in plan passes the actual
+Watch/Waveshare ownership gate with reviewed original-ELF custody; the complete
+three-product assembler then refuses X4 Springboard's missing original-symbol
+evidence and writes no product output.
+
+The [first-adoption evidence index](shared-home/unification-20261213/first-adoption/index.json)
+retains the exact plan, partial qualification, commands, failed full-assembly
+log, original custody, bounded RGB Runtime results and independent review.
+The 13 new regression cases join the source-contract and complete Home CI
+workflows. All 101 focused ownership/composition/adoption cases passed locally.
+The policy is a historical software qualification, not current device version
+selection or a completed migration of the remaining catalog.
+
+The separate [Files workflow at `efb76696`](https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49235375540)
+now passes, including exact recovery of all six original product inputs, native
+repeat builds and its complete three-product admission. The
+[App Store qualification](https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49235375679)
+and [123-case source contracts](https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49235375132)
+also pass at that published head. Files' successful product composition is
+separate from the complete shared Home assembly still awaiting X4 originals.

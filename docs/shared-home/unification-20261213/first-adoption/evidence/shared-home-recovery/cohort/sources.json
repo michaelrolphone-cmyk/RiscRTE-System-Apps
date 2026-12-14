@@ -1,0 +1,20 @@
+[
+  {
+    "label": "files",
+    "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+    "artifact_id": 13118207859,
+    "sha256": "a9fb7559629ee0b9a7f0f6f43cd6b385bdfa92c1355ea454a3cd8a02bf3fc8b0"
+  },
+  {
+    "label": "lists",
+    "repository": "michaelrolphone-cmyk/RiscRTE-Productivity",
+    "artifact_id": 13120780374,
+    "sha256": "e47768fe5cb6977c9b4db617eb7d3729cfdd1f24c6756abe3a779e6a15a2851a"
+  },
+  {
+    "label": "viewer",
+    "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+    "artifact_id": 13122108650,
+    "sha256": "885a709247ed7b13122c89a9eec3070d53c4056efe90138aefb5ad6606798ab3"
+  }
+]

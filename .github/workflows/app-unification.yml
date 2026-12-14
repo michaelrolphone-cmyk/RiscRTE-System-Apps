@@ -6,6 +6,10 @@ on:
       - 'scripts/test_shared_app_cohort.py'
       - 'scripts/assemble_shared_home_cohort.py'
       - 'scripts/test_shared_home_cohort.py'
+      - 'scripts/prepare_home_cohort_plan.py'
+      - 'scripts/prepare_home_resident_adoption.py'
+      - 'scripts/test_home_resident_adoption.py'
+      - 'docs/shared-home/resident-first-adoption-baseline.json'
       - 'scripts/check_resident_ui_cohort.py'
       - 'scripts/test_resident_ui_cohort.py'
       - 'scripts/compact_current_elf.py'
@@ -41,7 +45,7 @@ jobs:
           set -euo pipefail
           mkdir -p out
           git rev-parse HEAD > out/source.txt
-          for suite in shared_app_cohort shared_home_cohort resident_ui_cohort shared_home_quick_sources recover_delivered_app_cohort recover_home_dependency_inputs; do
+          for suite in shared_app_cohort shared_home_cohort resident_ui_cohort home_resident_adoption shared_home_quick_sources recover_delivered_app_cohort recover_home_dependency_inputs; do
             python3 "scripts/test_${suite}.py" 2>&1 | tee "out/${suite}.log"
           done
       - uses: actions/upload-artifact@v4

@@ -1,0 +1,223 @@
+{
+  "adopted_scope": {
+    "foreground_identities": [
+      "Contexts",
+      "Files",
+      "Lists"
+    ],
+    "watch": {
+      "foreground": 3,
+      "host": 1,
+      "installed_apps": 26,
+      "unchanged_legacy": 22
+    },
+    "wave": {
+      "foreground": 3,
+      "host": 1,
+      "installed_apps": 27,
+      "unchanged_legacy": 23
+    }
+  },
+  "base": "6fb0f63944541b0c744de21de1c54b81042d0bbf",
+  "blocking_findings": [],
+  "changed_files": {
+    "docs/shared-home/RESIDENT_FIRST_ADOPTION.md": {
+      "bytes": 9306,
+      "sha256": "53b7d7e1f6c3889f07d683cfda2b1db6bc1c6ad390613b85a8e7bed904d24ba7"
+    },
+    "docs/shared-home/resident-first-adoption-baseline.json": {
+      "bytes": 3142,
+      "sha256": "a693cf5f7ffb150ed8d6e6362819a69f00601ab97085f23c02c1e4db3e3ee6b8"
+    },
+    "scripts/assemble_shared_home_cohort.py": {
+      "bytes": 28975,
+      "sha256": "0c723843eb2b25f53f89428b098888a7cf3a65757d15bc2ec7fcfaedda5ae7be"
+    },
+    "scripts/prepare_home_cohort_plan.py": {
+      "bytes": 11902,
+      "sha256": "b541c99b7ffd54fd335ab99354267089ae7ab53f086eb914c1225ff45ce88820"
+    },
+    "scripts/prepare_home_resident_adoption.py": {
+      "bytes": 6337,
+      "sha256": "d4cc3c6c163bb4141c12fe1372270bf39a7fbfbaa7121fb20bfca978587e79ea"
+    },
+    "scripts/test_home_resident_adoption.py": {
+      "bytes": 10883,
+      "sha256": "c12d5cbe491b3f67b74a4ac4e3832e77dc13690c44b3d9c768ffcd5509bf3a19"
+    }
+  },
+  "completion_boundaries": {
+    "all_applications_resident": false,
+    "all_products_qualified": false,
+    "emulator_execution": false,
+    "hardware_tested": false,
+    "installed": false,
+    "native_dependency_closure_verified": false,
+    "product_admission": false,
+    "target_instruction_execution": false,
+    "whole_task_completed": false
+  },
+  "decision": "accepted_for_assigned_narrow_scope",
+  "execution_id_prefix": "f8d86ca1",
+  "full_assembly": {
+    "assembly_directory_exists_at_review": false,
+    "evidence_kind": "owner_command_and_failure_log_read_by_reviewer",
+    "exit_code": 1,
+    "first_failure": "x4/springboard.elf internal: missing explicit original symbol evidence for Quick ownership",
+    "later_x4_applications_qualified": false
+  },
+  "governing_development_instance": "run-fc34483b3471bc524e718b961d36ec438721a81c",
+  "head": "5edd3c74dc612ccf103992c15225d30cd582e809",
+  "independent_execution": {
+    "changed_lane_plan_fields": {
+      "watch": [
+        "resident_policy"
+      ],
+      "wave": [
+        "resident_policy"
+      ],
+      "x4": []
+    },
+    "default_plan_bytes_identical_to_original": true,
+    "default_plan_sha256": "fe6e705bc71fe160ba6bbdac9bfa77f5743cb4e30d92d549949419f78f65a54e",
+    "first_adoption_tests": {
+      "command": [
+        "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_home_resident_adoption"
+      ],
+      "cwd": "/workspace/scratch/54ebd8356555/system-home-resident-adoption/scripts",
+      "duration_seconds": 2.035,
+      "evidence_kind": "executed_by_reviewer",
+      "exit_code": 0,
+      "test_count": 13
+    },
+    "partial_plan_reproduced_byte_for_byte": true,
+    "partial_qualification_reproduced_byte_for_byte": true,
+    "x4_plan_unchanged": true
+  },
+  "input_fingerprints": {
+    "watch": "90b53a1fb3a6ed857bbc91bfd1415345c604f85b972c96006b5ab12cc9b83fa2",
+    "wave": "af5df479f657487b40235786b5ae567b913a41453c9338a918fd98579b0ff696",
+    "x4": "e1976fe9ebccb08b7f77425146e088d27db4e3bd2e9d8fdbdb58e62e3b5b4a67"
+  },
+  "originals": {
+    "all_three_foreground_role": 2,
+    "contexts": {
+      "build_delivery_and_three_references_match": true,
+      "builder": "30923eed576cd8d8caf3bbec131e6675ce029a06",
+      "bytes": 98884,
+      "direct_link_no_strip_or_normalization_selected": true,
+      "local_implementation_symbols": 214,
+      "producer": "aa8b601a91367d65c06028d8dddfa79048191268",
+      "sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4"
+    },
+    "files": {
+      "archive_sha256": "b91fad61b5963872dad1947ddc494fb66328c6c34ab2066b17b1be1111ba0c7b",
+      "deployed_bytes": 250020,
+      "deployed_sha256": "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94",
+      "fresh_reconstruction_matches_retained_bytes": true,
+      "loaded_semantics_match": true,
+      "local_implementation_symbols": 810,
+      "original_bytes": 391232,
+      "original_sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9",
+      "retained_owner_archive_independently_rehashed": true
+    },
+    "lists": {
+      "bytes": 41524,
+      "local_implementation_symbols": 101,
+      "optional_rebuild_sizes": [
+        33192,
+        33192
+      ],
+      "optional_rebuilds_used_as_evidence": false,
+      "original_archive_recovered": false,
+      "owning_packager_declares_identical_full_sidecar": true,
+      "producer": "13a0363d1e9c701d24b76edb80041c803abb71f5",
+      "same_bytes_in_all_three_retained_products": true,
+      "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c",
+      "xtensa_metadata_retained": true
+    },
+    "loaded_quick_ui_symbols_in_originals": []
+  },
+  "owner_evidence_independently_inspected": {
+    "all_pinned_source_object_hashes_match": true,
+    "all_supplement_local_references_match": true,
+    "combined_regression_log_hash_matches": true,
+    "combined_regressions_count": 101,
+    "combined_regressions_exit_code": 0,
+    "pinned_producer_builder_source_objects_checked": 4,
+    "rgb_asan_ubsan_passes": 8,
+    "rgb_normal_passes": 8,
+    "rgb_scope": "Recovered actual Runtime712ecc, minimal Home feature subset, scene and Stopwatch; physical APIs are doubles.",
+    "separate_production_fixture_failure_retained": true,
+    "supplement_local_reference_count": 22
+  },
+  "receipt_files": {
+    "execution.json": {
+      "bytes": 2388,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/execution.json",
+      "sha256": "115dbce1dbf912737c6d8bb7466ba6d4b3dad44a773d397fc13578bb7284a571"
+    },
+    "files-retained-original-verification.json": {
+      "bytes": 1058,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/files-retained-original-verification.json",
+      "sha256": "62cc4f9d6ff545e0fb00a58d8698d310683c39348b7fee2c8d22050859fd2627"
+    },
+    "full-assemble.log": {
+      "bytes": 1681,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/full-assemble.log",
+      "sha256": "4d8384f3c7c65eadffcade25f687a0a7929cfda089f446b9aaf1ac3b145de3e8"
+    },
+    "original-provenance.json": {
+      "bytes": 9599,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/original-provenance.json",
+      "sha256": "5285276f4ce4ebff8bc277015b5a5437265d535db264ef224bebfc472efbe07b"
+    },
+    "plan.json": {
+      "bytes": 62912,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/plan.json",
+      "sha256": "97308e17991790e98f9798f361d06965a1c5bcc1f22b8fd56f93c8c24e43183d"
+    },
+    "qualification.json": {
+      "bytes": 41316,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/qualification.json",
+      "sha256": "e3217de62808a8e2003822775b592fa3f5b5e9e0572602400984fe1c3ed44430"
+    },
+    "regressions.json": {
+      "bytes": 480,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/regressions.json",
+      "sha256": "064406186b00327892542b1164d2a6603571a5bef0fe92e68df0ed8c446425bd"
+    },
+    "regressions.log": {
+      "bytes": 201,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/regressions.log",
+      "sha256": "6402be9967edece22b5b94e9676218ab2c8effaacd65c7a0bbcbaf70f41b5d98"
+    },
+    "rgb-runtime-evidence.json": {
+      "bytes": 3372,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/rgb-runtime-evidence.json",
+      "sha256": "27352f7852ab7811e0a1e0b54fdc178782eced13e649ea373c02df38344afae5"
+    }
+  },
+  "reviewed_at_utc": "2026-12-14T07:39:04.125490+00:00",
+  "reviewer": "knowledge_alignment",
+  "schema": 1,
+  "scope": "Independent review of opt-in exact historical Watch/Wave first resident adoption; source and structural qualification only.",
+  "source_review": {
+    "actual_compiled_roles_required_before_first_adoption": true,
+    "all_three_input_inventory_fingerprints_required": true,
+    "current_product_version_selection_or_installation": false,
+    "default_complete_three_lane_gate_unchanged": true,
+    "documentation_scope_correction": "Removed unreferenced later-live version examples; retained only pinned historical identities and explicit no-current-installation scope.",
+    "existing_x4_policy_cannot_be_changed_by_first_adoption": true,
+    "first_adoption_cli_opt_in_required": true,
+    "home_package_and_original_checks_extracted_without_semantic_change": true,
+    "original_symbol_custody_gate_preserved": true
+  },
+  "task_id": "0f11708f-5e6c-4020-8bd9-af18042d7ce3",
+  "tree": "e18247003bc252add5c5e3d3c668c001e54ee965",
+  "worktree_clean_at_final_readback": true
+}

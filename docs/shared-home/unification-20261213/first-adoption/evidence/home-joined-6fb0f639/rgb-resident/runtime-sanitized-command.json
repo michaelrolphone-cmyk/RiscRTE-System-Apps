@@ -1,0 +1,13 @@
+[
+  "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+  "/workspace/scratch/54ebd8356555/home-target-build/source/Watch/scripts/test_resident_runtime.py",
+  "--runtime",
+  "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-source/runtime-712ecc",
+  "--system",
+  "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System",
+  "--utilities",
+  "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/ResidentTestUtilities",
+  "--output",
+  "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/runtime-sanitized",
+  "--sanitized"
+]
