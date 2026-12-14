@@ -5,7 +5,7 @@ This writes unpacked candidates; owning qualification must pack and validate the
 """
 import argparse, copy, hashlib, json, re, sys, zipfile
 from pathlib import Path, PurePosixPath
-from compose_shared_app_cohort import tree, safe, encode, digest, write_tree
+from compose_shared_app_cohort import tree, safe, encode, digest, write_tree, resident_roles
 
 def inventory(entries, sd):
  boot=json.loads(entries['boot.json'])
@@ -308,8 +308,26 @@ def overlay(before, before_sd, plan, elf, common, packages):
   external_routes.extend(subreceipt['external_routes'])
   updates.append({'manifest':name,'elf_sha256':digest(abytes),'package_manifest_sha256':digest(mbytes),
                   'installed_manifest_sha256':digest(out[name])})
+ resident_policy=None
+ if 'resident_policy' in plan:
+  resident_policy=plan['resident_policy']
+  if not isinstance(resident_policy,dict) or set(resident_policy)!={'before','after'}:
+   raise ValueError('Explicit before/after resident policy required')
+  boot=json.loads(out['boot.json'])
+  if not same_json(boot.get('resident_shell'),resident_policy['before']):
+   raise ValueError('Resident policy baseline differs')
+  selected=resident_roles(resident_policy['after'])
+  if resident_policy['after']['host']!=boot.get('default_app'):
+   raise ValueError('Resident policy must preserve configured default')
+  if resident_policy['before'] is not None:
+   previous=resident_roles(resident_policy['before'])
+   if any(role=='legacy' and previous.get(path)!='legacy' for path,role in selected.items()):
+    raise ValueError('Resident policy cannot grow legacy membership or demote a resident application')
+  boot['resident_shell']=copy.deepcopy(resident_policy['after'])
+  out['boot.json']=encode(boot)
  native_metadata=replace_native_metadata(out,plan['native_metadata'],packages) if 'native_metadata' in plan else None
  receipt={'inventory_sha256':fingerprint(original),'home_sha256':digest(elf),
+          'resident_policy':resident_policy,
           'native_metadata':native_metadata,'aliases':sorted(names),'application_updates':updates,'routes':[list(r) for r in sorted(routes)],
           'external_routes':external_routes,
           'changed_internal':[n for n in sorted(out) if out[n]!=before.get(n)],
@@ -374,14 +392,49 @@ def run(cohort,plan_path,home,packages,output,inputs=None,bootfs_tools=None,enco
  if build.get('manifest_sha256')!=digest((home/'default.json').read_bytes()):raise ValueError('Home manifest receipt differs')
  if bool(inputs)!=bool(bootfs_tools):raise ValueError('Both original inputs and pinned bootfs tools required')
  packing=packing_inputs(inputs,bootfs_tools,cohort) if inputs else None
- results={};prepared={}
+ results={};prepared={};resident_products={}
  for lane in ('watch','wave','x4'):
   before,sd=read_lane(cohort,lane)
   prepared[lane]=overlay(before,sd,plan[lane],elf,common,packages)
- # Validate every lane before writing any candidate.
+  after,after_sd,_=prepared[lane]
+  resident_products[lane]={'before':before,'before_sd':sd,'after':after,'after_sd':after_sd}
+ # Qualify the entire installed resident composition before writing candidates.
+ # Historical Watch/Wave provider-only plans need explicit first-adoption
+ # policies, converted foreground packages and original symbol evidence here.
+ from check_resident_ui_cohort import check_cohort,load_symbol_evidence
+ resident_spec=plan.get('resident_ui',{})
+ if not isinstance(resident_spec,dict) or not set(resident_spec)<={'symbol_evidence','shared_apps'}:
+  raise ValueError('Invalid resident_ui plan')
+ symbol_evidence=load_symbol_evidence(resident_spec.get('symbol_evidence',{}),packages)
+ original_home=home/'debug/default.elf'
+ if original_home.is_file():
+  original=original_home.read_bytes()
+  if build.get('compaction',{}).get('before_sha256')!=digest(original):
+   raise ValueError('Original Home symbol evidence receipt differs')
+  if digest(elf) in symbol_evidence and symbol_evidence[digest(elf)]!=original:
+   raise ValueError('Conflicting Home symbol evidence')
+  symbol_evidence[digest(elf)]=original
+ resident_ui=check_cohort(resident_products,resident_spec.get('shared_apps'),symbol_evidence)
  output.mkdir(parents=True)
+ # Retain exact gate inputs so offline replay does not mistake the cumulative
+ # three-way baseline for this overlay's immediate baseline.
+ retained_evidence={}
+ used_images={route['sha256'] for product in resident_ui['products'].values()
+              for app in product['applications'].values() if app['role']!='preserved-legacy'
+              for route in app['routes']}
+ for sha256 in sorted(used_images):
+  path='resident-symbols/'+sha256+'.elf';original=symbol_evidence[sha256]
+  write_tree(output,{path:original})
+  retained_evidence[sha256]={'path':path,'sha256':digest(original)}
+ (output/'resident-ui-plan.json').write_bytes(encode({'resident_ui':{
+  'symbol_evidence':retained_evidence,'shared_apps':resident_spec.get('shared_apps',{})}}))
  errors={}
  for lane,(after,sd,receipt) in prepared.items():
+  receipt['resident_ui']=resident_ui['products'][lane]
+  for directory in ('resident-baseline','resident-baseline-sd','after-sd'):
+   (output/lane/directory).mkdir(parents=True,exist_ok=True)
+  write_tree(output/lane/'resident-baseline',resident_products[lane]['before'])
+  write_tree(output/lane/'resident-baseline-sd',resident_products[lane]['before_sd'])
   write_tree(output/lane/'before',tree(cohort/lane/'before'))
   write_tree(output/lane/'after',after);write_tree(output/lane/'after-sd',sd)
   stored=after
@@ -406,7 +459,9 @@ def run(cohort,plan_path,home,packages,output,inputs=None,bootfs_tools=None,enco
     receipt['packing_error']=errors[lane]
     print('PACKING FAILED '+lane+' '+json.dumps(errors[lane]),flush=True)
   results[lane]=receipt
- (output/'assembly.json').write_bytes(encode({'products':results,'byte_identical_home':digest(elf),'packed':bool(packing) and not errors}))
+ (output/'assembly.json').write_bytes(encode({'products':results,'byte_identical_home':digest(elf),
+  'resident_ui':{key:value for key,value in resident_ui.items() if key!='products'},
+  'packed':bool(packing) and not errors}))
  if errors:raise ValueError('Fixed-size product packing failed: '+json.dumps(errors))
  return results
 
