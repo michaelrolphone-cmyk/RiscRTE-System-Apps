@@ -22,6 +22,30 @@ resident policies and original-symbol evidence for every converted application.
 The recovered historical Watch/Wave inventories do not have resident policies.
 No historical application has been relabeled to make that gap disappear.
 
+## Candidate version and later private source
+
+The successor manifest is **1.7.2**. The initial reconciliation retained the
+older branch's 1.7.0 while proving the code. That package identity is now
+superseded; its exact qualification remains in
+`app-store-shared-qualification.json` without rewriting the prior receipt.
+`app-store-shared-qualification-1.7.2.json` records the current candidate.
+
+The packaging task `e566941b-146b-4c94-b38e-d861c817fcb4` records a later private
+App Store 1.7.1 candidate, reported as 117,012 bytes with SHA256 prefix
+`99b8d873`, seal prefix `f6691aa5`, and later projection/receipt prefixes
+`4239ff8b` / `fa02f7c5`. Only prefixes are present in that record. The owning
+session's explicit-controller discovery returned HTTP 503
+`authority_socket/not_connected`; a heartbeat did not establish source access.
+No complete hashes, source equivalence or feature parity with that candidate are
+inferred. Comparison against that later source remains required before claiming
+complete preservation and product adoption.
+
+The current repository's allocated-version guidance, live named App Store
+refs/tags, repository docs/builders and exact GitHub issue/PR searches exposed no
+1.7.2 reservation. `app-store-version-reservation-20261213.json` records that
+bounded check, the known private identity and the successor decision. No release,
+product manifest or historical receipt is silently replaced.
+
 ## Shared ownership
 
 | Concern | Implementation and owner |
@@ -169,7 +193,8 @@ python3 scripts/build_app_store_scene.py \
 
 The complete normal/sanitized command sequence is in
 `.github/workflows/app-store-scene.yml`. Current local result identities and
-portable replay paths are recorded in `app-store-shared-qualification.json`.
+portable replay paths for the successor are recorded in
+`app-store-shared-qualification-1.7.2.json`.
 
 ## Earlier evidence retained in history
 
