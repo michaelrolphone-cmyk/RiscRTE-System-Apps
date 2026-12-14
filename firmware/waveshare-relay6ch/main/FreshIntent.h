@@ -7,6 +7,9 @@ namespace BiomeRelay {
 struct FreshIntent {
  char authority[65]{},epoch[33]{};uint64_t generation=0,sequence=0,deadline=0,ackSequence=0;
  uint8_t desired=0;bool seen=false,bound=false;
+ // Set under the stream's ACK mutex before the owner grants OTA custody.
+ // Disconnects can clear transient intent but cannot reopen this gate.
+ bool maintenance=false;
  bool bind(const char* a,uint64_t g,const char* e){
   if(!a||strlen(a)!=64||!e||strlen(e)!=32||!g)return false;
   if(generation==g&&!strcmp(authority,a)&&!strcmp(epoch,e)){detach();bound=true;return true;}
@@ -14,7 +17,7 @@ struct FreshIntent {
  }
  bool accept(const char* a,uint64_t g,const char* e,uint64_t seq,uint8_t mask,
              uint64_t issuedUtcMs,uint64_t expiryUtcMs,uint64_t utcMs,uint64_t monoMs){
-  if(!bound||!a||!e||strcmp(a,authority)||strcmp(e,epoch)||g!=generation||
+  if(maintenance||!bound||!a||!e||strcmp(a,authority)||strcmp(e,epoch)||g!=generation||
      (seen&&seq<=sequence)||seq>(UINT64_MAX-2)/2||mask>63||!utcMs||issuedUtcMs>utcMs||
      expiryUtcMs<=utcMs||expiryUtcMs<=issuedUtcMs||expiryUtcMs-issuedUtcMs>1000)return false;
   sequence=seq;seen=true;desired=mask;deadline=monoMs+(expiryUtcMs-utcMs);return true;
