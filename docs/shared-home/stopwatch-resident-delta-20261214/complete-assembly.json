@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/system-stopwatch-resident-delta/scripts/assemble_shared_home_cohort.py",
+    "--cohort",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed",
+    "--plan",
+    "/workspace/scratch/54ebd8356555/validation/stopwatch-resident-delta/plan-final.json",
+    "--home",
+    "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/application",
+    "--packages",
+    "/workspace/scratch/54ebd8356555/validation/stopwatch-resident-delta/packages",
+    "--output",
+    "/workspace/scratch/54ebd8356555/validation/stopwatch-resident-delta/complete-candidate",
+    "--inputs",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/inputs",
+    "--bootfs-tools",
+    "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/Bootfs/scripts",
+    "--encoded-storage"
+  ],
+  "exit_code": 1,
+  "hardware_tested": false,
+  "log": "complete-assembly.log",
+  "log_sha256": "0f0bad7bf1126f9cd2b1bfe6f565ddda3babd0010cb9ff35f59e8920571daf06",
+  "output_created": false,
+  "product_admission": false
+}

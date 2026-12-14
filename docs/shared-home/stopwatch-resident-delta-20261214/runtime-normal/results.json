@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "profile": "paper",
+      "width": 800,
+      "height": 480,
+      "format": 1,
+      "activation": "demand",
+      "app_sha256": "e61ec96c988dfcb39cf629a414a74f24da48bcb9085373c674a232e9e13f81de",
+      "passed": true
+    },
+    {
+      "profile": "paper",
+      "width": 800,
+      "height": 480,
+      "format": 1,
+      "activation": "retained-providers",
+      "app_sha256": "e61ec96c988dfcb39cf629a414a74f24da48bcb9085373c674a232e9e13f81de",
+      "passed": true
+    },
+    {
+      "profile": "paper",
+      "width": 800,
+      "height": 480,
+      "format": 1,
+      "activation": "no-ui",
+      "app_sha256": "e61ec96c988dfcb39cf629a414a74f24da48bcb9085373c674a232e9e13f81de",
+      "passed": true
+    },
+    {
+      "profile": "watch",
+      "width": 240,
+      "height": 240,
+      "format": 5,
+      "activation": "demand",
+      "app_sha256": "e61ec96c988dfcb39cf629a414a74f24da48bcb9085373c674a232e9e13f81de",
+      "passed": true
+    },
+    {
+      "profile": "watch",
+      "width": 240,
+      "height": 240,
+      "format": 5,
+      "activation": "retained-providers",
+      "app_sha256": "e61ec96c988dfcb39cf629a414a74f24da48bcb9085373c674a232e9e13f81de",
+      "passed": true
+    },
+    {
+      "profile": "watch",
+      "width": 240,
+      "height": 240,
+      "format": 5,
+      "activation": "no-ui",
+      "app_sha256": "e61ec96c988dfcb39cf629a414a74f24da48bcb9085373c674a232e9e13f81de",
+      "passed": true
+    },
+    {
+      "profile": "amoled",
+      "width": 410,
+      "height": 502,
+      "format": 5,
+      "activation": "demand",
+      "app_sha256": "e61ec96c988dfcb39cf629a414a74f24da48bcb9085373c674a232e9e13f81de",
+      "passed": true
+    },
+    {
+      "profile": "amoled",
+      "width": 410,
+      "height": 502,
+      "format": 5,
+      "activation": "retained-providers",
+      "app_sha256": "e61ec96c988dfcb39cf629a414a74f24da48bcb9085373c674a232e9e13f81de",
+      "passed": true
+    },
+    {
+      "profile": "amoled",
+      "width": 410,
+      "height": 502,
+      "format": 5,
+      "activation": "no-ui",
+      "app_sha256": "e61ec96c988dfcb39cf629a414a74f24da48bcb9085373c674a232e9e13f81de",
+      "passed": true
+    }
+  ],
+  "scope": "host Runtime, ELF loader, real scene provider and app; physical doubles",
+  "sanitize": false,
+  "hardware": "not tested"
+}
