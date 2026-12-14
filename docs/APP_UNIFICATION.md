@@ -175,12 +175,16 @@ component, complete product and physical outcomes. The actual shared canvas
 handoff is being corrected under its own regression; callback-only component
 success is not evidence that Home and a foreground can share a provider.
 
-The [fourteen-original custody record](shared-home/unification-20261213/x4-originals-14/README.md)
-and [Timecard/Buttons addendum](shared-home/unification-20261213/x4-originals-timecard-buttons/README.md)
-bind retained full symbols to sixteen unchanged X4 application images. Root
-independently checked their loaded sections, symbols, relocations, resident roles
-and Quick ownership. Settings and the other disclosed originals remain missing;
-the unchanged complete assembler still refuses that incomplete evidence.
+The [fourteen-original custody record](shared-home/unification-20261213/x4-originals-14/README.md),
+[Timecard/Buttons addendum](shared-home/unification-20261213/x4-originals-timecard-buttons/README.md),
+and [Firmware Update/App Store addendum](shared-home/unification-20261213/x4-originals-updaters/README.md)
+bind retained full symbols to eighteen unchanged X4 application images. Root
+independently checked the selected files, original relationship, resident roles
+and Quick ownership. The two updater rebuilds reproduce their entire selected
+files exactly; their original public source and SDK blobs were also independently
+verified. Settings, Battery and Reader still lack the required original evidence.
+The unchanged complete assembler continues to refuse that incomplete inventory;
+the first failure remains Settings and no product output is written.
 
 ## Reproducible source checks
 

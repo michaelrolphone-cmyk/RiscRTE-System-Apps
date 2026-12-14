@@ -1,0 +1,606 @@
+[
+  {
+    "app": "ota_update",
+    "differing_sections": [
+      {
+        "section": ".bss",
+        "selected_bytes": 8212,
+        "rebuilt_bytes": 8220,
+        "differing_bytes": 0,
+        "first_offsets": []
+      },
+      {
+        "section": ".strtab",
+        "selected_bytes": 17346,
+        "rebuilt_bytes": 17346,
+        "differing_bytes": 3,
+        "first_offsets": [
+          878,
+          1619,
+          3779
+        ]
+      },
+      {
+        "section": ".symtab",
+        "selected_bytes": 23056,
+        "rebuilt_bytes": 23056,
+        "differing_bytes": 45,
+        "first_offsets": [
+          1492,
+          1508,
+          1540,
+          1556,
+          1588,
+          1700,
+          1716,
+          1812,
+          1860,
+          1876
+        ]
+      },
+      {
+        "section": ".text",
+        "selected_bytes": 49892,
+        "rebuilt_bytes": 49892,
+        "differing_bytes": 48,
+        "first_offsets": [
+          11572,
+          11576,
+          11616,
+          11620,
+          11704,
+          11832,
+          11836,
+          11960,
+          12076,
+          12080
+        ]
+      }
+    ],
+    "loaded_evidence_equal": false,
+    "symbol_differences": [
+      {
+        "name": "_end",
+        "selected": "{'st_name': 16128, 'st_value': 150372, 'st_size': 0, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_NOTYPE'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 16128, 'st_value': 150380, 'st_size': 0, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_NOTYPE'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "alarm_modal",
+        "selected": "{'st_name': 2888, 'st_value': 149849, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2888, 'st_value': 149857, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "alarm_pixels",
+        "selected": "{'st_name': 2995, 'st_value': 149844, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2995, 'st_value': 149852, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "alarm_pixels_valid",
+        "selected": "{'st_name': 2976, 'st_value': 149850, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2976, 'st_value': 149858, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "app_custody_runtime",
+        "selected": "{'st_name': 15986, 'st_value': 149252, 'st_size': 68, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 15986, 'st_value': 149252, 'st_size': 72, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "bg",
+        "selected": "{'st_name': 4307, 'st_value': 150144, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 4307, 'st_value': 150152, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "colors$4493",
+        "selected": "{'st_name': 3769, 'st_value': 82164, 'st_size': 8, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 7}",
+        "rebuilt": "None"
+      },
+      {
+        "name": "colors$4495",
+        "selected": "None",
+        "rebuilt": "{'st_name': 3769, 'st_value': 82164, 'st_size': 8, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 7}"
+      },
+      {
+        "name": "custody_kv_slots",
+        "selected": "{'st_name': 2422, 'st_value': 149320, 'st_size': 448, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2422, 'st_value': 149324, 'st_size': 448, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "days$4586",
+        "selected": "{'st_name': 1611, 'st_value': 82152, 'st_size': 12, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 7}",
+        "rebuilt": "None"
+      },
+      {
+        "name": "days$4588",
+        "selected": "None",
+        "rebuilt": "{'st_name': 1611, 'st_value': 82152, 'st_size': 12, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 7}"
+      },
+      {
+        "name": "dg",
+        "selected": "{'st_name': 4310, 'st_value': 150160, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 4310, 'st_value': 150168, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "display",
+        "selected": "{'st_name': 2952, 'st_value': 150140, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2952, 'st_value': 150148, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "display_settled",
+        "selected": "{'st_name': 2900, 'st_value': 149851, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2900, 'st_value': 149859, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "failed",
+        "selected": "{'st_name': 1056, 'st_value': 149914, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1056, 'st_value': 149922, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "gauge",
+        "selected": "{'st_name': 1250, 'st_value': 150136, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1250, 'st_value': 150144, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "info",
+        "selected": "{'st_name': 1200, 'st_value': 149952, 'st_size': 64, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1200, 'st_value': 149960, 'st_size': 64, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "keys$3866",
+        "selected": "{'st_name': 870, 'st_value': 80304, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 7}",
+        "rebuilt": "None"
+      },
+      {
+        "name": "keys$3868",
+        "selected": "None",
+        "rebuilt": "{'st_name': 870, 'st_value': 80304, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 7}"
+      },
+      {
+        "name": "last_local",
+        "selected": "{'st_name': 15043, 'st_value': 150260, 'st_size': 8, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 15043, 'st_value': 150268, 'st_size': 8, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "last_local_valid",
+        "selected": "{'st_name': 15026, 'st_value': 150268, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 15026, 'st_value': 150276, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "list_mode",
+        "selected": "{'st_name': 3935, 'st_value': 149913, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3935, 'st_value': 149921, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "native_custody_retained",
+        "selected": "{'st_name': 990, 'st_value': 149892, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 990, 'st_value': 149900, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "native_custody_runtime",
+        "selected": "{'st_name': 1014, 'st_value': 149888, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1014, 'st_value': 149896, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "native_custody_surface",
+        "selected": "{'st_name': 1833, 'st_value': 149856, 'st_size': 32, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1833, 'st_value': 149864, 'st_size': 32, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "native_sleep_retained",
+        "selected": "{'st_name': 1739, 'st_value': 149848, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1739, 'st_value': 149856, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_async_frames",
+        "selected": "{'st_name': 1977, 'st_value': 149912, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1977, 'st_value': 149920, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_flip_ui",
+        "selected": "{'st_name': 1777, 'st_value': 150198, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1777, 'st_value': 150206, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_orientation_dirty",
+        "selected": "{'st_name': 2829, 'st_value': 150197, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2829, 'st_value': 150205, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_preferences_grant",
+        "selected": "{'st_name': 4389, 'st_value': 150180, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 4389, 'st_value': 150188, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_preferences_retained",
+        "selected": "{'st_name': 4313, 'st_value': 150196, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 4313, 'st_value': 150204, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_rotated",
+        "selected": "{'st_name': 1186, 'st_value': 149915, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1186, 'st_value': 149923, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_scroll_sample",
+        "selected": "{'st_name': 15568, 'st_value': 150208, 'st_size': 32, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 15568, 'st_value': 150216, 'st_size': 32, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_scroll_sampled_at",
+        "selected": "{'st_name': 1278, 'st_value': 150200, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1278, 'st_value': 150208, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_submitted_at",
+        "selected": "{'st_name': 3008, 'st_value': 149896, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3008, 'st_value': 149904, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_token",
+        "selected": "{'st_name': 1909, 'st_value': 149904, 'st_size': 8, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1909, 'st_value': 149912, 'st_size': 8, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "raster_clip",
+        "selected": "{'st_name': 2292, 'st_value': 150244, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2292, 'st_value': 150252, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "raster_clip_active",
+        "selected": "{'st_name': 2273, 'st_value': 150240, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2273, 'st_value': 150248, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "reader",
+        "selected": "{'st_name': 15019, 'st_value': 150292, 'st_size': 80, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 15019, 'st_value': 150300, 'st_size': 80, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "rt",
+        "selected": "{'st_name': 16432, 'st_value': 150176, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 16432, 'st_value': 150184, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "settings_runtime",
+        "selected": "{'st_name': 3310, 'st_value': 149768, 'st_size': 68, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3310, 'st_value': 149772, 'st_size': 72, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "surface",
+        "selected": "{'st_name': 3544, 'st_value': 149920, 'st_size': 32, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3544, 'st_value': 149928, 'st_size': 32, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "touch",
+        "selected": "{'st_name': 2195, 'st_value': 150016, 'st_size': 120, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2195, 'st_value': 150024, 'st_size': 120, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "touch_issue_operation",
+        "selected": "{'st_name': 2304, 'st_value': 149840, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2304, 'st_value': 149848, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "touch_issue_status",
+        "selected": "{'st_name': 2326, 'st_value': 149836, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2326, 'st_value': 149844, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "zone_busy",
+        "selected": "{'st_name': 14978, 'st_value': 150269, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 14978, 'st_value': 150277, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "zone_grant",
+        "selected": "{'st_name': 14988, 'st_value': 150276, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 14988, 'st_value': 150284, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "zone_source",
+        "selected": "{'st_name': 14966, 'st_value': 150272, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 14966, 'st_value': 150280, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      }
+    ]
+  },
+  {
+    "app": "app_store",
+    "differing_sections": [
+      {
+        "section": ".bss",
+        "selected_bytes": 8748,
+        "rebuilt_bytes": 8756,
+        "differing_bytes": 0,
+        "first_offsets": []
+      },
+      {
+        "section": ".strtab",
+        "selected_bytes": 17758,
+        "rebuilt_bytes": 17758,
+        "differing_bytes": 3,
+        "first_offsets": [
+          1298,
+          2031,
+          4191
+        ]
+      },
+      {
+        "section": ".symtab",
+        "selected_bytes": 23424,
+        "rebuilt_bytes": 23424,
+        "differing_bytes": 45,
+        "first_offsets": [
+          1860,
+          1876,
+          1908,
+          1924,
+          1956,
+          2068,
+          2084,
+          2180,
+          2181,
+          2228
+        ]
+      },
+      {
+        "section": ".text",
+        "selected_bytes": 52080,
+        "rebuilt_bytes": 52080,
+        "differing_bytes": 48,
+        "first_offsets": [
+          13760,
+          13764,
+          13804,
+          13808,
+          13892,
+          14020,
+          14024,
+          14148,
+          14149,
+          14264
+        ]
+      }
+    ],
+    "loaded_evidence_equal": false,
+    "symbol_differences": [
+      {
+        "name": "_end",
+        "selected": "{'st_name': 16540, 'st_value': 154340, 'st_size': 0, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_NOTYPE'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 16540, 'st_value': 154348, 'st_size': 0, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_NOTYPE'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "alarm_modal",
+        "selected": "{'st_name': 3300, 'st_value': 153817, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3300, 'st_value': 153825, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "alarm_pixels",
+        "selected": "{'st_name': 3407, 'st_value': 153812, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3407, 'st_value': 153820, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "alarm_pixels_valid",
+        "selected": "{'st_name': 3388, 'st_value': 153818, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3388, 'st_value': 153826, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "app_custody_runtime",
+        "selected": "{'st_name': 16398, 'st_value': 153220, 'st_size': 68, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 16398, 'st_value': 153220, 'st_size': 72, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "bg",
+        "selected": "{'st_name': 4719, 'st_value': 154112, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 4719, 'st_value': 154120, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "colors$4493",
+        "selected": "{'st_name': 4181, 'st_value': 85508, 'st_size': 8, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 7}",
+        "rebuilt": "None"
+      },
+      {
+        "name": "colors$4495",
+        "selected": "None",
+        "rebuilt": "{'st_name': 4181, 'st_value': 85508, 'st_size': 8, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 7}"
+      },
+      {
+        "name": "custody_kv_slots",
+        "selected": "{'st_name': 2834, 'st_value': 153288, 'st_size': 448, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2834, 'st_value': 153292, 'st_size': 448, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "days$4586",
+        "selected": "{'st_name': 2023, 'st_value': 85496, 'st_size': 12, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 7}",
+        "rebuilt": "None"
+      },
+      {
+        "name": "days$4588",
+        "selected": "None",
+        "rebuilt": "{'st_name': 2023, 'st_value': 85496, 'st_size': 12, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 7}"
+      },
+      {
+        "name": "dg",
+        "selected": "{'st_name': 4722, 'st_value': 154128, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 4722, 'st_value': 154136, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "display",
+        "selected": "{'st_name': 3364, 'st_value': 154108, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3364, 'st_value': 154116, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "display_settled",
+        "selected": "{'st_name': 3312, 'st_value': 153819, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3312, 'st_value': 153827, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "failed",
+        "selected": "{'st_name': 1476, 'st_value': 153882, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1476, 'st_value': 153890, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "gauge",
+        "selected": "{'st_name': 1670, 'st_value': 154104, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1670, 'st_value': 154112, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "info",
+        "selected": "{'st_name': 1620, 'st_value': 153920, 'st_size': 64, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1620, 'st_value': 153928, 'st_size': 64, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "keys$4143",
+        "selected": "{'st_name': 1290, 'st_value': 83640, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 7}",
+        "rebuilt": "None"
+      },
+      {
+        "name": "keys$4145",
+        "selected": "None",
+        "rebuilt": "{'st_name': 1290, 'st_value': 83640, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 7}"
+      },
+      {
+        "name": "last_local",
+        "selected": "{'st_name': 15455, 'st_value': 154228, 'st_size': 8, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 15455, 'st_value': 154236, 'st_size': 8, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "last_local_valid",
+        "selected": "{'st_name': 15438, 'st_value': 154236, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 15438, 'st_value': 154244, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "list_mode",
+        "selected": "{'st_name': 4347, 'st_value': 153881, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 4347, 'st_value': 153889, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "native_custody_retained",
+        "selected": "{'st_name': 1410, 'st_value': 153860, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1410, 'st_value': 153868, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "native_custody_runtime",
+        "selected": "{'st_name': 1434, 'st_value': 153856, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1434, 'st_value': 153864, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "native_custody_surface",
+        "selected": "{'st_name': 2245, 'st_value': 153824, 'st_size': 32, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2245, 'st_value': 153832, 'st_size': 32, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "native_sleep_retained",
+        "selected": "{'st_name': 2151, 'st_value': 153816, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2151, 'st_value': 153824, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_async_frames",
+        "selected": "{'st_name': 2389, 'st_value': 153880, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2389, 'st_value': 153888, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_flip_ui",
+        "selected": "{'st_name': 2189, 'st_value': 154166, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2189, 'st_value': 154174, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_orientation_dirty",
+        "selected": "{'st_name': 3241, 'st_value': 154165, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3241, 'st_value': 154173, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_preferences_grant",
+        "selected": "{'st_name': 4801, 'st_value': 154148, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 4801, 'st_value': 154156, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_preferences_retained",
+        "selected": "{'st_name': 4725, 'st_value': 154164, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 4725, 'st_value': 154172, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_rotated",
+        "selected": "{'st_name': 1606, 'st_value': 153883, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1606, 'st_value': 153891, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_scroll_sample",
+        "selected": "{'st_name': 15980, 'st_value': 154176, 'st_size': 32, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 15980, 'st_value': 154184, 'st_size': 32, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_scroll_sampled_at",
+        "selected": "{'st_name': 1698, 'st_value': 154168, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 1698, 'st_value': 154176, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_submitted_at",
+        "selected": "{'st_name': 3420, 'st_value': 153864, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3420, 'st_value': 153872, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "paper_token",
+        "selected": "{'st_name': 2321, 'st_value': 153872, 'st_size': 8, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2321, 'st_value': 153880, 'st_size': 8, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "raster_clip",
+        "selected": "{'st_name': 2704, 'st_value': 154212, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2704, 'st_value': 154220, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "raster_clip_active",
+        "selected": "{'st_name': 2685, 'st_value': 154208, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2685, 'st_value': 154216, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "reader",
+        "selected": "{'st_name': 15431, 'st_value': 154260, 'st_size': 80, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 15431, 'st_value': 154268, 'st_size': 80, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "rt",
+        "selected": "{'st_name': 16844, 'st_value': 154144, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 16844, 'st_value': 154152, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "settings_runtime",
+        "selected": "{'st_name': 3722, 'st_value': 153736, 'st_size': 68, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3722, 'st_value': 153740, 'st_size': 72, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "surface",
+        "selected": "{'st_name': 3956, 'st_value': 153888, 'st_size': 32, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 3956, 'st_value': 153896, 'st_size': 32, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "touch",
+        "selected": "{'st_name': 2607, 'st_value': 153984, 'st_size': 120, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2607, 'st_value': 153992, 'st_size': 120, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "touch_issue_operation",
+        "selected": "{'st_name': 2716, 'st_value': 153808, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2716, 'st_value': 153816, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "touch_issue_status",
+        "selected": "{'st_name': 2738, 'st_value': 153804, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 2738, 'st_value': 153812, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "zone_busy",
+        "selected": "{'st_name': 15390, 'st_value': 154237, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 15390, 'st_value': 154245, 'st_size': 1, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "zone_grant",
+        "selected": "{'st_name': 15400, 'st_value': 154244, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 15400, 'st_value': 154252, 'st_size': 16, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      },
+      {
+        "name": "zone_source",
+        "selected": "{'st_name': 15378, 'st_value': 154240, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}",
+        "rebuilt": "{'st_name': 15378, 'st_value': 154248, 'st_size': 4, 'st_info': Container({'bind': 'STB_LOCAL', 'type': 'STT_OBJECT'}), 'st_other': Container({'local': 0, 'visibility': 'STV_DEFAULT'}), 'st_shndx': 13}"
+      }
+    ]
+  }
+]
