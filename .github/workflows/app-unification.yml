@@ -1,0 +1,46 @@
+name: App unification contracts
+on:
+  pull_request:
+    paths:
+      - 'scripts/compose_shared_app_cohort.py'
+      - 'scripts/test_shared_app_cohort.py'
+      - 'scripts/assemble_shared_home_cohort.py'
+      - 'scripts/test_shared_home_cohort.py'
+      - 'scripts/check_resident_ui_cohort.py'
+      - 'scripts/test_resident_ui_cohort.py'
+      - 'scripts/compact_current_elf.py'
+      - 'scripts/shared_home_objects.py'
+      - 'scripts/build_shared_home.py'
+      - 'scripts/test_shared_home_quick_sources.py'
+      - 'lib/PortableApps/src/quick_*.c'
+      - 'lib/PortableApps/include/quick_*.h'
+      - '.github/workflows/app-unification.yml'
+permissions:
+  contents: read
+jobs:
+  source-contracts:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install pyelftools==0.32
+      - name: Shared source and actual ELF ownership regressions
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          git rev-parse HEAD > out/source.txt
+          for suite in shared_app_cohort shared_home_cohort resident_ui_cohort shared_home_quick_sources; do
+            python3 "scripts/test_${suite}.py" 2>&1 | tee "out/${suite}.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-unification-contracts-${{ github.event.pull_request.head.sha }}
+          path: out/
+          if-no-files-found: error

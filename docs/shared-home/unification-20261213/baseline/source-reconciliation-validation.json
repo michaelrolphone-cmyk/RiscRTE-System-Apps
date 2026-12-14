@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-14T05:39:36.985251+00:00",
+  "source_revision": "2933a95f933f53781f10d36613dcb684c8d4411e",
+  "source_tree": "18d852db26814cc7cb0200f22ad4c74b9f35d20b",
+  "runtime_sdk_revision": "0052d1fc42e9cfc82d626c5a247d460919c87935",
+  "merge": {
+    "parents": [
+      "8980029779021aa0acde4a2113b212389204a3c0",
+      "cb521316d48dc9d1dcc3a9911e43436c8bc8f206"
+    ],
+    "merge_base": "e53c5e23dd034b814be589133baee6d8ba380b50",
+    "main_changed_tree_entries": 230,
+    "pr_changed_tree_entries": 1102,
+    "overlap_count": 0,
+    "exact_union_preserved": true,
+    "merged_tree_entries": 3352,
+    "main_deleted_paths": 0,
+    "pr_deleted_paths": 402
+  },
+  "existing_python_suites": {
+    "source_revision": "2933a95f933f53781f10d36613dcb684c8d4411e",
+    "results": [
+      {
+        "name": "test_shared_app_cohort",
+        "command": [
+          "python3",
+          "scripts/test_shared_app_cohort.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.095,
+        "script_sha256": "2f5a1f04c0bf232cd67da3943efb7c879b6e5b63b96a4b43f9a9ed4f15918718"
+      },
+      {
+        "name": "test_shared_home_cohort",
+        "command": [
+          "python3",
+          "scripts/test_shared_home_cohort.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.139,
+        "script_sha256": "1ffc403463e1fa3a8dbc277d2a826a9ab76fd13afc2886d6d962bc46efe00b6a"
+      },
+      {
+        "name": "test_shared_home_manifest",
+        "command": [
+          "python3",
+          "scripts/test_shared_home_manifest.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.04,
+        "script_sha256": "673e110b8a0a8bbe0945ab9012435bf9618a52531640af5be3074092fcb99144"
+      },
+      {
+        "name": "test_shared_home_sdk",
+        "command": [
+          "python3",
+          "scripts/test_shared_home_sdk.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.091,
+        "script_sha256": "425cffbc295fb71b0c2a2a99e33525b7334893bbae1b52c8213baa4bdf98884d"
+      },
+      {
+        "name": "test_image_envelope",
+        "command": [
+          "python3",
+          "scripts/test_image_envelope.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.401,
+        "script_sha256": "d04ead8dfd0727cd984554d1dad9f0e546246ede20c96bdb10b898e2aac48a78"
+      },
+      {
+        "name": "test_image_storage",
+        "command": [
+          "python3",
+          "scripts/test_image_storage.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.071,
+        "script_sha256": "bc7fbe9ba4a21ac484a248c0ac38fd052cf4724ccf53ff80debdb4e2c6ea9d82"
+      },
+      {
+        "name": "test_stage_home_upgrade_qualification",
+        "command": [
+          "python3",
+          "scripts/test_stage_home_upgrade_qualification.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.063,
+        "script_sha256": "1696db444d1e5aebfe20965ad413f0dd1a7131b37e5f2d75381014027cbafb06"
+      },
+      {
+        "name": "test_stage_home_native_dependencies",
+        "command": [
+          "python3",
+          "scripts/test_stage_home_native_dependencies.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.083,
+        "script_sha256": "d2204fee84241928d891f191dfeafcce9008d1c98aac4bd176342ea2ccdf6676"
+      },
+      {
+        "name": "test_home_admission_binding",
+        "command": [
+          "python3",
+          "scripts/test_home_admission_binding.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.063,
+        "script_sha256": "f6b3a36e5bd5ae80d88744b6344d78c54f30761054c246a793f524da703ffedb"
+      },
+      {
+        "name": "test_publish_home_shared",
+        "command": [
+          "python3",
+          "scripts/test_publish_home_shared.py"
+        ],
+        "returncode": 0,
+        "seconds": 0.232,
+        "script_sha256": "e4160abfea516d2144de5281a42f827ffbe507de3a7fdfdf28a8f045f08b0449"
+      }
+    ]
+  },
+  "additional_existing_suites": [
+    {
+      "script": "scripts/test_shared_home_common_sdk.py",
+      "script_sha256": "2ff899f43ecc96ab3f947da07c0312d385f690390acfa77096e70e2e42c483a4",
+      "exit_code": 0,
+      "count": 2,
+      "count_scope": "actual controller translation units plus rejected mixed-header negative control",
+      "log": "common-sdk.log",
+      "log_sha256": "4381409f3fc0c34d823424365393092a1bfd17caaa1f53db8baf9c5589792d44",
+      "receipt": "common-sdk/receipt.json",
+      "receipt_sha256": "40d2d4cb82140c5437639d91bc2ce2151bc6654f76a1cd7131c687a35b941b26"
+    },
+    {
+      "script": "scripts/test_scene_host.py",
+      "script_sha256": "d0cdd24e2514f78eda88e83550f30ea27a7b8ae9cd32f86a9062b0af61e54fe0",
+      "exit_code": 0,
+      "count": 197,
+      "count_scope": "presenter/profile executions",
+      "log": "scene-host.log",
+      "log_sha256": "9d88aaf6c5241c685f774b9ee0ddff0720c633d7bb191ccb3f698e0fbc5ca817"
+    },
+    {
+      "script": "scripts/test_scene_hold.py",
+      "script_sha256": "0e6d1d1dd2b1bc6806c2df5161d792d4f313765d11d09c940140f91b0b20fd1f",
+      "exit_code": 0,
+      "count": 203,
+      "count_scope": "held-input cases",
+      "log": "hold.log",
+      "log_sha256": "1862570c9c2191650ab106ca59d9ee1b96b769e10f55fcbeb0470f30ad5214b3",
+      "receipt": "hold/results.json",
+      "receipt_sha256": "d4acf12c05658d370d6c6d6877c710398558462e3db2f2dac3887973547af81e"
+    },
+    {
+      "script": "scripts/test_scene_pointer.py",
+      "script_sha256": "2c4225fc6feb56700c6ad7e417cc7eb44a02fe0564c522806155f2765f9bfe74",
+      "exit_code": 0,
+      "count": 455,
+      "count_scope": "production pointer cases",
+      "log": "pointer.log",
+      "log_sha256": "c430003d7132fcef48524b3f45e38c0faf6bab3159cc50ee72e6292e2296c3bb",
+      "receipt": "pointer/results.json",
+      "receipt_sha256": "dfdc3810b90d865b267b15039f8d08371cb637efa67750d01c15f540a4521fcd"
+    },
+    {
+      "script": "scripts/test_home_boot.py",
+      "script_sha256": "295df83357f2d2c5f528c99dedf6262e294d4269f06b62ae175ca683f8230209",
+      "exit_code": 0,
+      "count": 20,
+      "count_scope": "10 bootstrap cases in normal and sanitized programs",
+      "log": "home-boot.log",
+      "log_sha256": "a020c2bc6b156a41455fbcd2e8d5cd63d436315eac43763fbfc000458d564f2e",
+      "receipt": "home-boot/results.json",
+      "receipt_sha256": "59099d4463d739a25984e70fca9a1955cb44d8a2720b4abc6fc14b699eef339e"
+    },
+    {
+      "script": "scripts/test_home_presentation.py",
+      "script_sha256": "f3ebbaae6071d3173ad7802b7f4119a56c3035c7a4eb152a4cef54b99a2937ea",
+      "exit_code": 0,
+      "count": 10,
+      "count_scope": "five view/namespace combinations in normal and sanitized programs",
+      "log": "home-presentation.log",
+      "log_sha256": "56635943b082d48b71d54be8675e5b79810f8776ddd92c26541e3ee4d57cb1f9",
+      "receipt": "home-presentation/results.json",
+      "receipt_sha256": "8e6f84fea154fa32e4b494889f2df436ab19393b758d8fa6136dc88b5a49a756"
+    },
+    {
+      "script": "scripts/test_home_canvas_adapter.py",
+      "script_sha256": "ae2ec41c6f7bf0e8c12ebb9c8f1165f263109cbfa206d580c81d9941f932573c",
+      "exit_code": 0,
+      "count": 2,
+      "count_scope": "adapter programs normal and sanitized",
+      "log": "home-canvas-adapter.log",
+      "log_sha256": "df0e552f0e896e452458d1d2cbfdc1320fe7ed26b39b526f5580febcf880e4cb",
+      "receipt": "home-canvas-adapter/results.json",
+      "receipt_sha256": "1f0d0026e7b9d2215702d11a19de8c4dab37fb58526ba510cd84578893d72766"
+    },
+    {
+      "script": "scripts/test_canvas_provider.py",
+      "script_sha256": "d302f3e5ef8010ba899ac1f5864f438b6aaac9a56b1cdd654e3f0789578f21f7",
+      "exit_code": 0,
+      "count": 20,
+      "count_scope": "10 provider programs in normal and sanitized modes",
+      "log": "canvas-provider.log",
+      "log_sha256": "0dae957bd53f48a288f38aea268bdd88811af4789d57fb0b8291df6e26e9b15d",
+      "receipt": "canvas-provider/results.json",
+      "receipt_sha256": "de21da9ec43928d9ab548a755b279a0baa9ba2cea223c60089cc98c6f9da2c49"
+    }
+  ],
+  "scope": {
+    "host_software_only": true,
+    "target_firmware_build_executed": false,
+    "physical_hardware_tested": false,
+    "product_installation_executed": false,
+    "pushed": false
+  },
+  "limitations": [
+    "The reconciliation preserves source ancestry and existing implementation; host tests do not establish product deployment or complete app migration.",
+    "Later code changes require their own validation and must not inherit this source revision claim."
+  ],
+  "remote_equivalent_merge": {
+    "commit": "7488f1b8d4b2ec93dd5488d1d443e6cb1e494031",
+    "tree": "18d852db26814cc7cb0200f22ad4c74b9f35d20b",
+    "same_tree_and_parents": true
+  }
+}

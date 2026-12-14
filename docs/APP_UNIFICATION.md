@@ -1,0 +1,189 @@
+# Shared applications and the base UI
+
+This is the architecture and completion contract for the resumed RiscRTE app
+unification work. The owner task is
+[universal resident system UI](https://tasker-workboard.cantikash.chatgpt.site/?task=0f11708f-5e6c-4020-8bd9-af18042d7ce3).
+Individual application outcomes remain in their existing Rhizome tasks.
+
+## Ownership
+
+An application supplies its model, controller, semantic views, routes, and
+intents once. The loaded presentation services turn those views into the
+selected modality. The resident base UI owns system controls independently of
+the application. Product composition binds those services to the hardware.
+
+| Layer | Owns | Existing implementation |
+| --- | --- | --- |
+| Shared application | State, commands, validation, semantic view composition, navigation routes | App scene controllers and `sdk/app/RiscScene*V1.h` |
+| Scene session | Copied documents, focus and navigation state, input epochs, pause/resume and teardown | `Services/scene_host`, scene lifecycle contracts |
+| Presentation | Native layout, typography, hit targets, raster and modality policy | `Services/scene_profile`, `Services/canvas_host`, `Services/canvas_input` |
+| Base UI | Home, global Quick controls, system overlays and foreground lifecycle | `Apps/shared_home.c`, resident Home host and `RiscResidentShellV1` |
+| Device services | Display transfers, input devices, clocks, radios, storage and power | Explicit capability providers and product bindings |
+| Runtime | Module loading, capability admission, invocation and resource lifetime | Headless RiscRTE runtime |
+
+UI implementations remain loadable app/provider modules. They are not firmware
+UI and are not copied into every foreground application. Host ownership must
+be present in the actual boot and package configuration; sharing a header or
+library in source does not establish that ownership.
+
+## Views, controllers and modality
+
+The application declaration describes what the user can see and do: a value,
+list, editor, action, chart, document, or custom canvas. It does not select a
+Watch, X4, display resolution, color backend, or physical input device. The
+same logical action reaches the same controller in every supported modality.
+
+The presenter uses the admitted display/input capabilities and loaded policy
+to choose native layout, focus traversal, gestures, pagination, typography,
+color/monochrome rendering, and refresh cadence. Different dimensions require
+reflow; they do not justify scaling a completed low-resolution application
+frame. E-paper transfer policy belongs to the display provider. Touch, buttons,
+and crown input must converge on the same semantic intents where supported.
+
+Home has two existing semantic views, faces and overview. A shared front
+controller chooses them through `ui.home-presentation` and saved `home_view`.
+Both are included in the canonical Home ELF built by
+`scripts/build_shared_home.py`. Its interface accepts no product, device, or
+display-resolution selector. Distinct views are retained because they expose
+existing behavior; they are not separate per-device applications.
+
+The architectural inspiration is the separation between a scene description,
+its renderer, and its lifecycle. Apple's
+[SceneKit scene graph](https://developer.apple.com/documentation/scenekit/organizing-a-scene-with-nodes)
+and [UIKit scene lifecycle](https://developer.apple.com/documentation/uikit/scenes)
+illustrate those different responsibilities. RiscRTE uses its own capability
+contracts and does not depend on Apple's frameworks.
+
+Custom canvas applications keep their existing specialized rendering. They
+still use capability-backed surfaces, input, lifecycle, and the base UI; moving
+them onto generic form widgets is not a prerequisite for unification.
+
+## System controls and foreground lifetime
+
+The resident host owns the Quick controls model, presentation, subscriptions,
+and system actions. Foregrounds contain the small resident/scene client bridge,
+not the Quick renderer, assets, radio controls, or an independent sleep loop.
+Opening controls does not restart the application or discard its editor/model.
+
+The foreground reaches a settled checkpoint, relinquishes its presentation and
+input ownership, and requests the host. The host presents controls and completes
+its system work. On return the foreground resumes the same logical scene and
+model, with inherited input neutralized and any changed settings applied.
+
+The current presentation strategies differ deliberately:
+
+- The paper resident adapter preserves/restores a completed display snapshot.
+- The native RGB host closes or pauses the scene and returns `REDRAW` so the
+  scene provider reconstructs the foreground at its current geometry.
+
+These strategies must have the same user-visible state and action semantics.
+RGB display providers without the snapshot suffix must not be assigned the
+paper host merely by changing build flags. A failed admission/snapshot leaves
+foreground ownership intact. An uncertain cleanup or retained invocation stops
+all subsequent provider, input, and rendering calls.
+
+## Product composition and evidence
+
+Each product selects exactly one resident host, explicit foreground client
+roles, presentation providers, and the required capability bindings. Apps are
+identified by their installed manifest and stable executable route. Existing
+IDs, private namespaces, content, grants, and saved state remain preserved
+through a successor composition.
+
+`compose_shared_app_cohort.py` composes independently qualified app deltas
+against the same baseline. Resident ownership is merged by executable identity:
+converting two different legacy applications to foreground clients preserves
+both conversions. Installed list order is retained; a reorder is not an
+application ownership change. Competing roles for one executable, incompatible deletion,
+multiple hosts, or malformed policy are refused. This does not infer authority
+or replace final Runtime/ELF/provider admission.
+
+The complete product gate must inspect the actual installed executable bytes,
+not just a build flag or a manifest claim. In particular it checks resident role
+descriptors, host/client ownership, installed-route coverage, providers, and the
+absence of Quick implementation code in clients. A stripped symbol table is
+not proof that code is absent: retained pre-compaction symbol evidence must be
+bound to the exact delivered executable.
+
+For every app claimed unified, the complete canonical ELF must be identical
+across the participating products of the same instruction architecture.
+Product-specific drivers, provider policies and physical storage envelopes may
+differ. Hashes of canonical executable bytes and of stored envelopes are
+recorded separately.
+
+Explicit legacy exceptions remain visible. A product that still unloads the
+base UI for a legacy app has not completed universal base UI ownership, even
+if its converted foreground cohort passes. Exception lists cannot silently
+grow to make a failing product pass.
+
+## What completion requires
+
+1. Each catalog app has one canonical controller/view implementation and a
+   complete feature-preservation record. No device/backend branches remain in
+   that application's logic. Missing optional hardware is represented honestly.
+2. The current product source selects those exact app bytes and compatible
+   loaded scene/canvas/presentation providers. Archived or open-PR source alone
+   is not active product integration.
+3. Every adopted foreground calls the resident base UI. Its executable contains
+   no compiled Quick implementation. The system UI survives scene changes and
+   recoverable app failures with one active owner.
+4. Host/client tests cover repeated controls entry/exit, editor/model retention,
+   stale input and callbacks, focus, navigation, sleep/wake handoff, refused
+   launch, partial presentation, and retained cleanup.
+5. Equivalent semantic scenarios run against the supported color, monochrome,
+   geometry and input profiles. Same state transitions and actions are checked
+   independently of screenshot differences.
+6. Complete product inventory, required/optional bindings, executable admission,
+   memory/capacity and installation are checked on the actual candidate.
+7. Source tests, native target builds, emulator results, publication, installation
+   and physical acceptance are recorded separately. An unexecuted stage remains
+   unexecuted; a passing source suite does not complete device qualification.
+
+## Integration state at resumption
+
+On December 13, 2026 (America/Boise), the existing System-Apps PR255 source
+`8980029779021aa0acde4a2113b212389204a3c0` was reconciled with main
+`cb521316d48dc9d1dcc3a9911e43436c8bc8f206`. Their changes since their common
+ancestor do not overlap; the merge preserves both source histories. The owning
+PR remains the integration location rather than a new stacked migration.
+
+This restores the existing shared Home, scene/canvas services, content routes,
+and composition tools to current source. It does not by itself migrate the
+remaining installed app catalog. T-Watch's current successor changes only Home
+and cohort metadata; Waveshare still retains substantial shared-native work as
+archives; X4 has a resident cohort with disclosed legacy exceptions. Product
+activation must use current complete inventories and the gates above.
+
+The shared Home builder now selects the canonical System Quick action, render,
+and session sources for both views. It records the actual selected source hashes
+and verifies both compilation receipts before the final link. The ordinary
+frozen Watch builds retain their own pinned recipe and are unchanged by that
+shared-only selection.
+
+One internal implementation debt remains explicit: the complete Home contains
+two namespaced compiled Quick adapters and per-view state, with the same common
+sources compiled under each view's existing feature flags. They live in the
+single base UI artifact. This is common source ownership, not a claim that the
+two internal adapters or compiled machine-code copies have already become one.
+
+## Reproducible source checks
+
+The `App unification contracts` workflow runs independent migration composition,
+complete overlay preservation, actual ELF ownership, and shared Quick source
+selection checks without relying on old product build archives. The complete
+Home workflow runs the same new checks before its target build.
+
+```sh
+python3 -m pip install pyelftools==0.32
+python3 scripts/test_shared_app_cohort.py
+python3 scripts/test_shared_home_cohort.py
+python3 scripts/test_resident_ui_cohort.py
+python3 scripts/test_shared_home_quick_sources.py
+```
+
+These checks compile real host ELF fixtures and exercise the actual shared-view
+materialization path. They are source/host tests, not emulator or device tests.
+The [reconciliation baseline](shared-home/unification-20261213/baseline/source-reconciliation-validation.json)
+records the separately tested merge tree, dependency identity, commands and
+retained logs for the existing scene/input/Home/canvas suites. Subsequent changes
+have their own test receipts; they do not inherit that earlier source identity.
