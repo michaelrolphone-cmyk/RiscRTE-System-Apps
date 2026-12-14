@@ -160,7 +160,22 @@ if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)
  for name in ('cohort','packages','output'):p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--baseline',type=Path,default=ROOT/'docs/shared-home/cohort-authority-baseline.json')
+ p.add_argument('--resident-first-adoption',action='store_true',
+                help='Explicitly qualify first resident policies for the exact preserved historical Watch/Wave inventory; not a live-product upgrade')
+ p.add_argument('--home',type=Path,help='Complete shared Home package; required only for first adoption')
+ p.add_argument('--resident-symbols',type=Path,help='Explicit original-symbol mapping, with paths relative to --packages')
+ p.add_argument('--resident-qualification',type=Path,help='Fresh output for the partial Watch/Wave structural qualification')
  a=p.parse_args()
  if a.output.exists():raise ValueError('Fresh reviewed plan output required')
- a.output.write_bytes(encode(generate(a.cohort,a.packages,json.loads(a.baseline.read_text()))))
+ extras=(a.home,a.resident_symbols,a.resident_qualification)
+ if a.resident_first_adoption != all(value is not None for value in extras) or (not a.resident_first_adoption and any(extras)):
+  p.error('--resident-first-adoption requires --home, --resident-symbols and --resident-qualification together')
+ if a.resident_qualification and a.resident_qualification.exists():raise ValueError('Fresh first-adoption qualification output required')
+ if a.resident_qualification and a.resident_qualification.resolve()==a.output.resolve():raise ValueError('Plan and first-adoption qualification need separate output paths')
+ plan=generate(a.cohort,a.packages,json.loads(a.baseline.read_text()))
+ if a.resident_first_adoption:
+  from prepare_home_resident_adoption import prepare_first_adoption
+  plan,qualification=prepare_first_adoption(plan,a.cohort,a.packages,a.home,json.loads(a.resident_symbols.read_text()))
+  a.resident_qualification.write_bytes(encode(qualification))
+ a.output.write_bytes(encode(plan))
 
