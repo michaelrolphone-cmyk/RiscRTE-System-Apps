@@ -1,0 +1,34 @@
+{
+  "accepted_scope": "Exact Calculator shared foreground selection and explicit authority/mirror transition; not full-catalog admission",
+  "findings": [],
+  "full_gate_refusal": "x4/springboard.elf internal: missing explicit original symbol evidence for Quick ownership",
+  "hardware_tested": false,
+  "output_created": false,
+  "product_admission": false,
+  "products": {
+    "watch": {
+      "foreground": 4,
+      "legacy": 21
+    },
+    "wave": {
+      "foreground": 4,
+      "legacy": 22
+    }
+  },
+  "recipe_sha256": "11f5edb50a084a7ac2ef465d017669ed68fd137fe28d8124ee321223b3f46c70",
+  "reproduced_plan_sha256": "21dd8d3ea4f15f0c2f712a2af292c23cdb87e57438323fd416cfcf911f728fe1",
+  "review": "Independent root source review and exact selected recipe replay",
+  "schema": 1,
+  "selection_byte_identical": true,
+  "source_hashes": {
+    "scripts/assemble_shared_home_cohort.py": "81ad8f5012e51b327cdf3b4483e92766cd51c587c2cef9068b1274fe1bec3394",
+    "scripts/prepare_resident_app_delta.py": "6c302887450f059f3c2732677e76ed4ad8e88a98cf103d184f5a9abb0803b536",
+    "scripts/test_resident_app_delta.py": "41041084639aaceb3df25a17750ebf69269b6551bf261b0d6c09c90e0185ce43"
+  },
+  "tests": {
+    "environment": "home-target-build/venv (pyelftools0.32)",
+    "existing_overlay_cases": 23,
+    "initial_system_python_attempt": "not qualified: missing pyelftools",
+    "new_real_elf_cases": 21
+  }
+}

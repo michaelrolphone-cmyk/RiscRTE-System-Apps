@@ -1,7 +1,7 @@
 name: Complete shared Home ELF
 on:
   pull_request:
-    paths: ['Apps/shared_home.c', 'Apps/shared_home.json', 'scripts/test_shared_home_manifest.py', 'lib/PortableApps/src/PortableHome*.c', 'scripts/build_shared_home.py', 'scripts/build_home_dependencies.py', 'scripts/stage_home_native_dependencies.py', 'scripts/test_stage_home_native_dependencies.py', 'scripts/join_home_packages.py', 'scripts/build_home_delivery.py', 'scripts/archive_home_evidence.py', 'scripts/verify_home_owning_ci.py', 'scripts/stage_home_x4_bridge.py', 'scripts/test_stage_home_x4_bridge.py', 'scripts/test_home_overview_adapter_compile.py', 'scripts/shared_home_sdk.py', 'scripts/test_shared_home_sdk.py', 'scripts/test_shared_home_common_sdk.py', 'scripts/prepare_home_cohort_plan.py', 'scripts/prepare_home_resident_adoption.py', 'scripts/test_home_resident_adoption.py', 'scripts/compact_home_dependency_packages.py', 'scripts/stage_home_published_dependencies.py', 'docs/shared-home/**', 'scripts/shared_home_objects.py', 'scripts/test_shared_home_quick_sources.py', 'scripts/check_resident_ui_cohort.py', 'scripts/test_resident_ui_cohort.py', 'scripts/compose_shared_app_cohort.py', 'scripts/test_shared_app_cohort.py', 'scripts/assemble_shared_home_cohort.py', 'scripts/test_shared_home_cohort.py', 'scripts/prepare_delivered_app_cohort.py', 'scripts/recover_delivered_app_cohort.py', 'scripts/test_recover_delivered_app_cohort.py', 'scripts/recover_home_dependency_inputs.py', 'scripts/test_recover_home_dependency_inputs.py', 'scripts/build_paper_clock.py', 'lib/PortableApps/include/PortableAlarm*.h', 'scripts/test_home_alarm_facade_client.py', 'test/native_apps/portable_alarm_v2_test.c', 'scripts/test_home_points_custody.py', 'test/native_apps/home_points_custody_test.c', 'scripts/test_home_crash_bindings.py', 'scripts/test_home_product_admission.py', 'scripts/test_home_admission_binding.py', 'scripts/publish_home_shared.py', 'scripts/test_publish_home_shared.py', '.github/workflows/shared-home-complete.yml']
+    paths: ['Apps/shared_home.c', 'Apps/shared_home.json', 'scripts/test_shared_home_manifest.py', 'lib/PortableApps/src/PortableHome*.c', 'scripts/build_shared_home.py', 'scripts/build_home_dependencies.py', 'scripts/stage_home_native_dependencies.py', 'scripts/test_stage_home_native_dependencies.py', 'scripts/join_home_packages.py', 'scripts/build_home_delivery.py', 'scripts/archive_home_evidence.py', 'scripts/verify_home_owning_ci.py', 'scripts/stage_home_x4_bridge.py', 'scripts/test_stage_home_x4_bridge.py', 'scripts/test_home_overview_adapter_compile.py', 'scripts/shared_home_sdk.py', 'scripts/test_shared_home_sdk.py', 'scripts/test_shared_home_common_sdk.py', 'scripts/prepare_home_cohort_plan.py', 'scripts/prepare_home_resident_adoption.py', 'scripts/test_home_resident_adoption.py', 'scripts/prepare_resident_app_delta.py', 'scripts/test_resident_app_delta.py', 'scripts/compact_home_dependency_packages.py', 'scripts/stage_home_published_dependencies.py', 'docs/shared-home/**', 'scripts/shared_home_objects.py', 'scripts/test_shared_home_quick_sources.py', 'scripts/check_resident_ui_cohort.py', 'scripts/test_resident_ui_cohort.py', 'scripts/compose_shared_app_cohort.py', 'scripts/test_shared_app_cohort.py', 'scripts/assemble_shared_home_cohort.py', 'scripts/test_shared_home_cohort.py', 'scripts/prepare_delivered_app_cohort.py', 'scripts/recover_delivered_app_cohort.py', 'scripts/test_recover_delivered_app_cohort.py', 'scripts/recover_home_dependency_inputs.py', 'scripts/test_recover_home_dependency_inputs.py', 'scripts/build_paper_clock.py', 'lib/PortableApps/include/PortableAlarm*.h', 'scripts/test_home_alarm_facade_client.py', 'test/native_apps/portable_alarm_v2_test.c', 'scripts/test_home_points_custody.py', 'test/native_apps/home_points_custody_test.c', 'scripts/test_home_crash_bindings.py', 'scripts/test_home_product_admission.py', 'scripts/test_home_admission_binding.py', 'scripts/publish_home_shared.py', 'scripts/test_publish_home_shared.py', '.github/workflows/shared-home-complete.yml']
 permissions:
   contents: read
 jobs:
@@ -68,6 +68,7 @@ jobs:
           python3 System/scripts/test_recover_home_dependency_inputs.py
           python3 System/scripts/test_resident_ui_cohort.py
           python3 System/scripts/test_home_resident_adoption.py
+          python3 System/scripts/test_resident_app_delta.py
           python3 System/scripts/test_shared_app_cohort.py
           python3 System/scripts/test_shared_home_cohort.py
           python3 System/scripts/test_shared_home_manifest.py
@@ -421,8 +422,93 @@ jobs:
           name: shared-home-native-dependencies-${{ github.event.pull_request.head.sha }}
           path: out/
           if-no-files-found: error
+  lists-source-reproduction:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: System
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Productivity
+          ref: f83d79a0753c2a451730000d2f553aa21fda7830
+          path: ListsProductivity
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: f4b30f8ebcc6d8cb905c8e90c91b1691acbe8165
+          path: ListsSystem
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: 1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70
+          path: ListsRuntime
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Retain exact owning sources and install selected compiler
+        run: |
+          set -euo pipefail
+          mkdir -p out/source
+          for repo in System ListsProductivity ListsSystem ListsRuntime; do
+            git -C "$repo" archive HEAD | gzip -n > "out/source/$repo.tar.gz"
+            git -C "$repo" rev-parse HEAD > "out/source/$repo.head"
+          done
+          python3 -m pip install platformio==6.1.19 pyelftools==0.32
+          pio pkg install --global --tool 'espressif/toolchain-xtensa-esp32s3@8.4.0+2021r2-patch5'
+      - name: Reproduce the original complete Lists ELF and verify UI ownership
+        run: |
+          set -euo pipefail
+          export NATIVE_APP_CC="$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc"
+          python3 ListsProductivity/scripts/build_lists_scene.py --runtime ListsRuntime --system-apps ListsSystem --output out/target --shared-text-input 2>&1 | tee out/build.log
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess, sys
+          sys.path.insert(0, 'System/scripts')
+          from check_resident_ui_cohort import elf_file, quick_ownership, resident_descriptor
+          expected = '8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c'
+          pins = {
+              'ListsProductivity': 'f83d79a0753c2a451730000d2f553aa21fda7830',
+              'ListsSystem': 'f4b30f8ebcc6d8cb905c8e90c91b1691acbe8165',
+              'ListsRuntime': '1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70',
+          }
+          sources = {}
+          for directory, pin in pins.items():
+              def git(*args):
+                  return subprocess.check_output(['git', '-C', directory, *args], text=True).strip()
+              if git('rev-parse', 'HEAD') != pin or git('status', '--porcelain', '--untracked-files=no'):
+                  raise ValueError('Wrong or changed Lists source: ' + directory)
+              sources[directory] = {'revision': pin, 'tree': git('rev-parse', 'HEAD^{tree}')}
+          data = pathlib.Path('out/target/lists/lists.elf').read_bytes()
+          actual = hashlib.sha256(data).hexdigest()
+          if len(data) != 41524 or actual != expected:
+              raise ValueError('Lists source does not reproduce the selected complete ELF')
+          if resident_descriptor(elf_file(data, 'Rebuilt Lists'), 'Rebuilt Lists') != 2:
+              raise ValueError('Rebuilt Lists is not a compiled foreground client')
+          ownership = quick_ownership(data, 2, 'Rebuilt Lists', {actual: data})
+          receipt = {
+              'schema': 1, 'sources': sources, 'bytes': len(data), 'sha256': actual,
+              'quick_ownership': ownership, 'internal_repeat_identical': True,
+              'scope': 'Original Lists source reproduction and foreground UI ownership',
+              'product_admission': False, 'hardware_tested': False,
+          }
+          pathlib.Path('out/reproduction.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps(receipt, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-lists-source-reproduction-${{ github.event.pull_request.head.sha }}
+          path: out/
+          retention-days: 90
+          if-no-files-found: error
   product-assembly:
-    needs: [qualify, dependencies, published-dependencies, x4-bridge, native-dependencies, delivered-cohort, client-contracts]
+    needs: [qualify, dependencies, published-dependencies, x4-bridge, native-dependencies, delivered-cohort, client-contracts, lists-source-reproduction]
     runs-on: ubuntu-22.04
     timeout-minutes: 60
     steps:

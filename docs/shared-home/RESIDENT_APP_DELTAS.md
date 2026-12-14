@@ -196,3 +196,14 @@ Calculator delta. They need their own explicit selection/authority review;
 the internal-manifest structural check does not prove runtime catalog admission.
 No complete product, private catalog, hardware or full application-unification
 completion is claimed by this increment.
+
+## Independent integration review
+
+The root review reproduced the exact selected plan and selection receipt, ran
+all 21 new real-ELF cases and 23 existing overlay cases, and independently
+checked the complete Watch/Wave inventories. It found no blocking source issue.
+The full gate still refused the original input mapping at X4 Springboard and
+created no candidate output. The separate X4 custody recovery is tracked outside
+this frozen Calculator qualification. See
+[the independent review](calculator-resident-delta-20261214/independent-review.json).
+Both app-unification and Complete shared Home CI now run the new 21-case suite.

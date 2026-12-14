@@ -64,7 +64,7 @@ The qualified Watch/Waveshare inputs use these exact original relationships:
 | --- | ---: | --- | --- |
 | Files 1.6.1 | 250,020 | `8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94` | Original 391,232 bytes, SHA `8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9`; retained owning link receipt binds both. |
 | Contexts 0.5.0 | 98,884 | `9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4` | Same bytes: the pinned owning producer publishes its direct link output, without a strip or metadata compaction stage. |
-| Lists 0.1.3 | 41,524 | `8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c` | Same bytes: the pinned owning packager preserves the original complete X4 ELF and writes an identical full sidecar. This is an owning-original declaration, not a newly reproduced build. |
+| Lists 0.1.3 | 41,524 | `8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c` | Same bytes: the owning packager preserves the complete X4 ELF. A separate exact-source reconstruction now reproduces it, including the shared text-input implementation and selected resident helper. |
 
 Files was freshly reproduced from System `db47bebca498e1eb44559fdbf69002b935f42dac`
 and Utilities `8f690e51b8c5f2a1756066879c40636469023639`, then independently
@@ -87,8 +87,19 @@ writes the unchanged complete 41,524-byte image to both `lists.elf` and
 `lists.full.elf`. The original Lists qualification archive was unavailable during
 this work; the declaration is corroborated by the retained exact product bytes,
 not described as a recovered original ZIP. Two optional reconstructions produced
-different 33,192-byte historical images. Neither is used as evidence for this
-canonical image.
+different 33,192-byte historical images; those attempts remain retained as
+mismatches. The recovered published recipe instead selects Productivity
+`f83d79a0753c2a451730000d2f553aa21fda7830`, System
+`f4b30f8ebcc6d8cb905c8e90c91b1691acbe8165`, Runtime
+`1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70`, GCC 8.4, and
+`--shared-text-input`. It reproduces the exact complete 41,524-byte image and
+passes its built-in independent repeat and native structural check. The build
+retains the original resident helper from System `eec748ca`; it does not substitute
+the current SDK wrapper. See the [reproduction evidence](unification-20261213/lists-source-reproduction/README.md).
+The Complete shared Home workflow repeats this reconstruction independently and
+checks the actual foreground descriptor and absence of app-owned Quick UI. This
+closes source provenance for the selected Lists ELF, not complete product
+admission or hardware qualification.
 
 ## Running the opt-in plan
 
