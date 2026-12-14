@@ -30,6 +30,13 @@ typedef struct {
  void *context;
  int32_t (*bind_inputs)(void*,uint64_t,const risc_touch_api_v1*,const risc_input_navigation_api_v1*);
  int32_t (*unbind_inputs)(void*,uint64_t);
+ /* Optional checked physical-power reservation. It drains/quiesces this
+  * session and excludes every competing owner until finish_sleep(true).
+  * Repeated reserve checks the same live reservation. finish_sleep(false)
+  * seals shared custody using local state only, even after authority loss;
+  * it must never perform lower-provider I/O. Old prefixes lack this suffix. */
+ int32_t (*reserve_sleep)(void*,uint64_t);
+ int32_t (*finish_sleep)(void*,uint64_t,bool);
 } risc_canvas_binding_v1;
 /* Query an existing session through open's tagged extension mechanism. No
  * new session, input activation, or caller pointer retention occurs. Old
@@ -41,7 +48,11 @@ typedef struct {
  uint64_t session;
 } risc_canvas_open_input_binding_v1;
 static inline const risc_canvas_binding_v1*risc_canvas_binding_get_v1(const risc_canvas_binding_v1*p){
- return p&&p->struct_size>=sizeof(*p)&&p->tag==RISC_CANVAS_BINDING_TAG&&p->version==1&&p->bind_inputs&&p->unbind_inputs?p:NULL;
+ const size_t prefix=offsetof(risc_canvas_binding_v1,unbind_inputs)+sizeof(p->unbind_inputs);
+ return p&&p->struct_size>=prefix&&p->tag==RISC_CANVAS_BINDING_TAG&&p->version==1&&p->bind_inputs&&p->unbind_inputs?p:NULL;
+}
+static inline bool risc_canvas_binding_sleep_supported(const risc_canvas_binding_v1*p){
+ return risc_canvas_binding_get_v1(p)&&p->struct_size>=sizeof(*p)&&p->reserve_sleep&&p->finish_sleep;
 }
 
 static inline bool risc_canvas_input_sleep_supported(const risc_canvas_input_v1*p){

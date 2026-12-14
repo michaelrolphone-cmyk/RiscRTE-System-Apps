@@ -65,6 +65,7 @@ static inline bool shared_canvas_close(void) {
 }
 static inline bool shared_canvas_touch_open(portable_touch*t,const risc_runtime_api_v1 *runtime) {
  if(shared_canvas.retained)return false;
+ if(!home_canvas_resume(&shared_canvas))return false;
  if(!shared_canvas_input_owned){
   shared_canvas_input_grant=(risc_runtime_capability_v1){.struct_size=sizeof(shared_canvas_input_grant)};
   if(!runtime->acquire(RISC_CANVAS_INPUT_CAPABILITY,1,0,&shared_canvas_input_grant)){
@@ -87,7 +88,10 @@ static inline bool shared_canvas_touch_open(portable_touch*t,const risc_runtime_
  return t->subscription&&portable_touch_sync(t,true);
 }
 static inline bool shared_canvas_touch_close(portable_touch*t,const risc_runtime_api_v1 *runtime) {
- return portable_touch_close(t,runtime); /* local facade owns no fabricated grant */
+ if(!portable_touch_close(t,runtime))return false; /* local facade owns no fabricated grant */
+ /* Preserve the view and logical companion binding, but relinquish physical
+  * display/input ownership before Runtime enters the foreground invocation. */
+ return !shared_canvas.session||home_canvas_quiesce(&shared_canvas);
 }
 #define portable_touch_open shared_canvas_touch_open
 #define portable_touch_close shared_canvas_touch_close

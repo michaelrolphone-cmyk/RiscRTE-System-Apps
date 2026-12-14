@@ -1,7 +1,7 @@
 name: Complete shared Home ELF
 on:
   pull_request:
-    paths: ['Apps/shared_home.c', 'Apps/shared_home.json', 'scripts/test_shared_home_manifest.py', 'lib/PortableApps/src/PortableHome*.c', 'scripts/build_shared_home.py', 'scripts/build_home_dependencies.py', 'scripts/stage_home_native_dependencies.py', 'scripts/test_stage_home_native_dependencies.py', 'scripts/join_home_packages.py', 'scripts/build_home_delivery.py', 'scripts/archive_home_evidence.py', 'scripts/verify_home_owning_ci.py', 'scripts/stage_home_x4_bridge.py', 'scripts/test_stage_home_x4_bridge.py', 'scripts/test_home_overview_adapter_compile.py', 'scripts/shared_home_sdk.py', 'scripts/test_shared_home_sdk.py', 'scripts/test_shared_home_common_sdk.py', 'scripts/prepare_home_cohort_plan.py', 'scripts/prepare_home_resident_adoption.py', 'scripts/test_home_resident_adoption.py', 'scripts/prepare_resident_app_delta.py', 'scripts/test_resident_app_delta.py', 'scripts/compact_home_dependency_packages.py', 'scripts/stage_home_published_dependencies.py', 'docs/shared-home/**', 'scripts/shared_home_objects.py', 'scripts/test_shared_home_quick_sources.py', 'scripts/check_resident_ui_cohort.py', 'scripts/test_resident_ui_cohort.py', 'scripts/compose_shared_app_cohort.py', 'scripts/test_shared_app_cohort.py', 'scripts/assemble_shared_home_cohort.py', 'scripts/test_shared_home_cohort.py', 'scripts/prepare_delivered_app_cohort.py', 'scripts/recover_delivered_app_cohort.py', 'scripts/test_recover_delivered_app_cohort.py', 'scripts/recover_home_dependency_inputs.py', 'scripts/test_recover_home_dependency_inputs.py', 'scripts/build_paper_clock.py', 'lib/PortableApps/include/PortableAlarm*.h', 'scripts/test_home_alarm_facade_client.py', 'test/native_apps/portable_alarm_v2_test.c', 'scripts/test_home_points_custody.py', 'test/native_apps/home_points_custody_test.c', 'scripts/test_home_crash_bindings.py', 'scripts/test_home_product_admission.py', 'scripts/test_home_admission_binding.py', 'scripts/publish_home_shared.py', 'scripts/test_publish_home_shared.py', '.github/workflows/shared-home-complete.yml']
+    paths: ['Services/canvas_host/**', 'Services/canvas_input/**', 'sdk/app/RiscCanvas*.h', 'test/canvas_runtime/**', 'test/canvas_provider/**', 'scripts/test_canvas_provider.py', 'scripts/test_resident_canvas_runtime.py', 'scripts/build_canvas_services.py', 'scripts/scene_sdk.py', 'lib/PortableApps/src/resident_*.inc', 'lib/PortableApps/src/shared_home_canvas_adapter.inc', 'lib/PortableApps/include/PortableHome*.h', 'Apps/shared_home.c', 'Apps/shared_home.json', 'scripts/test_shared_home_manifest.py', 'lib/PortableApps/src/PortableHome*.c', 'scripts/build_shared_home.py', 'scripts/build_home_dependencies.py', 'scripts/stage_home_native_dependencies.py', 'scripts/test_stage_home_native_dependencies.py', 'scripts/join_home_packages.py', 'scripts/build_home_delivery.py', 'scripts/archive_home_evidence.py', 'scripts/verify_home_owning_ci.py', 'scripts/stage_home_x4_bridge.py', 'scripts/test_stage_home_x4_bridge.py', 'scripts/test_home_overview_adapter_compile.py', 'scripts/shared_home_sdk.py', 'scripts/test_shared_home_sdk.py', 'scripts/test_shared_home_common_sdk.py', 'scripts/prepare_home_cohort_plan.py', 'scripts/prepare_home_resident_adoption.py', 'scripts/test_home_resident_adoption.py', 'scripts/prepare_resident_app_delta.py', 'scripts/test_resident_app_delta.py', 'scripts/compact_home_dependency_packages.py', 'scripts/stage_home_published_dependencies.py', 'docs/shared-home/**', 'scripts/shared_home_objects.py', 'scripts/test_shared_home_quick_sources.py', 'scripts/check_resident_ui_cohort.py', 'scripts/test_resident_ui_cohort.py', 'scripts/compose_shared_app_cohort.py', 'scripts/test_shared_app_cohort.py', 'scripts/assemble_shared_home_cohort.py', 'scripts/test_shared_home_cohort.py', 'scripts/prepare_delivered_app_cohort.py', 'scripts/recover_delivered_app_cohort.py', 'scripts/test_recover_delivered_app_cohort.py', 'scripts/recover_home_dependency_inputs.py', 'scripts/test_recover_home_dependency_inputs.py', 'scripts/build_paper_clock.py', 'lib/PortableApps/include/PortableAlarm*.h', 'scripts/test_home_alarm_facade_client.py', 'test/native_apps/portable_alarm_v2_test.c', 'scripts/test_home_points_custody.py', 'test/native_apps/home_points_custody_test.c', 'scripts/test_home_crash_bindings.py', 'scripts/test_home_product_admission.py', 'scripts/test_home_admission_binding.py', 'scripts/publish_home_shared.py', 'scripts/test_publish_home_shared.py', '.github/workflows/shared-home-complete.yml']
 permissions:
   contents: read
 jobs:
@@ -37,6 +37,12 @@ jobs:
           repository: michaelrolphone-cmyk/RiscRTE
           ref: 0052d1fc42e9cfc82d626c5a247d460919c87935
           path: Runtime
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: 712ecc3f894dba99d9c9638941778a82f5856b97
+          path: ResidentRuntime
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -85,7 +91,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out/source toolchain
-          for repo in System Watch WatchSystem WatchUtilities Runtime Reader Interfaces AlarmUtilities; do
+          for repo in System Watch WatchSystem WatchUtilities Runtime ResidentRuntime Reader Interfaces AlarmUtilities; do
             git -C "$repo" archive HEAD | gzip -n > "out/source/$repo.tar.gz"
             git -C "$repo" rev-parse HEAD > "out/source/$repo.head"
           done
@@ -106,6 +112,14 @@ jobs:
           python3 System/scripts/test_home_overview_adapter_compile.py --view-receipt out/target/overview/view.json --output out/overview-adapter-compile
           cmp out/target/default.elf out/repeat/default.elf
           sha256sum out/target/default.elf out/repeat/default.elf > out/byte-identity.txt
+      - name: Production Home and shared canvas ownership on exact resident Runtime
+        run: |
+          set -euo pipefail
+          test "$(git -C ResidentRuntime rev-parse HEAD)" = 712ecc3f894dba99d9c9638941778a82f5856b97
+          for mode in normal sanitized; do
+            flags=(); if [ "$mode" = sanitized ]; then flags+=(--sanitize); fi
+            python3 System/scripts/test_resident_canvas_runtime.py --runtime ResidentRuntime --display-sdk out/target/overview-stage/paper-sdk/include --output "out/resident-canvas-$mode" "${flags[@]}"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

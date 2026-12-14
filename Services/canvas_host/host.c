@@ -1,9 +1,9 @@
 /* ui.canvas provider: application content stays outside this provider.
  * Uses existing native display/touch/navigation ownership and presentation policy. */
-#include "canvas_provider.h"
+#include "canvas_sessions.h"
 #include "RiscRuntimeV1.h"
 #include "SceneProfileV1.h"
-static canvas_provider provider;
+static canvas_sessions provider;
 static bool started;
 static bool runtime_alive(void*unused){(void)unused;return risc_runtime_get_api(1)!=NULL;}
 static bool runtime_cooperate(void*unused){
@@ -12,7 +12,7 @@ static bool runtime_cooperate(void*unused){
  rt->yield_ms(1);return risc_runtime_get_api(1)!=NULL;
 }
 static bool start(const risc_provider_dependency_v1*deps,size_t count){
- if(started||provider.frames.session||provider.frames.retained||!deps)return false;
+ if(started||!canvas_sessions_idle(&provider)||!deps)return false;
  const risc_display_output_api_v1*display=NULL;const risc_touch_api_v1*touch=NULL;
  const risc_input_navigation_api_v1*navigation=NULL;const risc_scene_profile_v1*profile=NULL;
  for(size_t i=0;i<count;i++){
@@ -30,13 +30,13 @@ static bool start(const risc_provider_dependency_v1*deps,size_t count){
  if(navigation&&(navigation->api_version!=1||navigation->struct_size<sizeof(*navigation)||!navigation->poll||!navigation->foreground||!navigation->reset))return false;
  /* Provider startup binds dependencies before an application invocation exists.
   * API calls still require live Runtime authority through the installed hook. */
- canvas_provider_init(&provider,display,touch,profile->display_rotation/90);
- provider.preferred_format=profile->preferred_format;provider.navigation=navigation;provider.touch_rotation=profile->touch_rotation/90;
- provider.frames.alive=runtime_alive;provider.frames.cooperate=runtime_cooperate;
+ canvas_sessions_init(&provider,display,touch,profile->display_rotation/90);
+ provider.prototype.preferred_format=profile->preferred_format;provider.prototype.navigation=navigation;provider.prototype.touch_rotation=profile->touch_rotation/90;
+ provider.prototype.frames.alive=runtime_alive;provider.prototype.frames.cooperate=runtime_cooperate;
  started=true;return true;
 }
-static bool quiesce(void){return !provider.frames.retained&&!provider.frames.session&&!provider.frames.lease&&!provider.frames.receipts&&!provider.subscription&&!provider.claimed;}
-static void stop(void){if(!quiesce())return;started=false;provider.frames.display=NULL;provider.touch=NULL;provider.navigation=NULL;}
+static bool quiesce(void){return canvas_sessions_idle(&provider);}
+static void stop(void){if(!canvas_sessions_stop(&provider))return;started=false;}
 #if defined(RISC_CANVAS_RASTER_PROVIDER)
 #define CANVAS_PROVIDER_ID "canvas-raster"
 #define CANVAS_PROVIDER_CAPABILITY RISC_CANVAS_RASTER_CAPABILITY
