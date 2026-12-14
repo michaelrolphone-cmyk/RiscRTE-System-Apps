@@ -1,0 +1,27 @@
+Runtime: RTE_APP phase=entry
+event=1 value=1 role=1 time=81 frames=1 writes=0
+event=8 value=1 role=0 time=140 frames=2 writes=0
+Runtime: RTE_APP phase=entry
+/tmp/riscrte-provider-kkKX45(+0x16dc) [0x7f4ce97b66dc]
+/tmp/riscrte-provider-kkKX45(+0x18e0) [0x7f4ce97b68e0]
+/tmp/riscrte-provider-kkKX45(+0x1ee9) [0x7f4ce97b6ee9]
+/tmp/riscrte-provider-kkKX45(owning_stopwatch_app_main+0x8d7) [0x7f4ce97b891a]
+/tmp/riscrte-provider-kkKX45(app_main+0x9) [0x7f4ce97b8b36]
+/workspace/scratch/54ebd8356555/validation/stopwatch-home-integration/development-both-1/runtime-test(_ZN8RiscBoot7Runtime6runOneEPKc+0x9e6) [0x4b8f2e]
+/workspace/scratch/54ebd8356555/validation/stopwatch-home-integration/development-both-1/runtime-test(_ZN8RiscBoot7Runtime13runForegroundEmPKcP23risc_resident_result_v1+0xb9b) [0x4ab515]
+/workspace/scratch/54ebd8356555/validation/stopwatch-home-integration/development-both-1/runtime-test() [0x4a9ccd]
+/workspace/scratch/54ebd8356555/validation/stopwatch-home-integration/development-both-1/runtime-test() [0x4a9d03]
+/tmp/riscrte-provider-KOApfG(+0x17c65) [0x7f4ce97d9c65]
+/tmp/riscrte-provider-KOApfG(app_main+0x67) [0x7f4ce97dbd77]
+/workspace/scratch/54ebd8356555/validation/stopwatch-home-integration/development-both-1/runtime-test(_ZN8RiscBoot7Runtime6runOneEPKc+0x9e6) [0x4b8f2e]
+/workspace/scratch/54ebd8356555/validation/stopwatch-home-integration/development-both-1/runtime-test(_ZN8RiscBoot7Runtime3runEv+0x66c) [0x4b9fd8]
+/workspace/scratch/54ebd8356555/validation/stopwatch-home-integration/development-both-1/runtime-test(main+0x32e) [0x4fa317]
+/lib/x86_64-linux-gnu/libc.so.6(+0x29ca8) [0x7f4ce995cca8]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x85) [0x7f4ce995cd65]
+/workspace/scratch/54ebd8356555/validation/stopwatch-home-integration/development-both-1/runtime-test(_start+0x21) [0x47f541]
+DEBUG retain loaded=1 session=1
+Stopwatch return terminal=1 loaded=1 uncertain=0 running=1 resident=1 session=1 elapsed=1000 notice=RUNNING
+Runtime: RTE_APP phase=returned
+event=2 value=-1 role=0 time=11477 frames=4 writes=1
+Home return error: app invocation retained; restart required
+runtime-test: /workspace/scratch/54ebd8356555/system-stopwatch-resident-integration/test/resident_app_delta/stopwatch_home_runtime.cpp:44: void canvas_resident_event(unsigned int, int): Assertion `role()==1&&value==1&&finis==1&&unloads==1&&controls_returned&&home_key' failed.
