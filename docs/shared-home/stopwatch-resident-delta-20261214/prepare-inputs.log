@@ -1,0 +1,255 @@
+{
+  "native": {
+    "schema": 1,
+    "bytes": 16956,
+    "sha256": "3efa24cda8ce071fa8ce4345052d26a13d3180c24647e7b1b7d43aa6627d3384",
+    "full_link_output": true,
+    "compaction_performed": false,
+    "local_definitions": 50,
+    "repeat_identical": true,
+    "original_public_recipe_identical": true,
+    "resident_role": 2,
+    "quick_ownership": {
+      "symbol_evidence_sha256": "3efa24cda8ce071fa8ce4345052d26a13d3180c24647e7b1b7d43aa6627d3384",
+      "quick_renderers": []
+    },
+    "target_execution": false,
+    "hardware_tested": false
+  },
+  "selection": {
+    "watch": {
+      "foreground": 5,
+      "legacy": 20,
+      "changed": {
+        "internal": [
+          "boot.json",
+          "stopwatch.elf",
+          "stopwatch.json"
+        ],
+        "sd": []
+      },
+      "preserved_storage": {
+        "grants": [
+          {
+            "api": 1,
+            "capability": "storage.key-value",
+            "instance_id": 2
+          }
+        ],
+        "records": [
+          {
+            "bytes": 20,
+            "encoding": "SW01",
+            "instance_id": 2,
+            "key": "stopwatch"
+          },
+          {
+            "bytes": 20,
+            "encoding": "SWU1",
+            "instance_id": 2,
+            "key": "stopwatch_utc"
+          }
+        ],
+        "all_existing_key_value_grants_preserved": [
+          {
+            "api": 1,
+            "capability": "storage.key-value",
+            "instance_id": 2
+          },
+          {
+            "api": 1,
+            "capability": "storage.key-value",
+            "instance_id": 1
+          },
+          {
+            "api": 1,
+            "capability": "storage.key-value",
+            "instance_id": 3
+          }
+        ],
+        "owning_source_and_behavior_evidence": [
+          {
+            "path": "stopwatch/build.json",
+            "sha256": "1a6d14510b95f3b6b105569ac148c1cc0ee47b040eda1881e749dc17f92d1fa6"
+          },
+          {
+            "path": "stopwatch/evidence/native-qualification.json",
+            "sha256": "df3b382a1d2d378b3faf649f6441fac83e878531da290a43cb6e9743ccf616ba"
+          },
+          {
+            "path": "stopwatch/evidence/owning-source.json",
+            "sha256": "3f0ce7abf5867ea1476e117a438e13f1367f94480b539b5b9d00a0cd3cc0f575"
+          },
+          {
+            "path": "stopwatch/evidence/runtime-normal-results.json",
+            "sha256": "ff7c4d41afcb9dd7013f572fc8b043f40a183745bfa61a62689e60bdffc4e30c"
+          },
+          {
+            "path": "stopwatch/evidence/runtime-sanitized-results.json",
+            "sha256": "e3f7c4883775747514ae3fd7a859b4a19b87946b8a2f20db0f808d342f4f0ef5"
+          },
+          {
+            "path": "stopwatch/evidence/storage-results.json",
+            "sha256": "3940c928107cb7b68edd075b7120fa5172aa6cc5216ab2acc511e8e523ef7ea4"
+          }
+        ],
+        "namespace_migration": false,
+        "device_data_read_or_written": false
+      }
+    },
+    "wave": {
+      "foreground": 5,
+      "legacy": 21,
+      "changed": {
+        "internal": [
+          "boot.json",
+          "stopwatch.json"
+        ],
+        "sd": [
+          "Apps/stopwatch/manifest.json",
+          "Apps/stopwatch/stopwatch.elf"
+        ]
+      },
+      "preserved_storage": {
+        "grants": [
+          {
+            "api": 1,
+            "capability": "storage.key-value",
+            "instance_id": 2
+          }
+        ],
+        "records": [
+          {
+            "bytes": 20,
+            "encoding": "SW01",
+            "instance_id": 2,
+            "key": "stopwatch"
+          },
+          {
+            "bytes": 20,
+            "encoding": "SWU1",
+            "instance_id": 2,
+            "key": "stopwatch_utc"
+          }
+        ],
+        "all_existing_key_value_grants_preserved": [
+          {
+            "api": 1,
+            "capability": "storage.key-value",
+            "instance_id": 2
+          },
+          {
+            "api": 1,
+            "capability": "storage.key-value",
+            "instance_id": 1
+          }
+        ],
+        "owning_source_and_behavior_evidence": [
+          {
+            "path": "stopwatch/build.json",
+            "sha256": "1a6d14510b95f3b6b105569ac148c1cc0ee47b040eda1881e749dc17f92d1fa6"
+          },
+          {
+            "path": "stopwatch/evidence/native-qualification.json",
+            "sha256": "df3b382a1d2d378b3faf649f6441fac83e878531da290a43cb6e9743ccf616ba"
+          },
+          {
+            "path": "stopwatch/evidence/owning-source.json",
+            "sha256": "3f0ce7abf5867ea1476e117a438e13f1367f94480b539b5b9d00a0cd3cc0f575"
+          },
+          {
+            "path": "stopwatch/evidence/runtime-normal-results.json",
+            "sha256": "ff7c4d41afcb9dd7013f572fc8b043f40a183745bfa61a62689e60bdffc4e30c"
+          },
+          {
+            "path": "stopwatch/evidence/runtime-sanitized-results.json",
+            "sha256": "e3f7c4883775747514ae3fd7a859b4a19b87946b8a2f20db0f808d342f4f0ef5"
+          },
+          {
+            "path": "stopwatch/evidence/storage-results.json",
+            "sha256": "3940c928107cb7b68edd075b7120fa5172aa6cc5216ab2acc511e8e523ef7ea4"
+          }
+        ],
+        "namespace_migration": false,
+        "device_data_read_or_written": false
+      }
+    },
+    "x4": {
+      "foreground": 24,
+      "legacy": 3,
+      "changed": {
+        "internal": [
+          "boot.json",
+          "stopwatch.json"
+        ],
+        "sd": [
+          "Apps/stopwatch/manifest.json",
+          "Apps/stopwatch/stopwatch.elf"
+        ]
+      },
+      "preserved_storage": {
+        "grants": [
+          {
+            "api": 1,
+            "capability": "storage.key-value",
+            "instance_id": 2
+          }
+        ],
+        "records": [
+          {
+            "bytes": 20,
+            "encoding": "SW01",
+            "instance_id": 2,
+            "key": "stopwatch"
+          },
+          {
+            "bytes": 20,
+            "encoding": "SWU1",
+            "instance_id": 2,
+            "key": "stopwatch_utc"
+          }
+        ],
+        "all_existing_key_value_grants_preserved": [
+          {
+            "api": 1,
+            "capability": "storage.key-value",
+            "instance_id": 1
+          },
+          {
+            "api": 1,
+            "capability": "storage.key-value",
+            "instance_id": 2
+          }
+        ],
+        "owning_source_and_behavior_evidence": [
+          {
+            "path": "stopwatch/build.json",
+            "sha256": "1a6d14510b95f3b6b105569ac148c1cc0ee47b040eda1881e749dc17f92d1fa6"
+          },
+          {
+            "path": "stopwatch/evidence/native-qualification.json",
+            "sha256": "df3b382a1d2d378b3faf649f6441fac83e878531da290a43cb6e9743ccf616ba"
+          },
+          {
+            "path": "stopwatch/evidence/owning-source.json",
+            "sha256": "3f0ce7abf5867ea1476e117a438e13f1367f94480b539b5b9d00a0cd3cc0f575"
+          },
+          {
+            "path": "stopwatch/evidence/runtime-normal-results.json",
+            "sha256": "ff7c4d41afcb9dd7013f572fc8b043f40a183745bfa61a62689e60bdffc4e30c"
+          },
+          {
+            "path": "stopwatch/evidence/runtime-sanitized-results.json",
+            "sha256": "e3f7c4883775747514ae3fd7a859b4a19b87946b8a2f20db0f808d342f4f0ef5"
+          },
+          {
+            "path": "stopwatch/evidence/storage-results.json",
+            "sha256": "3940c928107cb7b68edd075b7120fa5172aa6cc5216ab2acc511e8e523ef7ea4"
+          }
+        ],
+        "namespace_migration": false,
+        "device_data_read_or_written": false
+      }
+    }
+  }
+}

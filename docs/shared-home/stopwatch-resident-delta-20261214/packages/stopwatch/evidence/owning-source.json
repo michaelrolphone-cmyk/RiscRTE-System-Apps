@@ -1,0 +1,18 @@
+{
+  "contract": "Private KV2; raw-calendar SW01 and UTC SWU1 stay separate, each 20 bytes",
+  "device_data_read_or_written": false,
+  "private_candidate_feature_parity": "not established",
+  "production_controller_changed": false,
+  "schema": 1,
+  "sources": {
+    "Apps/stopwatch.c": "1c863299bcd4da6fb51432a7eb1ee1751be8abb6b676aa0446aeabae4514e40e",
+    "Apps/stopwatch_core.h": "d6a5172101b5da60ab516c2fd6094d20b50f5309dd3fd70d0e4381284e9b51b3",
+    "Apps/stopwatch_native_utc.inc": "049a83f8af1dcc152f9f1c335a01f3f3a01f8abe42e194147e97ab37e2e1f32e",
+    "Apps/stopwatch_native_utc_core.h": "51327f976592521fdd835dcb9fb6c2436a07df9e37ed1c5775f6cae16e172b9e",
+    "Apps/stopwatch_scene.c": "167f2cec61e7191ed0d48aff04b45b1e3f587a60f422368e9432abed2dfb7c0a",
+    "Apps/stopwatch_scene.json": "f86c39e3ca02636a687a07e9a29d48b7c371999c2259cf281997da25552c1979"
+  },
+  "utilities_local_commit": "0f4a337eac4dbfce8613d889c680c8b67d9063e9",
+  "utilities_published_commit": "3326ee2c762e726edf5a7439139a68d6a910d35c",
+  "utilities_tree": "2eead668f8aba5461874ded4b0cbb48855a0a9eb"
+}

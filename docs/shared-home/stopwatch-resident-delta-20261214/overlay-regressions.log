@@ -1,0 +1,28 @@
+test_all_boot_manifests (__main__.Overlay.test_all_boot_manifests) ... ok
+test_deployment_metadata_inventory (__main__.Overlay.test_deployment_metadata_inventory) ... ok
+test_exact_provider_replacement_preserves_authority (__main__.Overlay.test_exact_provider_replacement_preserves_authority) ... ok
+test_existing_bootfs_name_boundary (__main__.Overlay.test_existing_bootfs_name_boundary) ... ok
+test_explicit_grant_substitution_preserves_unrelated_authority (__main__.Overlay.test_explicit_grant_substitution_preserves_unrelated_authority) ... ok
+test_external_provider_refuses_unreviewed_routes (__main__.Overlay.test_external_provider_refuses_unreviewed_routes) ... ok
+test_external_provider_updates_preferred_and_fallback (__main__.Overlay.test_external_provider_updates_preferred_and_fallback) ... ok
+test_independent_app_not_home_alias (__main__.Overlay.test_independent_app_not_home_alias) ... ok
+test_inventory_lease (__main__.Overlay.test_inventory_lease) ... ok
+test_native_metadata_exact_bound_preservation (__main__.Overlay.test_native_metadata_exact_bound_preservation) ... ok
+test_native_metadata_refuses_stale_or_unbound_input (__main__.Overlay.test_native_metadata_refuses_stale_or_unbound_input) ... ok
+test_no_namespace_rewrite (__main__.Overlay.test_no_namespace_rewrite) ... ok
+test_no_removed_grant (__main__.Overlay.test_no_removed_grant) ... ok
+test_observed_native_cohort_mapping (__main__.Overlay.test_observed_native_cohort_mapping) ... ok
+test_pack_exact_size_and_sd_roundtrip (__main__.Overlay.test_pack_exact_size_and_sd_roundtrip) ... ok
+test_pack_no_resize_or_tampered_decode (__main__.Overlay.test_pack_no_resize_or_tampered_decode) ... ok
+test_pack_refuses_invalid_name_before_builder (__main__.Overlay.test_pack_refuses_invalid_name_before_builder) ... ok
+test_payload_inventory_exact_delta (__main__.Overlay.test_payload_inventory_exact_delta) ... ok
+test_preserve (__main__.Overlay.test_preserve) ... ok
+test_provider_collision (__main__.Overlay.test_provider_collision) ... ok
+test_route_refusal (__main__.Overlay.test_route_refusal) ... ok
+test_sd_route_preserved (__main__.Overlay.test_sd_route_preserved) ... ok
+test_trampoline_refusal (__main__.Overlay.test_trampoline_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.050s
+
+OK
