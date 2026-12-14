@@ -226,3 +226,44 @@ Large standalone release assets were compared by published digest/size; the
 provenance and qualification archive members were downloaded and verified. It must not be treated as an interchangeable
 baseline. The recovered Watch/Waveshare resident-policy and original-ELF gaps
 remain explicit in the [composition qualification record](shared-home/unification-20261213/RESIDENT_COMPOSITION.md).
+
+## Current joined source and app increments
+
+The current System integration at
+[`b1ea58592cbf6730538fec052f50785e5bd5cce4`](https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/commit/b1ea58592cbf6730538fec052f50785e5bd5cce4)
+has the exact tree of local merge `6fb0f63944541b0c744de21de1c54b81042d0bbf`.
+It preserves the original App Store branch as a merge parent. The
+[App Store 1.7.2 qualification](apps/app-store-shared-qualification-1.7.2.json)
+records the shared Context/BLE controller, common Firmware Update background
+adapter, resident settings effects, bounded cleanup and stable catalog launches.
+Its [current hosted qualification](https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49230979328)
+passes, including the repeated 86,992-byte native ELF. Its native and host
+Runtime results do not establish complete parity with the later private 1.7.1
+source, which remains inaccessible through the owning controller.
+
+The [joined current-source record](shared-home/unification-20261213/joined-current/index.json)
+retains a fresh build of Home twice, ten provider repeat builds, source pins,
+commands and logs. Both Home builds are 1,003,928 bytes and hash to
+`caff6c3cfde080baaeadfc9e8d13b1ef8e3eff7dc4c49a19f01aaf235494e145`.
+Twenty package families join successfully, provider metadata compaction
+preserves the loader contract, and plan preparation succeeds. The actual
+assembler then fails with `watch: missing explicit resident_shell boot policy`.
+It writes no admitted product assembly; later lane checks are not counted as
+executed. A separate fresh readback verifies all nine historical owning CI
+runs and 26 jobs at their exact locked revisions. Those historical successes
+do not change the current admission failure.
+
+The [123-case source-contract workflow](https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49230979423)
+passes at that published integration head. Utilities
+[PR126](https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities/pull/126)
+contains the independently qualified resident Viewer: 672 normal/sanitized
+cases over seven geometries, repeated 65,924-byte native output, retained model
+and camera state, and no Quick implementation in the foreground. Its ordinary
+legacy build remains unchanged. Exact historical input retrieval has also
+been repaired without replacing the original products. Product capacity and
+native firmware compatibility remain distinct admission requirements.
+
+These are implemented and published source increments, not a completed catalog
+migration. Existing Watch/Wave descriptor-less applications, product boot
+policy, original ELF custody, later private-source reconciliation, installed
+lifecycle and hardware checks remain explicit work.

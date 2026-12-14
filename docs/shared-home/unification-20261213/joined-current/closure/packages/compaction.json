@@ -1,0 +1,315 @@
+{
+  "artifacts": {
+    "alarm-legacy/driver.elf": {
+      "after_bytes": 2508,
+      "after_sha256": "158ba08bfebe676c944ce6d296b9ee4240c6bf7d1892b6bf0cb691d657bb7d20",
+      "before_bytes": 2508,
+      "before_sha256": "158ba08bfebe676c944ce6d296b9ee4240c6bf7d1892b6bf0cb691d657bb7d20",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "alarm-tagged/driver.elf": {
+      "after_bytes": 2556,
+      "after_sha256": "59a23833ebd9a8039a54a17817ad1766059a2253209416cd83e96142631d32ab",
+      "before_bytes": 2556,
+      "before_sha256": "59a23833ebd9a8039a54a17817ad1766059a2253209416cd83e96142631d32ab",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "civil-watch/driver.elf": {
+      "after_bytes": 33960,
+      "after_sha256": "3d860097475561cddcbbfbb5d5d06ee7c21c4f98e3266089c8ad1a379cafb4fd",
+      "before_bytes": 40664,
+      "before_sha256": "a09e222788948272cfa02eb6e13a626c123c61a5083c82bca2d8176d7b50668a",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "civil-x4/driver.elf": {
+      "after_bytes": 34180,
+      "after_sha256": "1d859fb0cc13ee68e70c72d57e4e1633aa19b9650f312a18efad5b1c604df9ec",
+      "before_bytes": 41184,
+      "before_sha256": "ad549c186fa2f070d5c734ec57144e0678276cc20b4257e617bc971cf810e6dd",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "input-navigation/driver.elf": {
+      "after_bytes": 4372,
+      "after_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+      "before_bytes": 6464,
+      "before_sha256": "942ff611fc7fd03369817ae1f0fbd4e8bd2be0e5bd7a2b698277dd8a4c121e14",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "input-touch/driver.elf": {
+      "after_bytes": 4372,
+      "after_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+      "before_bytes": 6464,
+      "before_sha256": "942ff611fc7fd03369817ae1f0fbd4e8bd2be0e5bd7a2b698277dd8a4c121e14",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "input/driver.elf": {
+      "after_bytes": 4372,
+      "after_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+      "before_bytes": 6464,
+      "before_sha256": "942ff611fc7fd03369817ae1f0fbd4e8bd2be0e5bd7a2b698277dd8a4c121e14",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "presentation-faces/driver.elf": {
+      "after_bytes": 1916,
+      "after_sha256": "17341ec40ae1706b836319fb431715fe0af86e918a3bb9ba999c75fcb3920829",
+      "before_bytes": 2504,
+      "before_sha256": "110c93ef0ee0561c98dd1740daf2ddff5d0883d93776790deb181c34ec139cf4",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "presentation-overview/driver.elf": {
+      "after_bytes": 1916,
+      "after_sha256": "fe7d135e717376c11dd76f176c724e94f451b1d34a600a6ce4ff6b610ed7b9bf",
+      "before_bytes": 2504,
+      "before_sha256": "2701b58e79c60ab96328ad9dd47a4e34078e12b52c5732db92dfa119df3822a5",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "raster/driver.elf": {
+      "after_bytes": 16744,
+      "after_sha256": "94558a8852a24c6059ee5810725c8a843deba1ff0f06b5a04f733663ba664d87",
+      "before_bytes": 50304,
+      "before_sha256": "b6729e8510f6fdfb017a80b32db2360ad547577d645a8e97db5d105c45e97fab",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".debug_abbrev",
+        ".debug_aranges",
+        ".debug_frame",
+        ".debug_info",
+        ".debug_line",
+        ".debug_loc",
+        ".debug_ranges",
+        ".debug_str",
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "scene-color-dynamic/driver.elf": {
+      "after_bytes": 223448,
+      "after_sha256": "75277783d32272b0cfa5c0fcb4fee58069725b5ee7f23bfd6ffac5f2c5f01905",
+      "before_bytes": 345048,
+      "before_sha256": "f9f94b8031d081201278b088f2195bfcba64a5e2f38fa0dd6748800f8001d3e6",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "scene-full/driver.elf": {
+      "after_bytes": 322212,
+      "after_sha256": "255f4f1c21f016318110aebce7b2560674b1869334b96474365b3eda7f68f372",
+      "before_bytes": 506180,
+      "before_sha256": "75c0ed7b6d22b4fd6f75cf4b1e4a29c04fc138b52ef2c77c87304b73c5f014b5",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "scene-watch-compact/driver.elf": {
+      "after_bytes": 181928,
+      "after_sha256": "800089d7a93364e0f72f4c61c7bfb29c9c533f22aa4da573dfeb6fabac382810",
+      "before_bytes": 284624,
+      "before_sha256": "a181001d81e1c795a30f15c64deb75f826a7d9f309cc7f7feb9b0e7bfcdf88a2",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "x4-display-power/driver.elf": {
+      "after_bytes": 4804,
+      "after_sha256": "ddb535cca9c7708d40bf0e13242aa6111bef7fb0151bd179ab09e27b13761aca",
+      "before_bytes": 6992,
+      "before_sha256": "7e50fc15031240f3f79ca7af3684399b9bbb28c6ac0d67261d8d8abfb2293a10",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "x4-physical-power/driver.elf": {
+      "after_bytes": 6328,
+      "after_sha256": "ef3318ebba348843655ecf6e246ce46b7d5c57d893887ba4e4f58f8e607806ad",
+      "before_bytes": 9772,
+      "before_sha256": "d3129309ddab5883e438c2cf987dc6b70c75e2474b9ef40bf9a30dfd17530323",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    },
+    "x4-power/driver.elf": {
+      "after_bytes": 5016,
+      "after_sha256": "c859fd86d6a6fc712e23c212fac9bbdf75b4a57ea96644003b850ddaf23c4ebc",
+      "before_bytes": 7504,
+      "before_sha256": "776c6783d5cc124326ce4590d531c12e1a10d604d2ba9db12764117f957660d9",
+      "options": [
+        "--remove-section=.xt.lit",
+        "--remove-section=.xt.prop",
+        "--discard-all"
+      ],
+      "original_elf_retained": true,
+      "profile": "loader-metadata-v3",
+      "removed_sections": [
+        ".xt.lit",
+        ".xt.prop"
+      ],
+      "retained_loader_sections_symbols_relocations_unchanged": true,
+      "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223"
+    }
+  },
+  "owner": "michaelrolphone-cmyk/RiscRTE-Watch",
+  "recipe_sha256": "07936b7ccbc53809ef8d907b19d434b047e4b7e4a2a8501bd32bd9465f691d55",
+  "schema": 1,
+  "source": "c4f4927a6a45790a3326e00eead406a9f17654e2",
+  "target_execution": false
+}
