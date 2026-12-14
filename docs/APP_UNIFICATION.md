@@ -218,6 +218,11 @@ Metadata and recovery receipts travel with the resulting composition evidence.
 The retained Actions inputs expire on February 27, 2027. This repairs the
 currently broken input path, but durable preservation remains required. The
 published Home release does not contain the complete pre-Home cohort or all
-original qualification inputs. It must not be treated as an interchangeable
+original qualification inputs. The exact
+[release coverage audit](shared-home/unification-20261213/current/published-dependency-coverage.json)
+found all 20 bridge members and 39 of 41 native members; the two omitted native
+checksum files and the complete delivered cohort still require preservation.
+Large standalone release assets were compared by published digest/size; the
+provenance and qualification archive members were downloaded and verified. It must not be treated as an interchangeable
 baseline. The recovered Watch/Waveshare resident-policy and original-ELF gaps
 remain explicit in the [composition qualification record](shared-home/unification-20261213/RESIDENT_COMPOSITION.md).

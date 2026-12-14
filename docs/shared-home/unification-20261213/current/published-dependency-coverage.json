@@ -1,0 +1,1133 @@
+{
+  "actions_expires_at": "2027-02-27T09:23:10Z",
+  "families": {
+    "native": {
+      "files": {
+        "native/artifact-lock.json": {
+          "identity": {
+            "bytes": 1251,
+            "sha256": "0bf9b65a14f44a388aea5fb2cf5d8b1fb5f00539681bf37485a667babab0a9e7"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3.json",
+              "evidence": "published asset metadata",
+              "id": 807835852
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/artifact-lock.json"
+            }
+          ]
+        },
+        "native/packages/native-watch/firmware.bin": {
+          "identity": {
+            "bytes": 1634624,
+            "sha256": "d55b65af993adb40018ed5d8f990f8cedb26382ba612e5bd7f13c74395d66313"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-d55b65af993adb40018ed5d8f990f8cedb26382ba612e5bd7f13c74395d66313-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807835872
+            },
+            {
+              "asset": "dependency-4-artifacts-d55b65af993adb40018ed5d8f990f8cedb26382ba612e5bd7f13c74395d66313-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807838484
+            },
+            {
+              "asset": "native-watch-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807831243
+            }
+          ]
+        },
+        "native/packages/native-watch/native.json": {
+          "identity": {
+            "bytes": 692,
+            "sha256": "c81ecf336d43603864decd8dbe4f92b78c9bb8a5802919f040f6e499c766a574"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-c81ecf336d43603864decd8dbe4f92b78c9bb8a5802919f040f6e499c766a574-native.json",
+              "evidence": "published asset metadata",
+              "id": 807835915
+            },
+            {
+              "asset": "dependency-4-artifacts-c81ecf336d43603864decd8dbe4f92b78c9bb8a5802919f040f6e499c766a574-native.json",
+              "evidence": "published asset metadata",
+              "id": 807838522
+            },
+            {
+              "asset": "native-watch-descriptor.json",
+              "evidence": "published asset metadata",
+              "id": 807831371
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/packages/native-watch/native.json"
+            }
+          ]
+        },
+        "native/packages/native-watch/qualification.json": {
+          "identity": {
+            "bytes": 203741,
+            "sha256": "509a8373d91507c219b88eae4d057957a0fd4e92d2eff3d19d618488e1023876"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-509a8373d91507c219b88eae4d057957a0fd4e92d2eff3d19d618488e1023876-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807835940
+            },
+            {
+              "asset": "dependency-4-artifacts-509a8373d91507c219b88eae4d057957a0fd4e92d2eff3d19d618488e1023876-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807838581
+            },
+            {
+              "asset": "native-watch-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807831294
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/packages/native-watch/qualification.json"
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/receipts/watch/qualification.json"
+            }
+          ]
+        },
+        "native/packages/native-wave/firmware.bin": {
+          "identity": {
+            "bytes": 1819248,
+            "sha256": "cb3985c2e40e93d0b9c49e82055bd578fdf716677aedf9b0afef52b6df4f2f66"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-cb3985c2e40e93d0b9c49e82055bd578fdf716677aedf9b0afef52b6df4f2f66-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807835964
+            },
+            {
+              "asset": "dependency-4-artifacts-cb3985c2e40e93d0b9c49e82055bd578fdf716677aedf9b0afef52b6df4f2f66-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807838638
+            },
+            {
+              "asset": "native-wave-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807831403
+            }
+          ]
+        },
+        "native/packages/native-wave/native.json": {
+          "identity": {
+            "bytes": 711,
+            "sha256": "ffd8637e37bf361402efe8e8aea9690226d030490cd033cab6c8199a468d31db"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-ffd8637e37bf361402efe8e8aea9690226d030490cd033cab6c8199a468d31db-native.json",
+              "evidence": "published asset metadata",
+              "id": 807836007
+            },
+            {
+              "asset": "dependency-4-artifacts-ffd8637e37bf361402efe8e8aea9690226d030490cd033cab6c8199a468d31db-native.json",
+              "evidence": "published asset metadata",
+              "id": 807838682
+            },
+            {
+              "asset": "native-wave-descriptor.json",
+              "evidence": "published asset metadata",
+              "id": 807831518
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/packages/native-wave/native.json"
+            }
+          ]
+        },
+        "native/packages/native-wave/qualification.json": {
+          "identity": {
+            "bytes": 208320,
+            "sha256": "67bbc10301e8b4d2ada9fa59cf4339c236903e109d5fef5eb7d4ccb0eabef70c"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-67bbc10301e8b4d2ada9fa59cf4339c236903e109d5fef5eb7d4ccb0eabef70c-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807836036
+            },
+            {
+              "asset": "dependency-4-artifacts-67bbc10301e8b4d2ada9fa59cf4339c236903e109d5fef5eb7d4ccb0eabef70c-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807838727
+            },
+            {
+              "asset": "native-wave-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807831465
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/packages/native-wave/qualification.json"
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/receipts/wave/qualification.json"
+            }
+          ]
+        },
+        "native/packages/native-x4/firmware.bin": {
+          "identity": {
+            "bytes": 1816128,
+            "sha256": "ae5206ac566f9651d693c9834b17a39173ff961f2f9e580e828931125cf6f101"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-ae5206ac566f9651d693c9834b17a39173ff961f2f9e580e828931125cf6f101-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807836097
+            },
+            {
+              "asset": "dependency-4-artifacts-ae5206ac566f9651d693c9834b17a39173ff961f2f9e580e828931125cf6f101-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807838761
+            },
+            {
+              "asset": "native-x4-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807831559
+            }
+          ]
+        },
+        "native/packages/native-x4/native.json": {
+          "identity": {
+            "bytes": 694,
+            "sha256": "3746698738056a2ca1d4a15c79c0ee20ff80936331e5cbbe80f5067373f23911"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-3746698738056a2ca1d4a15c79c0ee20ff80936331e5cbbe80f5067373f23911-native.json",
+              "evidence": "published asset metadata",
+              "id": 807836138
+            },
+            {
+              "asset": "dependency-4-artifacts-3746698738056a2ca1d4a15c79c0ee20ff80936331e5cbbe80f5067373f23911-native.json",
+              "evidence": "published asset metadata",
+              "id": 807838785
+            },
+            {
+              "asset": "native-x4-descriptor.json",
+              "evidence": "published asset metadata",
+              "id": 807831664
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/packages/native-x4/native.json"
+            }
+          ]
+        },
+        "native/packages/native-x4/qualification.json": {
+          "identity": {
+            "bytes": 12495,
+            "sha256": "628097ddff6866fce3f7e48123e1337990030e6368801a0e303c1d067eb536f8"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-628097ddff6866fce3f7e48123e1337990030e6368801a0e303c1d067eb536f8-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807836206
+            },
+            {
+              "asset": "dependency-4-artifacts-628097ddff6866fce3f7e48123e1337990030e6368801a0e303c1d067eb536f8-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807838822
+            },
+            {
+              "asset": "native-x4-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807831617
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/packages/native-x4/qualification.json"
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/receipts/x4/qualification.json"
+            }
+          ]
+        },
+        "native/receipts/watch/SHA256SUMS": {
+          "identity": {
+            "bytes": 566,
+            "sha256": "b588cc356cef3e6e725e6149f1aded38e07720186799d53933d04f0a43b4ecbb"
+          },
+          "matches": []
+        },
+        "native/receipts/watch/bootloader.bin": {
+          "identity": {
+            "bytes": 22640,
+            "sha256": "300d0116618619c44e37757500d952fbc2206f68e200c80038e8651578ea2538"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-300d0116618619c44e37757500d952fbc2206f68e200c80038e8651578ea2538-bootloader.bin",
+              "evidence": "published asset metadata",
+              "id": 807836254
+            }
+          ]
+        },
+        "native/receipts/watch/firmware.bin": {
+          "identity": {
+            "bytes": 1634624,
+            "sha256": "d55b65af993adb40018ed5d8f990f8cedb26382ba612e5bd7f13c74395d66313"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-d55b65af993adb40018ed5d8f990f8cedb26382ba612e5bd7f13c74395d66313-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807835872
+            },
+            {
+              "asset": "dependency-4-artifacts-d55b65af993adb40018ed5d8f990f8cedb26382ba612e5bd7f13c74395d66313-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807838484
+            },
+            {
+              "asset": "native-watch-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807831243
+            }
+          ]
+        },
+        "native/receipts/watch/firmware.elf": {
+          "identity": {
+            "bytes": 20117240,
+            "sha256": "cc097a4171d1c24999a63a9e7738c43f5258a2ee29d0927b7a073b1d06550bcc"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-cc097a4171d1c24999a63a9e7738c43f5258a2ee29d0927b7a073b1d06550bcc-firmware.elf",
+              "evidence": "published asset metadata",
+              "id": 807836299
+            }
+          ]
+        },
+        "native/receipts/watch/partitions.bin": {
+          "identity": {
+            "bytes": 3072,
+            "sha256": "d27edcdba637142baa7d91e29b70df47554c22a4f14de303dc6a0cdcc1e25de8"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-d27edcdba637142baa7d91e29b70df47554c22a4f14de303dc6a0cdcc1e25de8-partitions.bin",
+              "evidence": "published asset metadata",
+              "id": 807836379
+            }
+          ]
+        },
+        "native/receipts/watch/qualification.json": {
+          "identity": {
+            "bytes": 203741,
+            "sha256": "509a8373d91507c219b88eae4d057957a0fd4e92d2eff3d19d618488e1023876"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-509a8373d91507c219b88eae4d057957a0fd4e92d2eff3d19d618488e1023876-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807835940
+            },
+            {
+              "asset": "dependency-4-artifacts-509a8373d91507c219b88eae4d057957a0fd4e92d2eff3d19d618488e1023876-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807838581
+            },
+            {
+              "asset": "native-watch-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807831294
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/packages/native-watch/qualification.json"
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/receipts/watch/qualification.json"
+            }
+          ]
+        },
+        "native/receipts/watch/source-lock.json": {
+          "identity": {
+            "bytes": 10148,
+            "sha256": "b06e01b9f7fce3a902c32d351653fea8f312d660c86f5061e6dd9134f9c86d6a"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-b06e01b9f7fce3a902c32d351653fea8f312d660c86f5061e6dd9134f9c86d6a-source-lock.json",
+              "evidence": "published asset metadata",
+              "id": 807836427
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/receipts/watch/source-lock.json"
+            }
+          ]
+        },
+        "native/receipts/watch/sources.zip": {
+          "identity": {
+            "bytes": 89975419,
+            "sha256": "bc796037cbe781580e145f4ebb42123c8c6958b2d1ff59e2bdf0eb1f6a73dd56"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-sources-bc796037cbe781580e145f4ebb42123c8c6958b2d1ff59e2bdf0eb1f6a73dd56-sources.zip",
+              "evidence": "published asset metadata",
+              "id": 807836781
+            }
+          ]
+        },
+        "native/receipts/wave/SHA256SUMS": {
+          "identity": {
+            "bytes": 566,
+            "sha256": "f9bbfa6dddad9ce4cecd16b5b82de569767ba0c2768c56ac0796cc46124ea79e"
+          },
+          "matches": []
+        },
+        "native/receipts/wave/bootloader.bin": {
+          "identity": {
+            "bytes": 22640,
+            "sha256": "3d0f49f8e66db6107c431287ed1ff41d0c1d3b0af748c15040326db5baba6358"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-3d0f49f8e66db6107c431287ed1ff41d0c1d3b0af748c15040326db5baba6358-bootloader.bin",
+              "evidence": "published asset metadata",
+              "id": 807836496
+            }
+          ]
+        },
+        "native/receipts/wave/firmware.bin": {
+          "identity": {
+            "bytes": 1819248,
+            "sha256": "cb3985c2e40e93d0b9c49e82055bd578fdf716677aedf9b0afef52b6df4f2f66"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-cb3985c2e40e93d0b9c49e82055bd578fdf716677aedf9b0afef52b6df4f2f66-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807835964
+            },
+            {
+              "asset": "dependency-4-artifacts-cb3985c2e40e93d0b9c49e82055bd578fdf716677aedf9b0afef52b6df4f2f66-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807838638
+            },
+            {
+              "asset": "native-wave-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807831403
+            }
+          ]
+        },
+        "native/receipts/wave/firmware.elf": {
+          "identity": {
+            "bytes": 24011348,
+            "sha256": "3873c3d503cdffcf8ee48dcfaac87cf7633d3d639c72385e182c08c75fb53309"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-3873c3d503cdffcf8ee48dcfaac87cf7633d3d639c72385e182c08c75fb53309-firmware.elf",
+              "evidence": "published asset metadata",
+              "id": 807836554
+            }
+          ]
+        },
+        "native/receipts/wave/partitions.bin": {
+          "identity": {
+            "bytes": 3072,
+            "sha256": "d27edcdba637142baa7d91e29b70df47554c22a4f14de303dc6a0cdcc1e25de8"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-d27edcdba637142baa7d91e29b70df47554c22a4f14de303dc6a0cdcc1e25de8-partitions.bin",
+              "evidence": "published asset metadata",
+              "id": 807836379
+            }
+          ]
+        },
+        "native/receipts/wave/qualification.json": {
+          "identity": {
+            "bytes": 208320,
+            "sha256": "67bbc10301e8b4d2ada9fa59cf4339c236903e109d5fef5eb7d4ccb0eabef70c"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-67bbc10301e8b4d2ada9fa59cf4339c236903e109d5fef5eb7d4ccb0eabef70c-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807836036
+            },
+            {
+              "asset": "dependency-4-artifacts-67bbc10301e8b4d2ada9fa59cf4339c236903e109d5fef5eb7d4ccb0eabef70c-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807838727
+            },
+            {
+              "asset": "native-wave-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807831465
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/packages/native-wave/qualification.json"
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/receipts/wave/qualification.json"
+            }
+          ]
+        },
+        "native/receipts/wave/source-lock.json": {
+          "identity": {
+            "bytes": 10148,
+            "sha256": "011d7492436421edd62fecf94a58ae79f1e10c48302afa6d2a203b8c9034c16e"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-011d7492436421edd62fecf94a58ae79f1e10c48302afa6d2a203b8c9034c16e-source-lock.json",
+              "evidence": "published asset metadata",
+              "id": 807836626
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/receipts/wave/source-lock.json"
+            }
+          ]
+        },
+        "native/receipts/wave/sources.zip": {
+          "identity": {
+            "bytes": 60758654,
+            "sha256": "865d4e15533a09d591069ca598d116ce7cd5434d96e2031a3a787467fb599154"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-sources-865d4e15533a09d591069ca598d116ce7cd5434d96e2031a3a787467fb599154-sources.zip",
+              "evidence": "published asset metadata",
+              "id": 807837100
+            }
+          ]
+        },
+        "native/receipts/x4/bootloader.bin": {
+          "identity": {
+            "bytes": 22640,
+            "sha256": "484830e902f5e89909fb3b56b2aabdaf79304ff1308353358ba12ac367bc38d0"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-484830e902f5e89909fb3b56b2aabdaf79304ff1308353358ba12ac367bc38d0-bootloader.bin",
+              "evidence": "published asset metadata",
+              "id": 807836652
+            }
+          ]
+        },
+        "native/receipts/x4/firmware.bin": {
+          "identity": {
+            "bytes": 1816128,
+            "sha256": "ae5206ac566f9651d693c9834b17a39173ff961f2f9e580e828931125cf6f101"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-ae5206ac566f9651d693c9834b17a39173ff961f2f9e580e828931125cf6f101-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807836097
+            },
+            {
+              "asset": "dependency-4-artifacts-ae5206ac566f9651d693c9834b17a39173ff961f2f9e580e828931125cf6f101-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807838761
+            },
+            {
+              "asset": "native-x4-firmware.bin",
+              "evidence": "published asset metadata",
+              "id": 807831559
+            }
+          ]
+        },
+        "native/receipts/x4/firmware.elf": {
+          "identity": {
+            "bytes": 23805508,
+            "sha256": "807cff2b4de25cc279b36c3c4536f9b38a09f4199a0a8a499fda378d3767ad05"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-807cff2b4de25cc279b36c3c4536f9b38a09f4199a0a8a499fda378d3767ad05-firmware.elf",
+              "evidence": "published asset metadata",
+              "id": 807836682
+            }
+          ]
+        },
+        "native/receipts/x4/partitions.bin": {
+          "identity": {
+            "bytes": 3072,
+            "sha256": "475bd8da863027242a38a6401d45ee2251084037e92b19631f6468ad5ae5efc9"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-475bd8da863027242a38a6401d45ee2251084037e92b19631f6468ad5ae5efc9-partitions.bin",
+              "evidence": "published asset metadata",
+              "id": 807836745
+            }
+          ]
+        },
+        "native/receipts/x4/product-identity.txt": {
+          "identity": {
+            "bytes": 82,
+            "sha256": "20d67accc07284909eb0fec7e57b8971c4ea626839be3bbf0519d297a336ecf4"
+          },
+          "matches": [
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/receipts/x4/product-identity.txt"
+            }
+          ]
+        },
+        "native/receipts/x4/product-source.tar.gz": {
+          "identity": {
+            "bytes": 2644786,
+            "sha256": "0416c06251107eb8878e13fa67eb28d75bbbaaa1d64bcaf575cb81f8e7e3aa1d"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-sources-0416c06251107eb8878e13fa67eb28d75bbbaaa1d64bcaf575cb81f8e7e3aa1d-product-source.tar.gz",
+              "evidence": "published asset metadata",
+              "id": 807837240
+            }
+          ]
+        },
+        "native/receipts/x4/qualification.json": {
+          "identity": {
+            "bytes": 12495,
+            "sha256": "628097ddff6866fce3f7e48123e1337990030e6368801a0e303c1d067eb536f8"
+          },
+          "matches": [
+            {
+              "asset": "dependency-3-artifacts-628097ddff6866fce3f7e48123e1337990030e6368801a0e303c1d067eb536f8-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807836206
+            },
+            {
+              "asset": "dependency-4-artifacts-628097ddff6866fce3f7e48123e1337990030e6368801a0e303c1d067eb536f8-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807838822
+            },
+            {
+              "asset": "native-x4-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807831617
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/packages/native-x4/qualification.json"
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/receipts/x4/qualification.json"
+            }
+          ]
+        },
+        "native/receipts/x4/runtime-identity.txt": {
+          "identity": {
+            "bytes": 82,
+            "sha256": "09ca0f0f0827f2a76742741ee01f8e38eacf242fc8bf5bd6692752474c76be55"
+          },
+          "matches": [
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/receipts/x4/runtime-identity.txt"
+            }
+          ]
+        },
+        "native/receipts/x4/runtime-source.tar.gz": {
+          "identity": {
+            "bytes": 14381112,
+            "sha256": "e8f3c4fcdec78d8c51c10035f268fbc0600822d1d7a7995ff36fd16f6f5fc02f"
+          },
+          "matches": [
+            {
+              "asset": "dependency-0-sources-e8f3c4fcdec78d8c51c10035f268fbc0600822d1d7a7995ff36fd16f6f5fc02f-Runtime.tar.gz",
+              "evidence": "published asset metadata",
+              "id": 807833451
+            },
+            {
+              "asset": "dependency-3-sources-e8f3c4fcdec78d8c51c10035f268fbc0600822d1d7a7995ff36fd16f6f5fc02f-runtime-source.tar.gz",
+              "evidence": "published asset metadata",
+              "id": 807837287
+            }
+          ]
+        },
+        "native/receipts/x4/sdk-identity.txt": {
+          "identity": {
+            "bytes": 82,
+            "sha256": "bc1789fe2acf0a440035d1b217aa62da58cedac7168030b2d34c69c1542c00af"
+          },
+          "matches": [
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/receipts/x4/sdk-identity.txt"
+            }
+          ]
+        },
+        "native/receipts/x4/sdk-submodules.txt": {
+          "identity": {
+            "bytes": 2754,
+            "sha256": "f720a798b4977f14437965542488d44f4e010a8ca909b551be16ef1cd05a430a"
+          },
+          "matches": [
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/native/receipts/x4/sdk-submodules.txt"
+            }
+          ]
+        },
+        "owning-ci.json": {
+          "identity": {
+            "bytes": 274020,
+            "sha256": "e588ce7d2cf8d122e9b15af9e12bbf3353316114ffc38a2e0d03c46098814280"
+          },
+          "matches": [
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "owning/owning-ci.json"
+            }
+          ]
+        },
+        "upgrade/normal.zip": {
+          "identity": {
+            "bytes": 16107,
+            "sha256": "dfc6ce94877e979dea5b5d9bc91a094020aebe4bc277b93ff114e165498497b2"
+          },
+          "matches": [
+            {
+              "asset": "upgrade-normal.zip",
+              "evidence": "published asset metadata",
+              "id": 807839985
+            }
+          ]
+        },
+        "upgrade/receipt.json": {
+          "identity": {
+            "bytes": 947,
+            "sha256": "1f706d2244d737a66d817f526fe6820e5d6cc2863a6ab5c2f0c83df58c4b318e"
+          },
+          "matches": [
+            {
+              "asset": "upgrade-qualification.json",
+              "evidence": "published asset metadata",
+              "id": 807840083
+            }
+          ]
+        },
+        "upgrade/sanitized.zip": {
+          "identity": {
+            "bytes": 16107,
+            "sha256": "5d26760484752a9c2e52e418cfe0b1417ebbfb74ddac50a5f9023b9f48620085"
+          },
+          "matches": [
+            {
+              "asset": "upgrade-sanitized.zip",
+              "evidence": "published asset metadata",
+              "id": 807840018
+            }
+          ]
+        }
+      },
+      "matched": 39,
+      "missing": [
+        "native/receipts/watch/SHA256SUMS",
+        "native/receipts/wave/SHA256SUMS"
+      ],
+      "total": 41
+    },
+    "x4-bridge": {
+      "files": {
+        "x4/artifact-lock.json": {
+          "identity": {
+            "bytes": 231,
+            "sha256": "b73022a8e8107d445c9b2c03c41e42b91129cabc2a26f486d1fae08ca69912ca"
+          },
+          "matches": [
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/x4/artifact-lock.json"
+            }
+          ]
+        },
+        "x4/packages/x4-display-power/driver.elf": {
+          "identity": {
+            "bytes": 6992,
+            "sha256": "7e50fc15031240f3f79ca7af3684399b9bbb28c6ac0d67261d8d8abfb2293a10"
+          },
+          "matches": [
+            {
+              "asset": "dependency-2-artifacts-7e50fc15031240f3f79ca7af3684399b9bbb28c6ac0d67261d8d8abfb2293a10-driver.elf",
+              "evidence": "published asset metadata",
+              "id": 807834539
+            },
+            {
+              "asset": "dependency-4-artifacts-7e50fc15031240f3f79ca7af3684399b9bbb28c6ac0d67261d8d8abfb2293a10-driver.elf",
+              "evidence": "published asset metadata",
+              "id": 807838262
+            }
+          ]
+        },
+        "x4/packages/x4-display-power/manifest.json": {
+          "identity": {
+            "bytes": 580,
+            "sha256": "6735aff27e6603393f65e3d5ec79e6d512afc440f5478ae29f4fcae41c544bbe"
+          },
+          "matches": [
+            {
+              "asset": "dependency-2-artifacts-6735aff27e6603393f65e3d5ec79e6d512afc440f5478ae29f4fcae41c544bbe-manifest.json",
+              "evidence": "published asset metadata",
+              "id": 807834568
+            },
+            {
+              "asset": "dependency-4-artifacts-6735aff27e6603393f65e3d5ec79e6d512afc440f5478ae29f4fcae41c544bbe-manifest.json",
+              "evidence": "published asset metadata",
+              "id": 807839293
+            }
+          ]
+        },
+        "x4/packages/x4-physical-power/driver.elf": {
+          "identity": {
+            "bytes": 9772,
+            "sha256": "d3129309ddab5883e438c2cf987dc6b70c75e2474b9ef40bf9a30dfd17530323"
+          },
+          "matches": [
+            {
+              "asset": "dependency-2-artifacts-d3129309ddab5883e438c2cf987dc6b70c75e2474b9ef40bf9a30dfd17530323-driver.elf",
+              "evidence": "published asset metadata",
+              "id": 807834608
+            },
+            {
+              "asset": "dependency-4-artifacts-d3129309ddab5883e438c2cf987dc6b70c75e2474b9ef40bf9a30dfd17530323-driver.elf",
+              "evidence": "published asset metadata",
+              "id": 807838297
+            }
+          ]
+        },
+        "x4/packages/x4-physical-power/manifest.json": {
+          "identity": {
+            "bytes": 828,
+            "sha256": "a168e729d16c6fbf9c76ada4e108203ee10b2fed23aaa034ad12f25a60c3dbcb"
+          },
+          "matches": [
+            {
+              "asset": "dependency-2-artifacts-a168e729d16c6fbf9c76ada4e108203ee10b2fed23aaa034ad12f25a60c3dbcb-manifest.json",
+              "evidence": "published asset metadata",
+              "id": 807834652
+            },
+            {
+              "asset": "dependency-4-artifacts-a168e729d16c6fbf9c76ada4e108203ee10b2fed23aaa034ad12f25a60c3dbcb-manifest.json",
+              "evidence": "published asset metadata",
+              "id": 807839348
+            }
+          ]
+        },
+        "x4/packages/x4-power/driver.elf": {
+          "identity": {
+            "bytes": 7504,
+            "sha256": "776c6783d5cc124326ce4590d531c12e1a10d604d2ba9db12764117f957660d9"
+          },
+          "matches": [
+            {
+              "asset": "dependency-2-artifacts-776c6783d5cc124326ce4590d531c12e1a10d604d2ba9db12764117f957660d9-driver.elf",
+              "evidence": "published asset metadata",
+              "id": 807834690
+            },
+            {
+              "asset": "dependency-4-artifacts-776c6783d5cc124326ce4590d531c12e1a10d604d2ba9db12764117f957660d9-driver.elf",
+              "evidence": "published asset metadata",
+              "id": 807838336
+            }
+          ]
+        },
+        "x4/packages/x4-power/manifest.json": {
+          "identity": {
+            "bytes": 499,
+            "sha256": "17bc75ab534b6cc02fe4d3198db00d1386f29a9fec070010ae5e46befc17d545"
+          },
+          "matches": [
+            {
+              "asset": "dependency-2-artifacts-17bc75ab534b6cc02fe4d3198db00d1386f29a9fec070010ae5e46befc17d545-manifest.json",
+              "evidence": "published asset metadata",
+              "id": 807834716
+            },
+            {
+              "asset": "dependency-4-artifacts-17bc75ab534b6cc02fe4d3198db00d1386f29a9fec070010ae5e46befc17d545-manifest.json",
+              "evidence": "published asset metadata",
+              "id": 807839549
+            }
+          ]
+        },
+        "x4/receipt.json": {
+          "identity": {
+            "bytes": 45048,
+            "sha256": "00468ac549fd75c945073e2bed62be391fdd5571c2dbf55d3555d6a8f1f4d002"
+          },
+          "matches": [
+            {
+              "asset": "dependency-2.json",
+              "evidence": "published asset metadata",
+              "id": 807834518
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/x4/receipt.json"
+            }
+          ]
+        },
+        "x4/source/reader.head": {
+          "identity": {
+            "bytes": 41,
+            "sha256": "c06590667ac35693c0cd3ae2f419202075eb21cd5a5195b658ad04823f64ace5"
+          },
+          "matches": [
+            {
+              "asset": "dependency-0-sources-c06590667ac35693c0cd3ae2f419202075eb21cd5a5195b658ad04823f64ace5-Reader.head",
+              "evidence": "published asset metadata",
+              "id": 807832691
+            },
+            {
+              "asset": "provenance.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840245,
+              "member": "source-locks/Reader.head"
+            },
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/x4/source/reader.head"
+            }
+          ]
+        },
+        "x4/source/reader.tar.gz": {
+          "identity": {
+            "bytes": 486953860,
+            "sha256": "b1858e3b87d6acc506ecb815e6b1b3670dfaa7cfc25de78bd5c0644a9dc6909d"
+          },
+          "matches": [
+            {
+              "asset": "dependency-0-sources-b1858e3b87d6acc506ecb815e6b1b3670dfaa7cfc25de78bd5c0644a9dc6909d-Reader.tar.gz",
+              "evidence": "published asset metadata",
+              "id": 807832735
+            },
+            {
+              "asset": "dependency-2-sources-b1858e3b87d6acc506ecb815e6b1b3670dfaa7cfc25de78bd5c0644a9dc6909d-reader.tar.gz",
+              "evidence": "published asset metadata",
+              "id": 807834750
+            }
+          ]
+        },
+        "x4/source/runtime.head": {
+          "identity": {
+            "bytes": 41,
+            "sha256": "2716f247c488ae9f5e67281c07fea8f8b3f35ede2de11abacaa906c6c43417b3"
+          },
+          "matches": [
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/x4/source/runtime.head"
+            }
+          ]
+        },
+        "x4/source/runtime.tar.gz": {
+          "identity": {
+            "bytes": 11423828,
+            "sha256": "7e8b68f95648c0b797c2c423a6310d073d44ddcb38ce10818a354fbaff12892c"
+          },
+          "matches": [
+            {
+              "asset": "dependency-2-sources-7e8b68f95648c0b797c2c423a6310d073d44ddcb38ce10818a354fbaff12892c-runtime.tar.gz",
+              "evidence": "published asset metadata",
+              "id": 807835561
+            }
+          ]
+        },
+        "x4/source/system.head": {
+          "identity": {
+            "bytes": 41,
+            "sha256": "e4fcfbe7d723b6c9ed0e9457d1db4013efb7a48f24ee19f37094d4940abc893b"
+          },
+          "matches": [
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/x4/source/system.head"
+            }
+          ]
+        },
+        "x4/source/system.tar.gz": {
+          "identity": {
+            "bytes": 7112300,
+            "sha256": "b69d4201b3396690c242bbf9e1e9ca0d4c236b2a26333de1429c5945e3a2c35e"
+          },
+          "matches": [
+            {
+              "asset": "dependency-2-sources-b69d4201b3396690c242bbf9e1e9ca0d4c236b2a26333de1429c5945e3a2c35e-system.tar.gz",
+              "evidence": "published asset metadata",
+              "id": 807835619
+            }
+          ]
+        },
+        "x4/source/utilities.head": {
+          "identity": {
+            "bytes": 41,
+            "sha256": "e8830a8879540fe0c5c1a9a0e39c43650a7d51489b68c57c1f188369246538ea"
+          },
+          "matches": [
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/x4/source/utilities.head"
+            }
+          ]
+        },
+        "x4/source/utilities.tar.gz": {
+          "identity": {
+            "bytes": 1313758,
+            "sha256": "0bdd3de0bca627e54e9a7ccd7956629bb52d13ec3fcaa91ffc4427cbf12aca47"
+          },
+          "matches": [
+            {
+              "asset": "dependency-2-sources-0bdd3de0bca627e54e9a7ccd7956629bb52d13ec3fcaa91ffc4427cbf12aca47-utilities.tar.gz",
+              "evidence": "published asset metadata",
+              "id": 807835684
+            }
+          ]
+        },
+        "x4/source/watch.head": {
+          "identity": {
+            "bytes": 41,
+            "sha256": "8c0c99f8c9ce9f89e23bdd4339f149bb861d4104348fbe2e5ee76f1f05545fea"
+          },
+          "matches": [
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/x4/source/watch.head"
+            }
+          ]
+        },
+        "x4/source/watch.tar.gz": {
+          "identity": {
+            "bytes": 2172622,
+            "sha256": "9bd60543a17bf6a56a8287e32c4159a5991fe10b9ae2b70bcf194137dd2d89a9"
+          },
+          "matches": [
+            {
+              "asset": "dependency-2-sources-9bd60543a17bf6a56a8287e32c4159a5991fe10b9ae2b70bcf194137dd2d89a9-watch.tar.gz",
+              "evidence": "published asset metadata",
+              "id": 807835726
+            }
+          ]
+        },
+        "x4/source/x4.head": {
+          "identity": {
+            "bytes": 41,
+            "sha256": "db619592a8945726851b8c4d2fe68b3a36d9ffbf16229cf72ac3077df713776e"
+          },
+          "matches": [
+            {
+              "asset": "qualification.zip",
+              "evidence": "downloaded and SHA-256 verified archive member",
+              "id": 807840314,
+              "member": "dependencies/x4/source/x4.head"
+            }
+          ]
+        },
+        "x4/source/x4.tar.gz": {
+          "identity": {
+            "bytes": 2649810,
+            "sha256": "0bd9f5c5f6a24194fb7554a277b191ea97d776b820cb74381567e5aa40cb9afd"
+          },
+          "matches": [
+            {
+              "asset": "dependency-2-sources-0bd9f5c5f6a24194fb7554a277b191ea97d776b820cb74381567e5aa40cb9afd-x4.tar.gz",
+              "evidence": "published asset metadata",
+              "id": 807835758
+            }
+          ]
+        }
+      },
+      "matched": 20,
+      "missing": [],
+      "total": 20
+    }
+  },
+  "immutable": false,
+  "release_id": 462231706,
+  "release_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/releases/tag/home-shared-8980029779021aa0acde4a2113b212389204a3c0"
+}
