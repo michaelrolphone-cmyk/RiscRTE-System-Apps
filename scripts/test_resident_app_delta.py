@@ -112,6 +112,121 @@ class ResidentAppDelta(unittest.TestCase):
     def prepare(self):
         return prepare_delta(self.plans, self.cohort, self.home, self.packages, self.recipe)
 
+    def with_storage(self):
+        self.manifest['optional'].append(cap('storage.key-value'))
+        self.install_package(self.f.other_client)
+        for lane, (entries, sd) in self.products.items():
+            boot = json.loads(entries['boot.json'])
+            row = boot['app_capabilities'][-1]
+            retained = [cap('storage.key-value', 2), cap('storage.key-value', 1)]
+            if lane == 'watch':
+                retained.append(cap('storage.key-value', 3))
+            row['grants'].extend(copy.deepcopy(retained))
+            old = json.loads(entries['calculator.json'])
+            old['optional'] = [cap('storage.key-value')]
+            entries['calculator.json'] = encode(old)
+            entries['boot.json'] = encode(boot)
+            entries['private-record-snapshot.dat'] = b'SW01 legacy bytes and SWU1 UTC bytes'
+            item = self.recipe['products'][lane]
+            update = item['update']
+            update['replace']['manifest_sha256'] = digest(entries['calculator.json'])
+            update['original_policy_rows'] = [copy.deepcopy(row)]
+            update['policy_rows'][0]['grants'].extend(copy.deepcopy(retained))
+            if lane != 'watch':
+                sd['Apps/calculator/manifest.json'] = entries['calculator.json']
+                update['external_manifest']['before_sha256'] = digest(entries['calculator.json'])
+            write_tree(self.cohort/lane/'before', entries)
+            write_tree(self.cohort/lane/'after', entries)
+            write_tree(self.cohort/lane/'after-sd', sd)
+            self.plans[lane]['inventory_sha256'] = fingerprint(inventory(entries, sd))
+            item['inventory_sha256'] = fingerprint(inventory(entries, sd))
+        self.recipe['base_plan_sha256'] = fingerprint(self.plans)
+        proof = encode({'scope': 'Namespace guard unit fixture, not Stopwatch runtime evidence'})
+        write_tree(self.packages, {'calculator/state-proof.json': proof})
+        self.storage = {'schema': 1, 'application': 'calculator', 'elf_sha256': digest(self.f.other_client),
+            'grants': [cap('storage.key-value', 2)],
+            'records': [{'instance_id': 2, 'key': 'stopwatch', 'encoding': 'SW01', 'bytes': 20},
+                        {'instance_id': 2, 'key': 'stopwatch_utc', 'encoding': 'SWU1', 'bytes': 20}],
+            'evidence': [{'path': 'calculator/state-proof.json', 'sha256': digest(proof)}]}
+        self.write_storage_contract()
+
+    def write_storage_contract(self):
+        data = encode(self.storage)
+        write_tree(self.packages, {'calculator/storage-contract.json': data})
+        self.recipe['storage_contract'] = {'path': 'calculator/storage-contract.json', 'sha256': digest(data)}
+
+    def test_existing_namespace_keys_extra_grants_and_bytes_are_preserved(self):
+        self.with_storage()
+        selected, receipt = self.prepare()
+        products, _ = self.overlay_products(selected)
+        for lane, product in products.items():
+            self.assertEqual(product['before']['private-record-snapshot.dat'],
+                             product['after']['private-record-snapshot.dat'])
+            contract = receipt['products'][lane]['preserved_storage']
+            self.assertEqual(contract['records'], self.storage['records'])
+            self.assertEqual([g['instance_id'] for g in contract['all_existing_key_value_grants_preserved']],
+                             [2, 1, 3] if lane == 'watch' else [2, 1])
+            self.assertFalse(contract['namespace_migration'])
+            self.assertFalse(contract['device_data_read_or_written'])
+
+    def test_stateful_foreground_cannot_omit_owning_contract(self):
+        self.with_storage(); del self.recipe['storage_contract']
+        with self.assertRaisesRegex(ValueError, 'explicit existing storage contract'):
+            self.prepare()
+
+    def test_contract_must_name_an_existing_authorized_namespace(self):
+        self.with_storage(); self.storage['grants'][0]['instance_id'] = 12
+        for record in self.storage['records']: record['instance_id'] = 12
+        self.write_storage_contract()
+        with self.assertRaisesRegex(ValueError, 'namespace authority changed or was absent'):
+            self.prepare()
+
+    def test_contract_cannot_be_reused_for_another_binary(self):
+        self.with_storage(); self.storage['elf_sha256'] = '0'*64; self.write_storage_contract()
+        with self.assertRaisesRegex(ValueError, 'application or ELF differs'):
+            self.prepare()
+
+    def test_contract_record_keys_cannot_alias(self):
+        self.with_storage(); self.storage['records'][1]['key'] = 'stopwatch'; self.write_storage_contract()
+        with self.assertRaisesRegex(ValueError, 'Duplicate reviewed storage record'):
+            self.prepare()
+
+    def test_contract_requires_owning_behavior_evidence_bytes(self):
+        self.with_storage(); self.storage['evidence'][0]['sha256'] = '0'*64; self.write_storage_contract()
+        with self.assertRaisesRegex(ValueError, 'owning evidence: bytes differ'):
+            self.prepare()
+
+    def test_contract_cannot_silently_drop_extra_private_authority(self):
+        self.with_storage()
+        update = self.recipe['products']['watch']['update']
+        grant = cap('storage.key-value', 3)
+        update['policy_rows'][0]['grants'].remove(grant)
+        update['resident_authority_delta']['retired'].append(grant)
+        with self.assertRaisesRegex(ValueError, 'existing key-value namespace authority changed'):
+            self.prepare()
+
+    def test_preservation_contract_rejects_consistent_added_namespace_authority(self):
+        self.with_storage()
+        update = self.recipe['products']['watch']['update']
+        grant = cap('storage.key-value', 99)
+        update['policy_rows'][0]['grants'].append(grant)
+        update['resident_authority_delta']['added'].append(grant)
+        # This is an internally consistent authority ledger, not a typo. Even
+        # an available namespace cannot be added by a preservation-only contract.
+        validate_resident_authority_delta(update['original_policy_rows'][0]['grants'],
+            update['policy_rows'][0]['grants'], update['resident_authority_delta'], self.manifest,
+            {('ui.scene', 1, 0): 'scene.json', ('storage.key-value', 1, 99): 'kv99.json'},
+            self.f.other_client)
+        with self.assertRaisesRegex(ValueError, 'existing key-value namespace authority changed'):
+            self.prepare()
+
+    def test_existing_namespace_order_does_not_change_authority(self):
+        self.with_storage()
+        for product in self.recipe['products'].values():
+            product['update']['policy_rows'][0]['grants'].reverse()
+        _, receipt = self.prepare()
+        self.assertFalse(receipt['products']['watch']['preserved_storage']['namespace_migration'])
+
     def overlay_products(self, selected):
         elf, common, build = read_home_package(self.home)
         products = {}
