@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "application": "app_store",
+  "candidate_version": "1.7.2",
+  "status": "source successor reservation; no release or product admission",
+  "rules_reviewed": [
+    "README.md migration/parity policy",
+    "docs/NATIVE_APP_CUSTODY.md allocated cohort identities",
+    "docs/NATIVE_SDK61_BUILDS.md unchanged-version parity requirements"
+  ],
+  "public_checks": {
+    "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+    "matching_tags": {
+      "app-app_store-v1.1.1": "13f32d3e5fee262a960f5fe0add63db835381893",
+      "app-app_store-v1.1.2": "4be93c46afaba87b8aeec88d1787f0a3648e8a3d",
+      "native-app-store-1.4.0-dev1": "947895afdb2ecef59654402cf08fe7ecdf92362f"
+    },
+    "shared_app_store_branch_head": "8a52d47dbc634bc0bf112a46872e12670a15767c",
+    "exact_github_issue_query": "\"App Store\" \"1.7.2\"",
+    "matching_issues": 0,
+    "matching_pull_requests": 0,
+    "repository_app_store_1_7_2_claim_found": false,
+    "scope": "Live named App Store tags/branch heads, repository documentation/builders, exact GitHub issue and pull-request searches; no claim of exhaustive private source readback."
+  },
+  "known_later_private_candidate": {
+    "task_id": "e566941b-146b-4c94-b38e-d861c817fcb4",
+    "task_revision_reported": 48,
+    "historical_notes_revision": 47,
+    "version": "1.7.1",
+    "reported_bytes": 117012,
+    "reported_sha256_prefix": "99b8d873",
+    "reported_seal_prefix": "f6691aa5",
+    "later_projection_prefix": "4239ff8b",
+    "later_receipt_prefix": "fa02f7c5",
+    "reported_artifact_count": 44,
+    "full_hashes_available": false,
+    "source_readback_verified": false,
+    "readback_failure": {
+      "operation": "explicit-controller system.discovery",
+      "time_utc": "06:37",
+      "http_status": 503,
+      "reason": "authority_socket/not_connected",
+      "source": "Owning task/root session readback report"
+    },
+    "preservation_claim": "Historical identity retained. No source/binary equality or complete feature parity with this inaccessible candidate is asserted."
+  },
+  "preserved_stage": {
+    "source_revision": "6e4c78a0a6f8e45bb42806ffed7494e832f883ee",
+    "candidate_manifest_version": "1.7.0",
+    "qualification": "app-store-shared-qualification.json",
+    "status": "Intermediate source-reconciliation qualification; superseded as candidate package identity"
+  },
+  "decision": "Use1.7.2 for the available-source successor so neither known1.7.1 nor historical1.7.0 identity is reused. Compare the later private source before claiming complete source preservation/product adoption."
+}

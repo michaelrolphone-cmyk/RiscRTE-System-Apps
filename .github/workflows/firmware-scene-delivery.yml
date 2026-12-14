@@ -3,7 +3,7 @@ on:
   push:
     branches: ['work/shared-firmware-update-20261104']
   pull_request:
-    paths: ['Apps/ota_update_scene*', 'Services/update/**', 'lib/PortableApps/include/SoftwareUpdateV1.h', 'scripts/*firmware*', 'scripts/test_ota_update_scene_background.py', 'scripts/build_portable_updates.py', 'test/ota_update_scene/**', 'test/native_apps/firmware*', 'docs/shared-firmware/**', '.github/workflows/firmware-scene-delivery.yml']
+    paths: ['Apps/ota_update_scene*', 'Apps/shared_scene_background.inc', 'Services/update/**', 'lib/PortableApps/include/SoftwareUpdateV1.h', 'scripts/*firmware*', 'scripts/test_ota_update_scene_background.py', 'scripts/build_portable_updates.py', 'test/ota_update_scene/**', 'test/native_apps/firmware*', 'docs/shared-firmware/**', '.github/workflows/firmware-scene-delivery.yml']
 permissions:
   contents: read
 jobs:
