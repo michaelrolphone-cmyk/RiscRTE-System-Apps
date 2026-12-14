@@ -159,3 +159,55 @@ repeat checks with original ELF metadata retained by the owning builders.
 Component tests do not establish complete product admission. The full resident
 inventory, original-symbol provenance, Runtime admission, fixed-store capacity,
 and an explicit candidate selection still govern adoption. Hardware is untested.
+
+## Recorded qualification, 14 December 2026 UTC
+
+The [qualification receipt](resident-canvas-20261214/qualification.json) binds
+the production correction, native builds and real Runtime tests to clean source
+`dee5b48411dd296a6fd7a108224f4d85d32cc7a5`. The
+[independent review](resident-canvas-20261214/independent-review.json) accepts
+that exact source and identifies the small checked allocation substitutions
+after its own 38 provider and five Runtime executions. The final owner runs
+include all 38 provider executions and ten real Runtime/Home scenarios from the
+committed source. The
+[baseline reproduction](resident-canvas-20261214/baseline-reproduction.json)
+uses the same final fixture with every tracked production file unchanged at
+`0f537a5f`; foreground canvas open fails as expected.
+
+| Native identity | Compact bytes | SHA-256 |
+| --- | ---: | --- |
+| Home 1.0.1 | 1,003,928 | `f31d8d8ccf973b3be579fffa3da901ded9a31394a4026373357f5e940ea7683b` |
+| Canvas raster 0.4.1 | 20,084 | `7639d07d37c4972238c54fc07877dc771d2538502dda4dcf8ac9f0e3dc734327` |
+| Canvas input 0.1.1 | 4,852 | `d2432a737e2289f016c9ea8b23da827122602c6a5aa03b9019c4d8fdbd74359a` |
+
+[Native artifact identities](resident-canvas-20261214/native-artifacts.json)
+retain the original Home and provider images, both repeated Home outputs, all
+ten repeated dependency packages and their manifests. The input, touch-only and
+navigation-only packages use the same ELF. Twelve
+[selected Runtime admission sets](resident-canvas-20261214/native-admission.json)
+check the actual compact/original Home, raster and input images normally and
+with sanitizers, including missing-import, unsafe-state and corrupt-header
+refusals. These are static loader/import checks; target instructions are not
+executed.
+
+The [combined plan](resident-canvas-20261214/combined-plan.json) is generated
+with the reviewed combined tool source
+`ca6ba36ed6c054a90264c34edc1d60fc374e94c5`. It preserves the completed
+Calculator/Stopwatch selections and 23 explicit original mappings, including
+the 18 recovered additions, while selecting the new Home and providers.
+[Preservation checks](resident-canvas-20261214/combined-selection.json) verify
+that only six internal files per lane differ from the prior Stopwatch candidate:
+Home ELF/manifest, raster ELF/manifest, and input ELF/manifest. Boot bytes, app
+roles, grants, storage namespaces, routes, every SD byte and all other files are
+unchanged.
+
+The [partial structural check](resident-canvas-20261214/partial-composition.json)
+passes Watch and Wave with identical Home and all five declared shared
+foregrounds: Files, Lists, Contexts, Calculator and Stopwatch. Their explicit
+legacy counts remain 20 and 21; `all_applications_resident` is false. The
+[unchanged complete assembler](resident-canvas-20261214/complete-assembly.json)
+stops at missing original-symbol evidence for X4 Settings and creates no
+delivery. X4, full product admission, physical behavior and current-device
+installation remain unqualified. Actual Home integration with the complete
+Stopwatch and Waterfall controllers is tracked separately from this provider
+and synthetic-foreground boundary proof.

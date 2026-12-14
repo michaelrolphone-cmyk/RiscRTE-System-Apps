@@ -1,0 +1,274 @@
+{
+  "combined_selection": {
+    "all_applications_resident": false,
+    "complete_gate": "failed before delivery creation: X4 Settings original symbol evidence missing",
+    "explicit_original_mappings": 23,
+    "home_elf_sha256": "f31d8d8ccf973b3be579fffa3da901ded9a31394a4026373357f5e940ea7683b",
+    "plan_sha256": "726040bba4f450833c35baacb4486abae9f8b1f7543d232afa46c97aa39b4f6d",
+    "preservation": {
+      "watch": {
+        "all_applications_resident": false,
+        "app_updates_roles_storage_grants_routes_unchanged": true,
+        "baseline_inventory_sha256": "90b53a1fb3a6ed857bbc91bfd1415345c604f85b972c96006b5ab12cc9b83fa2",
+        "boot_bytes_unchanged": true,
+        "candidate_inventory_sha256": "7816c55377dfc02463406e3e116128e251c53079fb76cf9ca93b8edf8ae85fe9",
+        "changed_internal": [
+          "default.elf",
+          "default.json",
+          "home-input/driver.elf",
+          "home-input/manifest.json",
+          "home-raster/driver.elf",
+          "home-raster/manifest.json"
+        ],
+        "changed_sd": [],
+        "foreground_count": 5,
+        "host": "default.elf",
+        "legacy_count": 20,
+        "other_file_bytes_unchanged": true,
+        "prior_candidate_inventory_sha256": "c5c9151b4853758701e81fc0e7624ffb6a8d8cdf3a0e45a473e120685f2f5169"
+      },
+      "wave": {
+        "all_applications_resident": false,
+        "app_updates_roles_storage_grants_routes_unchanged": true,
+        "baseline_inventory_sha256": "af5df479f657487b40235786b5ae567b913a41453c9338a918fd98579b0ff696",
+        "boot_bytes_unchanged": true,
+        "candidate_inventory_sha256": "2de86a8387b47691d109bbd96726a98e29639e357f29749414ce502fe086bdf3",
+        "changed_internal": [
+          "default.elf",
+          "default.json",
+          "home-input/driver.elf",
+          "home-input/manifest.json",
+          "home-raster/driver.elf",
+          "home-raster/manifest.json"
+        ],
+        "changed_sd": [],
+        "foreground_count": 5,
+        "host": "default.elf",
+        "legacy_count": 21,
+        "other_file_bytes_unchanged": true,
+        "prior_candidate_inventory_sha256": "7d475ace966b2774368541234e0890dad525a34d3880c665e757670fe43db743"
+      },
+      "x4": {
+        "all_applications_resident": false,
+        "app_updates_roles_storage_grants_routes_unchanged": true,
+        "baseline_inventory_sha256": "e1976fe9ebccb08b7f77425146e088d27db4e3bd2e9d8fdbdb58e62e3b5b4a67",
+        "boot_bytes_unchanged": true,
+        "candidate_inventory_sha256": "7ed814c12ec1511a401e0b662e43ccc138cc4296a0f6f95fedbe7375bf63a655",
+        "changed_internal": [
+          "default.elf",
+          "default.json",
+          "home-input/driver.elf",
+          "home-input/manifest.json",
+          "home-raster/driver.elf",
+          "home-raster/manifest.json"
+        ],
+        "changed_sd": [],
+        "foreground_count": 24,
+        "host": "default.elf",
+        "legacy_count": 3,
+        "other_file_bytes_unchanged": true,
+        "prior_candidate_inventory_sha256": "ae6fcbba626f6f72d2e5d33a3713191f678263556668640c8a4f206f21c9b22e"
+      }
+    },
+    "qualified_lanes": [
+      "watch",
+      "wave"
+    ],
+    "shared_foregrounds": [
+      "calculator",
+      "contexts",
+      "files",
+      "lists",
+      "stopwatch"
+    ]
+  },
+  "delegation_run": "run-64a337a9bfde447d4280f3cfc28a6702cc58fa09",
+  "evidence": {
+    "app-package-custody.json": {
+      "bytes": 3610,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/app-package-custody.json",
+      "sha256": "f70a9680a7007404d1d623cb69fcfdc0bb4aa0316f1e3f9be1834d8dd52e0bf8"
+    },
+    "baseline-handoff.log": {
+      "bytes": 288,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/baseline-handoff.log",
+      "sha256": "f894dac17b519a74f9b89f3051da92c488ca0580da7ca72d250010e59cc36d38"
+    },
+    "baseline-reproduction.json": {
+      "bytes": 2397,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/baseline-reproduction.json",
+      "sha256": "f9eb2ac8ddbc2f236e635572c2474385d6b48c663be9c315688ef8b13853b4ad"
+    },
+    "baseline-runtime-receipt.json": {
+      "bytes": 96760,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/baseline-runtime-receipt.json",
+      "sha256": "268c6d77b381fc639f380aefbc63b2c68099b79e58754319c286aa0f21157cbb"
+    },
+    "combined-plan.json": {
+      "bytes": 101628,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/combined-plan.json",
+      "sha256": "726040bba4f450833c35baacb4486abae9f8b1f7543d232afa46c97aa39b4f6d"
+    },
+    "combined-replay.py": {
+      "bytes": 8369,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/combined-replay.py",
+      "sha256": "dbceea56d361ccd670d028e702e84fefc36b23575d204870267e7dfe5414f578"
+    },
+    "combined-selection.json": {
+      "bytes": 7356,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/combined-selection.json",
+      "sha256": "9d79f46023507da8f5abbf4ec8d6785ec179f91bdebb16ee7e8601316926c529"
+    },
+    "complete-assembly.json": {
+      "bytes": 1395,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/complete-assembly.json",
+      "sha256": "0c01f8c124f95940cb9333499873310c48bf44424709c7f47ea4d6c601a3cfc3"
+    },
+    "complete-assembly.log": {
+      "bytes": 1816,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/complete-assembly.log",
+      "sha256": "31e74ad8cc4fe094d16f62498ea7cc418bd50708f4b992a1a19a785279fbd2a6"
+    },
+    "dependencies.json": {
+      "bytes": 3146,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/dependencies.json",
+      "sha256": "d8a722d1a7d03daf7a2837fe8a80db1902947d1475d6c06e0a711e54341024c1"
+    },
+    "executed-commands.json": {
+      "bytes": 10186,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/executed-commands.json",
+      "sha256": "3813dc9170f8965b581a950b41cf4b236adeecc8d98110862d62f11554218da4"
+    },
+    "home-build.json": {
+      "bytes": 9522,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/home-build.json",
+      "sha256": "e653cf83119048fc429d6700d21fb35dde689c1cc382355a7c9d7270cb8dd753"
+    },
+    "independent-provider.json": {
+      "bytes": 3306,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/independent-provider.json",
+      "sha256": "91d7316e31b67c5ff457f75f148d07cf9619977e791d4daa55f232963293f6c1"
+    },
+    "independent-review.json": {
+      "bytes": 3547,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/independent-review.json",
+      "sha256": "e1b8bb1025a96ac9f7dd5de361800b653f3ab051025390c8f61006cf0ffbc0d0"
+    },
+    "independent-runtime.json": {
+      "bytes": 63106,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/independent-runtime.json",
+      "sha256": "5103d3b9584f33d2e5cff7fb56365b16eb20cd8849aa4a2ba37821caa3f85272"
+    },
+    "input-build.json": {
+      "bytes": 11823,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/input-build.json",
+      "sha256": "9339d40d373277c285ac680fcf00f72285ce87ff057268ef13a89af22fe0f3e8"
+    },
+    "native-admission.cpp": {
+      "bytes": 854,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/native-admission.cpp",
+      "sha256": "ae10a2946871cade6043198ea7734e9782d7a92c6e36084d65e41c2a0e760e9d"
+    },
+    "native-admission.json": {
+      "bytes": 16137,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/native-admission.json",
+      "sha256": "181bb99b2be900fe579beae65d6e6b6ee3d3c1f34026461720d26f4407ac51a9"
+    },
+    "native-admission.py": {
+      "bytes": 2926,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/native-admission.py",
+      "sha256": "1d9916786ba240e4b850caa32003c28c6f7d150e290eb5576f9dfbf97e8fbe8a"
+    },
+    "native-artifacts.json": {
+      "bytes": 13671,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/native-artifacts.json",
+      "sha256": "a9d1a72d48cea9dc7fcc373fe3c9a5d37cb15677df54319f645abce065a9ee76"
+    },
+    "owning-source-pins.json": {
+      "bytes": 952,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/owning-source-pins.json",
+      "sha256": "085f237e0fef8b19abf01a8524febb262ada1e47cb71ea2ce0bb7f1c345e48a8"
+    },
+    "packages-compaction.json": {
+      "bytes": 11579,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/packages-compaction.json",
+      "sha256": "e47846cf9f60165f2d349a2b500e50f5fad70d35759a944a261a189fd8a91a73"
+    },
+    "partial-composition.json": {
+      "bytes": 39716,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/partial-composition.json",
+      "sha256": "d6340dffa13270215b92bc16d5ba8e939fe77c8ce1188ff22221f68a556e24a3"
+    },
+    "provider-tests.json": {
+      "bytes": 50019,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/provider-tests.json",
+      "sha256": "193ba56048b644457dfea46591c266a7941b0d1e0a84f1dbcc8bce7f8301ebfa"
+    },
+    "raster-build.json": {
+      "bytes": 12998,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/raster-build.json",
+      "sha256": "f2d9ebe8806a65fc7fe8527d32c2f8afc0708ec9212bf038c4018e38dd5ad3c5"
+    },
+    "runtime-normal.json": {
+      "bytes": 95267,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/runtime-normal.json",
+      "sha256": "08c3c28d035f0cd9559cdb8fdcbb0a8753baf0ac3283245bffca809546e96b8f"
+    },
+    "runtime-sanitized.json": {
+      "bytes": 99282,
+      "path": "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/docs/shared-home/resident-canvas-20261214/runtime-sanitized.json",
+      "sha256": "5fe2ddc6a3cb0f4b4b0df6ba11375d1920a54c649926261365bde2b74924e54e"
+    }
+  },
+  "execution_id": "8460d129-b4ca-4a7a-9fe0-c1db8b58ac79",
+  "hardware_tested": false,
+  "limits": [
+    "Historical software qualification only; no current device version or installation selection",
+    "Production Runtime/Home handoff uses MONO1 overview; RGB/MONO1 provider alternation uses deterministic lower-capability fixtures",
+    "Physical sleep and target instruction execution untested",
+    "Full product admission and fixed-store delivery remain unqualified",
+    "Waterfall and Stopwatch actual application-to-Home lifecycle integration are separate qualifications"
+  ],
+  "product_admission": false,
+  "qualified_components": [
+    "logical canvas sessions",
+    "exclusive presentation/input handoff",
+    "checked power reservation",
+    "aggregate retained-custody fence",
+    "production overview Home Controls/return"
+  ],
+  "recorded_at_utc": "2026-12-14T09:10:40.803265+00:00",
+  "reproduced_failure": {
+    "exact_production_baseline": "0f537a5fc407e47dbf0f5b5fb6f32fb8fe2c3ba6",
+    "foreground_canvas_open_refused": true,
+    "same_current_test_fixture": true
+  },
+  "schema": 1,
+  "scope": "Resident Home/shared canvas lifecycle correction with current-source native artifacts and combined historical app selection",
+  "source": {
+    "combined_plan_tools": {
+      "commit": "ca6ba36ed6c054a90264c34edc1d60fc374e94c5",
+      "tree": "f5b4db75019d52df6408463629290653b60fb15f"
+    },
+    "native_and_runtime_tests": {
+      "commit": "dee5b48411dd296a6fd7a108224f4d85d32cc7a5",
+      "tree": "a3636e3619fcefa4ec35b89efe9ea6c1995ad5ec"
+    },
+    "stopwatch_selection_source": "ebb4f39e6ebbf0beb352e8845dc9e92be121c0f0"
+  },
+  "target_execution": false,
+  "task_id": "0f11708f-5e6c-4020-8bd9-af18042d7ce3",
+  "tests": {
+    "dependency_packages_repeated": 10,
+    "home_native_repeat": true,
+    "independent_review": "accepted",
+    "native_negative_controls": [
+      "missing Runtime import",
+      "unsafe operation state",
+      "corrupt ELF header"
+    ],
+    "native_original_compact_admission_sets": 12,
+    "provider_normal_sanitized_programs": 38,
+    "real_runtime_production_home_scenarios": 10
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/scripts/test_canvas_provider.py",
+    "--output",
+    "/workspace/scratch/54ebd8356555/validation/canvas-ownership-review/provider-replay"
+  ],
+  "observed_at": "2026-12-14T08:49:30.879323+00:00",
+  "source_before": {
+    "Services/canvas_host/host.c": "0a7ec65616766e4e45adba6c419945c2a54eb15b147bc30b3fc55c5edd5e92c6",
+    "Services/canvas_host/canvas_geometry.h": "457d3d2eb1e046726906ae5f177ddd1c61898eef16b7049e81cca72d7a6b400f",
+    "Services/canvas_host/canvas_provider.h": "b76bf6209a8ca35338d2f345e719abbd3f6dd1b50de45a76a8fb9ec172494cb9",
+    "Services/canvas_host/manifest-raster.json": "1b4a91141ca7c5185196c71382a71c3fd1b360c0042cc77233e17c69b717813b",
+    "Services/canvas_host/manifest.json": "bee8573d0267b68eafa099a9a9aada39f17c0708dc271963ed560d089fcc24dd",
+    "Services/canvas_host/canvas_frames.h": "d5bcc750b7b3dfbdea9cb5a8b1e6fe5b37c5d6328dc14a03b4d1554e1483203c",
+    "Services/canvas_host/canvas_snapshot.h": "f8228b65ccffadb0f90b261ab3fc7ad2a790d306500c9161267e38646de93916",
+    "Services/canvas_host/canvas_sessions.h": "e465c20bd1436daba0909aa98841582ebb41cdd605b84a153235540633908711",
+    "test/canvas_provider/sessions_test.c": "6ce4c9a80c0b2a9e9ca393f63f47b34becd1cf2d5462fec6789767a2dbf96e85",
+    "test/canvas_provider/frames_test.c": "79089b81c481fb522fd4d782aa90d927f2148ed331066a88e8c38b161d27061c",
+    "test/canvas_provider/authority_test.c": "b183a2ce793b893c42ab2c2e0cf7909657fd7946c7145ad8db97268525a14947",
+    "test/canvas_provider/input_binding_test.c": "7bc132bf9715528128225c129badbfe0869b5c8df2a7e56b8e95545d3f7b46d2",
+    "test/canvas_provider/adaptive_test.c": "b2eb67667722b4d836713e05cfe617e3b3e371fc732dc8988234ba321113332b",
+    "test/canvas_provider/presentation_test.c": "a3a0b20bbb7448ad8ec99098dd703ac5c77f64af687f2047a2352f1348dd669a",
+    "test/canvas_provider/entry_test.c": "2237c25f9d42a89934f95ebe08993d20db151b8e3064a3b848b1faa6d75d1ef8",
+    "test/canvas_provider/sessions_power_test.c": "c0cf9218e99a0c2f8c9ece97c75c7661adcd50fde7d182db6d1cd5691e37bb22",
+    "test/canvas_provider/snapshot_test.c": "2ba4b1d42ec473c850e0c9dd81b069a5d6017593073f8449579d585a3ef1f018",
+    "test/canvas_provider/test_linker_padding.py": "d160ff2ba8085a6ba9d460b7985f5329c9a5a29d97fefd5c0cbbd34fcfb8ee0e",
+    "test/canvas_provider/orientation_test.c": "0d4ee5d1c2df5ee4f8ebb56a899499b42b04f5eaa274c9a23a18f87837ab6e45",
+    "test/canvas_provider/geometry_test.c": "f025ef4b8af11cda77836ffaf6c008a6f1a6d9aca79deca7fcbca4f344441097",
+    "test/canvas_provider/provider_test.c": "1a36b01ca3e5b7a10a33bbce429cbb505cc66b3181ffef1e2acc25befcd33265",
+    "Services/canvas_input/input.c": "12424c176e2d453ed1131a1954d96bca4423633ecc4b44dca7872e40a395fc5c",
+    "sdk/app/RiscCanvasInputV1.h": "5aa8f01d2ce3f14850e4f1a909eb07f13fe9e0d5e137d9a9588058b4ef03cbf1",
+    "scripts/test_canvas_provider.py": "024331271ac4f126fa5117937c453c5a2dc2b819d372e56954751e9b1e1b14ee"
+  },
+  "exit_code": 0,
+  "source_unchanged": true,
+  "log_sha256": "92d316607ecf9083de5c93ce332045a4aa79a4a8d50ff0e4527eea7977c1473f",
+  "cases": 38,
+  "results_sha256": "9e6cee52c5e1308ce6f7248a429cd91e3868477f7f3a8c7420e5c896361273ca"
+}
