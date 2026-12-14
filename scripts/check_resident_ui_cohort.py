@@ -29,7 +29,15 @@ from compose_shared_app_cohort import digest, encode, resident_roles, safe, tree
 DESCRIPTOR = 'risc_resident_app_descriptor_v1'
 UI_PREFIXES = ('ui.', 'display.', 'input.')
 QUICK_SYMBOL = re.compile(r'(?:^|_)(?:pqa_|quick_ref_|quick_paper_render)')
-QUICK_RENDERER = re.compile(r'(?:^|_)pqa_render(?:$|\.)')
+QUICK_RENDERER = re.compile(r'(?:^|_)pqa_render(?:$|[.$])')
+# PortableQuickPreferences.h is a shared data contract used by Contexts,
+# radio policy and background controllers. Its serializers are not sheet UI.
+QUICK_PREFERENCE_SYMBOL = re.compile(
+    r'(?:^|_)pqa_(?:preferences_valid|preference_load|preference_save|dnd_load|dnd_save)(?:$|[.$])')
+
+
+def quick_ui_symbol(name):
+    return bool(QUICK_SYMBOL.search(name) and not QUICK_PREFERENCE_SYMBOL.search(name))
 
 
 def require(condition, message):
@@ -138,7 +146,7 @@ def quick_ownership(data, role, label, symbol_evidence):
             label + ': local symbols were discarded; provide original symbol evidence')
     definitions = [s.name for s in symbols if type(s['st_shndx']) is int and s['st_shndx'] > 0
                    and elf.get_section(s['st_shndx'])['sh_flags'] & 2]
-    quick = sorted({name for name in definitions if QUICK_SYMBOL.search(name)})
+    quick = sorted({name for name in definitions if quick_ui_symbol(name)})
     renderers = sorted({name for name in definitions if QUICK_RENDERER.search(name)})
     title = any(b'QUICK ACTIONS' in s.data() for s in elf.iter_sections()
                 if s['sh_flags'] & 2 and s['sh_type'] != 'SHT_NOBITS')
@@ -158,13 +166,17 @@ def image_routes(entries, sd, row, manifest, label):
     source = row.get('image_source')
     routes = []
     if source is not None:
-        require(isinstance(source, dict) and set(source) <= {'volume_instance', 'path', 'internal_fallback'},
+        require(isinstance(source, dict) and set(source) <= {'volume_instance', 'path', 'internal_fallback', 'capability'},
                 label + ': invalid external image source')
         uint(source.get('volume_instance'), label + ' volume instance')
+        require(source.get('capability', 'storage.volume') in ('storage.volume', 'storage.files'),
+                label + ': invalid external image source capability')
         path = safe(source.get('path', ''))
-        require(path in sd, label + ': missing external executable inventory ' + path)
-        routes.append(('external', path, sd[path]))
         require(type(source.get('internal_fallback', False)) is bool, label + ': invalid fallback policy')
+        require(path in sd or source.get('internal_fallback', False),
+                label + ': missing external executable inventory without admitted fallback ' + path)
+        if path in sd:
+            routes.append(('external', path, sd[path]))
     if source is None or source.get('internal_fallback', False):
         require(internal in entries, label + ': missing internal executable inventory ' + internal)
         routes.append(('internal' if source is None else 'internal-fallback', internal, entries[internal]))
@@ -214,7 +226,22 @@ def read_inventory(entries, sd, label):
     return boot, apps, drivers
 
 
-def check_bindings(apps, drivers, label):
+def hardware_bindings(entries, boot, label):
+    path = safe(boot.get('board', ''))
+    require(path in entries, label + ': missing board inventory ' + path)
+    board = object_json(entries[path], label + '/' + path)
+    result = {}
+    for device in array(board.get('devices'), label + ' board devices'):
+        require(isinstance(device, dict), label + ': invalid board device')
+        instance = uint(device.get('instance_id'), label + ' board instance')
+        require(instance and instance not in result, label + ': duplicate/invalid board instance')
+        bindings = device.get('bindings', {})
+        require(isinstance(bindings, dict), label + ': invalid hardware bindings')
+        result[instance] = bindings
+    return result
+
+
+def check_bindings(apps, drivers, label, hardware=None):
     """Check declared app grants and installed UI bindings, not native brokers."""
     providers = {}
     for key, record in drivers.items():
@@ -226,12 +253,14 @@ def check_bindings(apps, drivers, label):
             elf_file(data, label + '/' + path)
 
     checked = set()
+    resolved_bindings = []
+    hardware = hardware or {}
 
-    def provider(binding, owner, app_grant=False):
+    def provider(binding, owner, unique_instance=False):
         cap, api = capability(binding, owner)
         instance = uint(binding.get('instance_id', 0), owner + ' instance')
         matches = [(key, value) for key, value in providers.items()
-                   if key[:2] == (cap, api) and (key[2] == instance or app_grant and not instance)]
+                   if key[:2] == (cap, api) and (key[2] == instance or unique_instance and not instance)]
         require(len(matches) == 1, owner + ': missing or ambiguous provider binding ' + repr((cap, api, instance)))
         return matches[0]
 
@@ -241,6 +270,8 @@ def check_bindings(apps, drivers, label):
         if identity in checked:
             return
         owner = label + '/' + record['manifest']
+        require(not identity[1] or 'bindings' not in record['policy'],
+                owner + ': hardware provider cannot carry software bindings')
         required = declarations(record['declaration'], 'requires', owner)
         optional = declarations(record['declaration'], 'optional', owner)
         require(not required & optional, owner + ': duplicate required/optional declaration')
@@ -253,8 +284,22 @@ def check_bindings(apps, drivers, label):
         for cap in required | set(bound):
             if not cap[0].startswith(UI_PREFIXES):
                 continue  # Native/platform admission remains the owning gate.
-            require(cap in bound, owner + ': missing explicit UI provider binding ' + repr(cap))
-            _, target = provider(bound[cap], owner)
+            # Physical dependencies use board-owned bindings. A software
+            # dependency without a binding may resolve one unique provider;
+            # an explicitly selected zero still means the singleton instance.
+            if identity[1]:
+                target = hardware.get(identity[1], {}).get(cap[0])
+                require(type(target) is int and target > 0, owner + ': missing hardware UI binding ' + repr(cap))
+                binding = {'capability': cap[0], 'api': cap[1], 'instance_id': target}
+                selection = 'hardware'
+            elif cap in bound:
+                binding, selection = bound[cap], 'explicit'
+            else:
+                binding, selection = {'capability': cap[0], 'api': cap[1], 'instance_id': 0}, 'unique'
+            target_key, target = provider(binding, owner, unique_instance=selection == 'unique')
+            resolved_bindings.append({'manifest': identity[0], 'instance_id': identity[1],
+                'capability': cap[0], 'api': cap[1], 'provider': target['manifest'],
+                'provider_instance_id': target_key[2], 'selection': selection})
             inspect(target, (*stack, identity))
         checked.add(identity)
 
@@ -277,15 +322,17 @@ def check_bindings(apps, drivers, label):
             seen.add((*cap, instance))
             granted.add(cap)
             if cap[0].startswith(UI_PREFIXES):
-                _, target = provider(grant, owner, app_grant=True)
+                _, target = provider(grant, owner, unique_instance=True)
                 inspect(target)
         require(required <= granted, owner + ': missing required app grant ' + repr(sorted(required - granted)))
     for record in [*apps.values(), *drivers.values()]:
         source = record['policy'].get('image_source')
         if source:
-            provider({'capability': 'storage.volume', 'api': 1, 'instance_id': source['volume_instance']},
+            provider({'capability': source.get('capability', 'storage.volume'), 'api': 1,
+                      'instance_id': source['volume_instance']},
                      label + '/' + record['manifest'] + ' external image')
-    return [{'manifest': name, 'instance_id': instance} for name, instance in sorted(checked)]
+    return {'providers': [{'manifest': name, 'instance_id': instance} for name, instance in sorted(checked)],
+            'bindings': sorted(resolved_bindings, key=lambda row: (row['manifest'], row['instance_id'], row['capability'], row['api']))}
 
 
 def check_lane(before, before_sd, after, after_sd, label, symbol_evidence=None):
@@ -312,7 +359,7 @@ def check_lane(before, before_sd, after, after_sd, label, symbol_evidence=None):
     host_contract = declarations(apps[host]['declaration'], 'requires', label + '/' + host)
     require({('ui.home-presentation', 1), ('ui.canvas.raster', 1)} <= host_contract,
             label + ': base UI host lacks shared presentation/raster requirements')
-    checked_providers = check_bindings(apps, drivers, label)
+    checked_bindings = check_bindings(apps, drivers, label, hardware_bindings(after, boot, label))
     receipts = {}
     for path, record in apps.items():
         role = 1 if path == host else 2 if path in foreground else None
@@ -337,12 +384,21 @@ def check_lane(before, before_sd, after, after_sd, label, symbol_evidence=None):
             'role': 'host' if role == 1 else 'foreground' if role == 2 else 'preserved-legacy',
             'manifest_sha256': digest(after[record['manifest']]), 'routes': routes}
     inventories = {'before': before, 'before_sd': before_sd, 'after': after, 'after_sd': after_sd}
+    unavailable_preferred = []
+    for record in [*apps.values(), *drivers.values()]:
+        source = record['policy'].get('image_source')
+        if source and source['path'] not in after_sd:
+            unavailable_preferred.append({'manifest': record['manifest'], 'path': source['path'],
+                'capability': source.get('capability', 'storage.volume'), 'volume_instance': source['volume_instance'],
+                'admitted_internal_fallback': record['path']})
     return {'inventory_sha256': {name: digest(encode({path: digest(data) for path, data in entries.items()}))
                                 for name, entries in inventories.items()},
             'application_count': len(apps), 'driver_count': len(drivers),
             'host': apps[host]['manifest'], 'foreground_count': len(foreground),
             'legacy_exceptions': sorted(legacy), 'all_applications_resident': not legacy,
-            'applications': receipts, 'checked_ui_providers': checked_providers,
+            'applications': receipts, 'checked_ui_providers': checked_bindings['providers'],
+            'checked_ui_bindings': checked_bindings['bindings'],
+            'unavailable_preferred_images': sorted(unavailable_preferred, key=lambda row: row['manifest']),
             'native_dependency_closure_verified': False, 'target_execution': False}
 
 

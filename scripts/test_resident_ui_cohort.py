@@ -37,13 +37,15 @@ class ResidentComposition(unittest.TestCase):
         cls.legacy = cls.compile('legacy', None, ('pqa_render',))
         cls.quick_client = cls.compile('quick-client', 2, ('home_faces_pqa_render',))
         cls.asset_client = cls.compile('asset-client', 2, title=True)
+        cls.preference_client = cls.compile('preference-client', 2,
+            ('pqa_preferences_valid', 'pqa_preference_load', 'pqa_preference_save', 'pqa_dnd_load', 'pqa_dnd_save'))
         cls.no_quick_host = cls.compile('no-quick-host', 1)
         cls.driver = cls.compile('driver', None)
         cls.compacted = cls.compact(cls.client, 'compacted')
         cls.compacted_host = cls.compact(cls.host, 'compacted-host')
         cls.originals = {digest(data): data for data in (
             cls.host, cls.other_host, cls.client, cls.other_client, cls.private_client,
-            cls.bad_abi, cls.quick_client, cls.asset_client, cls.no_quick_host)}
+            cls.bad_abi, cls.quick_client, cls.asset_client, cls.preference_client, cls.no_quick_host)}
 
     @classmethod
     def tearDownClass(cls):
@@ -99,8 +101,13 @@ class ResidentComposition(unittest.TestCase):
             path = name + '/manifest.json'
             files[path] = encode(manifest)
             files[name + '/driver.elf'] = self.driver
-            drivers.append({'manifest': path, 'instance_id': instance, 'bindings': dependencies})
-        boot = {'board': 'local-fixture', 'default_app': 'default.elf', 'drivers': drivers,
+            row = {'manifest': path, 'instance_id': instance}
+            if not instance:
+                row['bindings'] = dependencies
+            drivers.append(row)
+        files['board.json'] = encode({'devices': [{'instance_id': 7, 'bindings': {}},
+                                                 {'instance_id': 9, 'bindings': {}}]})
+        boot = {'board': 'board.json', 'default_app': 'default.elf', 'drivers': drivers,
                 'app_capabilities': rows,
                 'resident_shell': {'api': 1, 'host': 'default.elf', 'foreground': ['files.elf'],
                                    'legacy': ['gameboy.elf']}}
@@ -218,6 +225,12 @@ class ResidentComposition(unittest.TestCase):
             with self.subTest(sha256=digest(blob)), self.assertRaisesRegex(ValueError, 'foreground contains compiled Quick'):
                 self.check(product)
 
+    def test_shared_preferences_are_not_mistaken_for_quick_ui(self):
+        product = self.fixture()
+        product['after']['files.elf'] = self.preference_client
+        result = self.check(product)
+        self.assertEqual(result['applications']['files.json']['routes'][0]['quick_renderers'], [])
+
     def test_host_requires_renderer_evidence(self):
         product = self.fixture()
         product['after']['default.elf'] = self.no_quick_host
@@ -285,15 +298,25 @@ class ResidentComposition(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'legacy membership grew or a resident application was demoted'):
             self.check(product)
 
-    def test_actual_provider_and_explicit_ui_binding_required(self):
+    def test_actual_provider_or_unique_ui_binding_required(self):
         product = self.fixture()
         self.boot(product, lambda b: b['drivers'].pop())
         with self.assertRaisesRegex(ValueError, 'missing or ambiguous provider binding.*ui.scene'):
             self.check(product)
         product = self.fixture()
         self.boot(product, lambda b: b['drivers'][-1].update(bindings=[cap('display.output', 7)]))
-        with self.assertRaisesRegex(ValueError, 'missing explicit UI provider binding.*ui.presentation-profile'):
+        self.boot(product, lambda b: b['drivers'].append({'manifest': 'profile/manifest.json', 'instance_id': 8}))
+        with self.assertRaisesRegex(ValueError, 'missing or ambiguous provider binding.*ui.presentation-profile'):
             self.check(product)
+
+    def test_absent_software_binding_resolves_only_the_unique_provider(self):
+        product = self.fixture()
+        self.boot(product, lambda b: b['drivers'][-1].update(bindings=[]))
+        result = self.check(product)
+        edges = [row for row in result['checked_ui_bindings'] if row['manifest'] == 'scene/manifest.json']
+        self.assertEqual({row['selection'] for row in edges}, {'unique'})
+        self.assertEqual({row['capability']: row['provider_instance_id'] for row in edges},
+                         {'display.output': 7, 'ui.presentation-profile': 0})
 
     def test_missing_required_grant_not_inferred(self):
         product = self.fixture()
@@ -303,10 +326,44 @@ class ResidentComposition(unittest.TestCase):
 
     def test_ambiguous_ui_provider_not_selected_implicitly(self):
         product = self.fixture()
+        # The second provider is hardware-bound in this fixture.
+        board = json.loads(product['after']['board.json'])
+        board['devices'].append({'instance_id': 8, 'bindings': {
+            'display.output': 7, 'ui.presentation-profile': 6}})
+        product['after']['board.json'] = encode(board)
+        self.boot(product, lambda b: b['drivers'].append({'manifest': 'profile/manifest.json', 'instance_id': 6}))
         self.boot(product, lambda b: b['drivers'].append({
-            'manifest': 'scene/manifest.json', 'instance_id': 8,
-            'bindings': [cap('display.output', 7), cap('ui.presentation-profile', 0)]}))
+            'manifest': 'scene/manifest.json', 'instance_id': 8}))
         with self.assertRaisesRegex(ValueError, 'missing or ambiguous provider binding.*ui.scene'):
+            self.check(product)
+
+    def test_hardware_ui_dependency_uses_board_binding(self):
+        product = self.fixture()
+        manifest = json.loads(product['after']['display/manifest.json'])
+        manifest['requires'] = [cap('display.frontlight')]
+        product['after']['display/manifest.json'] = encode(manifest)
+        product['after']['light/manifest.json'] = encode({'type': 'driver', 'id': 'light',
+            'file_name': 'driver.elf', 'provides': [cap('display.frontlight')], 'requires': []})
+        product['after']['light/driver.elf'] = self.driver
+        self.boot(product, lambda b: b['drivers'].extend([
+            {'manifest': 'light/manifest.json', 'instance_id': 11},
+            {'manifest': 'light/manifest.json', 'instance_id': 12}]))
+        board = json.loads(product['after']['board.json'])
+        board['devices'][0]['bindings'] = {'display.frontlight': 12}
+        board['devices'].extend([{'instance_id': 11}, {'instance_id': 12}])
+        product['after']['board.json'] = encode(board)
+        result = self.check(product)
+        edge = next(row for row in result['checked_ui_bindings'] if row['manifest'] == 'display/manifest.json')
+        self.assertEqual((edge['selection'], edge['provider_instance_id']), ('hardware', 12))
+        board['devices'][0]['bindings'] = {}
+        product['after']['board.json'] = encode(board)
+        with self.assertRaisesRegex(ValueError, 'missing hardware UI binding'):
+            self.check(product)
+
+    def test_hardware_provider_cannot_carry_software_bindings_even_empty(self):
+        product = self.fixture()
+        self.boot(product, lambda b: b['drivers'][0].update(bindings=[]))
+        with self.assertRaisesRegex(ValueError, 'hardware provider cannot carry software bindings'):
             self.check(product)
 
     def test_explicit_provider_binding_zero_is_exact(self):
@@ -363,6 +420,7 @@ class ResidentComposition(unittest.TestCase):
         product = self.fixture()
         self.external(product)
         product['after_sd'] = {}
+        self.boot(product, lambda b: b['app_capabilities'][1]['image_source'].update(internal_fallback=False))
         with self.assertRaisesRegex(ValueError, 'missing external executable inventory'):
             self.check(product)
         product = self.fixture()
@@ -373,6 +431,41 @@ class ResidentComposition(unittest.TestCase):
         self.boot(product, lambda b: b['app_capabilities'][1]['image_source'].update(volume_instance=0))
         with self.assertRaisesRegex(ValueError, 'missing or ambiguous provider binding.*storage.volume'):
             self.check(product)
+
+    def test_absent_preferred_app_is_inspected_through_admitted_fallback(self):
+        product = self.fixture()
+        self.external(product)
+        product['after_sd'] = {}
+        result = self.check(product)
+        self.assertEqual([r['storage'] for r in result['applications']['files.json']['routes']], ['internal-fallback'])
+        self.assertEqual(result['unavailable_preferred_images'][0]['admitted_internal_fallback'], 'files.elf')
+        product['after']['files.elf'] = self.quick_client
+        with self.assertRaisesRegex(ValueError, 'internal-fallback: foreground contains compiled Quick'):
+            self.check(product)
+        del product['after']['files.elf']
+        with self.assertRaisesRegex(ValueError, 'missing internal executable inventory'):
+            self.check(product)
+
+    def test_absent_preferred_provider_with_fallback_is_recorded(self):
+        product = self.fixture()
+        path = 'Drivers/scene/image-' + digest(self.driver) + '.elf'
+        self.boot(product, lambda b: b['drivers'][-1].update(image_source={
+            'volume_instance': 9, 'path': path, 'internal_fallback': True}))
+        result = self.check(product)
+        self.assertEqual(result['unavailable_preferred_images'], [{
+            'manifest': 'scene/manifest.json', 'path': path, 'capability': 'storage.volume',
+            'volume_instance': 9, 'admitted_internal_fallback': 'scene/driver.elf'}])
+
+    def test_external_storage_files_source_uses_exact_selected_instance(self):
+        product = self.fixture()
+        self.external(product)
+        manifest = json.loads(product['after']['volume/manifest.json'])
+        manifest['provides'] = [cap('storage.files')]
+        product['after']['volume/manifest.json'] = encode(manifest)
+        self.boot(product, lambda b: b['drivers'][1].update(instance_id=0))
+        self.boot(product, lambda b: b['app_capabilities'][1]['image_source'].update(
+            capability='storage.files', volume_instance=0))
+        self.check(product)
 
     def test_shared_controller_bytes_and_complete_lane_mapping(self):
         products = self.products()
