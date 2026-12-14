@@ -15,7 +15,9 @@ typedef struct {
  bool captured[UINT8_MAX+1u];
  risc_canvas_api_v1 api;
  risc_canvas_binding_v1 binding;
- bool companion_bound;
+ bool companion_bound,sleep_reserved,sleep_bound;
+ const risc_touch_api_v1*sleep_touch;
+ const risc_input_navigation_api_v1*sleep_navigation;
  risc_canvas_presentation_v1 presentation;
 } canvas_provider;
 static inline int32_t canvas_provider_geometry_refresh(canvas_provider*p){
@@ -124,7 +126,7 @@ static int32_t canvas_provider_geometry(void*ctx,uint64_t session,risc_canvas_ge
  uint32_t h=m->output_height>m->safe.height?(uint32_t)((uint64_t)m->safe.height*m->height/m->output_height):m->height;
  *out=(risc_canvas_geometry_v1){sizeof(*out),p->frames.revision,m->width,m->height,{(int32_t)x,(int32_t)y,w,h}};return RISC_CANVAS_OK;
 }
-static int32_t canvas_provider_begin(void*ctx,uint64_t s,risc_canvas_frame_v1*out){canvas_provider*p=ctx;int32_t rc=canvas_frames_fence(&p->frames,s);if(rc)return rc;rc=canvas_provider_geometry_refresh(p);return rc?rc:canvas_frames_begin(&p->frames,s,out);}
+static int32_t canvas_provider_begin(void*ctx,uint64_t s,risc_canvas_frame_v1*out){canvas_provider*p=ctx;int32_t rc=canvas_frames_fence(&p->frames,s);if(rc)return rc;if(p->sleep_reserved)return RISC_CANVAS_BUSY;rc=canvas_provider_geometry_refresh(p);return rc?rc:canvas_frames_begin(&p->frames,s,out);}
 static int32_t canvas_provider_submit(void*ctx,uint64_t s,uint64_t lease,uint64_t*out){canvas_provider*p=ctx;int32_t rc=canvas_frames_fence(&p->frames,s);if(rc)return rc;rc=canvas_provider_geometry_refresh(p);return rc?rc:canvas_frames_submit(&p->frames,s,lease,out);}
 static int32_t canvas_provider_cancel(void*ctx,uint64_t s,uint64_t lease){return canvas_frames_cancel(&((canvas_provider*)ctx)->frames,s,lease);}
 static int32_t canvas_provider_poll(void*ctx,uint64_t s,uint64_t id,risc_canvas_receipt_v1*out){return canvas_frames_poll(&((canvas_provider*)ctx)->frames,s,id,out);}
@@ -134,9 +136,10 @@ static int32_t canvas_provider_quiesce(void*ctx,uint64_t s){
  for(canvas_receipt_node*n=c->receipts;n;n=n->next){risc_canvas_receipt_v1 receipt={.struct_size=sizeof(receipt)};rc=canvas_frames_poll(c,s,n->id,&receipt);if(rc)return rc;if(!canvas_receipt_settled(receipt.state))return RISC_CANVAS_AGAIN;}
  rc=canvas_provider_input_release(p);if(rc)return rc;c->quiesced=true;return RISC_CANVAS_OK;
 }
-static int32_t canvas_provider_resume(void*ctx,uint64_t s){canvas_provider*p=ctx;int32_t rc=canvas_frames_fence(&p->frames,s);if(rc)return rc;rc=canvas_provider_geometry_refresh(p);if(rc)return rc;rc=canvas_provider_input_acquire(p);if(rc){int32_t cleanup=canvas_provider_input_release(p);return cleanup?cleanup:rc;}p->input_gap=true;p->gap_emitted=false;p->frames.quiesced=false;return RISC_CANVAS_OK;}
+static int32_t canvas_provider_resume(void*ctx,uint64_t s){canvas_provider*p=ctx;int32_t rc=canvas_frames_fence(&p->frames,s);if(rc)return rc;if(p->sleep_reserved)return RISC_CANVAS_BUSY;rc=canvas_provider_geometry_refresh(p);if(rc)return rc;rc=canvas_provider_input_acquire(p);if(rc){int32_t cleanup=canvas_provider_input_release(p);return cleanup?cleanup:rc;}p->input_gap=true;p->gap_emitted=false;p->frames.quiesced=false;return RISC_CANVAS_OK;}
 static int32_t canvas_provider_close(void*ctx,uint64_t s){
- canvas_provider*p=ctx;int32_t rc=canvas_provider_quiesce(ctx,s);if(rc)return rc;
+ canvas_provider*p=ctx;int32_t rc=canvas_frames_fence(&p->frames,s);if(rc)return rc;if(p->sleep_reserved)return RISC_CANVAS_BUSY;
+ rc=canvas_provider_quiesce(ctx,s);if(rc)return rc;
  p->subscription=0;while(p->frames.receipts){canvas_receipt_node*n=p->frames.receipts;p->frames.receipts=n->next;free(n);}p->frames.session=0;return RISC_CANVAS_OK;
 }
 /* Reuse scene host's independent raw-touch rotation policy. Display rotation
@@ -250,14 +253,18 @@ static int32_t canvas_provider_copy_completed(void*ctx,uint64_t session,uint32_t
  canvas_provider*p=ctx;int32_t rc=canvas_frames_fence(&p->frames,session);if(rc)return rc;
  rc=canvas_provider_geometry_refresh(p);return rc?rc:canvas_frames_copy_completed(&p->frames,session,revision,out,size,stride);
 }
-static int32_t canvas_provider_bind_inputs(void*ctx,uint64_t session,const risc_touch_api_v1*t,const risc_input_navigation_api_v1*n){
+static int32_t canvas_provider_bind_inputs_owned(void*ctx,uint64_t session,const risc_touch_api_v1*t,const risc_input_navigation_api_v1*n,bool restoring){
  canvas_provider*p=ctx;int32_t rc=canvas_frames_fence(&p->frames,session);if(rc)return rc;
+ if(p->sleep_reserved&&!restoring)return RISC_CANVAS_BUSY;
  if(p->frames.lease||p->frames.receipts||p->companion_bound)return RISC_CANVAS_BUSY;
  if(p->touch||p->navigation||(!t&&!n))return RISC_CANVAS_UNSUPPORTED;
  p->touch=t;p->navigation=n;
  rc=canvas_provider_input_acquire(p);
  if(rc){int32_t cleanup=canvas_provider_input_release(p);if(cleanup)return cleanup;p->touch=NULL;p->navigation=NULL;return rc;}
  p->companion_bound=true;p->input_gap=true;p->gap_emitted=false;return RISC_CANVAS_OK;
+}
+static int32_t canvas_provider_bind_inputs(void*ctx,uint64_t session,const risc_touch_api_v1*t,const risc_input_navigation_api_v1*n){
+ return canvas_provider_bind_inputs_owned(ctx,session,t,n,false);
 }
 static int32_t canvas_provider_unbind_inputs(void*ctx,uint64_t session){
  canvas_provider*p=ctx;
@@ -269,9 +276,29 @@ static int32_t canvas_provider_unbind_inputs(void*ctx,uint64_t session){
  p->touch=NULL;p->navigation=NULL;p->companion_bound=false;p->input_gap=true;p->gap_emitted=false;
  memset(p->captured,0,sizeof(p->captured));return RISC_CANVAS_OK;
 }
+static int32_t canvas_provider_reserve_sleep(void*ctx,uint64_t session){
+ canvas_provider*p=ctx;int32_t rc=canvas_frames_fence(&p->frames,session);if(rc)return rc;
+ if(p->sleep_reserved)return RISC_CANVAS_OK;
+ if(p->frames.lease||p->frames.receipts||p->frames.seeded.frame)return RISC_CANVAS_BUSY;
+ rc=canvas_provider_quiesce(p,session);if(rc)return rc;
+ p->sleep_touch=p->touch;p->sleep_navigation=p->navigation;p->sleep_bound=p->companion_bound;
+ p->sleep_reserved=true;return RISC_CANVAS_OK;
+}
+static int32_t canvas_provider_finish_sleep(void*ctx,uint64_t session,bool restored){
+ canvas_provider*p=ctx;
+ if(!session||p->frames.session!=session||!p->sleep_reserved)return RISC_CANVAS_STALE;
+ if(!restored){p->frames.retained=true;return RISC_CANVAS_RETAINED;}
+ int32_t rc=canvas_frames_fence(&p->frames,session);if(rc)return rc;
+ if(p->sleep_bound){
+  rc=p->companion_bound?canvas_provider_input_acquire(p):
+   canvas_provider_bind_inputs_owned(p,session,p->sleep_touch,p->sleep_navigation,true);
+  if(rc)return rc;
+ }
+ p->sleep_reserved=p->sleep_bound=false;p->sleep_touch=NULL;p->sleep_navigation=NULL;return RISC_CANVAS_OK;
+}
 static inline void canvas_provider_init(canvas_provider*p,const risc_display_output_api_v1*display,const risc_touch_api_v1*touch,uint32_t rotation){
  memset(p,0,sizeof(*p));p->frames.display=display;p->touch=touch;p->rotation=rotation;
  p->presentation=(risc_canvas_presentation_v1){sizeof(p->presentation),1,RISC_CANVAS_PRESENTATION_TAG,p,canvas_provider_present,canvas_provider_seed,0,canvas_provider_orientation,canvas_provider_copy_completed};
  p->api=(risc_canvas_api_v1){1,sizeof(p->api),RISC_CANVAS_TAG,p,canvas_provider_open,canvas_provider_geometry,canvas_provider_begin,canvas_provider_submit,canvas_provider_cancel,canvas_provider_poll,canvas_provider_forget,canvas_provider_next,canvas_provider_contacts,canvas_provider_quiesce,canvas_provider_resume,canvas_provider_close};
- p->binding=(risc_canvas_binding_v1){sizeof(p->binding),1,RISC_CANVAS_BINDING_TAG,p,canvas_provider_bind_inputs,canvas_provider_unbind_inputs};
+ p->binding=(risc_canvas_binding_v1){sizeof(p->binding),1,RISC_CANVAS_BINDING_TAG,p,canvas_provider_bind_inputs,canvas_provider_unbind_inputs,canvas_provider_reserve_sleep,canvas_provider_finish_sleep};
 }

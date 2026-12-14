@@ -73,7 +73,7 @@ static int shared_home_contexts_query(uint32_t reason) {
  return portable_home_readiness_query(&state,reason);
 }
 #endif
-static int32_t resident_dispatch(void *context,const risc_resident_request_v1 *request,risc_resident_reply_v1 *reply) {
+static int32_t resident_dispatch_body(void *context,const risc_resident_request_v1 *request,risc_resident_reply_v1 *reply) {
  (void)context;
  if(native_custody_retained)return RISC_RESIDENT_RETAINED;
 #ifdef PORTABLE_QUICK_ATOMIC_PREFERENCES
@@ -127,8 +127,12 @@ static int32_t resident_dispatch(void *context,const risc_resident_request_v1 *r
  if(failed || surface.frame || paper_token || !display_settled || alarm_modal || quick_modal)return RISC_RESIDENT_BUSY;
 #ifdef PORTABLE_SHARED_HOME_CANVAS
  if(!alarm_pixels||surface_format!=RISC_DISPLAY_FORMAT_MONO1)return RISC_RESIDENT_BUSY;
- if(!home_canvas_copy_completed(&shared_canvas,alarm_pixels,quick_frame_bytes(),(uint32_t)quick_row_bytes()))
-  return native_custody_retained?RISC_RESIDENT_RETAINED:RISC_RESIDENT_BUSY;
+ if(!home_canvas_resume(&shared_canvas))return native_custody_retained?RISC_RESIDENT_RETAINED:RISC_RESIDENT_BUSY;
+ if(!home_canvas_copy_completed(&shared_canvas,alarm_pixels,quick_frame_bytes(),(uint32_t)quick_row_bytes())){
+  if(native_custody_retained)return RISC_RESIDENT_RETAINED;
+  if(!home_canvas_quiesce(&shared_canvas)){portable_adapter_retain_silent();return RISC_RESIDENT_RETAINED;}
+  return RISC_RESIDENT_BUSY;
+ }
 #else
  const risc_display_output_api_v1_snapshot *snapshot=risc_display_output_snapshot(display);
  if(!snapshot || !alarm_pixels || surface_format!=RISC_DISPLAY_FORMAT_MONO1)return RISC_RESIDENT_BUSY;
@@ -179,6 +183,20 @@ static int32_t resident_dispatch(void *context,const risc_resident_request_v1 *r
  if(home_status!=RISC_RESIDENT_OK)return home_status;
  reply->flags=RISC_RESIDENT_REPLY_REDRAW|RISC_RESIDENT_REPLY_CONFIGURATION_CHANGED;
  return return_home || resident_launch_pending || resident_sleep_pending?RISC_RESIDENT_EXIT:RISC_RESIDENT_OK;
+}
+static int32_t resident_dispatch(void *context,const risc_resident_request_v1 *request,risc_resident_reply_v1 *reply) {
+ int32_t result=resident_dispatch_body(context,request,reply);
+#ifdef PORTABLE_SHARED_HOME_CANVAS
+ /* Every clean modal/policy return relinquishes physical presentation. POLL
+  * and pure queries leave an already-quiesced Home untouched, preserving the
+  * foreground's permitted input continuity. Never call a provider after an
+  * uncertain callback outcome. */
+ if((result==RISC_RESIDENT_OK||result==RISC_RESIDENT_BUSY||result==RISC_RESIDENT_EXIT)&&!native_custody_retained&&
+    !home_canvas_quiesce(&shared_canvas)){
+  portable_adapter_retain_silent();return RISC_RESIDENT_RETAINED;
+ }
+#endif
+ return result;
 }
 static int resident_launch_refused(void) {
  if(native_custody_retained)return -1;

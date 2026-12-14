@@ -44,6 +44,9 @@ def run(runtime,output):
   raster_row=build(compiler,include,output/'canvas-raster',raster,[source,support],defines=['-DRISC_CANVAS_RASTER_PROVIDER'],normalize_relocations=True)
   raster_repeat=build(compiler,include,output/'canvas-raster-repeat',raster,[source,support],defines=['-DRISC_CANVAS_RASTER_PROVIDER'],normalize_relocations=True)
   assert raster_row['sha256']==raster_repeat['sha256']
+  for folder,receipt in [('canvas-raster',raster_row),('canvas-raster-repeat',raster_repeat)]:
+   receipt['source_sha256'].update({str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'Services/canvas_host').glob('*.h')})
+   json_write(output/folder/'build.json',receipt)
   subprocess.run([str(validator),str(output/'canvas-raster/driver.elf')],check=True)
   input_manifest=json.loads((ROOT/'Services/canvas_input/manifest.json').read_text())
   input_source=ROOT/'Services/canvas_input/input.c'

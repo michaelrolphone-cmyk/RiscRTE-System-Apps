@@ -71,5 +71,8 @@ static int32_t resident_loading(void *context,const char *path) {
   return RISC_RESIDENT_RETAINED;
  }
  resident_neutral();
+#ifdef PORTABLE_SHARED_HOME_CANVAS
+ if(!home_canvas_quiesce(&shared_canvas)){portable_adapter_retain_silent();return RISC_RESIDENT_RETAINED;}
+#endif
  return RISC_RESIDENT_OK;
 }
