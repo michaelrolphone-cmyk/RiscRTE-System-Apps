@@ -660,11 +660,12 @@ jobs:
           set -euo pipefail
           python3 System/scripts/stage_home_resident_originals.py \
             --archive "$RUNNER_TEMP/files-original.zip" --lists incoming/lists/target/lists/lists.elf \
-            --packages closure/packages | tee closure/qualification/first-adoption-originals.json
+            --packages closure/packages --cohort incoming/cohort/composed \
+            --symbols closure/qualification/resident-symbols.json | tee closure/qualification/first-adoption-originals.json
           python3 System/scripts/prepare_home_cohort_plan.py --cohort incoming/cohort/composed \
             --packages closure/packages --output closure/plan.json --home closure/application \
             --resident-first-adoption \
-            --resident-symbols System/docs/shared-home/unification-20261213/first-adoption/original-symbols.json \
+            --resident-symbols closure/qualification/resident-symbols.json \
             --resident-qualification closure/qualification/watch-wave-resident.json
       - name: Verify every product and pack the fixed-size stores
         run: |

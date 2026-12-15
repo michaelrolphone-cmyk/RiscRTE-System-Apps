@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from zipfile import ZipFile
-from stage_home_resident_originals import stage
+from stage_home_resident_originals import stage, bind_x4, x4_evidence
 
 
 def digest(data):
@@ -35,6 +35,33 @@ class ResidentOriginals(unittest.TestCase):
 
     def stage(self, contexts=b'contexts', lists=b'lists'):
         return stage(self.archive, contexts, lists, self.root, self.receipt, self.evidence)
+
+    def test_reviewed_direct_links_only(self):
+        pins = x4_evidence()
+        self.assertEqual(len(pins), 19)
+        self.assertEqual(sum(image == entry['sha256'] for image, entry in pins.items()), 7)
+        self.stage()
+        reviewed = {digest(b'full'): {'path':'originals/one.elf', 'sha256':digest(b'full')},
+                    digest(b'small'): {'path':'originals/two.elf', 'sha256':digest(b'other')}}
+        images = {digest(x):x for x in (b'full', b'small')}
+        bound, pending = bind_x4(images, self.root, reviewed)
+        self.assertEqual(set(bound), {digest(b'full')})
+        self.assertEqual(pending, ['two.elf'])
+        self.assertEqual((self.root / bound[digest(b'full')]['path']).read_bytes(), b'full')
+
+    def test_supplied_original_needs_exact_hash(self):
+        self.stage()
+        folder = self.root / 'originals'
+        folder.mkdir()
+        pin = {digest(b'compact'): {'path':'originals/test.elf', 'sha256':digest(b'full')}}
+        images = {digest(b'compact'):b'compact'}
+        (folder/'test.elf').write_bytes(b'compact')
+        with self.assertRaisesRegex(ValueError, 'digest differs'):
+            bind_x4(images, self.root, pin, self.root)
+        (folder/'test.elf').write_bytes(b'full')
+        bound, pending = bind_x4(images, self.root, pin, self.root)
+        self.assertFalse(pending)
+        self.assertEqual((self.root / bound[digest(b'compact')]['path']).read_bytes(), b'full')
 
     def test_full_original_and_fresh_directory(self):
         self.stage()

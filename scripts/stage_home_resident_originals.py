@@ -50,12 +50,77 @@ def stage(archive, contexts, lists, packages, receipt, evidence):
             'symbol_evidence': evidence}
 
 
+def x4_evidence():
+    result = {}
+    for group in ('14', 'timecard-buttons', 'updaters', 'reader'):
+        path = PINS.parent / ('x4-originals-' + group) / 'symbol-evidence.json'
+        mapping = json.loads(path.read_text())
+        if result.keys() & mapping.keys():
+            raise ValueError('Duplicate X4 evidence identity')
+        result.update(mapping)
+    if len(result) != 19 or sum(k == v['sha256'] for k, v in result.items()) != 7:
+        raise ValueError('Review X4 custody changes before selecting new inputs')
+    return result
+
+
+def stage_x4(cohort, packages, reviewed, bundle=None):
+    # An installed ELF counts as its own original ONLY for a reviewed direct
+    # link whose producer has independently established the full-file hash.
+    from assemble_shared_home_cohort import read_lane
+    from check_resident_ui_cohort import read_inventory
+    entries, sd = read_lane(cohort, 'x4')
+    _, apps, _ = read_inventory(entries, sd, 'x4 original custody')
+    images = {hashlib.sha256(data).hexdigest(): data
+              for app in apps.values() for _, _, data in app['routes']}
+    return bind_x4(images, packages, reviewed, bundle)
+
+
+def bind_x4(images, packages, reviewed, bundle=None):
+    evidence, pending, staged = {}, [], {}
+    for image, record in reviewed.items():
+        name = Path(record['path']).name
+        if record['path'] != 'originals/' + name or not name.endswith('.elf') or name in staged:
+            raise ValueError('Unsafe or duplicate X4 evidence path')
+        if image not in images:
+            raise ValueError('X4 image differs from reviewed inventory: ' + name)
+        digest = record['sha256']
+        if image == digest:
+            data = images[image]
+        elif bundle is not None and (bundle / 'originals' / name).is_file():
+            data = (bundle / 'originals' / name).read_bytes()
+        else:
+            pending.append(name)
+            continue
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError('X4 original digest differs: ' + name)
+        staged[name] = data
+        evidence[image] = {'path': 'resident-originals/x4/' + name, 'sha256': digest}
+    target = packages / 'resident-originals' / 'x4'
+    target.mkdir(exist_ok=False)
+    for name, data in staged.items():
+        (target / name).write_bytes(data)
+    return evidence, pending
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('archive', 'lists', 'packages'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--cohort', type=Path, required=True)
+    parser.add_argument('--symbols', type=Path, required=True)
+    parser.add_argument('--x4-bundle', type=Path)
     args = parser.parse_args()
-    print(json.dumps(stage(args.archive, (args.packages / 'contexts/contexts.elf').read_bytes(),
-                           args.lists.read_bytes(), args.packages,
-                           json.loads((PINS / 'files-retained-original-verification.json').read_text()),
-                           json.loads((PINS / 'original-symbols.json').read_text())), indent=2))
+    receipt = stage(args.archive, (args.packages / 'contexts/contexts.elf').read_bytes(),
+                    args.lists.read_bytes(), args.packages,
+                    json.loads((PINS / 'files-retained-original-verification.json').read_text()),
+                    json.loads((PINS / 'original-symbols.json').read_text()))
+    added, missing = stage_x4(args.cohort, args.packages, x4_evidence(), args.x4_bundle)
+    if added.keys() & receipt['symbol_evidence'].keys():
+        raise ValueError('X4 evidence conflicts with the existing shared originals')
+    receipt['symbol_evidence'].update(added)
+    receipt['x4_staged_count'] = len(added)
+    receipt['x4_reviewed_but_not_staged'] = missing
+    receipt['x4_unresolved_producers'] = ['settings.elf', 'battery.elf']
+    with args.symbols.open('x') as handle:
+        json.dump(receipt['symbol_evidence'], handle, indent=2, sort_keys=True)
+    print(json.dumps(receipt, indent=2))
