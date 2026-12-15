@@ -3,8 +3,16 @@
 `prepare_home_cohort_plan.py --resident-first-adoption` adds a reviewed resident
 policy to the exact retained Watch and Waveshare inventories. It qualifies a
 historical software composition. It does not select a current device upgrade.
-The default plan generator and the final complete-cohort gate keep their existing
-behavior.
+The Complete shared Home workflow explicitly selects this mode. It stages
+Files from the hash-pinned owning archive, Contexts from the joined package
+and Lists from the current source reproduction. The workflow saves the
+partial report in `closure/qualification/watch-wave-resident.json` before
+running the unchanged full gate. It cannot infer original symbols for X4
+from a compact image. Missing inputs stop assembly.
+
+The default CLI still requires the explicit adoption option. This first
+adoption is the base for subsequent Calculator and Stopwatch selections.
+Those additional selections have their own recipes and receipts.
 
 The input is the retained cohort from System Apps artifact `15304622067`, SHA-256
 `059af73cb89fad7ea2106c3c9833b5f245e4418285ec7ac7a7fea3e48f2edbce`.
