@@ -344,13 +344,18 @@ static void activate(const hit *h){
     if(h->kind==HIT_PREVIOUS){turn_page(-1);return;}
     if(h->kind==HIT_NEXT){turn_page(1);return;}
     if(h->kind==HIT_POINTER)return; /* Never degrade a pointer to a click action. */
-    if(model->components&&component_activate(h))return;
+    unsigned prior_focus=path.focus[path.depth-1],prior_part=focus_part;
+    if(model->components&&component_activate(h)){
+        if(prior_focus!=path.focus[path.depth-1]||prior_part!=focus_part)dirty=true;
+        return;
+    }
     int i=node_index(&document,h->node);if(i<0)return;
     const risc_scene_node_v1 *n=&document.nodes[i];
     if(n->route!=current_route()||(n->flags&RISC_SCENE_HIDDEN))return;
     if((n->flags&RISC_SCENE_DISABLED)&&!(n->kind==RISC_SCENE_KEYBOARD_NODE&&
        (n->flags&RISC_SCENE_KEYBOARD_PASSWORD)&&h->value==RISC_SCENE_KEY_VISIBILITY))return;
     path.focus[path.depth-1]=n->id;
+    if(prior_focus!=path.focus[path.depth-1]||prior_part!=focus_part)dirty=true;
     if(n->kind==RISC_SCENE_KEYBOARD_NODE){keyboard_emit(n,(unsigned)h->value);return;}
     if(h->kind==HIT_LINK)(void)navigate_impl(RISC_SCENE_PUSH,n->target);
     else if(h->kind==HIT_VALUE)emit(RISC_SCENE_VALUE_EVENT,n->id,n->action,h->value);

@@ -14,6 +14,11 @@ int main(int argc,char **argv){
  assert(argc==2);bool paper=!strcmp(argv[1],"paper");if(paper){w=800;h=480;format=1;prof=(risc_scene_profile_v1){1,sizeof(prof),1,3,88,20,0,0xffff,0,270,0,0};}
  startup();assert(!api->close(NULL,session));components=risc_scene_components_get_v1(api);assert(components);component_document();expected_intent=RISC_DISPLAY_PRESENT_LOW_LATENCY;assert(!components->open(NULL,&rich,NULL,&session));settle();
  unsigned scale=paper?2:1;touch_tap(25*scale,70*scale);risc_scene_event_v1 e;assert(tick(&e)==0&&e.node==1&&e.kind==RISC_SCENE_VALUE_EVENT&&e.action==10&&e.value==1);
+ /* Focus repaint must not depend on an app document update. */
+ unsigned focus_frames=submits;settle();assert(submits==focus_frames+1&&"repaint focus without an app update");
+ focus_frames=submits;touch_tap(25*scale,70*scale);
+ assert(tick(&e)==0&&e.node==1&&e.kind==RISC_SCENE_VALUE_EVENT&&e.action==10&&e.value==1);
+ settle();assert(submits==focus_frames&&"do not repaint identical focus");
  rich.revision++;rich.nodes[0].value=1;assert(!components->update(NULL,session,&rich));
  touch_tap(100*scale,70*scale);assert(tick(&e)==0&&e.node==1&&e.action==20);
  /* Finger-follow scrolling changes logical hit targets before a physical
