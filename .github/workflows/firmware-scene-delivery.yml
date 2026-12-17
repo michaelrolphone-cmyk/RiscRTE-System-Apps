@@ -107,7 +107,7 @@ jobs:
           for output in providers providers-repeat; do
             python System/scripts/build_portable_updates.py --services-only --product watch --output-dir "evidence/$output/watch" 2>&1 | tee "evidence/logs/$output-watch.log"
             python System/scripts/build_portable_updates.py --services-only --product-policy-header WaveProduct/profiles/WaveshareUpdatePolicy.h --output-dir "evidence/$output/wave" 2>&1 | tee "evidence/logs/$output-wave.log"
-            python System/scripts/build_portable_updates.py --services-only --product x4 --catalog-url https://raw.githubusercontent.com/michaelrolphone-cmyk/RiskRTE-XTEINK-X4-PRO/release-index/release-index.json --output-dir "evidence/$output/x4" 2>&1 | tee "evidence/logs/$output-x4.log"
+            python System/scripts/build_portable_updates.py --services-only --product x4 --catalog-url https://raw.githubusercontent.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/release-index/release-index.json --output-dir "evidence/$output/x4" 2>&1 | tee "evidence/logs/$output-x4.log"
           done
           python - <<'PYCODE'
           import hashlib,json
