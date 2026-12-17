@@ -29,11 +29,12 @@ def product_policy(args, parser):
   if portable_native_toolbar_build.selected(args):parser.error('X4 native time requires --product x4')
   return [],{'product':'twatch-s3','feed':'watch-default'}
  if not portable_native_toolbar_build.selected(args) and not args.services_only:parser.error('X4 apps require --time-profile x4-native-time')
- expected='https://raw.githubusercontent.com/michaelrolphone-cmyk/RiskRTE-XTEINK-X4-PRO/release-index/release-index.json'
+ repository='michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO'
+ expected=f'https://raw.githubusercontent.com/{repository}/release-index/release-index.json'
  if url and url!=expected:parser.error('X4 catalog must use its explicit product repository release-index')
  flags=['-DUPDATE_PRODUCT_X4']
  if url:flags+=['-DUPDATE_CATALOG_URL="'+url+'"']
- return flags,{'product':'xteink-x4-pro','repository':'michaelrolphone-cmyk/RiskRTE-XTEINK-X4-PRO','catalog_url':url or '', 'feed_configured':bool(url),'runtime_only':False}
+ return flags,{'product':'xteink-x4-pro','repository':repository,'catalog_url':url or '', 'feed_configured':bool(url),'runtime_only':False}
 
 def build(args,parser=None):
  parser=parser or argparse.ArgumentParser()
