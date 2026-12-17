@@ -60,12 +60,14 @@ def main():
     sys.path.insert(0, str(args.bootfs_tools.resolve()))
     import read_only_spiffs
     import assemble_firmware_scene_delivery as assembler
+    import publish_firmware_scene as publisher
     from compose_shared_app_cohort import encode
     from image_envelope import MAGIC, decode_image
 
     baseline_path = ROOT / "docs/shared-firmware/baseline.json"
     source_paths = [Path(__file__).resolve(), Path(assembler.__file__).resolve(),
-                    baseline_path, Path(read_only_spiffs.__file__).resolve()]
+                    baseline_path, Path(read_only_spiffs.__file__).resolve(),
+                    Path(publisher.__file__).resolve()]
     source_hashes = {str(p): sha(p.read_bytes()) for p in source_paths}
     baseline = json.loads(baseline_path.read_text())
     assembly = json.loads((args.assembly / "assembly.json").read_text())
@@ -299,6 +301,23 @@ def main():
     tampered["boot.json"] = encode(boot)
     test("reject-candidate-provider-route-digest", lambda: exact_output("x4", tampered, observed_sd["x4"]),
          "Unexpected internal bytes")
+
+    # Exercise the publication gate without adding or renaming product cases.
+    publisher.verify_assembly_cases({"passed": True, "tests": results})
+    replacement = next(i for i, row in enumerate(results)
+                       if row["name"] == "reject-historical-x4-updater-owner")
+    for forged in (
+        results[:replacement] + results[replacement + 1:],
+        results[:replacement] + [results[0]] + results[replacement + 1:],
+        results[:replacement] + [{"name": "unreviewed-case", "passed": True}] + results[replacement + 1:],
+        results[:replacement] + [{**results[replacement], "passed": 1}] + results[replacement + 1:],
+    ):
+        try:
+            publisher.verify_assembly_cases({"passed": True, "tests": forged})
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Publication accepted incomplete assembly evidence")
 
     for path, digest in source_hashes.items():
         require(sha(Path(path).read_bytes()) == digest, "Qualification source changed during run: " + path)

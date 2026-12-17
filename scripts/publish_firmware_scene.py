@@ -4,8 +4,31 @@ import argparse,json,os,re,urllib.error,urllib.parse,urllib.request,zipfile,tarf
 from pathlib import Path
 from compose_shared_app_cohort import tree,encode,digest
 from image_envelope import MAGIC,decode_image
+from assemble_firmware_scene_delivery import validate_provider_policy
 from publish_touchpad_shared import require,archive
 ROOT=Path(__file__).resolve().parents[1]
+LANES=('watch','wave','x4')
+REQUIRED_ASSEMBLY_CASES=frozenset({
+ 'actual-assembler-control','reject-historical-x4-updater-owner',
+ 'reject-original-provider-content-digest','reject-unrelated-sd-mutation',
+ 'reject-candidate-provider-route-digest',
+} | {
+ name for lane in LANES for name in (
+  'real-assembly-exact-delta-and-roundtrip-'+lane,
+  'reject-missing-native-catalog-'+lane,
+  'reject-unrelated-internal-mutation-'+lane,
+ )
+} | {'reject-provider-swap-'+lane+'-from-'+donor for lane in LANES for donor in LANES if lane!=donor})
+
+def verify_assembly_cases(receipt):
+ tests=receipt.get('tests')
+ require(receipt.get('passed') is True and isinstance(tests,list),'Independent assembly cases missing')
+ require(all(isinstance(t,dict) and type(t.get('name')) is str and t.get('passed') is True
+             for t in tests),'Independent assembly cases missing')
+ names=[t['name'] for t in tests]
+ require(len(names)==len(set(names)) and set(names)==REQUIRED_ASSEMBLY_CASES,
+         'Independent assembly cases missing, duplicated, or unexpected')
+
 def verify(root,commit):
  require(re.fullmatch('[0-9a-f]{40}',commit),'Exact source commit required')
  require((root/'source/System.head').read_text().strip()==commit,'Source commit differs')
@@ -61,13 +84,14 @@ def verify(root,commit):
   for suffix in ('store.bin','sd-apps.zip'):files[lane+'-'+suffix]=base/suffix
   provider=root/'providers'/lane/'software-update-firmware'
   require(digest((provider/'driver.elf').read_bytes())==row['provider_sha256'],'Provider ELF differs')
-  pr=json.loads((provider/'build-record.json').read_text());policy=dict(pr['update_policy']);policy.pop('header',None)
+  pr=json.loads((provider/'build-record.json').read_text())
   require(pr['repository_commit']==commit and not pr['working_tree_dirty'] and pr['sha256']==row['provider_sha256'],'Provider build source differs')
-  require(policy==baseline['authority'][lane]['provider_policy'] and '-DUPDATE_FIRMWARE=1' in pr['build_defines'],'Provider policy differs')
+  validate_provider_policy(baseline['authority'][lane],pr,lane)
+  require(encode(row['provider_policy'])==encode(pr['update_policy']) and '-DUPDATE_FIRMWARE=1' in pr['build_defines'],'Provider policy differs')
   for path,h in pr['source_sha256'].items():check_source(path,h,'System')
   for name in ('driver.elf','manifest.json','build-record.json'):files[lane+'-update-'+name]=provider/name
  negative=json.loads((root/'assembly-negative/receipt.json').read_text())
- require(negative['passed'] and len(negative['tests'])==19 and all(t['passed'] for t in negative['tests']),'Independent assembly cases missing')
+ verify_assembly_cases(negative)
  require(negative['assembly_sha256']==digest((root/'assembly/assembly.json').read_bytes()) and negative['application_sha256']==sha,'Independent assembly binding differs')
  for path,h in negative['source_sha256'].items():check_source(path,h)
  repeated=json.loads((root/'providers-repeat/receipt.json').read_text())
