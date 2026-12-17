@@ -906,6 +906,13 @@
         "catalog_url": "https://raw.githubusercontent.com/michaelrolphone-cmyk/RiskRTE-XTEINK-X4-PRO/release-index/release-index.json",
         "feed_configured": true,
         "runtime_only": false
+      },
+      "replacement_provider_policy": {
+        "product": "xteink-x4-pro",
+        "repository": "michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO",
+        "catalog_url": "https://raw.githubusercontent.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/release-index/release-index.json",
+        "feed_configured": true,
+        "runtime_only": false
       }
     }
   },

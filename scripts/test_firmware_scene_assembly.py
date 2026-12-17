@@ -12,6 +12,7 @@ import copy
 import hashlib
 import io
 import json
+import shutil
 import sys
 import zipfile
 from pathlib import Path, PurePosixPath
@@ -157,7 +158,8 @@ def main():
         provider_manifest = json.loads((provider / "manifest.json").read_text())
         provider_record = json.loads((provider / "build-record.json").read_text())
         policy = {k: v for k, v in provider_record["update_policy"].items() if k != "header"}
-        require(policy == authority["provider_policy"] and
+        expected_policy = authority.get("replacement_provider_policy", authority["provider_policy"])
+        require(encode(policy) == encode(expected_policy) and
                 provider_record["sha256"] == sha(provider_bytes), "Provider policy/ELF differs")
         require({k: v for k, v in provider_manifest.items() if k != "version"} ==
                 {k: v for k, v in original["manifest"].items() if k != "version"},
@@ -231,6 +233,19 @@ def main():
             (args.output / (name + ".log")).write_text(capture.getvalue())
 
     test("actual-assembler-control", lambda: invoke("control"))
+    name = "reject-historical-x4-updater-owner"
+    fixture = args.output / "providers" / name
+    fixture.mkdir(parents=True)
+    for lane in ("watch", "wave"):
+        (fixture / lane).symlink_to((args.providers / lane).resolve(), target_is_directory=True)
+    old_path = args.providers / "x4" / "software-update-firmware"
+    new_path = fixture / "x4" / "software-update-firmware"
+    shutil.copytree(old_path, new_path)
+    record_path = new_path / "build-record.json"
+    record = json.loads(record_path.read_text())
+    record["update_policy"] = baseline["authority"]["x4"]["provider_policy"]
+    record_path.write_bytes(encode(record))
+    test(name, lambda: invoke(name, fixture), "Provider policy belongs to another product x4")
     for target in LANES:
         for donor in LANES:
             if donor == target:

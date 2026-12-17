@@ -6,6 +6,13 @@ from compose_shared_app_cohort import safe,encode,digest,write_tree
 from assemble_shared_home_cohort import inventory,fingerprint,pack_candidate
 from image_envelope import MAGIC,decode_image,encode_image,receipt as image_receipt
 ROOT=Path(__file__).resolve().parents[1]
+def validate_provider_policy(authority,record,lane):
+ policy=dict(record['update_policy']);policy.pop('header',None)
+ # The released predecessor and the replacement can have different policy
+ # witnesses. Match only the approved replacement when one is specified.
+ expected=authority.get('replacement_provider_policy',authority['provider_policy'])
+ if encode(policy)!=encode(expected):raise ValueError('Provider policy belongs to another product '+lane)
+
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ('application','providers','bootfs-tools','output'):
@@ -81,8 +88,7 @@ def main():
   if p_row not in boot['drivers'] or json.loads(before[p_name])!=old['manifest']:raise ValueError('Provider authority changed')
   package=a.providers/lane/'software-update-firmware';p_manifest=json.loads((package/'manifest.json').read_text());p_bytes=(package/'driver.elf').read_bytes();p_record=json.loads((package/'build-record.json').read_text())
   if p_record['sha256']!=digest(p_bytes) or p_manifest['version']!='0.1.7':raise ValueError('Provider source/build identity differs')
-  policy=dict(p_record['update_policy']);policy.pop('header',None)
-  if policy!=authority['provider_policy']:raise ValueError('Provider policy belongs to another product '+lane)
+  validate_provider_policy(authority,p_record,lane)
   if '-DUPDATE_FIRMWARE=1' not in p_record['build_defines']:raise ValueError('Firmware-only provider required')
   if {k:v for k,v in p_manifest.items() if k!='version'}!={k:v for k,v in old['manifest'].items() if k!='version'}:raise ValueError('Provider contract changed '+lane)
   out[p_name]=encode(p_manifest);out[p_path]=p_bytes;changed.update((p_name,p_path))
