@@ -258,4 +258,44 @@ class Overlay(unittest.TestCase):
   a['original_policy_rows']=[row['app_capabilities'][0]];a['policy_rows']=copy.deepcopy(a['original_policy_rows'])
   out,newsd,r=self.apply(b,sd,p,m)
   self.assertEqual(newsd['apps/home.elf'],b'\x7fELFcomplete-dual-view');self.assertEqual(newsd['books/read.epub'],sd['books/read.epub'])
+
+def _projection_capability(name):
+ return {'capability':name,'api':1}
+
+class ReviewedDeclarationProjection(unittest.TestCase):
+ def setUp(self):
+  self.common={'id':'shared-home','type':'application','entry':'app_main','requires':[_projection_capability('display')],'optional':[_projection_capability('app.data'),_projection_capability('rover'),_projection_capability('clock')]}
+  old={'id':'installed-home','type':'application','file_name':'default.elf','entry':'app_main'}
+  policy={'manifest':'default.json','grants':[dict(_projection_capability('display'),instance_id=5),dict(_projection_capability('app.data'),instance_id=0,namespace_id=61),dict(_projection_capability('clock'),instance_id=1)]}
+  self.before={'boot.json':encode({'drivers':[],'app_capabilities':[policy]}),'default.json':encode(old),'default.elf':b'old'}
+  self.alias={'manifest':'default.json','role':'controller','route':{'storage':'internal','path':'default.elf'},'original_policy_rows':[policy],'policy_rows':copy.deepcopy([policy]),'declaration_projection':{'manifest_sha256':fingerprint(self.common),'max_declarations':3}}
+ def apply_plan(self):
+  return overlay(self.before,{},dict(inventory_sha256=fingerprint(inventory(self.before,{})),aliases=[self.alias]),b'\x7fELFnew',self.common,Path('.'))[0]
+ def test_project_preserving_installed_identity_route_and_exact_grants(self):
+  out=self.apply_plan(); m=json.loads(out['default.json'])
+  self.assertEqual(m['id'],'installed-home')
+  self.assertEqual(m['requires'],[_projection_capability('display')])
+  self.assertEqual(m['optional'],[_projection_capability('app.data'),_projection_capability('clock')])
+  self.assertEqual(out['boot.json'],self.before['boot.json'])
+  self.assertEqual(out['default.elf'],b'\x7fELFnew')
+ def test_unprojected_default_unchanged(self):
+  del self.alias['declaration_projection']
+  self.assertEqual(json.loads(self.apply_plan()['default.json'])['optional'],self.common['optional'])
+ def test_fails_closed_on_stale_package(self):
+  self.common['optional'].append(_projection_capability('new'))
+  with self.assertRaisesRegex(ValueError,'Invalid reviewed'):self.apply_plan()
+ def test_fails_closed_below_granted_decl_count(self):
+  self.alias['declaration_projection']['max_declarations']=2
+  with self.assertRaisesRegex(ValueError,'exceed reviewed runtime limit'):self.apply_plan()
+ def test_fails_closed_on_missing_required_grant(self):
+  self.alias['policy_rows'][0]['grants'].pop(0)
+  with self.assertRaisesRegex(ValueError,'lacks a required grant'):self.apply_plan()
+ def test_fails_closed_on_undeclared_grant(self):
+  self.alias['policy_rows'][0]['grants'].append(dict(_projection_capability('unknown'),instance_id=0))
+  with self.assertRaisesRegex(ValueError,'undeclared grant'):self.apply_plan()
+ def test_projection_cannot_disguise_removing_old_namespace_grant(self):
+  self.alias['policy_rows'][0]['grants'].pop(1)
+  with self.assertRaisesRegex(ValueError,'removed without explicit substitution'):self.apply_plan()
+
+
 if __name__=='__main__':unittest.main()

@@ -207,6 +207,27 @@ def validate_resident_authority_delta(oldgrants,newgrants,delta,manifest,availab
    raise ValueError('Added resident authority provider absent')
  return copy.deepcopy(delta)
 
+def project_optional_declarations(manifest, policy_rows, projection):
+ # This is opt-in and bound to the reviewed package. Policy rows have already
+ # been matched against installed routes; never trim those authority rows.
+ if (not isinstance(projection,dict) or
+     set(projection)!={'manifest_sha256','max_declarations'} or
+     projection['manifest_sha256']!=fingerprint(manifest) or
+     type(projection['max_declarations']) is not int or projection['max_declarations']<=0):
+  raise ValueError('Invalid reviewed declaration projection')
+ required=declarations(manifest,'requires')
+ optional=declarations(manifest,'optional')
+ selected=set()
+ for row in policy_rows:
+  grants={(g['capability'],g['api']) for g in row.get('grants',[])}
+  if not required<=grants:raise ValueError('Projection lacks a required grant')
+  if not grants<=required|optional:raise ValueError('Projection contains an undeclared grant')
+  selected|=grants
+ if len(required|selected)>projection['max_declarations']:
+  raise ValueError('Projected declarations exceed reviewed runtime limit')
+ return [copy.deepcopy(r) for r in manifest.get('optional',[])
+         if (r['capability'],r['api']) in selected]
+
 def overlay(before, before_sd, plan, elf, common, packages, *, foreground_update=False):
  original=inventory(before,before_sd)
  if plan['inventory_sha256']!=fingerprint(original):raise ValueError('Reviewed inventory differs')
@@ -271,6 +292,9 @@ def overlay(before, before_sd, plan, elf, common, packages, *, foreground_update
    grant_checks.append((oldgrants,newgrants,alias.get('grant_substitutions',[]),authority_delta))
    if len({encode(g) for g in newgrants})!=len(newgrants):raise ValueError('Duplicate grant')
    boot['app_capabilities'][boot['app_capabilities'].index(oldrow)]=copy.deepcopy(newrow)
+  if 'declaration_projection' in alias:
+   new['optional']=project_optional_declarations(common,proposed,alias['declaration_projection'])
+   out[name]=encode(new)
  # Provider packages and exact binding rows come only from the reviewed plan.
  # Existing provider bytes/rows cannot be silently replaced.
  provider_paths=set();provider_sd_paths=set()
@@ -350,6 +374,8 @@ def overlay(before, before_sd, plan, elf, common, packages, *, foreground_update
   alias={key:copy.deepcopy(item[key]) for key in ('manifest','route','original_policy_rows','policy_rows')}
   alias['role']='controller'
   alias['grant_substitutions']=copy.deepcopy(item.get('grant_substitutions',[]))
+  if 'declaration_projection' in item:
+   alias['declaration_projection']=copy.deepcopy(item['declaration_projection'])
   if 'resident_authority_delta' in item:
    alias['resident_authority_delta']=copy.deepcopy(item['resident_authority_delta'])
   subplan={'inventory_sha256':fingerprint(inventory(out,sd)),'aliases':[alias]}
