@@ -692,7 +692,7 @@ jobs:
           python3 System/scripts/build_home_delivery.py --root closure --system System
           python3 System/scripts/publish_home_shared.py --build closure --expected-source '${{ github.event.pull_request.head.sha }}'
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ success() }}
         with:
           name: shared-home-qualified-products-${{ github.event.pull_request.head.sha }}
           path: closure/
