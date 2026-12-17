@@ -168,6 +168,46 @@ def validate_grant_substitutions(oldgrants,newgrants,substitutions,manifest,avai
  if any(g not in newgrants and g not in removed for g in oldgrants):raise ValueError('Existing grant removed without explicit substitution')
  return removed
 
+
+PERSISTENT_RESIDENT_AUTHORITIES=frozenset({
+ 'storage.key-value','storage.app-data','storage.preferences','storage.files',
+})
+
+def retained_optional_declarations(installed, package, before, after, retained):
+ """Carry only exact installed storage grants into the product declaration.
+
+ The canonical package and ELF stay byte-for-byte unchanged. Keeping the
+ installed owner's declaration prevents the preserving Runtime from dropping
+ its namespace merely because the replacement app no longer opens it.
+ """
+ if not isinstance(retained,list) or not retained:
+  raise ValueError('Explicit retained storage declarations required')
+ if not isinstance(after,list) or len(before)!=len(after):
+  raise ValueError('Retained storage policy row count changed')
+ installed_keys=declarations(installed,'requires')|declarations(installed,'optional')
+ package_keys=declarations(package,'requires')|declarations(package,'optional')
+ selected=set()
+ for row in retained:
+  if (not isinstance(row,dict) or set(row)!={'capability','api'} or
+      not isinstance(row['capability'],str) or row['capability'] not in PERSISTENT_RESIDENT_AUTHORITIES or
+      type(row['api']) is not int or row['api']<=0):
+   raise ValueError('Only explicit persistent storage declarations may be retained')
+  key=(row['capability'],row['api'])
+  if key in selected or key not in installed_keys or key in package_keys:
+   raise ValueError('Retained storage declaration differs from installed or package declarations')
+  witnessed=False
+  for oldrow,newrow in zip(before,after):
+   def matching(policy):
+    return sorted(encode(grant) for grant in policy.get('grants',[])
+                  if (grant.get('capability'),grant.get('api'))==key)
+   oldgrants=matching(oldrow)
+   if oldgrants!=matching(newrow):
+    raise ValueError('Retained storage grant differs from installed policy')
+   witnessed|=bool(oldgrants)
+  if not witnessed:raise ValueError('Retained storage declaration has no installed grant')
+  selected.add(key)
+ return copy.deepcopy(package.get('optional',[]))+copy.deepcopy(retained)
+
 def validate_resident_authority_delta(oldgrants,newgrants,delta,manifest,available,elf):
  """Retire a converted foreground's obsolete authority without inventing a facade.
 
@@ -192,9 +232,13 @@ def validate_resident_authority_delta(oldgrants,newgrants,delta,manifest,availab
   raise ValueError('Resident authority ledger differs from exact grant delta')
  declared=declarations(manifest,'requires')|declarations(manifest,'optional')
  for grant in delta['retired']:
+  if grant.get('capability') in PERSISTENT_RESIDENT_AUTHORITIES:
+   raise ValueError('Resident authority cannot retire persistent storage ownership')
   if (grant.get('capability'),grant.get('api')) in declared:
    raise ValueError('Resident authority cannot retire a still-declared capability')
  for grant in delta['added']:
+  if grant.get('capability') in PERSISTENT_RESIDENT_AUTHORITIES:
+   raise ValueError('New persistent storage authority needs an owning migration')
   if set(grant)!={'capability','api','instance_id'}:
    raise ValueError('New namespace-bearing resident authority needs an owning migration')
   if (not isinstance(grant['capability'],str) or not grant['capability'] or
@@ -205,6 +249,9 @@ def validate_resident_authority_delta(oldgrants,newgrants,delta,manifest,availab
   if key not in declared:raise ValueError('Added resident authority is not declared')
   if (*key,grant['instance_id']) not in available:
    raise ValueError('Added resident authority provider absent')
+ for grant in newgrants:
+  if grant.get('capability') in PERSISTENT_RESIDENT_AUTHORITIES and (grant.get('capability'),grant.get('api')) not in declared:
+   raise ValueError('Preserved storage authority is not declared')
  return copy.deepcopy(delta)
 
 def project_optional_declarations(manifest, policy_rows, projection):
@@ -253,10 +300,16 @@ def overlay(before, before_sd, plan, elf, common, packages, *, foreground_update
    if not foreground_update:raise ValueError('Resident authority delta is only valid for an independent application update')
    if alias.get('grant_substitutions'):raise ValueError('Resident authority delta cannot be combined with facade substitutions')
    if not isinstance(authority_delta,dict):raise ValueError('Explicit retired/added resident authority required')
+  effective=common
+  if 'retained_optional_declarations' in alias:
+   if authority_delta is None or 'declaration_projection' in alias:
+    raise ValueError('Retained storage needs a resident authority delta without projection')
+   effective={**common,'optional':retained_optional_declarations(
+       old,common,alias['original_policy_rows'],alias['policy_rows'],alias['retained_optional_declarations'])}
   # Preserve installed IDs, labels, icons, launch paths and all unrelated metadata.
   new=copy.deepcopy(old)
   for key in ('requires','optional','entry','architecture','version'):
-   if key in common:new[key]=copy.deepcopy(common[key])
+   if key in effective:new[key]=copy.deepcopy(effective[key])
   if not old.get('file_name'):raise ValueError('Alias lacks executable filename')
   route=alias['route'];path=safe(route['path']);storage=route['storage']
   if storage not in ('internal','sd'):raise ValueError('Unknown executable storage')
@@ -289,7 +342,7 @@ def overlay(before, before_sd, plan, elf, common, packages, *, foreground_update
    oldgrants=a.pop('grants',[]);newgrants=b.pop('grants',[])
    if storage=='sd':a['image_source']['path']=destination
    if not same_json(a,b):raise ValueError('Only explicit grant and external destination changes are permitted')
-   grant_checks.append((oldgrants,newgrants,alias.get('grant_substitutions',[]),authority_delta))
+   grant_checks.append((oldgrants,newgrants,alias.get('grant_substitutions',[]),authority_delta,effective))
    if len({encode(g) for g in newgrants})!=len(newgrants):raise ValueError('Duplicate grant')
    boot['app_capabilities'][boot['app_capabilities'].index(oldrow)]=copy.deepcopy(newrow)
   if 'declaration_projection' in alias:
@@ -345,9 +398,9 @@ def overlay(before, before_sd, plan, elf, common, packages, *, foreground_update
   out[path]=mbytes;provider_paths.update((path,binary))
  available=providers(out,boot)
  binding_rows={row['manifest']:row.get('bindings',[]) for row in boot.get('drivers',[])}
- for oldgrants,newgrants,substitutions,authority_delta in grant_checks:
+ for oldgrants,newgrants,substitutions,authority_delta,effective in grant_checks:
   if authority_delta is not None:
-   validate_resident_authority_delta(oldgrants,newgrants,authority_delta,common,available,elf)
+   validate_resident_authority_delta(oldgrants,newgrants,authority_delta,effective,available,elf)
   else:
    validate_grant_substitutions(oldgrants,newgrants,substitutions,common,available,binding_rows)
  # Top-level namespace maps and every unrelated app/driver field are unchanged.
@@ -378,6 +431,8 @@ def overlay(before, before_sd, plan, elf, common, packages, *, foreground_update
    alias['declaration_projection']=copy.deepcopy(item['declaration_projection'])
   if 'resident_authority_delta' in item:
    alias['resident_authority_delta']=copy.deepcopy(item['resident_authority_delta'])
+  if 'retained_optional_declarations' in item:
+   alias['retained_optional_declarations']=copy.deepcopy(item['retained_optional_declarations'])
   subplan={'inventory_sha256':fingerprint(inventory(out,sd)),'aliases':[alias]}
   out,sd,subreceipt=overlay(out,sd,subplan,abytes,new,packages,foreground_update=True)
   mirror=item.get('external_manifest')
@@ -400,6 +455,7 @@ def overlay(before, before_sd, plan, elf, common, packages, *, foreground_update
   updates.append({'manifest':name,'elf_sha256':digest(abytes),'package_manifest_sha256':digest(mbytes),
                   'installed_manifest_sha256':digest(out[name]),
                   **({'resident_authority_delta':copy.deepcopy(item['resident_authority_delta'])} if 'resident_authority_delta' in item else {}),
+                  **({'retained_optional_declarations':copy.deepcopy(item['retained_optional_declarations'])} if 'retained_optional_declarations' in item else {}),
                   **({'external_manifest':{**mirror,'after_sha256':digest(out[name])}} if mirror is not None else {})})
  resident_policy=None
  if 'resident_policy' in plan:

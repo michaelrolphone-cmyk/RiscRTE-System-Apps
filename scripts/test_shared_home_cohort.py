@@ -4,7 +4,73 @@ import copy,json,tempfile,unittest
 from pathlib import Path
 from assemble_shared_home_cohort import inventory,fingerprint,overlay,pack_candidate,replace_native_metadata,validate_bootfs_names,payload_inventory,validate_grant_substitutions
 from compose_shared_app_cohort import encode,digest
+import sys
+from types import SimpleNamespace
+from unittest.mock import patch
 class Overlay(unittest.TestCase):
+
+ def test_retained_storage_declaration_from_exact_installed_policy(self):
+  b,sd,p,m=self.fixture()
+  key={'capability':'storage.key-value','api':1}
+  scene={'capability':'ui.scene','api':1}
+  grant={**key,'namespace':9}
+  display={'capability':'display.color','api':1,'instance_id':5}
+  newscene={**scene,'instance_id':0}
+  old={'type':'application','id':'demo','file_name':'demo.elf','label':'Installed','requires':[key]}
+  oldrow={'manifest':'demo.json','grants':[grant,display]}
+  newrow={'manifest':'demo.json','grants':[copy.deepcopy(grant),newscene]}
+  driver='scene/manifest.json'
+  boot=json.loads(b['boot.json']);boot['app_capabilities'].append(oldrow)
+  boot['drivers']=[{'manifest':driver,'instance_id':0}]
+  b[driver]=encode({'type':'driver','file_name':'driver.elf','provides':[scene]})
+  b['scene/driver.elf']=b'old-provider'
+  b.update({'boot.json':encode(boot),'demo.json':encode(old),'demo.elf':b'old-app'})
+  p['inventory_sha256']=fingerprint(inventory(b,sd))
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);pkg=root/'demo';pkg.mkdir()
+   raw=encode({**old,'entry':'app_main','version':'new','requires':[scene],'optional':[]})
+   elf=b'\x7fELFdemo'
+   (pkg/'demo.json').write_bytes(raw);(pkg/'demo.elf').write_bytes(elf)
+   item={'manifest':'demo.json','package':'demo','manifest_file':'demo.json','elf_file':'demo.elf',
+         'manifest_sha256':digest(raw),'elf_sha256':digest(elf),
+         'route':{'storage':'internal','path':'demo.elf'},
+         'replace':{'manifest_sha256':digest(b['demo.json']),'elf_sha256':digest(b['demo.elf'])},
+         'original_policy_rows':[oldrow],'policy_rows':[newrow],
+         'resident_authority_delta':{'retired':[display],'added':[newscene]},
+         'retained_optional_declarations':[key]}
+   def apply(update):
+    return overlay(b,sd,{**p,'app_updates':[update]},b'\x7fELFhome',m,root)
+   with patch.dict(sys.modules,{'check_resident_ui_cohort':SimpleNamespace(
+        elf_file=lambda data,label:data,resident_descriptor=lambda data,label:2)}):
+    out,_,receipt=apply(item)
+    manifest=json.loads(out['demo.json'])
+    self.assertEqual(manifest['requires'],[scene]);self.assertEqual(manifest['optional'],[key])
+    self.assertEqual(manifest['id'],'demo');self.assertEqual(out['demo.elf'],elf)
+    self.assertEqual(json.loads(out['boot.json'])['app_capabilities'][-1],newrow)
+    self.assertEqual(receipt['application_updates'][0]['package_manifest_sha256'],digest(raw))
+    self.assertEqual(receipt['application_updates'][0]['retained_optional_declarations'],[key])
+    self.assertEqual((pkg/'demo.json').read_bytes(),raw)
+    for fault,error in (('omitted','not declared'),('retired','retire persistent'),
+      ('moved','differs from installed policy'),('unknown','differs from installed or package'),
+      ('nonstorage','Only explicit persistent'),('duplicate','differs from installed or package'),
+      ('missing_delta','needs a resident authority'),('add_persistent','owning migration')):
+     with self.subTest(fault=fault):
+      bad=copy.deepcopy(item)
+      if fault=='omitted':del bad['retained_optional_declarations']
+      elif fault=='retired':
+       del bad['retained_optional_declarations']
+       bad['policy_rows'][0]['grants']=[newscene]
+       bad['resident_authority_delta']['retired'].append(grant)
+      elif fault=='moved':bad['policy_rows'][0]['grants'][0]['namespace']=10
+      elif fault=='unknown':bad['retained_optional_declarations']=[{**key,'api':2}]
+      elif fault=='nonstorage':bad['retained_optional_declarations']=[{'capability':'display.color','api':1}]
+      elif fault=='duplicate':bad['retained_optional_declarations'].append(key)
+      elif fault=='missing_delta':del bad['resident_authority_delta']
+      elif fault=='add_persistent':
+       added={'capability':'storage.app-data','api':1,'instance_id':19}
+       bad['policy_rows'][0]['grants'].append(added)
+       bad['resident_authority_delta']['added'].append(added)
+      with self.assertRaisesRegex(ValueError,error):apply(bad)
  def fixture(self):
   row={'manifest':'default.json','grants':[{'capability':'storage.key-value','api':1,'namespace':5}]}
   boot={'drivers':[],'app_capabilities':[row,{'manifest':'clock.json','grants':[]}],'namespace_map':{'points':5}}
