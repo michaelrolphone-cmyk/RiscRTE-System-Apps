@@ -211,12 +211,13 @@ class ResidentAppDelta(unittest.TestCase):
         grant = cap('storage.key-value', 99)
         update['policy_rows'][0]['grants'].append(grant)
         update['resident_authority_delta']['added'].append(grant)
-        # This is an internally consistent authority ledger, not a typo. Even
-        # an available namespace cannot be added by a preservation-only contract.
-        validate_resident_authority_delta(update['original_policy_rows'][0]['grants'],
-            update['policy_rows'][0]['grants'], update['resident_authority_delta'], self.manifest,
-            {('ui.scene', 1, 0): 'scene.json', ('storage.key-value', 1, 99): 'kv99.json'},
-            self.f.other_client)
+        # The ledger is consistent, but neither preserving layer may admit
+        # a new namespace, even with an available storage provider.
+        with self.assertRaisesRegex(ValueError, 'New persistent storage authority needs an owning migration'):
+            validate_resident_authority_delta(update['original_policy_rows'][0]['grants'],
+                update['policy_rows'][0]['grants'], update['resident_authority_delta'], self.manifest,
+                {('ui.scene', 1, 0): 'scene.json', ('storage.key-value', 1, 99): 'kv99.json'},
+                self.f.other_client)
         with self.assertRaisesRegex(ValueError, 'existing key-value namespace authority changed'):
             self.prepare()
 
