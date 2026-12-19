@@ -1,0 +1,75 @@
+{
+  "observedAt": "2026-12-14T05:38:18.005346+00:00",
+  "cases": [
+    {
+      "test": "adapter",
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-app-unification/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-app-unification/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-app-unification/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-app-unification/test/home_canvas/adapter_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-plfm1bdk/adapter"
+      ],
+      "stdout": "Overview Canvas adapter:8 physicalformat/rotation combinations, logicalMONO, orderednavigation, brightness, checkedresize, orientation, sleep and grantclosure PASS\n",
+      "stderr": "",
+      "binary_sha256": "c2ff5b51d70d63672ae7fbd72e5edf2864696fea3a8a5143ff9598e4320bb249"
+    },
+    {
+      "test": "adapter",
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/system-app-unification/Services/canvas_host",
+        "-I/workspace/scratch/54ebd8356555/system-app-unification/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/include",
+        "-I/workspace/scratch/54ebd8356555/system-app-unification/Services/scene_profile",
+        "/workspace/scratch/54ebd8356555/system-app-unification/test/home_canvas/adapter_test.c",
+        "-o",
+        "/tmp/canvas-provider-tests-plfm1bdk/adapter-san",
+        "-fsanitize=address,undefined"
+      ],
+      "stdout": "Overview Canvas adapter:8 physicalformat/rotation combinations, logicalMONO, orderednavigation, brightness, checkedresize, orientation, sleep and grantclosure PASS\n",
+      "stderr": "",
+      "binary_sha256": "944b1c6fd2190709ea90370266c689d989fb26b1dab026bcef56cc4bcbe17242"
+    }
+  ],
+  "source_sha256": {
+    "/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/include/PortableHomeCanvas.h": "b36c9df44f1dd432cc70c67d6bb4b5bcb84953e73d6e76622959c2d7104ebbf8",
+    "/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/include/PortableHomeCanvasTouch.h": "0c9af480bd69cdb4d9a6eb75794aa209be7f864b9e39e0abfa0be78aa536c4a7",
+    "/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/src/shared_home_canvas_adapter.inc": "d657b585701ba18462046aa20aeb7027508d4f31e341690e0498134ec245313f",
+    "/workspace/scratch/54ebd8356555/system-app-unification/Services/canvas_host/host.c": "58ca2456f26f79180445ee239fde8e4f724196c935a3d118a13bd516baea93fd",
+    "/workspace/scratch/54ebd8356555/system-app-unification/Services/canvas_host/canvas_geometry.h": "457d3d2eb1e046726906ae5f177ddd1c61898eef16b7049e81cca72d7a6b400f",
+    "/workspace/scratch/54ebd8356555/system-app-unification/Services/canvas_host/canvas_provider.h": "4ac5d578f8ded96d3b53e74c2be14b58b567221ccbd7e6fab56ac099910cb4bd",
+    "/workspace/scratch/54ebd8356555/system-app-unification/Services/canvas_host/manifest-raster.json": "166c02df41a3cef2b6f15c855b30925650d2a8b30e534bac0b08b653fb0ec1c7",
+    "/workspace/scratch/54ebd8356555/system-app-unification/Services/canvas_host/manifest.json": "bce5361dab3df1ddd0c04a3dd10c6327f76470c0cf05898a384ee82c7bb16d63",
+    "/workspace/scratch/54ebd8356555/system-app-unification/Services/canvas_host/canvas_frames.h": "d5bcc750b7b3dfbdea9cb5a8b1e6fe5b37c5d6328dc14a03b4d1554e1483203c",
+    "/workspace/scratch/54ebd8356555/system-app-unification/Services/canvas_host/canvas_snapshot.h": "f8228b65ccffadb0f90b261ab3fc7ad2a790d306500c9161267e38646de93916",
+    "/workspace/scratch/54ebd8356555/system-app-unification/test/home_canvas/adapter_test.c": "c5f7b8cea118159138b94fac3d33250f9a25ff94810b7553ea043cf3af18b7d8",
+    "/workspace/scratch/54ebd8356555/system-app-unification/test/home_canvas/presentation_test.c": "b3a3e31d418931b8c8cfd023e2482f3a4d77f178c7b5a357176715f81d03edcf",
+    "/workspace/scratch/54ebd8356555/system-app-unification/test/home_canvas/surface_test.c": "056da7089106a0c9e8a580151c0c34804cdda3acd6020c851183060c72a1c579",
+    "/workspace/scratch/54ebd8356555/system-app-unification/sdk/app/RiscCanvasV1.h": "7ebaa25f43bb37a07326db82228dab5adeb3a54e176fde5e47e17d9ceb3c1b91",
+    "/workspace/scratch/54ebd8356555/system-app-unification/sdk/app/RiscDisplayHistoryV1.h": "a0f08be05166a45a77a0cc0a472dc1982ccdced57dedc84f473efcc248a0f408",
+    "/workspace/scratch/54ebd8356555/system-app-unification/scripts/test_home_canvas_adapter.py": "ae2ec41c6f7bf0e8c12ebb9c8f1165f263109cbfa206d580c81d9941f932573c",
+    "/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/include/PortableSafeViewport.h": "ff5c3b0d74ed5f44161020d95ffe70eddb644b2d01e6ac2226627b452a03070e",
+    "/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/include/RiscDisplayOutputV1.h": "11e747aecadcdfd0b37c79d057208ca9249714cb7482ca32b4a7a3296648c619",
+    "/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/include/RiscTouchV1.h": "fe18fab3ac20fda95747388f1428408b7795e5da3511c7a9fff07c16ddfd2c7d",
+    "/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/include/RiscInputNavigationV1.h": "2644754feb7238d066908658ac9d4fe25537d4d5e424a6aef1365fabea600a26",
+    "/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/include/RiscProviderV2.h": "2935d83493a411e19ee98b8c7e805b86f4adf98c6bde66fd031df7cc379bdc17",
+    "/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/include/RiscRuntimeV1.h": "6e114c69b4de04a8faa254d89e92143b11549824f53d63b8e75d7e09cd216387"
+  },
+  "scope": "Host lower-capability fixtures; no physical device acceptance."
+}

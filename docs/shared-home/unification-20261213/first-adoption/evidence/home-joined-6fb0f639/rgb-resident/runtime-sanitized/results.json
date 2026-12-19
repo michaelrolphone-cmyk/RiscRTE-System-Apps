@@ -1,0 +1,93 @@
+{
+  "scope": "Actual Runtime/Home/Stopwatch/scene integration, minimal Home feature subset.\nPhysical APIs are doubles; no target or complete product acceptance assertion.\n",
+  "cases": [
+    {
+      "profile": "watch",
+      "width": 240,
+      "height": 240,
+      "provider_activation": "demand",
+      "exit_input": "navigation",
+      "passed": true
+    },
+    {
+      "profile": "watch",
+      "width": 240,
+      "height": 240,
+      "provider_activation": "demand",
+      "exit_input": "power-key",
+      "passed": true
+    },
+    {
+      "profile": "watch",
+      "width": 240,
+      "height": 240,
+      "provider_activation": "retained-providers",
+      "exit_input": "navigation",
+      "passed": true
+    },
+    {
+      "profile": "watch",
+      "width": 240,
+      "height": 240,
+      "provider_activation": "retained-providers",
+      "exit_input": "power-key",
+      "passed": true
+    },
+    {
+      "profile": "amoled",
+      "width": 410,
+      "height": 502,
+      "provider_activation": "demand",
+      "exit_input": "navigation",
+      "passed": true
+    },
+    {
+      "profile": "amoled",
+      "width": 410,
+      "height": 502,
+      "provider_activation": "demand",
+      "exit_input": "power-key",
+      "passed": true
+    },
+    {
+      "profile": "amoled",
+      "width": 410,
+      "height": 502,
+      "provider_activation": "retained-providers",
+      "exit_input": "navigation",
+      "passed": true
+    },
+    {
+      "profile": "amoled",
+      "width": 410,
+      "height": 502,
+      "provider_activation": "retained-providers",
+      "exit_input": "power-key",
+      "passed": true
+    }
+  ],
+  "sanitized": true,
+  "home_defines": [
+    "-DWATCH_RESIDENT_HOST",
+    "-DWATCH_CLOCK_LAUNCHER",
+    "-DWATCH_QUICK_ACTIONS",
+    "-DWATCH_SHARED_PREFERENCE_HEADERS",
+    "-DPORTABLE_WATCH_NATIVE_HEIGHT",
+    "-DWATCH_COMPRESSED_CALENDAR_ALPHA",
+    "-DWATCH_COMPRESSED_FACE_ALPHA",
+    "-Wno-unused-function",
+    "-Wno-misleading-indentation"
+  ],
+  "hardware_tested": false,
+  "elf_sha256": {
+    "touch.elf": "09693619fe9740e5faad91c99fa5e822870809499e88e5720272ec5768a02cee",
+    "scene-host.elf": "53ddea8d9497ecba39f12d7a447734c41c51d12c054549878761117ee4dc842b",
+    "navigation.elf": "f12f0bb57c70cf86e32878d8546886406de5df365a7c43ed4030f25e4ab4860e",
+    "stopwatch.elf": "352a5233402887896d05aadecb4446475de27d82c7f124c2c5f750ae36cf0d61",
+    "springboard.elf": "00b17e64abd1e2c48a86a8d87c9fa5dda89dea48177937fa969ccd25268c6666",
+    "scene-presentation-profile.elf": "51f2c415f4ca8843cb13974a94d72a88f3d0cd7b1c591d5e652353f5da1c99cd",
+    "default.elf": "26ab9a6ec2b12603a4c9bff4cc88b95f969b18b08aeb6d5d6676d9bf58f182a1",
+    "power-key.elf": "27fc6e8b35757d1f36c430fad7040ca4fa0c1d3897959cc163415eaf7f96f6aa",
+    "display.elf": "77afa1b061ec8e0acf9ab3161550b6386631452e10404a3ef9f0b08d201bf781"
+  }
+}

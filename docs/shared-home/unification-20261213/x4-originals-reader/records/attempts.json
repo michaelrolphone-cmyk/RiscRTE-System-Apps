@@ -1,0 +1,34 @@
+[
+  {
+    "label": "unchanged-owning-builder",
+    "retained_path": "/workspace/shared/x4-reader-regressions-evidence/target/ebook-reader/ebook_reader.elf",
+    "bytes": 1918780,
+    "sha256": "c49f8c6f0450e2fcdf093ea225b555ed236d8d76f8dce947c869edd8d289402c",
+    "whole_file_identical": false,
+    "loaded_semantics_identical": false
+  },
+  {
+    "label": "naive-global-STT_FILE-order",
+    "retained_path": "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-recorded-link-order/ebook_reader.elf",
+    "bytes": 1918724,
+    "sha256": "2b7f040394612ab13fb7e9ac83cf11d8452b6fe6cbed1a690aae4f4b9c03415e",
+    "whole_file_identical": false,
+    "loaded_semantics_identical": false
+  },
+  {
+    "label": "producer-groups-and-within-glob-STT_FILE",
+    "retained_path": "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-producer-group-order/ebook_reader.elf",
+    "bytes": 1918724,
+    "sha256": "faff7e316f395bae21ec1e435eed11509f546e866f59da8b8ba107bb146672de",
+    "whole_file_identical": false,
+    "loaded_semantics_identical": false
+  },
+  {
+    "label": "two-evidence-derived-positions",
+    "retained_path": "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-evidence-derived-two-positions/ebook_reader.elf",
+    "bytes": 1918724,
+    "sha256": "4bb62c0a4d5ae63c41168ff9ec8ae233f782d918414d3ff861cde3342b7b228f",
+    "whole_file_identical": false,
+    "loaded_semantics_identical": true
+  }
+]

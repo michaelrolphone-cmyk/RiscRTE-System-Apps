@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "archive": "/workspace/scratch/54ebd8356555/validation/files-input-recovery/retained-files-15304741273.zip",
+  "archive_bytes": 502354168,
+  "archive_sha256": "b91fad61b5963872dad1947ddc494fb66328c6c34ab2066b17b1be1111ba0c7b",
+  "members": {
+    "target/file_browser.full.elf": {
+      "bytes": 391232,
+      "sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9"
+    },
+    "target/file_browser.elf": {
+      "bytes": 250020,
+      "sha256": "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94"
+    },
+    "target/link-receipt.json": {
+      "bytes": 8335,
+      "sha256": "c0a55fd8ace4d2f1fba51acabfddabf785ca9e65dad256db8e9094b6573dd92c"
+    },
+    "source/System.head": {
+      "bytes": 41,
+      "sha256": "ed196540c2d64fa8818ff97a2563de1c5dd9a153426fc2faae8796ec935b5945"
+    },
+    "source/Utilities.head": {
+      "bytes": 41,
+      "sha256": "3042e86cad3e9971449f5281a8280022d22b8314e1c768752d0fcc79e709219d"
+    }
+  },
+  "reconstructed_elf_bytes_exactly_match_retained_owner_artifact": true
+}

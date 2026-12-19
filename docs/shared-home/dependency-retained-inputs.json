@@ -1,0 +1,300 @@
+{
+  "families": {
+    "native": {
+      "artifact": {
+        "artifact_url": "https://api.github.com/repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304716228",
+        "bytes": 202005794,
+        "created_at": "2026-11-29T09:26:27Z",
+        "expires_at": "2027-02-27T09:23:10Z",
+        "head_branch": "integration/pr223-pr225-20261115",
+        "head_sha": "8980029779021aa0acde4a2113b212389204a3c0",
+        "id": 15304716228,
+        "name": "shared-home-native-dependencies-8980029779021aa0acde4a2113b212389204a3c0",
+        "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+        "repository_id": 1389548572,
+        "run_id": 46247145319,
+        "run_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/46247145319",
+        "sha256": "0106f52fc05d96625705184ad55f433f633fda1e60cc125380afdde3845dc665",
+        "workflow_id": 404372229,
+        "workflow_path": ".github/workflows/shared-home-complete.yml"
+      },
+      "content": {
+        "expanded_bytes": 247495272,
+        "files": {
+          "native/artifact-lock.json": {
+            "bytes": 1251,
+            "sha256": "0bf9b65a14f44a388aea5fb2cf5d8b1fb5f00539681bf37485a667babab0a9e7"
+          },
+          "native/packages/native-watch/firmware.bin": {
+            "bytes": 1634624,
+            "sha256": "d55b65af993adb40018ed5d8f990f8cedb26382ba612e5bd7f13c74395d66313"
+          },
+          "native/packages/native-watch/native.json": {
+            "bytes": 692,
+            "sha256": "c81ecf336d43603864decd8dbe4f92b78c9bb8a5802919f040f6e499c766a574"
+          },
+          "native/packages/native-watch/qualification.json": {
+            "bytes": 203741,
+            "sha256": "509a8373d91507c219b88eae4d057957a0fd4e92d2eff3d19d618488e1023876"
+          },
+          "native/packages/native-wave/firmware.bin": {
+            "bytes": 1819248,
+            "sha256": "cb3985c2e40e93d0b9c49e82055bd578fdf716677aedf9b0afef52b6df4f2f66"
+          },
+          "native/packages/native-wave/native.json": {
+            "bytes": 711,
+            "sha256": "ffd8637e37bf361402efe8e8aea9690226d030490cd033cab6c8199a468d31db"
+          },
+          "native/packages/native-wave/qualification.json": {
+            "bytes": 208320,
+            "sha256": "67bbc10301e8b4d2ada9fa59cf4339c236903e109d5fef5eb7d4ccb0eabef70c"
+          },
+          "native/packages/native-x4/firmware.bin": {
+            "bytes": 1816128,
+            "sha256": "ae5206ac566f9651d693c9834b17a39173ff961f2f9e580e828931125cf6f101"
+          },
+          "native/packages/native-x4/native.json": {
+            "bytes": 694,
+            "sha256": "3746698738056a2ca1d4a15c79c0ee20ff80936331e5cbbe80f5067373f23911"
+          },
+          "native/packages/native-x4/qualification.json": {
+            "bytes": 12495,
+            "sha256": "628097ddff6866fce3f7e48123e1337990030e6368801a0e303c1d067eb536f8"
+          },
+          "native/receipts/watch/SHA256SUMS": {
+            "bytes": 566,
+            "sha256": "b588cc356cef3e6e725e6149f1aded38e07720186799d53933d04f0a43b4ecbb"
+          },
+          "native/receipts/watch/bootloader.bin": {
+            "bytes": 22640,
+            "sha256": "300d0116618619c44e37757500d952fbc2206f68e200c80038e8651578ea2538"
+          },
+          "native/receipts/watch/firmware.bin": {
+            "bytes": 1634624,
+            "sha256": "d55b65af993adb40018ed5d8f990f8cedb26382ba612e5bd7f13c74395d66313"
+          },
+          "native/receipts/watch/firmware.elf": {
+            "bytes": 20117240,
+            "sha256": "cc097a4171d1c24999a63a9e7738c43f5258a2ee29d0927b7a073b1d06550bcc"
+          },
+          "native/receipts/watch/partitions.bin": {
+            "bytes": 3072,
+            "sha256": "d27edcdba637142baa7d91e29b70df47554c22a4f14de303dc6a0cdcc1e25de8"
+          },
+          "native/receipts/watch/qualification.json": {
+            "bytes": 203741,
+            "sha256": "509a8373d91507c219b88eae4d057957a0fd4e92d2eff3d19d618488e1023876"
+          },
+          "native/receipts/watch/source-lock.json": {
+            "bytes": 10148,
+            "sha256": "b06e01b9f7fce3a902c32d351653fea8f312d660c86f5061e6dd9134f9c86d6a"
+          },
+          "native/receipts/watch/sources.zip": {
+            "bytes": 89975419,
+            "sha256": "bc796037cbe781580e145f4ebb42123c8c6958b2d1ff59e2bdf0eb1f6a73dd56"
+          },
+          "native/receipts/wave/SHA256SUMS": {
+            "bytes": 566,
+            "sha256": "f9bbfa6dddad9ce4cecd16b5b82de569767ba0c2768c56ac0796cc46124ea79e"
+          },
+          "native/receipts/wave/bootloader.bin": {
+            "bytes": 22640,
+            "sha256": "3d0f49f8e66db6107c431287ed1ff41d0c1d3b0af748c15040326db5baba6358"
+          },
+          "native/receipts/wave/firmware.bin": {
+            "bytes": 1819248,
+            "sha256": "cb3985c2e40e93d0b9c49e82055bd578fdf716677aedf9b0afef52b6df4f2f66"
+          },
+          "native/receipts/wave/firmware.elf": {
+            "bytes": 24011348,
+            "sha256": "3873c3d503cdffcf8ee48dcfaac87cf7633d3d639c72385e182c08c75fb53309"
+          },
+          "native/receipts/wave/partitions.bin": {
+            "bytes": 3072,
+            "sha256": "d27edcdba637142baa7d91e29b70df47554c22a4f14de303dc6a0cdcc1e25de8"
+          },
+          "native/receipts/wave/qualification.json": {
+            "bytes": 208320,
+            "sha256": "67bbc10301e8b4d2ada9fa59cf4339c236903e109d5fef5eb7d4ccb0eabef70c"
+          },
+          "native/receipts/wave/source-lock.json": {
+            "bytes": 10148,
+            "sha256": "011d7492436421edd62fecf94a58ae79f1e10c48302afa6d2a203b8c9034c16e"
+          },
+          "native/receipts/wave/sources.zip": {
+            "bytes": 60758654,
+            "sha256": "865d4e15533a09d591069ca598d116ce7cd5434d96e2031a3a787467fb599154"
+          },
+          "native/receipts/x4/bootloader.bin": {
+            "bytes": 22640,
+            "sha256": "484830e902f5e89909fb3b56b2aabdaf79304ff1308353358ba12ac367bc38d0"
+          },
+          "native/receipts/x4/firmware.bin": {
+            "bytes": 1816128,
+            "sha256": "ae5206ac566f9651d693c9834b17a39173ff961f2f9e580e828931125cf6f101"
+          },
+          "native/receipts/x4/firmware.elf": {
+            "bytes": 23805508,
+            "sha256": "807cff2b4de25cc279b36c3c4536f9b38a09f4199a0a8a499fda378d3767ad05"
+          },
+          "native/receipts/x4/partitions.bin": {
+            "bytes": 3072,
+            "sha256": "475bd8da863027242a38a6401d45ee2251084037e92b19631f6468ad5ae5efc9"
+          },
+          "native/receipts/x4/product-identity.txt": {
+            "bytes": 82,
+            "sha256": "20d67accc07284909eb0fec7e57b8971c4ea626839be3bbf0519d297a336ecf4"
+          },
+          "native/receipts/x4/product-source.tar.gz": {
+            "bytes": 2644786,
+            "sha256": "0416c06251107eb8878e13fa67eb28d75bbbaaa1d64bcaf575cb81f8e7e3aa1d"
+          },
+          "native/receipts/x4/qualification.json": {
+            "bytes": 12495,
+            "sha256": "628097ddff6866fce3f7e48123e1337990030e6368801a0e303c1d067eb536f8"
+          },
+          "native/receipts/x4/runtime-identity.txt": {
+            "bytes": 82,
+            "sha256": "09ca0f0f0827f2a76742741ee01f8e38eacf242fc8bf5bd6692752474c76be55"
+          },
+          "native/receipts/x4/runtime-source.tar.gz": {
+            "bytes": 14381112,
+            "sha256": "e8f3c4fcdec78d8c51c10035f268fbc0600822d1d7a7995ff36fd16f6f5fc02f"
+          },
+          "native/receipts/x4/sdk-identity.txt": {
+            "bytes": 82,
+            "sha256": "bc1789fe2acf0a440035d1b217aa62da58cedac7168030b2d34c69c1542c00af"
+          },
+          "native/receipts/x4/sdk-submodules.txt": {
+            "bytes": 2754,
+            "sha256": "f720a798b4977f14437965542488d44f4e010a8ca909b551be16ef1cd05a430a"
+          },
+          "owning-ci.json": {
+            "bytes": 274020,
+            "sha256": "e588ce7d2cf8d122e9b15af9e12bbf3353316114ffc38a2e0d03c46098814280"
+          },
+          "upgrade/normal.zip": {
+            "bytes": 16107,
+            "sha256": "dfc6ce94877e979dea5b5d9bc91a094020aebe4bc277b93ff114e165498497b2"
+          },
+          "upgrade/receipt.json": {
+            "bytes": 947,
+            "sha256": "1f706d2244d737a66d817f526fe6820e5d6cc2863a6ab5c2f0c83df58c4b318e"
+          },
+          "upgrade/sanitized.zip": {
+            "bytes": 16107,
+            "sha256": "5d26760484752a9c2e52e418cfe0b1417ebbfb74ddac50a5f9023b9f48620085"
+          }
+        },
+        "members": 41
+      }
+    },
+    "x4-bridge": {
+      "artifact": {
+        "artifact_url": "https://api.github.com/repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304238104",
+        "bytes": 511490267,
+        "created_at": "2026-11-29T09:26:22Z",
+        "expires_at": "2027-02-27T09:23:10Z",
+        "head_branch": "integration/pr223-pr225-20261115",
+        "head_sha": "8980029779021aa0acde4a2113b212389204a3c0",
+        "id": 15304238104,
+        "name": "shared-home-x4-bridge-8980029779021aa0acde4a2113b212389204a3c0",
+        "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+        "repository_id": 1389548572,
+        "run_id": 46247145319,
+        "run_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/46247145319",
+        "sha256": "237a4b1917e866493ad3459ab5463bc5be747888386e5597b23bb4f3a6c7ffdd",
+        "workflow_id": 404372229,
+        "workflow_path": ".github/workflows/shared-home-complete.yml"
+      },
+      "content": {
+        "expanded_bytes": 511697878,
+        "files": {
+          "x4/artifact-lock.json": {
+            "bytes": 231,
+            "sha256": "b73022a8e8107d445c9b2c03c41e42b91129cabc2a26f486d1fae08ca69912ca"
+          },
+          "x4/packages/x4-display-power/driver.elf": {
+            "bytes": 6992,
+            "sha256": "7e50fc15031240f3f79ca7af3684399b9bbb28c6ac0d67261d8d8abfb2293a10"
+          },
+          "x4/packages/x4-display-power/manifest.json": {
+            "bytes": 580,
+            "sha256": "6735aff27e6603393f65e3d5ec79e6d512afc440f5478ae29f4fcae41c544bbe"
+          },
+          "x4/packages/x4-physical-power/driver.elf": {
+            "bytes": 9772,
+            "sha256": "d3129309ddab5883e438c2cf987dc6b70c75e2474b9ef40bf9a30dfd17530323"
+          },
+          "x4/packages/x4-physical-power/manifest.json": {
+            "bytes": 828,
+            "sha256": "a168e729d16c6fbf9c76ada4e108203ee10b2fed23aaa034ad12f25a60c3dbcb"
+          },
+          "x4/packages/x4-power/driver.elf": {
+            "bytes": 7504,
+            "sha256": "776c6783d5cc124326ce4590d531c12e1a10d604d2ba9db12764117f957660d9"
+          },
+          "x4/packages/x4-power/manifest.json": {
+            "bytes": 499,
+            "sha256": "17bc75ab534b6cc02fe4d3198db00d1386f29a9fec070010ae5e46befc17d545"
+          },
+          "x4/receipt.json": {
+            "bytes": 45048,
+            "sha256": "00468ac549fd75c945073e2bed62be391fdd5571c2dbf55d3555d6a8f1f4d002"
+          },
+          "x4/source/reader.head": {
+            "bytes": 41,
+            "sha256": "c06590667ac35693c0cd3ae2f419202075eb21cd5a5195b658ad04823f64ace5"
+          },
+          "x4/source/reader.tar.gz": {
+            "bytes": 486953860,
+            "sha256": "b1858e3b87d6acc506ecb815e6b1b3670dfaa7cfc25de78bd5c0644a9dc6909d"
+          },
+          "x4/source/runtime.head": {
+            "bytes": 41,
+            "sha256": "2716f247c488ae9f5e67281c07fea8f8b3f35ede2de11abacaa906c6c43417b3"
+          },
+          "x4/source/runtime.tar.gz": {
+            "bytes": 11423828,
+            "sha256": "7e8b68f95648c0b797c2c423a6310d073d44ddcb38ce10818a354fbaff12892c"
+          },
+          "x4/source/system.head": {
+            "bytes": 41,
+            "sha256": "e4fcfbe7d723b6c9ed0e9457d1db4013efb7a48f24ee19f37094d4940abc893b"
+          },
+          "x4/source/system.tar.gz": {
+            "bytes": 7112300,
+            "sha256": "b69d4201b3396690c242bbf9e1e9ca0d4c236b2a26333de1429c5945e3a2c35e"
+          },
+          "x4/source/utilities.head": {
+            "bytes": 41,
+            "sha256": "e8830a8879540fe0c5c1a9a0e39c43650a7d51489b68c57c1f188369246538ea"
+          },
+          "x4/source/utilities.tar.gz": {
+            "bytes": 1313758,
+            "sha256": "0bdd3de0bca627e54e9a7ccd7956629bb52d13ec3fcaa91ffc4427cbf12aca47"
+          },
+          "x4/source/watch.head": {
+            "bytes": 41,
+            "sha256": "8c0c99f8c9ce9f89e23bdd4339f149bb861d4104348fbe2e5ee76f1f05545fea"
+          },
+          "x4/source/watch.tar.gz": {
+            "bytes": 2172622,
+            "sha256": "9bd60543a17bf6a56a8287e32c4159a5991fe10b9ae2b70bcf194137dd2d89a9"
+          },
+          "x4/source/x4.head": {
+            "bytes": 41,
+            "sha256": "db619592a8945726851b8c4d2fe68b3a36d9ffbf16229cf72ac3077df713776e"
+          },
+          "x4/source/x4.tar.gz": {
+            "bytes": 2649810,
+            "sha256": "0bd9f5c5f6a24194fb7554a277b191ea97d776b820cb74381567e5aa40cb9afd"
+          }
+        },
+        "members": 20
+      }
+    }
+  },
+  "schema": 1,
+  "scope": "Restore exact previously staged dependencies against the unchanged owning locks; no qualification of current source. Historical CI is retained separately from current CI. Actions retention ends at the recorded expires_at; this is not a permanent source archive."
+}

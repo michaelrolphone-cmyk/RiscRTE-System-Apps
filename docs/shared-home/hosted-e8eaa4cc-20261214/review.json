@@ -1,0 +1,301 @@
+{
+  "schema": "exact-head-ci-review-v1",
+  "observed_at": "2026-12-14T09:27:48.414442+00:00",
+  "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+  "head_sha": "e8eaa4cc8ec6f6ceafea136200891f6967fda461",
+  "scope": "Read-only inspection of only the three parent-selected workflow runs and their jobs/logs. No restart or remote mutation.",
+  "runs": [
+    {
+      "id": 49252704307,
+      "name": "Canvas provider",
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704307",
+      "head_sha": "e8eaa4cc8ec6f6ceafea136200891f6967fda461",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-12-14T09:20:46Z",
+      "jobs": [
+        {
+          "id": 151526521515,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704307/job/151526521515",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 49252704291,
+      "name": "App unification contracts",
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704291",
+      "head_sha": "e8eaa4cc8ec6f6ceafea136200891f6967fda461",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-12-14T09:20:10Z",
+      "jobs": [
+        {
+          "id": 151526520394,
+          "name": "source-contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704291/job/151526520394",
+          "failed_steps": []
+        },
+        {
+          "id": 151526520740,
+          "name": "stopwatch-existing-state",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704291/job/151526520740",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 49252704325,
+      "name": "Complete shared Home ELF",
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325",
+      "head_sha": "e8eaa4cc8ec6f6ceafea136200891f6967fda461",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "updated_at": "2026-12-14T09:25:56Z",
+      "jobs": [
+        {
+          "id": 151526522672,
+          "name": "published-dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151526522672",
+          "failed_steps": []
+        },
+        {
+          "id": 151526522995,
+          "name": "x4-bridge",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151526522995",
+          "failed_steps": []
+        },
+        {
+          "id": 151526523078,
+          "name": "dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151526523078",
+          "failed_steps": []
+        },
+        {
+          "id": 151526523104,
+          "name": "delivered-cohort",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151526523104",
+          "failed_steps": []
+        },
+        {
+          "id": 151526523209,
+          "name": "lists-source-reproduction",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151526523209",
+          "failed_steps": []
+        },
+        {
+          "id": 151526523287,
+          "name": "client-contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151526523287",
+          "failed_steps": []
+        },
+        {
+          "id": 151526523299,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151526523299",
+          "failed_steps": []
+        },
+        {
+          "id": 151526523313,
+          "name": "native-dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151526523313",
+          "failed_steps": []
+        },
+        {
+          "id": 151526523336,
+          "name": "admission-harness",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151526523336",
+          "failed_steps": []
+        },
+        {
+          "id": 151528363856,
+          "name": "legacy-metadata-measurement",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151528363856",
+          "failed_steps": []
+        },
+        {
+          "id": 151530179280,
+          "name": "product-assembly",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151530179280",
+          "failed_steps": [
+            "Preserve product metadata and pack original fixed-size stores"
+          ]
+        },
+        {
+          "id": 151530179451,
+          "name": "image-storage-measurement",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151530179451",
+          "failed_steps": []
+        },
+        {
+          "id": 151531168496,
+          "name": "publish",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/job/151531168496",
+          "failed_steps": []
+        }
+      ]
+    }
+  ],
+  "reviewed_logs": [
+    {
+      "path": "job-151526520394.log",
+      "sha256": "17fc789d215cb4ec8a8acbcb0594b37df2bc2c7e9f7ffe5b1bba68d1a73222cf",
+      "bytes": 21162,
+      "checked_out_revisions": [
+        "e8eaa4cc8ec6f6ceafea136200891f6967fda461"
+      ],
+      "artifact_urls": [
+        "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704291/artifacts/16735095456"
+      ]
+    },
+    {
+      "path": "job-151526520740.log",
+      "sha256": "6d260a9fc5ba1b9c293cfd937a2b9a859b1116cdb0670064cf765d3f219fffde",
+      "bytes": 67517,
+      "checked_out_revisions": [
+        "e8eaa4cc8ec6f6ceafea136200891f6967fda461",
+        "3326ee2c762e726edf5a7439139a68d6a910d35c",
+        "712ecc3f894dba99d9c9638941778a82f5856b97",
+        "30923eed576cd8d8caf3bbec131e6675ce029a06"
+      ],
+      "artifact_urls": [
+        "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704291/artifacts/16734067349"
+      ]
+    },
+    {
+      "path": "job-151526521515.log",
+      "sha256": "3fa30f83683b236e4d4d7b7d02b9c9860c4e67e2ba2ae2dc725c95a41d8914cf",
+      "bytes": 42592,
+      "checked_out_revisions": [
+        "e8eaa4cc8ec6f6ceafea136200891f6967fda461",
+        "318d77283ba707b6f2820d2833e5d7ea3ff3f7e8"
+      ],
+      "artifact_urls": [
+        "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704307/artifacts/16733703046"
+      ]
+    },
+    {
+      "path": "job-151526523299.log",
+      "sha256": "639ee18a7884b5a88eedde7e401dfb61bb367afc56d147510bcc1fc6e66d7d9f",
+      "bytes": 1202964,
+      "checked_out_revisions": [
+        "e8eaa4cc8ec6f6ceafea136200891f6967fda461",
+        "c4f4927a6a45790a3326e00eead406a9f17654e2",
+        "bb0cadf3cec3445a64e11513b47b2676f3fdd92d",
+        "4fdcad2495c33fe63f5f6faca9b11ced3c739a5b",
+        "0052d1fc42e9cfc82d626c5a247d460919c87935",
+        "712ecc3f894dba99d9c9638941778a82f5856b97",
+        "c98e4222048244b1e729869ed47aa99130025fd3",
+        "6b7d1abe9b2dcc236f6086d07c0f619244c907cb",
+        "452c57bd4f59f3c1d1463763e6ea5b0f90e7d012"
+      ],
+      "artifact_urls": [
+        "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/artifacts/16734117865"
+      ]
+    },
+    {
+      "path": "job-151530179280.log",
+      "sha256": "aae3d0730c74ac0de7afbfe300d24c49673bab38da713ce9c587f6132023c9ff",
+      "bytes": 137361,
+      "checked_out_revisions": [
+        "e8eaa4cc8ec6f6ceafea136200891f6967fda461",
+        "712ecc3f894dba99d9c9638941778a82f5856b97",
+        "0052d1fc42e9cfc82d626c5a247d460919c87935",
+        "c69d7914935fccdc04749f7bfa429c74219bf88a",
+        "97ca6157aa9c3bba7c7fee3858aa7d0ff896d13b",
+        "e361e73de14314bb4b8d2fb3a24eb81e2390b0ee",
+        "8f2bd2bf0b1ce7a84084d6194d47c389b7441e61",
+        "c4f4927a6a45790a3326e00eead406a9f17654e2",
+        "ab9ff33975680c5bb8d9a2e7ed346d0300732a4e"
+      ],
+      "artifact_urls": [
+        "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/artifacts/16733314675"
+      ]
+    },
+    {
+      "path": "job-151530179451.log",
+      "sha256": "c13807c10b522f263d404aa318cb6066469f0aa01ba127bb2e71eff808b14ad9",
+      "bytes": 17345,
+      "checked_out_revisions": [
+        "e8eaa4cc8ec6f6ceafea136200891f6967fda461"
+      ],
+      "artifact_urls": [
+        "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/49252704325/artifacts/16735470644"
+      ]
+    }
+  ],
+  "qualified_source_results": {
+    "canvas_provider_programs_normal_and_sanitized": 38,
+    "canvas_linker_padding_tests": 7,
+    "app_source_contract_tests": 166,
+    "stopwatch_runtime_cases_normal_and_sanitized": 18,
+    "home_first_repeat_bytes": 1003928,
+    "home_first_repeat_sha256": "f31d8d8ccf973b3be579fffa3da901ded9a31394a4026373357f5e940ea7683b",
+    "home_actual_runtime_cases_normal_and_sanitized": 10,
+    "home_qualification_artifact_id": 16734117865
+  },
+  "observed_failure": {
+    "run_id": 49252704325,
+    "job_id": 151530179280,
+    "step": "Preserve product metadata and pack original fixed-size stores",
+    "message": "watch: missing explicit resident_shell boot policy",
+    "origin": "check_resident_ui_cohort.py check_lane, line345",
+    "classification": "Existing default delivered-product boot-policy barrier; no new source regression observed.",
+    "later_original_symbol_checks_reached": false,
+    "product_admitted": false,
+    "publish": "skipped",
+    "always_retained_artifact_id": 16733314675,
+    "artifact_name_does_not_imply_product_admission": true
+  },
+  "image_storage_measurement": {
+    "job_id": 151530179451,
+    "success": true,
+    "measurement_only": true,
+    "input_bytes": 1003928,
+    "lz4_block_bytes": 778685,
+    "raw_deflate_bytes": 652328,
+    "deployment_decoder_qualified": false
+  },
+  "all_runs_completed": true,
+  "new_source_failures_observed": false,
+  "remote_mutations_or_restarts": false
+}

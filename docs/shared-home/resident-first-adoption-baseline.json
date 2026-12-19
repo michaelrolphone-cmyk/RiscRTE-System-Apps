@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "scope": "Exact preserved historical cohort only; not a current live-product upgrade or downgrade recipe",
+  "source_cohort": {
+    "artifact_id": 15304622067,
+    "sha256": "059af73cb89fad7ea2106c3c9833b5f245e4418285ec7ac7a7fea3e48f2edbce"
+  },
+  "products": {
+    "watch": {
+      "inventory_sha256": "90b53a1fb3a6ed857bbc91bfd1415345c604f85b972c96006b5ab12cc9b83fa2",
+      "resident_policy": {
+        "api": 1,
+        "host": "default.elf",
+        "foreground": [
+          "contexts.elf",
+          "file_browser.elf",
+          "lists.elf"
+        ],
+        "legacy": [
+          "alarms.elf",
+          "app_store.elf",
+          "audio_spectrum.elf",
+          "battery.elf",
+          "ble_buttons.elf",
+          "ble_scanner.elf",
+          "ble_touchpad.elf",
+          "bringup.elf",
+          "calculator.elf",
+          "clock.elf",
+          "countdown.elf",
+          "frequency_generator.elf",
+          "lora_messages.elf",
+          "model_viewer.elf",
+          "ota_update.elf",
+          "points_in_time.elf",
+          "settings.elf",
+          "springboard.elf",
+          "stopwatch.elf",
+          "timecard.elf",
+          "waterfall.elf",
+          "wifi_settings.elf"
+        ]
+      },
+      "native_descriptor_sha256": "c81ecf336d43603864decd8dbe4f92b78c9bb8a5802919f040f6e499c766a574",
+      "runtime_revision": "712ecc3f894dba99d9c9638941778a82f5856b97",
+      "runtime_version": "0.4.20"
+    },
+    "wave": {
+      "inventory_sha256": "af5df479f657487b40235786b5ae567b913a41453c9338a918fd98579b0ff696",
+      "resident_policy": {
+        "api": 1,
+        "host": "default.elf",
+        "foreground": [
+          "contexts.elf",
+          "file_browser.elf",
+          "lists.elf"
+        ],
+        "legacy": [
+          "alarms.elf",
+          "app_store.elf",
+          "audio_spectrum.elf",
+          "battery.elf",
+          "ble_buttons.elf",
+          "ble_scanner.elf",
+          "ble_touchpad.elf",
+          "bringup.elf",
+          "calculator.elf",
+          "clock.elf",
+          "countdown.elf",
+          "frequency_generator.elf",
+          "lora_messages.elf",
+          "model_viewer.elf",
+          "ota_update.elf",
+          "points_in_time.elf",
+          "settings.elf",
+          "springboard.elf",
+          "stopwatch.elf",
+          "timecard.elf",
+          "usb_sd_transfer.elf",
+          "waterfall.elf",
+          "wifi_settings.elf"
+        ]
+      },
+      "native_descriptor_sha256": "ffd8637e37bf361402efe8e8aea9690226d030490cd033cab6c8199a468d31db",
+      "runtime_revision": "712ecc3f894dba99d9c9638941778a82f5856b97",
+      "runtime_version": "0.4.20"
+    },
+    "x4": {
+      "inventory_sha256": "e1976fe9ebccb08b7f77425146e088d27db4e3bd2e9d8fdbdb58e62e3b5b4a67"
+    }
+  },
+  "shared_apps": {
+    "files": {
+      "watch": "file_browser.json",
+      "wave": "file_browser.json",
+      "x4": "file_browser.json"
+    },
+    "lists": {
+      "watch": "lists.json",
+      "wave": "lists.json",
+      "x4": "lists.json"
+    },
+    "contexts": {
+      "watch": "contexts.json",
+      "wave": "contexts.json",
+      "x4": "contexts.json"
+    }
+  }
+}

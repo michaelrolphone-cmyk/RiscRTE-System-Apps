@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "production_source_commit": "0f537a5fc407e47dbf0f5b5fb6f32fb8fe2c3ba6",
+  "production_source_tree": "03a8aa8a6a7ede61a1fd6104dbbaf93ca92ae718",
+  "all_tracked_production_files_unchanged": true,
+  "fixture_source_commit": "dee5b48411dd296a6fd7a108224f4d85d32cc7a5",
+  "added_fixture_files": [
+    "scripts/test_resident_canvas_runtime.py",
+    "test/canvas_runtime/resident_alarm.c",
+    "test/canvas_runtime/resident_client.c",
+    "test/canvas_runtime/resident_home.c",
+    "test/canvas_runtime/resident_navigation.c",
+    "test/canvas_runtime/resident_runtime.cpp"
+  ],
+  "runtime_commit": "712ecc3f894dba99d9c9638941778a82f5856b97",
+  "source_dirty_reason": "Only the six current runner/fixture files were added to the exact baseline; every tracked production file remains unchanged.",
+  "compiled_baseline_production_dependencies": [
+    {
+      "path": "Services/canvas_host/host.c",
+      "sha256": "58ca2456f26f79180445ee239fde8e4f724196c935a3d118a13bd516baea93fd"
+    },
+    {
+      "path": "Services/canvas_host/canvas_provider.h",
+      "sha256": "4ac5d578f8ded96d3b53e74c2be14b58b567221ccbd7e6fab56ac099910cb4bd"
+    },
+    {
+      "path": "Services/canvas_host/canvas_frames.h",
+      "sha256": "d5bcc750b7b3dfbdea9cb5a8b1e6fe5b37c5d6328dc14a03b4d1554e1483203c"
+    },
+    {
+      "path": "Services/canvas_input/input.c",
+      "sha256": "79c0157b073383838c97ff9953ecf2ff867e5c1a55264383d3629e255452f885"
+    },
+    {
+      "path": "lib/PortableApps/src/adapter.c",
+      "sha256": "d313beae95a1ef7c11f1a2b785f08878423a7508164a47779f99e8ead9fa51ae"
+    },
+    {
+      "path": "lib/PortableApps/src/shared_home_canvas_adapter.inc",
+      "sha256": "d657b585701ba18462046aa20aeb7027508d4f31e341690e0498134ec245313f"
+    },
+    {
+      "path": "lib/PortableApps/src/resident_shell.inc",
+      "sha256": "4432e00bc0538715f676c95f824dab22201522c5b3cd786ae6091db8762552ee"
+    },
+    {
+      "path": "lib/PortableApps/src/resident_loading.inc",
+      "sha256": "9f16e692c6bd0aa4740e83d3048ced4be85246adce82b956c0935086eb013f09"
+    }
+  ],
+  "exit_code": -6,
+  "failure": "foreground canvas open refused while resident Home keeps the single old provider session",
+  "receipt_sha256": "268c6d77b381fc639f380aefbc63b2c68099b79e58754319c286aa0f21157cbb",
+  "handoff_log_sha256": "f894dac17b519a74f9b89f3051da92c488ca0580da7ca72d250010e59cc36d38",
+  "hardware_tested": false
+}

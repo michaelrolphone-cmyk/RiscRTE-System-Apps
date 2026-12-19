@@ -1,0 +1,8 @@
+test: /workspace/scratch/54ebd8356555/home-target-build/source/Watch/tests/quick_clock_test.c:295: acquire_cap: Assertion `!strcmp(n,"input.touch.raw")' failed.
+Traceback (most recent call last):
+  File "/workspace/scratch/54ebd8356555/home-target-build/source/Watch/scripts/test_resident_full.py", line 39, in <module>
+    result=subprocess.run([str(binary),case],text=True,capture_output=True,env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'},timeout=60);(a.output/(case+'.log')).write_text(result.stdout+result.stderr);print(result.stdout+result.stderr,end='');result.check_returncode()
+                                                                                                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/production-normal/test', 'policy']' died with <Signals.SIGABRT: 6>.

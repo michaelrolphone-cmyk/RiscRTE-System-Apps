@@ -1,0 +1,118 @@
+name: App unification contracts
+on:
+  pull_request:
+    paths:
+      - 'scripts/compose_shared_app_cohort.py'
+      - 'scripts/test_shared_app_cohort.py'
+      - 'scripts/assemble_shared_home_cohort.py'
+      - 'scripts/test_shared_home_cohort.py'
+      - 'scripts/prepare_home_cohort_plan.py'
+      - 'scripts/prepare_home_resident_adoption.py'
+      - 'scripts/test_home_resident_adoption.py'
+      - 'scripts/prepare_resident_app_delta.py'
+      - 'scripts/test_resident_app_delta.py'
+      - 'scripts/test_resident_stopwatch_storage.py'
+      - 'test/resident_app_delta/**'
+      - 'docs/shared-home/resident-first-adoption-baseline.json'
+      - 'scripts/check_resident_ui_cohort.py'
+      - 'scripts/test_resident_ui_cohort.py'
+      - 'scripts/compact_current_elf.py'
+      - 'scripts/recover_delivered_app_cohort.py'
+      - 'scripts/test_recover_delivered_app_cohort.py'
+      - 'docs/shared-home/delivered-cohort-retained-input.json'
+      - 'scripts/recover_home_dependency_inputs.py'
+      - 'scripts/test_recover_home_dependency_inputs.py'
+      - 'docs/shared-home/dependency-retained-inputs.json'
+      - 'scripts/shared_home_objects.py'
+      - 'scripts/build_shared_home.py'
+      - 'scripts/test_shared_home_quick_sources.py'
+      - 'lib/PortableApps/src/quick_*.c'
+      - 'lib/PortableApps/include/quick_*.h'
+      - '.github/workflows/app-unification.yml'
+permissions:
+  contents: read
+jobs:
+  source-contracts:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install pyelftools==0.32
+      - name: Shared source and actual ELF ownership regressions
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          git rev-parse HEAD > out/source.txt
+          for suite in shared_app_cohort shared_home_cohort resident_ui_cohort home_resident_adoption resident_app_delta shared_home_quick_sources recover_delivered_app_cohort recover_home_dependency_inputs; do
+            python3 "scripts/test_${suite}.py" 2>&1 | tee "out/${suite}.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-unification-contracts-${{ github.event.pull_request.head.sha }}
+          path: out/
+          if-no-files-found: error
+  stopwatch-existing-state:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Utilities
+          ref: 3326ee2c762e726edf5a7439139a68d6a910d35c
+          path: deps/Utilities
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: 712ecc3f894dba99d9c9638941778a82f5856b97
+          path: deps/Runtime
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: 30923eed576cd8d8caf3bbec131e6675ce029a06
+          path: deps/Scene
+          persist-credentials: false
+      - name: Existing state, modality and actual Runtime regressions
+        env:
+          ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1
+        run: |
+          set -euo pipefail
+          mkdir -p out/stopwatch
+          for mode in normal sanitized; do
+            flags=()
+            if [ "$mode" = sanitized ]; then flags+=(--sanitize); fi
+            python3 deps/Utilities/scripts/test_stopwatch_runtime.py \
+              --runtime deps/Runtime --system-apps deps/Scene \
+              --output "out/stopwatch/runtime-$mode" "${flags[@]}" \
+              2>&1 | tee "out/stopwatch/runtime-$mode.log"
+            python3 deps/Utilities/scripts/test_stopwatch_scene.py \
+              --include out/stopwatch/runtime-normal/sdk/include \
+              --output "out/stopwatch/scene-$mode" "${flags[@]}" \
+              2>&1 | tee "out/stopwatch/scene-$mode.log"
+            python3 deps/Utilities/scripts/test_stopwatch_provider.py \
+              --system-apps deps/Scene --include out/stopwatch/runtime-normal/sdk/include \
+              --output "out/stopwatch/provider-$mode" "${flags[@]}" \
+              2>&1 | tee "out/stopwatch/provider-$mode.log"
+          done
+          python3 scripts/test_resident_stopwatch_storage.py \
+            --utilities deps/Utilities --include out/stopwatch/runtime-normal/sdk/include \
+            --output out/stopwatch/storage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stopwatch-existing-state-${{ github.event.pull_request.head.sha }}
+          path: out/stopwatch/
+          if-no-files-found: error

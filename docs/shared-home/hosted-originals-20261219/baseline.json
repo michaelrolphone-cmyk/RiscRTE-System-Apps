@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "date": "2026-12-19",
+  "base_revision": "f5cf1a835bda6cf46b070bc2b136808f1fc3b076",
+  "reported_failure_revision": "844475b78f1d180c779d3c4c6f8f38cfc9283733",
+  "reported_run": 49468037217,
+  "reported_job": 152290214868,
+  "latest_reproducing_run": 50139077036,
+  "latest_reproducing_job": 154612298757,
+  "newer_commits_checked": 9,
+  "existing_workflow_fix_preserved": "qualified product upload uses success(), not always()",
+  "actual_hosted_staged_count": 7,
+  "actual_hosted_reviewed_pending": 12,
+  "first_actual_failure": "x4/ble_scanner.elf external: missing explicit original symbol evidence for Quick ownership",
+  "cohort_artifact": {
+    "id": 16845298685,
+    "bytes": 166327133,
+    "sha256": "84f2a2d54720239fa13b34cd830a5855bf528df8bce824b27e04cb4cb77a636a"
+  },
+  "baseline_original_tests": 6,
+  "new_staging_tests_against_old_revision": {
+    "run": 18,
+    "passed": 8,
+    "failures": 2,
+    "errors_missing_new_api": 8
+  },
+  "product_qualified": false,
+  "hardware_tested": false
+}

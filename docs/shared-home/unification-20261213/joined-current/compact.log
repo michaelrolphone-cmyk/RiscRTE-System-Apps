@@ -1,0 +1,82 @@
+{
+  "alarm-legacy/driver.elf": {
+    "after_bytes": 2508,
+    "after_sha256": "158ba08bfebe676c944ce6d296b9ee4240c6bf7d1892b6bf0cb691d657bb7d20",
+    "before_bytes": 2508
+  },
+  "alarm-tagged/driver.elf": {
+    "after_bytes": 2556,
+    "after_sha256": "59a23833ebd9a8039a54a17817ad1766059a2253209416cd83e96142631d32ab",
+    "before_bytes": 2556
+  },
+  "civil-watch/driver.elf": {
+    "after_bytes": 33960,
+    "after_sha256": "3d860097475561cddcbbfbb5d5d06ee7c21c4f98e3266089c8ad1a379cafb4fd",
+    "before_bytes": 40664
+  },
+  "civil-x4/driver.elf": {
+    "after_bytes": 34180,
+    "after_sha256": "1d859fb0cc13ee68e70c72d57e4e1633aa19b9650f312a18efad5b1c604df9ec",
+    "before_bytes": 41184
+  },
+  "input-navigation/driver.elf": {
+    "after_bytes": 4372,
+    "after_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+    "before_bytes": 6464
+  },
+  "input-touch/driver.elf": {
+    "after_bytes": 4372,
+    "after_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+    "before_bytes": 6464
+  },
+  "input/driver.elf": {
+    "after_bytes": 4372,
+    "after_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+    "before_bytes": 6464
+  },
+  "presentation-faces/driver.elf": {
+    "after_bytes": 1916,
+    "after_sha256": "17341ec40ae1706b836319fb431715fe0af86e918a3bb9ba999c75fcb3920829",
+    "before_bytes": 2504
+  },
+  "presentation-overview/driver.elf": {
+    "after_bytes": 1916,
+    "after_sha256": "fe7d135e717376c11dd76f176c724e94f451b1d34a600a6ce4ff6b610ed7b9bf",
+    "before_bytes": 2504
+  },
+  "raster/driver.elf": {
+    "after_bytes": 16744,
+    "after_sha256": "94558a8852a24c6059ee5810725c8a843deba1ff0f06b5a04f733663ba664d87",
+    "before_bytes": 50304
+  },
+  "scene-color-dynamic/driver.elf": {
+    "after_bytes": 223448,
+    "after_sha256": "75277783d32272b0cfa5c0fcb4fee58069725b5ee7f23bfd6ffac5f2c5f01905",
+    "before_bytes": 345048
+  },
+  "scene-full/driver.elf": {
+    "after_bytes": 322212,
+    "after_sha256": "255f4f1c21f016318110aebce7b2560674b1869334b96474365b3eda7f68f372",
+    "before_bytes": 506180
+  },
+  "scene-watch-compact/driver.elf": {
+    "after_bytes": 181928,
+    "after_sha256": "800089d7a93364e0f72f4c61c7bfb29c9c533f22aa4da573dfeb6fabac382810",
+    "before_bytes": 284624
+  },
+  "x4-display-power/driver.elf": {
+    "after_bytes": 4804,
+    "after_sha256": "ddb535cca9c7708d40bf0e13242aa6111bef7fb0151bd179ab09e27b13761aca",
+    "before_bytes": 6992
+  },
+  "x4-physical-power/driver.elf": {
+    "after_bytes": 6328,
+    "after_sha256": "ef3318ebba348843655ecf6e246ce46b7d5c57d893887ba4e4f58f8e607806ad",
+    "before_bytes": 9772
+  },
+  "x4-power/driver.elf": {
+    "after_bytes": 5016,
+    "after_sha256": "c859fd86d6a6fc712e23c212fac9bbdf75b4a57ea96644003b850ddaf23c4ebc",
+    "before_bytes": 7504
+  }
+}

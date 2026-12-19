@@ -1,0 +1,54 @@
+{
+  "scope": "Actual common C translation units compiled on host; target build remains separate",
+  "closure": {
+    "copied_source_sha256": {
+      "lib/PortableApps/include/PortableHomeBoot.h": "f96e2a1dd017a4b8e6a47548ea065fc76504fb1110b11cdf60565e1403ea937d",
+      "lib/PortableApps/include/PortableHomeSelection.h": "ae6c5d87fba542afa02b138ae2dcd2c2b000e494a2483a92886e103b102c56d4",
+      "lib/PortableApps/include/PortableHomeBindings.h": "0b19db276dc687ccd9aa0b11b44f2d2c0466948d1c21774546ee68f3632d1f40",
+      "sdk/app/RiscHomePresentationV1.h": "6632467d1f38a4abd92b2c21c6a1a9a4b7f5025ff10fd871264c3e2b22020d45"
+    },
+    "closure_sha256": {
+      "/workspace/scratch/54ebd8356555/validation/system-unification-baseline/common-sdk/sdk/PortableHomeBindings.h": "0b19db276dc687ccd9aa0b11b44f2d2c0466948d1c21774546ee68f3632d1f40",
+      "/workspace/scratch/54ebd8356555/validation/system-unification-baseline/common-sdk/sdk/PortableHomeBoot.h": "f96e2a1dd017a4b8e6a47548ea065fc76504fb1110b11cdf60565e1403ea937d",
+      "/workspace/scratch/54ebd8356555/validation/system-unification-baseline/common-sdk/sdk/PortableHomeSelection.h": "ae6c5d87fba542afa02b138ae2dcd2c2b000e494a2483a92886e103b102c56d4",
+      "/workspace/scratch/54ebd8356555/validation/system-unification-baseline/common-sdk/sdk/RiscHomePresentationV1.h": "6632467d1f38a4abd92b2c21c6a1a9a4b7f5025ff10fd871264c3e2b22020d45",
+      "/workspace/scratch/54ebd8356555/validation/system-unification-baseline/common-sdk/sdk/RiscKeyValueV1.h": "0e73bf29c402be030baf52f5b2b324f5b872549cdf58aa31f45b72bd70977179",
+      "/workspace/scratch/54ebd8356555/validation/system-unification-baseline/common-sdk/sdk/RiscResidentShellV1.h": "1a84715c03fcc7fae7f75cb72c0daf875e761567dda5d1b39ec0dc8b14fba8bd",
+      "/workspace/scratch/54ebd8356555/validation/system-unification-baseline/common-sdk/sdk/RiscRetainedWakeV1.h": "7c7b6f0d56631f3aab521a43499d2ea840d075084536e4afa654a74c52e1e511",
+      "/workspace/scratch/54ebd8356555/validation/system-unification-baseline/common-sdk/sdk/RiscRuntimeV1.h": "f1b59491473b268722306ce63a97228f90487493e13aa4f470b1ce0c864d4565"
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/validation/system-unification-baseline/common-sdk/sdk",
+        "-c",
+        "/workspace/scratch/54ebd8356555/system-app-unification/Apps/shared_home.c",
+        "-o",
+        "/workspace/scratch/54ebd8356555/validation/system-unification-baseline/common-sdk/0.o"
+      ],
+      "source_sha256": "5dd31545f134a9db0ad94dcff175b98fdb9e7ea3910eae4acbb5e513173028a4"
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/validation/system-unification-baseline/common-sdk/sdk",
+        "-c",
+        "/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/src/PortableHomeBoot.c",
+        "-o",
+        "/workspace/scratch/54ebd8356555/validation/system-unification-baseline/common-sdk/1.o"
+      ],
+      "source_sha256": "fd0b6c36c4e18c193a9ca0273d136220496575498b11b922405305336128a8e1"
+    }
+  ],
+  "pre_fix_duplicate_runtime_refused": true
+}

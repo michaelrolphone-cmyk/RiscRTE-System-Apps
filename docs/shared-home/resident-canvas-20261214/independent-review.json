@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "reviewer": "architecture_audit",
+  "scope": "Independent source review plus provider and actual Runtime/production Home replay; no hardware or target instruction claim.",
+  "accepted_source_commit": "dee5b48411dd296a6fd7a108224f4d85d32cc7a5",
+  "accepted_source_tree": "a3636e3619fcefa4ec35b89efe9ea6c1995ad5ec",
+  "result": "accepted; no unresolved ownership/handoff finding",
+  "independent_provider": {
+    "cases": 38,
+    "receipt": "provider-review-replay.json",
+    "sha256": "91d7316e31b67c5ff457f75f148d07cf9619977e791d4daa55f232963293f6c1",
+    "sources_unchanged_during_run": true
+  },
+  "independent_runtime": {
+    "cases": 5,
+    "receipt": "runtime-review-replay.json",
+    "sha256": "5103d3b9584f33d2e5cff7fb56365b16eb20cd8849aa4a2ba37821caa3f85272",
+    "source_712_verified": true,
+    "sources_unchanged_during_run": true,
+    "covered": [
+      "Normal resident Controls and clean Home return",
+      "Snapshot BUSY refusal and foreground recovery",
+      "Snapshot RETAINED and zero later lower I/O",
+      "Outstanding lease and pending presentation refusal",
+      "Home exit, loading callback, appExitSafe and POLL input continuity"
+    ]
+  },
+  "post_replay_production_edits": [
+    {
+      "path": "Services/canvas_host/canvas_sessions.h",
+      "tested_before_sha256": "e465c20bd1436daba0909aa98841582ebb41cdd605b84a153235540633908711",
+      "committed_after_sha256": "ef9d006207b88217bc1e63f2a78213f7ef6b076a8d4df5b82b683f6424fbdd54",
+      "only_change": "calloc(1,sizeof(slot)) replaced by checked malloc plus zero initialization; identical existing allocation failure result"
+    },
+    {
+      "path": "Services/canvas_input/input.c",
+      "tested_before_sha256": "12424c176e2d453ed1131a1954d96bca4423633ecc4b44dca7872e40a395fc5c",
+      "committed_after_sha256": "4b075d31aacbfdaa20b72abe818b05a128eee5187e639b8b3d3a18ebcbbe7116",
+      "only_change": "calloc(1,sizeof(slot)) replaced by checked malloc plus zero initialization; identical existing allocation failure result"
+    }
+  ],
+  "owner_final_provider_receipt": {
+    "path": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/provider-final/results.json",
+    "sha256": "193ba56048b644457dfea46591c266a7941b0d1e0a84f1dbcc8bce7f8301ebfa",
+    "cases": 38,
+    "all_recorded_sources_match_accepted_tree": true
+  },
+  "reviewed_build_receipt_and_ci_changes": [
+    "First and repeat raster receipts include sibling header closure",
+    "Separate exact Runtime712 checkout exercises current Home adapter; native historical Runtime0052 recipe remains pinned",
+    "No import allowlist change"
+  ],
+  "corrected_findings": [
+    "Inactive logical Home sleep preparation could wedge foreground cleanup; explicit exclusive transition reservation fixes it",
+    "Stale finish calls must not poison a different live reservation; local identity checks added",
+    "Direct rebind while prepared could reactivate physical input; controlled captured rebind follows confirmed resume",
+    "calloc outside the native service import allowlist; use existing malloc and explicit zeroing"
+  ],
+  "limits": [
+    "Native ELF build and byte-identical repeats are owning agent follow-on evidence",
+    "RGB/MONO1 provider alternation uses controlled display/input doubles",
+    "Actual Runtime fixture executes production overview Home; frozen native faces are covered by retained logical binding semantics and separate native build qualification",
+    "Complete product admission and physical controls acceptance remain separate"
+  ]
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/assemble_shared_home_cohort.py", line 480, in <module>
+    run(a.cohort,a.plan,a.home,a.packages,a.output,a.inputs,a.bootfs_tools,a.encoded_storage)
+  File "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/assemble_shared_home_cohort.py", line 417, in run
+    resident_ui=check_cohort(resident_products,resident_spec.get('shared_apps'),symbol_evidence)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/check_resident_ui_cohort.py", line 425, in check_cohort
+    results[lane] = check_lane(**product, label=lane, symbol_evidence=symbol_evidence)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/check_resident_ui_cohort.py", line 345, in check_lane
+    require(isinstance(policy, dict), label + ': missing explicit resident_shell boot policy')
+  File "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/check_resident_ui_cohort.py", line 45, in require
+    raise ValueError(message)
+ValueError: watch: missing explicit resident_shell boot policy

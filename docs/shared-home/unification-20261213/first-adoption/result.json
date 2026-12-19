@@ -1,0 +1,221 @@
+{
+  "actual_complete_assembly": {
+    "all_other_x4_originals_qualified": false,
+    "existing_x4_resident_policy_changed": false,
+    "exit_code": 1,
+    "first_failure": "x4/springboard.elf internal: missing explicit original symbol evidence for Quick ownership",
+    "log": {
+      "bytes": 1681,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/full-assemble.log",
+      "sha256": "4d8384f3c7c65eadffcade25f687a0a7929cfda089f446b9aaf1ac3b145de3e8"
+    },
+    "output_created": false,
+    "record": {
+      "bytes": 2388,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/execution.json",
+      "sha256": "115dbce1dbf912737c6d8bb7466ba6d4b3dad44a773d397fc13578bb7284a571"
+    }
+  },
+  "all_applications_resident": false,
+  "committed_partial_qualification": {
+    "bytes": 41316,
+    "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/committed-qualification.json",
+    "sha256": "e3217de62808a8e2003822775b592fa3f5b5e9e0572602400984fe1c3ed44430"
+  },
+  "committed_plan": {
+    "bytes": 62912,
+    "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/committed-plan.json",
+    "sha256": "97308e17991790e98f9798f361d06965a1c5bcc1f22b8fd56f93c8c24e43183d"
+  },
+  "committed_prepare_command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/system-home-resident-adoption/scripts/prepare_home_cohort_plan.py",
+    "--cohort",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed",
+    "--packages",
+    "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/packages",
+    "--output",
+    "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/committed-plan.json",
+    "--resident-first-adoption",
+    "--home",
+    "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/application",
+    "--resident-symbols",
+    "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/original-symbols.json",
+    "--resident-qualification",
+    "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/committed-qualification.json"
+  ],
+  "committed_prepare_exit_code": 0,
+  "committed_prepare_log": {
+    "bytes": 0,
+    "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/committed-prepare.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "complete_cohort_gate_required": true,
+  "current_owning_ci_supplement": {
+    "bytes": 274145,
+    "path": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/fresh-owning-ci.json",
+    "sha256": "80c2de585b710d54713adde80278aaa224ddbf50c1245ef8710a160e9abec525"
+  },
+  "default_plan_byte_identical": true,
+  "hardware_tested": false,
+  "home_native_source_commit": "6fb0f63944541b0c744de21de1c54b81042d0bbf",
+  "original_default_plan": {
+    "bytes": 59952,
+    "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/plan.json",
+    "sha256": "fe6e705bc71fe160ba6bbdac9bfa77f5743cb4e30d92d549949419f78f65a54e"
+  },
+  "original_provenance": {
+    "bytes": 9599,
+    "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/original-provenance.json",
+    "sha256": "5285276f4ce4ebff8bc277015b5a5437265d535db264ef224bebfc472efbe07b"
+  },
+  "original_symbol_mapping": {
+    "bytes": 640,
+    "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/original-symbols.json",
+    "sha256": "a7d7a0c6571ca01f3083a226bc1947db52c23a8a44613250c6628eae9f6ede78"
+  },
+  "precommit_and_committed_plan_and_qualification_byte_identical": true,
+  "prior_current_source_build_qualification": {
+    "bytes": 14807,
+    "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/qualification.json",
+    "sha256": "4346ce0039d9e6382c789ef4c81d469ba4a966aeb19688556d47ff6ee54b4c3a"
+  },
+  "product_admission": false,
+  "products": {
+    "watch": {
+      "all_applications_resident": false,
+      "application_count": 26,
+      "foreground_count": 3,
+      "legacy_count": 22,
+      "legacy_exceptions": [
+        "alarms.elf",
+        "app_store.elf",
+        "audio_spectrum.elf",
+        "battery.elf",
+        "ble_buttons.elf",
+        "ble_scanner.elf",
+        "ble_touchpad.elf",
+        "bringup.elf",
+        "calculator.elf",
+        "clock.elf",
+        "countdown.elf",
+        "frequency_generator.elf",
+        "lora_messages.elf",
+        "model_viewer.elf",
+        "ota_update.elf",
+        "points_in_time.elf",
+        "settings.elf",
+        "springboard.elf",
+        "stopwatch.elf",
+        "timecard.elf",
+        "waterfall.elf",
+        "wifi_settings.elf"
+      ]
+    },
+    "wave": {
+      "all_applications_resident": false,
+      "application_count": 27,
+      "foreground_count": 3,
+      "legacy_count": 23,
+      "legacy_exceptions": [
+        "alarms.elf",
+        "app_store.elf",
+        "audio_spectrum.elf",
+        "battery.elf",
+        "ble_buttons.elf",
+        "ble_scanner.elf",
+        "ble_touchpad.elf",
+        "bringup.elf",
+        "calculator.elf",
+        "clock.elf",
+        "countdown.elf",
+        "frequency_generator.elf",
+        "lora_messages.elf",
+        "model_viewer.elf",
+        "ota_update.elf",
+        "points_in_time.elf",
+        "settings.elf",
+        "springboard.elf",
+        "stopwatch.elf",
+        "timecard.elf",
+        "usb_sd_transfer.elf",
+        "waterfall.elf",
+        "wifi_settings.elf"
+      ]
+    }
+  },
+  "recorded_at_utc": "2026-12-14T07:38:11.873372+00:00",
+  "regressions": {
+    "count": 101,
+    "groups": {
+      "composer": 21,
+      "first_adoption": 13,
+      "home_overlay": 23,
+      "resident_gate": 44
+    },
+    "log": {
+      "bytes": 201,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/regressions.log",
+      "sha256": "6402be9967edece22b5b94e9676218ab2c8effaacd65c7a0bbcbaf70f41b5d98"
+    },
+    "record": {
+      "bytes": 480,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/regressions.json",
+      "sha256": "064406186b00327892542b1164d2a6603571a5bef0fe92e68df0ed8c446425bd"
+    }
+  },
+  "rgb_runtime_evidence": {
+    "bytes": 3372,
+    "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/rgb-runtime-evidence.json",
+    "sha256": "27352f7852ab7811e0a1e0b54fdc178782eced13e649ea373c02df38344afae5"
+  },
+  "schema": 1,
+  "scope": "Exact retained historical cohort qualification only. No current live-product upgrade selection, installation, target execution, or hardware claim.",
+  "shared_binaries": {
+    "base_ui": {
+      "manifests": {
+        "watch": "default.json",
+        "wave": "default.json"
+      },
+      "sha256": "caff6c3cfde080baaeadfc9e8d13b1ef8e3eff7dc4c49a19f01aaf235494e145"
+    },
+    "contexts": {
+      "manifests": {
+        "watch": "contexts.json",
+        "wave": "contexts.json"
+      },
+      "sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4"
+    },
+    "files": {
+      "manifests": {
+        "watch": "file_browser.json",
+        "wave": "file_browser.json"
+      },
+      "sha256": "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94"
+    },
+    "lists": {
+      "manifests": {
+        "watch": "lists.json",
+        "wave": "lists.json"
+      },
+      "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c"
+    }
+  },
+  "source": {
+    "base_commit": "6fb0f63944541b0c744de21de1c54b81042d0bbf",
+    "changed_files": {
+      "docs/shared-home/RESIDENT_FIRST_ADOPTION.md": "53b7d7e1f6c3889f07d683cfda2b1db6bc1c6ad390613b85a8e7bed904d24ba7",
+      "docs/shared-home/resident-first-adoption-baseline.json": "a693cf5f7ffb150ed8d6e6362819a69f00601ab97085f23c02c1e4db3e3ee6b8",
+      "scripts/assemble_shared_home_cohort.py": "0c723843eb2b25f53f89428b098888a7cf3a65757d15bc2ec7fcfaedda5ae7be",
+      "scripts/prepare_home_cohort_plan.py": "b541c99b7ffd54fd335ab99354267089ae7ab53f086eb914c1225ff45ce88820",
+      "scripts/prepare_home_resident_adoption.py": "d4cc3c6c163bb4141c12fe1372270bf39a7fbfbaa7121fb20bfca978587e79ea",
+      "scripts/test_home_resident_adoption.py": "c12d5cbe491b3f67b74a4ac4e3832e77dc13690c44b3d9c768ffcd5509bf3a19"
+    },
+    "clean": true,
+    "commit": "5edd3c74dc612ccf103992c15225d30cd582e809",
+    "tree": "e18247003bc252add5c5e3d3c668c001e54ee965",
+    "worktree": "/workspace/scratch/54ebd8356555/system-home-resident-adoption"
+  },
+  "status": "historical Watch/Waveshare first adoption structurally qualified; complete three-product assembly blocked on X4 original custody",
+  "target_execution": false
+}

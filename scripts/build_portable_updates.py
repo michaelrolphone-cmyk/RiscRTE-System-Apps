@@ -29,11 +29,12 @@ def product_policy(args, parser):
   if portable_native_toolbar_build.selected(args):parser.error('X4 native time requires --product x4')
   return [],{'product':'twatch-s3','feed':'watch-default'}
  if not portable_native_toolbar_build.selected(args) and not args.services_only:parser.error('X4 apps require --time-profile x4-native-time')
- expected='https://raw.githubusercontent.com/michaelrolphone-cmyk/RiskRTE-XTEINK-X4-PRO/release-index/release-index.json'
+ repository='michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO'
+ expected=f'https://raw.githubusercontent.com/{repository}/release-index/release-index.json'
  if url and url!=expected:parser.error('X4 catalog must use its explicit product repository release-index')
  flags=['-DUPDATE_PRODUCT_X4']
  if url:flags+=['-DUPDATE_CATALOG_URL="'+url+'"']
- return flags,{'product':'xteink-x4-pro','repository':'michaelrolphone-cmyk/RiskRTE-XTEINK-X4-PRO','catalog_url':url or '', 'feed_configured':bool(url),'runtime_only':False}
+ return flags,{'product':'xteink-x4-pro','repository':repository,'catalog_url':url or '', 'feed_configured':bool(url),'runtime_only':False}
 
 def build(args,parser=None):
  parser=parser or argparse.ArgumentParser()
@@ -96,7 +97,7 @@ def build(args,parser=None):
   return elf
  for firmware,kind in ([] if getattr(args,'apps_only',False) else [(1,'firmware'),(0,'apps')]):
   manifest=json.loads((ROOT/'Services/update'/kind/'manifest.json').read_text())
-  if policy.get('feed_configured'):manifest['version']='0.1.6'
+  if policy.get('feed_configured') and manifest['version']=='0.1.4':manifest['version']='0.1.6'
   compile_artifact('software-update-'+kind,cxx,[ROOT/'Services/update/service.cpp'],['-std=c++17','-fno-exceptions','-fno-rtti','-DUPDATE_FIRMWARE='+str(firmware),*service_flags],{'t5_driver_get'},manifest)
  if args.services_only:return
  catalog=out/'catalog.c';catalog.write_text('#include "PortableApps.h"\nconst t5_app_manifest_t portable_catalog[]={{.compatible=false}};\nconst unsigned portable_catalog_count=0;\n')

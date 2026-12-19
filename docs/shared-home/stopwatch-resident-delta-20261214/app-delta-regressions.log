@@ -1,0 +1,35 @@
+test_actual_roles_shared_bytes_and_exact_preservation (__main__.ResidentAppDelta.test_actual_roles_shared_bytes_and_exact_preservation) ... ok
+test_added_grant_must_be_declared (__main__.ResidentAppDelta.test_added_grant_must_be_declared) ... ok
+test_added_grant_needs_exact_provider (__main__.ResidentAppDelta.test_added_grant_needs_exact_provider) ... ok
+test_base_plan_change_is_refused (__main__.ResidentAppDelta.test_base_plan_change_is_refused) ... ok
+test_build_receipt_cannot_claim_another_image (__main__.ResidentAppDelta.test_build_receipt_cannot_claim_another_image) ... ok
+test_compacted_original_is_not_inferred (__main__.ResidentAppDelta.test_compacted_original_is_not_inferred) ... ok
+test_compiled_quick_in_foreground_is_refused (__main__.ResidentAppDelta.test_compiled_quick_in_foreground_is_refused) ... ok
+test_complete_gate_still_requires_other_app_originals (__main__.ResidentAppDelta.test_complete_gate_still_requires_other_app_originals) ... ok
+test_contract_cannot_be_reused_for_another_binary (__main__.ResidentAppDelta.test_contract_cannot_be_reused_for_another_binary) ... ok
+test_contract_cannot_silently_drop_extra_private_authority (__main__.ResidentAppDelta.test_contract_cannot_silently_drop_extra_private_authority) ... ok
+test_contract_must_name_an_existing_authorized_namespace (__main__.ResidentAppDelta.test_contract_must_name_an_existing_authorized_namespace) ... ok
+test_contract_record_keys_cannot_alias (__main__.ResidentAppDelta.test_contract_record_keys_cannot_alias) ... ok
+test_contract_requires_owning_behavior_evidence_bytes (__main__.ResidentAppDelta.test_contract_requires_owning_behavior_evidence_bytes) ... ok
+test_exact_inventory_change_is_refused (__main__.ResidentAppDelta.test_exact_inventory_change_is_refused) ... ok
+test_existing_namespace_keys_extra_grants_and_bytes_are_preserved (__main__.ResidentAppDelta.test_existing_namespace_keys_extra_grants_and_bytes_are_preserved) ... ok
+test_existing_namespace_order_does_not_change_authority (__main__.ResidentAppDelta.test_existing_namespace_order_does_not_change_authority) ... ok
+test_expected_previous_role_is_not_inferred (__main__.ResidentAppDelta.test_expected_previous_role_is_not_inferred) ... ok
+test_external_manifest_cannot_overwrite_another_directory (__main__.ResidentAppDelta.test_external_manifest_cannot_overwrite_another_directory) ... ok
+test_external_manifest_is_mandatory_for_this_sd_selection (__main__.ResidentAppDelta.test_external_manifest_is_mandatory_for_this_sd_selection) ... ok
+test_external_manifest_must_match_installed_declaration (__main__.ResidentAppDelta.test_external_manifest_must_match_installed_declaration) ... ok
+test_host_cannot_receive_foreground_authority (__main__.ResidentAppDelta.test_host_cannot_receive_foreground_authority) ... ok
+test_legacy_binary_cannot_be_relabelled (__main__.ResidentAppDelta.test_legacy_binary_cannot_be_relabelled) ... ok
+test_new_namespace_authority_is_not_invented (__main__.ResidentAppDelta.test_new_namespace_authority_is_not_invented) ... ok
+test_ordinary_home_overlay_cannot_use_authority_delta (__main__.ResidentAppDelta.test_ordinary_home_overlay_cannot_use_authority_delta) ... ok
+test_preservation_contract_rejects_consistent_added_namespace_authority (__main__.ResidentAppDelta.test_preservation_contract_rejects_consistent_added_namespace_authority) ... ok
+test_retained_declaration_cannot_lose_authority (__main__.ResidentAppDelta.test_retained_declaration_cannot_lose_authority) ... ok
+test_retired_authority_cannot_invent_an_old_grant (__main__.ResidentAppDelta.test_retired_authority_cannot_invent_an_old_grant) ... ok
+test_retired_authority_must_be_complete (__main__.ResidentAppDelta.test_retired_authority_must_be_complete) ... ok
+test_stateful_foreground_cannot_omit_owning_contract (__main__.ResidentAppDelta.test_stateful_foreground_cannot_omit_owning_contract) ... ok
+test_unrelated_authority_field_cannot_change (__main__.ResidentAppDelta.test_unrelated_authority_field_cannot_change) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.941s
+
+OK

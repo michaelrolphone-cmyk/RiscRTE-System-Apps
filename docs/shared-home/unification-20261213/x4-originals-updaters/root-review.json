@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "reviewer": "root",
+  "scope": "Independent selected-file, exact original, source-blob and unchanged ownership verification",
+  "checker_source": "0f537a5fc407e47dbf0f5b5fb6f32fb8fe2c3ba6",
+  "custody_sha256": "98a0a3510648741631d7b4d5515250285662c64c7cbae1608afa16af66c0651a",
+  "records_hashes_verified": 10,
+  "checks": [
+    {
+      "app": "ota_update",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before/ota_update.elf",
+      "sha256": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175",
+      "bytes": 214692,
+      "whole_file_identical": true,
+      "resident_role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175",
+        "quick_renderers": []
+      },
+      "verified_system_blobs": 289,
+      "verified_sdk_blobs": 10
+    },
+    {
+      "app": "app_store",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before/app_store.elf",
+      "sha256": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1",
+      "bytes": 220588,
+      "whole_file_identical": true,
+      "resident_role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1",
+        "quick_renderers": []
+      },
+      "verified_system_blobs": 289,
+      "verified_sdk_blobs": 10
+    }
+  ],
+  "complete_product_admission": false,
+  "hardware_tested": false,
+  "status": "passed"
+}

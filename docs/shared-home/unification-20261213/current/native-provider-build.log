@@ -1,0 +1,109 @@
+Native ELF structural validation tests passed
+Native ELF structural validation tests passed
+Native ELF structural validation tests passed
+Native ELF structural validation tests passed
+Native ELF structural validation tests passed
+Native ELF structural validation tests passed
+Native ELF structural validation tests passed
+Native ELF structural validation tests passed
+Native ELF structural validation tests passed
+Native ELF structural validation tests passed
+/workspace/scratch/54ebd8356555/home-target-build/source/Runtime/lib/elf_loader/src/esp_elf.c: In function ‘esp_elf_load_section’:
+/workspace/scratch/54ebd8356555/home-target-build/source/Runtime/lib/elf_loader/src/esp_elf.c:450:35: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  450 |     elf->sec[ELF_SEC_TEXT].addr = (Elf32_Addr)elf->ptext;
+      |                                   ^
+/workspace/scratch/54ebd8356555/home-target-build/source/Runtime/lib/elf_loader/src/esp_elf.c: In function ‘esp_elf_load_section’:
+/workspace/scratch/54ebd8356555/home-target-build/source/Runtime/lib/elf_loader/src/esp_elf.c:450:35: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  450 |     elf->sec[ELF_SEC_TEXT].addr = (Elf32_Addr)elf->ptext;
+      |                                   ^
+PASS /workspace/scratch/54ebd8356555/home-target-build/out/dependencies/alarm/legacy-clock-change/driver.elf: 8 alignments, 136 relocation-site checks, exact sections and redzones intact
+Alarm facade legacy-clock-change: target ELF and exact Runtime loader PASS
+PASS /workspace/scratch/54ebd8356555/home-target-build/out/dependencies/alarm/tagged-owner/driver.elf: 8 alignments, 136 relocation-site checks, exact sections and redzones intact
+Alarm facade tagged-owner: target ELF and exact Runtime loader PASS
+/workspace/scratch/54ebd8356555/home-target-build/source/Runtime/lib/elf_loader/src/esp_elf.c: In function ‘esp_elf_load_section’:
+/workspace/scratch/54ebd8356555/home-target-build/source/Runtime/lib/elf_loader/src/esp_elf.c:450:35: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  450 |     elf->sec[ELF_SEC_TEXT].addr = (Elf32_Addr)elf->ptext;
+      |                                   ^
+/workspace/scratch/54ebd8356555/home-target-build/source/Runtime/lib/elf_loader/src/esp_elf.c: In function ‘esp_elf_load_section’:
+/workspace/scratch/54ebd8356555/home-target-build/source/Runtime/lib/elf_loader/src/esp_elf.c:450:35: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  450 |     elf->sec[ELF_SEC_TEXT].addr = (Elf32_Addr)elf->ptext;
+      |                                   ^
+PASS /workspace/scratch/54ebd8356555/home-target-build/out/dependencies/alarm-repeat/legacy-clock-change/driver.elf: 8 alignments, 136 relocation-site checks, exact sections and redzones intact
+Alarm facade legacy-clock-change: target ELF and exact Runtime loader PASS
+PASS /workspace/scratch/54ebd8356555/home-target-build/out/dependencies/alarm-repeat/tagged-owner/driver.elf: 8 alignments, 136 relocation-site checks, exact sections and redzones intact
+Alarm facade tagged-owner: target ELF and exact Runtime loader PASS
+{
+  "hardware_tested": false,
+  "packages": {
+    "alarm-legacy": {
+      "elf_bytes": 2508,
+      "elf_sha256": "158ba08bfebe676c944ce6d296b9ee4240c6bf7d1892b6bf0cb691d657bb7d20",
+      "manifest_sha256": "d8e67224186527781103600d095c127ed5d40dce771273791101fbfcfb864c84",
+      "recipe_output": "alarm/legacy-clock-change"
+    },
+    "alarm-tagged": {
+      "elf_bytes": 2556,
+      "elf_sha256": "59a23833ebd9a8039a54a17817ad1766059a2253209416cd83e96142631d32ab",
+      "manifest_sha256": "152cdc1d1524f65ca18640cb13ed0fec2c69957efc4403d7772c490856a8a5de",
+      "recipe_output": "alarm/tagged-owner"
+    },
+    "civil-watch": {
+      "elf_bytes": 40664,
+      "elf_sha256": "a09e222788948272cfa02eb6e13a626c123c61a5083c82bca2d8176d7b50668a",
+      "manifest_sha256": "002a9420dc45dae648725e45e1ad938bc6dd8377edd19c8afe2f098a8812e3e4",
+      "recipe_output": "civil/watch"
+    },
+    "civil-x4": {
+      "elf_bytes": 41184,
+      "elf_sha256": "ad549c186fa2f070d5c734ec57144e0678276cc20b4257e617bc971cf810e6dd",
+      "manifest_sha256": "079f206c697539c1ebb5da699fd0af0922288f8d84872e5c6097dad316e56418",
+      "recipe_output": "civil/x4"
+    },
+    "input": {
+      "elf_bytes": 6464,
+      "elf_sha256": "942ff611fc7fd03369817ae1f0fbd4e8bd2be0e5bd7a2b698277dd8a4c121e14",
+      "manifest_sha256": "9450b9718b2427c2a4d497f209b67af13b4bf124c91c9582f9a908c166299974",
+      "recipe_output": "canvas/canvas-input"
+    },
+    "input-navigation": {
+      "elf_bytes": 6464,
+      "elf_sha256": "942ff611fc7fd03369817ae1f0fbd4e8bd2be0e5bd7a2b698277dd8a4c121e14",
+      "manifest_sha256": "6651d3b018008ca11a2e78ccd438c011bfcad50f97b78341acb3f69aaad52fb6",
+      "same_code_as": "input"
+    },
+    "input-touch": {
+      "elf_bytes": 6464,
+      "elf_sha256": "942ff611fc7fd03369817ae1f0fbd4e8bd2be0e5bd7a2b698277dd8a4c121e14",
+      "manifest_sha256": "4e1cf0043f1dcd33e05b4d060800134316e5b362ac3eab9bbe5c51f7815c8fb5",
+      "same_code_as": "input"
+    },
+    "presentation-faces": {
+      "elf_bytes": 2504,
+      "elf_sha256": "110c93ef0ee0561c98dd1740daf2ddff5d0883d93776790deb181c34ec139cf4",
+      "manifest_sha256": "f65439bfed800e978fe6ffbfaeb6e5908da0f36a2a404c904d0ca17e3f754999",
+      "recipe_output": "presentation/faces"
+    },
+    "presentation-overview": {
+      "elf_bytes": 2504,
+      "elf_sha256": "2701b58e79c60ab96328ad9dd47a4e34078e12b52c5732db92dfa119df3822a5",
+      "manifest_sha256": "b1c620a8180c4165e8109a66422ece102e88e12021059c53a23d05d0b529685a",
+      "recipe_output": "presentation/overview"
+    },
+    "raster": {
+      "elf_bytes": 50304,
+      "elf_sha256": "b6729e8510f6fdfb017a80b32db2360ad547577d645a8e97db5d105c45e97fab",
+      "manifest_sha256": "166c02df41a3cef2b6f15c855b30925650d2a8b30e534bac0b08b653fb0ec1c7",
+      "recipe_output": "canvas/canvas-raster"
+    }
+  },
+  "product_admission": false,
+  "repeated_bytes_verified": true,
+  "schema": 1,
+  "sources": {
+    "runtime": "0052d1fc42e9cfc82d626c5a247d460919c87935",
+    "system": "fac7877e760b97ca31a09f09b65240280ee78d8e",
+    "utilities": "452c57bd4f59f3c1d1463763e6ea5b0f90e7d012",
+    "watch": "c4f4927a6a45790a3326e00eead406a9f17654e2"
+  }
+}
+

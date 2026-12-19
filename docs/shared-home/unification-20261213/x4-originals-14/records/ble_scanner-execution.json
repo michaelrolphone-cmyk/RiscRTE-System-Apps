@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/scanner-source/Utilities/scripts/build_x4_scanner_policy.py",
+    "--system",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/scanner-source/System",
+    "--utilities",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/scanner-source/Utilities",
+    "--runtime",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/scanner-source/Runtime",
+    "--output",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/scanner-rebuild",
+    "--policy"
+  ],
+  "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+  "sources": {
+    "Utilities": "1ac4e3e177d5b6de5eb375e04ee9dd3a0002324b",
+    "System": "ab388f92324c90dc892b709a5fd5870548f03e08",
+    "Runtime": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70"
+  },
+  "exit_code": 0,
+  "log_sha256": "2c061a0a6701fcec6479170d6f6c5fa1cd30a3191ede9771e7d8d99a4fd2e85b"
+}

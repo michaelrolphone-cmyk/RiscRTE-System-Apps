@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-12-14T09:33:47.706546+00:00",
+  "reviewer": "/root/product_unification",
+  "result": "accepted",
+  "source_qualified_commit": "ede5436f42b111c7096f5fbca18f107dc484b969",
+  "successor_commit": "eb208d4f15b85a84c97ffc0cb32d01da33afafc5",
+  "successor_tree": "f762facffeb12fe411191fb189699a9c3530c6f8",
+  "clean_worktree": true,
+  "production_and_test_sources_unchanged": true,
+  "only_nondoc_change": "expanded workflow path filter at line4",
+  "ci_dependency_filter_followup_resolved": true,
+  "indexed_files_verified": 119,
+  "index_sha256": "76232b96f82e64a144a410246966102d339f47e2e2ccedb1763950e163356bfd",
+  "acceptance_copy_byte_identical": true,
+  "independent_normal_and_sanitized_receipt_copies_byte_identical": true,
+  "documentation_review": "Accurately scopes six host round trips, actual owning faces guards, deterministic physical endpoints, retained state and storage, original native evidence, excluded full boot/optional services/physical sleep, LSan disabled, and unqualified development failures. No broader product or hardware claim.",
+  "additional_execution_required": false,
+  "reason_no_rerun": "Only documentation/evidence and one workflow path filter changed after the six independent passing cases.",
+  "blocking_findings": [],
+  "review_execution": "a50d1e32-7a3d-409d-90d6-092827b7dd21"
+}

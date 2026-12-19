@@ -1,0 +1,778 @@
+{
+  "schema": "retained-x4-originals-publication-v1",
+  "scope": "Original-symbol custody for existing selected X4 application bytes. No application source, candidate byte, role, authority, route, firmware, reserve or gate was changed.",
+  "task_id": "0f11708f-5e6c-4020-8bd9-af18042d7ce3",
+  "parent_execution_id": "f8d86ca1-d846-4faa-b912-cb2bda4affa2",
+  "closed_original_count": 14,
+  "closed_originals": [
+    {
+      "app": "springboard",
+      "selected": {
+        "storage": "internal",
+        "route": "springboard.elf",
+        "bytes": 244192,
+        "sha256": "934807fc30336ab97eebec63657cb62102d0f836fba19f29c144284bd377a5e0"
+      },
+      "original": {
+        "file": "springboard.elf",
+        "bytes": 244192,
+        "sha256": "934807fc30336ab97eebec63657cb62102d0f836fba19f29c144284bd377a5e0"
+      },
+      "method": "retained exact owning build output; direct-link recipe has no symbol stripping",
+      "sources": {
+        "System": "c0d821baef2b4b409e3d36031949b39f1ed0cbed"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "934807fc30336ab97eebec63657cb62102d0f836fba19f29c144284bd377a5e0",
+        "quick_renderers": []
+      },
+      "records": {
+        "build_record": {
+          "path": "records/springboard-build_record.json",
+          "sha256": "130c17df48523474140ff27ff05a825ba89d9625a0370aa53c7048c0bf27c7ee"
+        },
+        "source_record_check": {
+          "path": "records/springboard-source_record_check.json",
+          "sha256": "e62bf8241b2252e7225631459bc3e0a064c092a76418720c087ee6e5f42e7ebf"
+        }
+      },
+      "archive": {
+        "sha256": "eaa2591f04b1ca129b1ad2ff04a0ea60ef1689e50fee74f55a610404f4c9ada3",
+        "library_file_id": "libfile_5682a210ac9c8191bfefc65cc5b1d70f",
+        "committed_anchor": "RiscRTE-XTEINK-X4-PRO/minimal/recovery-090-qualified.json",
+        "name": "X4-0.1.90-Evidence-and-Components.zip"
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+        "commit": "c0d821baef2b4b409e3d36031949b39f1ed0cbed",
+        "path": "scripts/build_portable_springboard.py"
+      },
+      "all_recorded_source_hashes_verified": 288,
+      "version": "1.8.4"
+    },
+    {
+      "app": "ble_scanner",
+      "selected": {
+        "storage": "external",
+        "route": "Apps/ble_scanner/image-2fd57fe781737b6203f7d35479152825e8c636705e0284594007c0f260c2754c/ble_scanner.elf",
+        "bytes": 162860,
+        "sha256": "2fd57fe781737b6203f7d35479152825e8c636705e0284594007c0f260c2754c"
+      },
+      "original": {
+        "file": "ble_scanner.elf",
+        "bytes": 245932,
+        "sha256": "6ad5b7c1603220c98089df3a8c6fbfaec1aeffeb13c09ca24e91e3b3a9cd5470"
+      },
+      "method": "exact owning source reconstruction; original explicitly retained before compaction",
+      "sources": {
+        "Utilities": "1ac4e3e177d5b6de5eb375e04ee9dd3a0002324b",
+        "System": "ab388f92324c90dc892b709a5fd5870548f03e08",
+        "Runtime": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "6ad5b7c1603220c98089df3a8c6fbfaec1aeffeb13c09ca24e91e3b3a9cd5470",
+        "quick_renderers": []
+      },
+      "records": {
+        "build_record": {
+          "path": "records/ble_scanner-build_record.json",
+          "sha256": "dd90da663d10e763b70292badcb65695361d0dc638be4a9895ae5b27d505a2f0"
+        },
+        "execution": {
+          "path": "records/ble_scanner-execution.json",
+          "sha256": "f21e267d38601581f868aad75aaf7e6cb0bce7bc64aed098db8b1fa3f0cda6ec"
+        }
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+        "commit": "1ac4e3e177d5b6de5eb375e04ee9dd3a0002324b",
+        "path": "scripts/build_x4_scanner_policy.py"
+      },
+      "version": "0.2.26"
+    },
+    {
+      "app": "points_in_time",
+      "selected": {
+        "storage": "external",
+        "route": "Apps/points_in_time/image-cbc08f8c5846967b7c9cdc5cae4f832e2a0ec7c8a3534d565eebef804ae92a2d/points_in_time.elf",
+        "bytes": 264532,
+        "sha256": "cbc08f8c5846967b7c9cdc5cae4f832e2a0ec7c8a3534d565eebef804ae92a2d"
+      },
+      "original": {
+        "file": "points_in_time.elf",
+        "bytes": 409792,
+        "sha256": "4c425708c58cd8d8c5a280609ec17b5e4a2d8ad079003221f7c7c1d4feac8883"
+      },
+      "method": "exact owning source reconstruction; unstripped output retained before current compactor",
+      "sources": {
+        "System": "c4579cdb14f4ce185aed32d5de86f44a25733007",
+        "Runtime": "a91edf3fada6a559ec107186dd163d0c8da10d29",
+        "Utilities": "35c2141c68668971dc524d98702109b00c740815",
+        "Productivity": "c671a34c5617ee4e33c92603e518fbc3dcad376f"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "4c425708c58cd8d8c5a280609ec17b5e4a2d8ad079003221f7c7c1d4feac8883",
+        "quick_renderers": []
+      },
+      "records": {
+        "execution": {
+          "path": "records/points_in_time-execution.json",
+          "sha256": "b8df5992854b216079b55fe33548af11c83f2fc126736ed59fc89a3d02648149"
+        },
+        "reconstruction": {
+          "path": "records/points_in_time-reconstruction.json",
+          "sha256": "9dfaf700865878476e2423285fd555d918090b23c35561c99b80b8de416c843d"
+        }
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-Productivity",
+        "commit": "c671a34c5617ee4e33c92603e518fbc3dcad376f",
+        "path": "scripts/build_x4_home_points.py"
+      },
+      "version": "0.6.18"
+    },
+    {
+      "app": "calculator",
+      "selected": {
+        "storage": "external",
+        "route": "Apps/calculator/calculator.elf",
+        "bytes": 138876,
+        "sha256": "b18e7746b475ef4fb965b4aeb84ee1d56d52ccf608f7c708adf02a2566fbd2d3"
+      },
+      "original": {
+        "file": "calculator.elf",
+        "bytes": 208352,
+        "sha256": "ac7b913479992ce71d6279d18dff7dc2e747920ac9453d2a275c5d27a02362f8"
+      },
+      "method": "exact .62 owning source reconstruction; unstripped output retained before current compactor",
+      "sources": {
+        "Utilities": "b7b3e879791ddf61a4e20b1ba123da9a13835045",
+        "System": "5b28172e979b5f008da19e9a00a3b98e35937974",
+        "Runtime": "b25b1d467a557e8d693211cff2eff959eb9c79de"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "ac7b913479992ce71d6279d18dff7dc2e747920ac9453d2a275c5d27a02362f8",
+        "quick_renderers": []
+      },
+      "records": {
+        "build_record": {
+          "path": "records/calculator-build_record.json",
+          "sha256": "5afafc137710231904bd7a910decc263e0916a57203d709813fe1c405a0f562e"
+        },
+        "execution": {
+          "path": "records/calculator-execution.json",
+          "sha256": "1ba796a5673c64473f70cf76e915410bb379d74e9ff39c578297f470e00fd927"
+        },
+        "reconstruction": {
+          "path": "records/calculator-reconstruction.json",
+          "sha256": "42df5b68da29ee1c547add333f24c321527ad3ed0fc484fd94da294f51987bb9"
+        }
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+        "commit": "b7b3e879791ddf61a4e20b1ba123da9a13835045",
+        "path": "scripts/build_x4_resident_clients.py"
+      },
+      "version": "0.1.25"
+    },
+    {
+      "app": "stopwatch",
+      "selected": {
+        "storage": "external",
+        "route": "Apps/stopwatch/stopwatch.elf",
+        "bytes": 142268,
+        "sha256": "38815777c30764737436e806922f80632353c58c4248ea8dfc59b3dc4c4b75aa"
+      },
+      "original": {
+        "file": "stopwatch.elf",
+        "bytes": 212356,
+        "sha256": "a12fb1eb2befdacd970d56f94f5bf599a7a1696d8b14dbefa0de4f46e92a0f51"
+      },
+      "method": "exact .62 owning source reconstruction; unstripped output retained before current compactor",
+      "sources": {
+        "Utilities": "b7b3e879791ddf61a4e20b1ba123da9a13835045",
+        "System": "5b28172e979b5f008da19e9a00a3b98e35937974",
+        "Runtime": "b25b1d467a557e8d693211cff2eff959eb9c79de"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "a12fb1eb2befdacd970d56f94f5bf599a7a1696d8b14dbefa0de4f46e92a0f51",
+        "quick_renderers": []
+      },
+      "records": {
+        "build_record": {
+          "path": "records/stopwatch-build_record.json",
+          "sha256": "7d8956d5d4424913958f4c27af3e1820913fffac9776d0a6518f7581a94c3eeb"
+        },
+        "execution": {
+          "path": "records/stopwatch-execution.json",
+          "sha256": "1ba796a5673c64473f70cf76e915410bb379d74e9ff39c578297f470e00fd927"
+        },
+        "reconstruction": {
+          "path": "records/stopwatch-reconstruction.json",
+          "sha256": "42df5b68da29ee1c547add333f24c321527ad3ed0fc484fd94da294f51987bb9"
+        }
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+        "commit": "b7b3e879791ddf61a4e20b1ba123da9a13835045",
+        "path": "scripts/build_x4_resident_clients.py"
+      },
+      "version": "0.1.25"
+    },
+    {
+      "app": "countdown",
+      "selected": {
+        "storage": "external",
+        "route": "Apps/countdown/countdown.elf",
+        "bytes": 146368,
+        "sha256": "3bcc882c7e85c5c45dc54f45fb02fe4f51d972d759e2c13b83c2d07ad58f7e84"
+      },
+      "original": {
+        "file": "countdown.elf",
+        "bytes": 217680,
+        "sha256": "9d8926ec96f7d7654094312716c397773f35c1702d6b97d96d7156932d6f2335"
+      },
+      "method": "exact .62 owning source reconstruction; unstripped output retained before current compactor",
+      "sources": {
+        "Utilities": "b7b3e879791ddf61a4e20b1ba123da9a13835045",
+        "System": "5b28172e979b5f008da19e9a00a3b98e35937974",
+        "Runtime": "b25b1d467a557e8d693211cff2eff959eb9c79de"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "9d8926ec96f7d7654094312716c397773f35c1702d6b97d96d7156932d6f2335",
+        "quick_renderers": []
+      },
+      "records": {
+        "build_record": {
+          "path": "records/countdown-build_record.json",
+          "sha256": "22fa01f188a5c23795f8b6dfda6c5f07d4510ed8655ce468415ef46d097e4742"
+        },
+        "execution": {
+          "path": "records/countdown-execution.json",
+          "sha256": "1ba796a5673c64473f70cf76e915410bb379d74e9ff39c578297f470e00fd927"
+        },
+        "reconstruction": {
+          "path": "records/countdown-reconstruction.json",
+          "sha256": "42df5b68da29ee1c547add333f24c321527ad3ed0fc484fd94da294f51987bb9"
+        }
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+        "commit": "b7b3e879791ddf61a4e20b1ba123da9a13835045",
+        "path": "scripts/build_x4_resident_clients.py"
+      },
+      "version": "0.1.24"
+    },
+    {
+      "app": "alarms",
+      "selected": {
+        "storage": "internal",
+        "route": "alarms.elf",
+        "bytes": 147120,
+        "sha256": "073379c9c7ad88bdf4e2c7bb2110db69fc46e593940912047809b101e82bb11e"
+      },
+      "original": {
+        "file": "alarms.elf",
+        "bytes": 220240,
+        "sha256": "8fba8eb468fc2ffb4a2a7de50aac1a3b8bdd5b681e8e0fe51ab08e37fe1a30b6"
+      },
+      "method": "exact .62 owning source reconstruction; unstripped output retained before current compactor",
+      "sources": {
+        "Utilities": "b7b3e879791ddf61a4e20b1ba123da9a13835045",
+        "System": "5b28172e979b5f008da19e9a00a3b98e35937974",
+        "Runtime": "b25b1d467a557e8d693211cff2eff959eb9c79de"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "8fba8eb468fc2ffb4a2a7de50aac1a3b8bdd5b681e8e0fe51ab08e37fe1a30b6",
+        "quick_renderers": []
+      },
+      "records": {
+        "build_record": {
+          "path": "records/alarms-build_record.json",
+          "sha256": "592f5ee2e9b15f7936448da97ca13ffd0719b02d8157d85d8087f6c2e9cd8d69"
+        },
+        "execution": {
+          "path": "records/alarms-execution.json",
+          "sha256": "1ba796a5673c64473f70cf76e915410bb379d74e9ff39c578297f470e00fd927"
+        },
+        "reconstruction": {
+          "path": "records/alarms-reconstruction.json",
+          "sha256": "42df5b68da29ee1c547add333f24c321527ad3ed0fc484fd94da294f51987bb9"
+        }
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+        "commit": "b7b3e879791ddf61a4e20b1ba123da9a13835045",
+        "path": "scripts/build_x4_resident_clients.py"
+      },
+      "version": "0.2.20"
+    },
+    {
+      "app": "wifi_settings",
+      "selected": {
+        "storage": "internal",
+        "route": "wifi_settings.elf",
+        "bytes": 260116,
+        "sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662"
+      },
+      "original": {
+        "file": "wifi_settings.elf",
+        "bytes": 260116,
+        "sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662"
+      },
+      "method": "Published owning .113 build record declares direct full-link output matching selected bytes; all316 recorded source files match the published producer commit.",
+      "sources": {
+        "System": "de3f6bdbcd8fc1e12d419c8ab624803b736a522f"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662",
+        "quick_renderers": []
+      },
+      "archive": {
+        "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/download/test-t051-wifi-0.1.113/t051-verification.zip",
+        "bytes": 27271,
+        "sha256": "d890ec41661506698a173a3ffd28df1ab81d494c734fd9a618f714eff3f004c0",
+        "published_sums_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/download/test-t051-wifi-0.1.113/SHA256SUMS",
+        "sums_sha256": "6eec2bc5079c457a3986399d4453c392760b757bea68e9d6f8706ef90fe9e6b7"
+      },
+      "records": {
+        "custody": {
+          "path": "records/wifi_settings-custody.json",
+          "sha256": "bca840e24f6a00c9ac50e84590fff459b697eefea55fed1a192af25efc9421af"
+        },
+        "build_record": {
+          "path": "records/wifi_settings-build-record.json",
+          "sha256": "ae9f46b96db2a96be4a38b9b8b454eb9613dbf0171b5f110abfc13a82cf33ca0"
+        },
+        "source_check": {
+          "path": "records/wifi_settings-source-check.json",
+          "sha256": "8d1ff074deecb9a3550070285b879964ad12980050854dc68a575d881136a1c6"
+        }
+      },
+      "all_recorded_source_hashes_verified": 316,
+      "recorded_working_tree_dirty": true,
+      "recorded_local_commit": "8a5ef23480b7711e68fd2d72e9a43cad4a2e2ddc",
+      "published_producer_commit": "de3f6bdbcd8fc1e12d419c8ab624803b736a522f",
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+        "commit": "de3f6bdbcd8fc1e12d419c8ab624803b736a522f",
+        "path": "scripts/build_portable_wifi.py"
+      },
+      "version": "1.1.30"
+    },
+    {
+      "app": "ble_touchpad",
+      "selected": {
+        "storage": "external",
+        "route": "Apps/ble_touchpad/ble_touchpad.elf",
+        "bytes": 155212,
+        "sha256": "4138f2364aca210d02a81dc7427c1665fa1ba89af1c76650b39e851b704550ec"
+      },
+      "original": {
+        "file": "ble_touchpad.elf",
+        "bytes": 229780,
+        "sha256": "7ebcc2a41092e197abaf5d8b4c72d8bc6eed8d7c326691ff465832fded18c2de"
+      },
+      "method": "exact .62 owning source reconstruction; unstripped output retained before current compactor",
+      "sources": {
+        "Utilities": "b7b3e879791ddf61a4e20b1ba123da9a13835045",
+        "System": "5b28172e979b5f008da19e9a00a3b98e35937974",
+        "Runtime": "b25b1d467a557e8d693211cff2eff959eb9c79de"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "7ebcc2a41092e197abaf5d8b4c72d8bc6eed8d7c326691ff465832fded18c2de",
+        "quick_renderers": []
+      },
+      "records": {
+        "build_record": {
+          "path": "records/ble_touchpad-build_record.json",
+          "sha256": "4c170ba1ed48044be3ddaf6e7f3810b95eed9d60ec6cb3a3dcd6b9b2ea4131f3"
+        },
+        "execution": {
+          "path": "records/ble_touchpad-execution.json",
+          "sha256": "1ba796a5673c64473f70cf76e915410bb379d74e9ff39c578297f470e00fd927"
+        },
+        "reconstruction": {
+          "path": "records/ble_touchpad-reconstruction.json",
+          "sha256": "42df5b68da29ee1c547add333f24c321527ad3ed0fc484fd94da294f51987bb9"
+        }
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+        "commit": "b7b3e879791ddf61a4e20b1ba123da9a13835045",
+        "path": "scripts/build_x4_resident_clients.py"
+      },
+      "version": "0.1.23"
+    },
+    {
+      "app": "waterfall",
+      "selected": {
+        "storage": "external",
+        "route": "Apps/waterfall/image-f670dc7ec2194a80a75057d818f87314d76721f3b0e811af4994568ef0618ac1/waterfall.elf",
+        "bytes": 284800,
+        "sha256": "f670dc7ec2194a80a75057d818f87314d76721f3b0e811af4994568ef0618ac1"
+      },
+      "original": {
+        "file": "waterfall.elf",
+        "bytes": 451524,
+        "sha256": "54c30164463af92f9d307bbfb4a430244900e992e71d3da47dd12d4308af85c5"
+      },
+      "method": "existing exact 129-input X4 .108 source reproducer with original retained before compaction",
+      "sources": {
+        "system-apps": "fd4b1e52fe2a49c3c4c22f9ccd4c98a91f88afa0",
+        "utilities": "52157660ec573cf4639ffe3eefcad5b7b3115c4e",
+        "runtime": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "54c30164463af92f9d307bbfb4a430244900e992e71d3da47dd12d4308af85c5",
+        "quick_renderers": []
+      },
+      "records": {
+        "build_record": {
+          "path": "records/waterfall-build_record.json",
+          "sha256": "d4861b21258837f2a74f3ff53732611e9989874cd8ea3ef370f5460486991b75"
+        },
+        "execution": {
+          "path": "records/waterfall-execution.json",
+          "sha256": "1958efdc7e0c93ffec4702a787fbe3fde73060eb0959ceba46b17b3b7435dfac"
+        }
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO",
+        "commit": "a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d",
+        "path": "minimal/recovery-108/build_rf.py"
+      },
+      "version": "0.3.5"
+    },
+    {
+      "app": "usb_sd_transfer",
+      "selected": {
+        "storage": "internal",
+        "route": "usb_sd_transfer.elf",
+        "bytes": 72832,
+        "sha256": "cfff8f91f169cd555b5f7613c1f860cfd6b22619c528396d28c662d0fc97e6d6"
+      },
+      "original": {
+        "file": "usb_sd_transfer.elf",
+        "bytes": 108156,
+        "sha256": "1e1f7ed66ddf5af35d72eb4bdd983a9d85a20edbe592db1e5543985734a6f8c0"
+      },
+      "method": "Published .118 owning qualification archive explicitly retains unstripped ELF and exact before/after compaction record.",
+      "sources": {
+        "reader": "322fc9c0fbe6713a9fc0f3175a19550970682eaa",
+        "runtime_wave": "354ced5bb0131fce499fb4ea0c59c2af734168c6",
+        "system": "5f224abf9a8693a443c94c74d282e97f79836bf9",
+        "wave": "96ccda13cabd34efd8d937fdb3e93a7f30554f09",
+        "x4": "fb8c7e2958d3c5912200d698829b686b39de4ea7",
+        "runtime_x4": "a91edf3fada6a559ec107186dd163d0c8da10d29",
+        "utilities": "da31d0a1c75463baba4b4ac279030f3045364375"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "1e1f7ed66ddf5af35d72eb4bdd983a9d85a20edbe592db1e5543985734a6f8c0",
+        "quick_renderers": []
+      },
+      "archive": {
+        "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/download/test-t053-usb-0.1.118/x4-0.1.118-T053-Evidence-and-Components.zip",
+        "bytes": 285316,
+        "sha256": "8611d0737c9133f48e111b01f35b5096876865dc6873c9c1a648ca3e983724c8",
+        "published_sums_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/download/test-t053-usb-0.1.118/SHA256SUMS",
+        "sums_sha256": "e503462016313fbf64c88a87c526137340f1583bc9f68b88968a72ccba1ca1dd"
+      },
+      "records": {
+        "custody": {
+          "path": "records/usb_sd_transfer-custody.json",
+          "sha256": "8422fea6ae47c9902d5cb2549438239dac69dffb0d2bcb11599df424d67854b7"
+        },
+        "usb_sd_transfer-build-record.json": {
+          "path": "records/usb_sd_transfer-usb_sd_transfer-build-record.json",
+          "sha256": "1ea0b06459b179ee84394166e3596625278533b65278250568c03f2bb45608b7"
+        },
+        "source-record-check.json": {
+          "path": "records/usb_sd_transfer-source-record-check.json",
+          "sha256": "36d70960f8b65b7180a1f51254169251645f98c5c90f18a0e69ecb9b602a6846"
+        },
+        "compaction.json": {
+          "path": "records/usb_sd_transfer-compaction.json",
+          "sha256": "3ce062f6af35c167261b0d45eecc9d0c8bc1d2c683597fd4f4fb0dcc86ef9fcd"
+        },
+        "source-pins.json": {
+          "path": "records/usb_sd_transfer-source-pins.json",
+          "sha256": "e1c257a066d82aa725686de615fe15d438d007c36cf05d76d75bd640d5a1840f"
+        }
+      },
+      "all_recorded_source_hashes_verified": 299,
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+        "commit": "5f224abf9a8693a443c94c74d282e97f79836bf9",
+        "path": "scripts/build_portable_usb_transfer.py"
+      },
+      "version": "0.1.11"
+    },
+    {
+      "app": "daily_digest",
+      "selected": {
+        "storage": "external",
+        "route": "Apps/daily-digest/daily_digest.elf",
+        "bytes": 27656,
+        "sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa"
+      },
+      "original": {
+        "file": "daily_digest.elf",
+        "bytes": 27656,
+        "sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa"
+      },
+      "method": "exact public owning direct-link source recipe reproduced selected full ELF byte for byte",
+      "sources": {
+        "Productivity": "ba486e56dbf145a9c05d5bb36b39d9b81e0b7ece",
+        "System": "8ddd9bcf751cecfcf74a67c50c809b87ec75fcc3",
+        "Runtime": "536e01a36461d2e66bdfa735186c1d02267b3fb7"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa",
+        "quick_renderers": []
+      },
+      "records": {
+        "reconstruction": {
+          "path": "records/daily_digest-reconstruction.json",
+          "sha256": "d9d32f24a42afbdcc16098885728371b0be95ad8ea743a9ca0c35bc6ce731c6d"
+        }
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-Productivity",
+        "commit": "ba486e56dbf145a9c05d5bb36b39d9b81e0b7ece",
+        "path": "daily_digest/build.py"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "app": "obd_dashboard",
+      "selected": {
+        "storage": "external",
+        "route": "Apps/obd-dashboard/obd_dashboard.elf",
+        "bytes": 77504,
+        "sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c"
+      },
+      "original": {
+        "file": "obd_dashboard.elf",
+        "bytes": 77504,
+        "sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c"
+      },
+      "method": "exact public owning direct-link source recipe reproduced selected full ELF byte for byte",
+      "sources": {
+        "Utilities": "a9c6dfea6800676bc272c118cab80c6c41e45c9a",
+        "System": "f4b30f8ebcc6d8cb905c8e90c91b1691acbe8165",
+        "Runtime": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70",
+        "Drivers": "3a1b31c6d2cc90d7f082dd13d20ff7df77bd127c"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c",
+        "quick_renderers": []
+      },
+      "records": {
+        "reconstruction": {
+          "path": "records/obd_dashboard-reconstruction.json",
+          "sha256": "0f25b0294638503e74f0a602c257cad7c75128c4756557a82a4f29475e2499af"
+        }
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+        "commit": "a9c6dfea6800676bc272c118cab80c6c41e45c9a",
+        "path": "scripts/build_obd_dashboard.py"
+      },
+      "version": "0.2.2"
+    },
+    {
+      "app": "obd_test",
+      "selected": {
+        "storage": "external",
+        "route": "Apps/obd-test/obd_test.elf",
+        "bytes": 81280,
+        "sha256": "9acdf0593b4b3131f4341dbece0e2b178412df16c94abf17bc4657bfd852ec0e"
+      },
+      "original": {
+        "file": "obd_test.elf",
+        "bytes": 81280,
+        "sha256": "9acdf0593b4b3131f4341dbece0e2b178412df16c94abf17bc4657bfd852ec0e"
+      },
+      "method": "retained full owning .115 output with exact published source reconstruction; only non-loaded toolchain DWARF differs",
+      "sources": {
+        "Utilities": "710eddc913c6dea5bf6e5b5325a824d32f63429c",
+        "System": "2d8200c3ddab95bfa5516790a09f70401ff36622",
+        "Runtime": "a91edf3fada6a559ec107186dd163d0c8da10d29",
+        "Drivers": "3a1b31c6d2cc90d7f082dd13d20ff7df77bd127c"
+      },
+      "resident_role": 2,
+      "loaded_sections_symbols_relocations_equal": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "9acdf0593b4b3131f4341dbece0e2b178412df16c94abf17bc4657bfd852ec0e",
+        "quick_renderers": []
+      },
+      "records": {
+        "reconstruction": {
+          "path": "records/obd_test-reconstruction.json",
+          "sha256": "ce62916fb547bfddf1621fd680e2751ad738b7b139399b652f694285cb77f195"
+        },
+        "owning_build_record": {
+          "path": "records/obd_test-owning_build_record.json",
+          "sha256": "5d6e0c15978019ff1a86c9276c834f12706a46d400897d1765b16519d0712deb"
+        }
+      },
+      "qualification_archive": {
+        "sha256": "a09abfb96b9b1f53ac7cb908f4fa2b4bb10af280eea1fe31cfdabd4280e361b6",
+        "url": "https://github.com/michaelrolphone-cmyk/RiskRTE-XTEINK-X4-PRO/releases/download/test-t057-obd-0.1.115/T057-OBD-Qualification.zip",
+        "name": "T057-OBD-Qualification.zip"
+      },
+      "byte_identical_rebuild": false,
+      "differing_sections": [
+        ".debug_info",
+        ".debug_line",
+        ".debug_str"
+      ],
+      "full_static_symbol_table_equal": true,
+      "compiler_debug_path_difference": "Linux /builds/idf versus macOS /Users/brnomac003/.gitlab-runner; all other section bytes equal",
+      "owning_output_sources": {
+        "utilities": {
+          "commit": "0f2e5a07cd61216cf700b6f5bddc0115f27a85b2",
+          "dirty": false
+        },
+        "runtime": {
+          "commit": "a91edf3fada6a559ec107186dd163d0c8da10d29",
+          "dirty": false
+        },
+        "system": {
+          "commit": "f2fac920bf9630e38ecaf5408747e242efe7a0ee",
+          "dirty": false
+        },
+        "drivers": {
+          "commit": "3a1b31c6d2cc90d7f082dd13d20ff7df77bd127c",
+          "dirty": false
+        }
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+        "commit": "710eddc913c6dea5bf6e5b5325a824d32f63429c",
+        "path": "scripts/build_obd_dashboard.py"
+      },
+      "version": "0.2.4"
+    }
+  ],
+  "inherited_original_mappings": {
+    "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c": {
+      "path": "resident-originals/lists.owner-full.elf",
+      "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c"
+    },
+    "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94": {
+      "path": "resident-originals/file_browser.full.elf",
+      "sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9"
+    },
+    "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4": {
+      "path": "resident-originals/contexts.link.elf",
+      "sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4"
+    }
+  },
+  "known_unresolved_selected_originals": [
+    {
+      "app": "settings.elf",
+      "storage": "internal",
+      "route": "settings.elf",
+      "bytes": 153132,
+      "sha256": "1c4914ed12749cb076019dd255c40939d73a6be10f1eda069c4e5d68b48148b7"
+    },
+    {
+      "app": "timecard.elf",
+      "storage": "external",
+      "route": "Apps/timecard/image-9a03a9a97bdcfc90c50f5ef6c5b54e2b0d5e8d810ff2d58ed3d67308e3c17b53/timecard.elf",
+      "bytes": 175412,
+      "sha256": "9a03a9a97bdcfc90c50f5ef6c5b54e2b0d5e8d810ff2d58ed3d67308e3c17b53"
+    },
+    {
+      "app": "battery.elf",
+      "storage": "internal",
+      "route": "battery.elf",
+      "bytes": 147036,
+      "sha256": "321ab1330e5850f697d615f6e505b0821ce6ccd2cc6cd070cb47241b6cbc188f"
+    },
+    {
+      "app": "ble_buttons.elf",
+      "storage": "external",
+      "route": "Apps/ble_buttons/ble_buttons.elf",
+      "bytes": 159340,
+      "sha256": "2f0e6e69182b9a71a35471a35093ff69b2b26955c87032132650ed7d4895d1fd"
+    },
+    {
+      "app": "ota_update.elf",
+      "storage": "internal",
+      "route": "ota_update.elf",
+      "bytes": 214692,
+      "sha256": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175"
+    },
+    {
+      "app": "app_store.elf",
+      "storage": "internal",
+      "route": "app_store.elf",
+      "bytes": 220588,
+      "sha256": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1"
+    },
+    {
+      "app": "ebook_reader.elf",
+      "storage": "external",
+      "route": "Apps/ebook-reader/ebook_reader.elf",
+      "bytes": 1918724,
+      "sha256": "395eb0ad04b1c86b26f713b2c82e7d3f2a7a26dd802778bf4d355a5b55b351b2"
+    }
+  ],
+  "historical_contexts_60890_note": "Current shared candidate explicitly selects canonical Contexts9c7629d9 with its owning original. The old60890de2 content package is retained, not relabeled or proven by this receipt. External catalog mirror reconciliation remains separate.",
+  "assembly": {
+    "execution": {
+      "path": "records/unchanged-gate-execution.json",
+      "sha256": "15236d6463d2cecf175db5eaf46db2582d3139839398ad03e0200233bd1d5f64"
+    },
+    "log": {
+      "path": "records/unchanged-gate.log",
+      "sha256": "cbf7fe6a175224ff518e7b55a37d67d865d54583ab020d536cd0bbfb0e9a6a5f"
+    },
+    "source_head": "0f537a5fc407e47dbf0f5b5fb6f32fb8fe2c3ba6",
+    "source_tree": "03a8aa8a6a7ede61a1fd6104dbbaf93ca92ae718",
+    "source_scripts_sha256": {
+      "scripts/assemble_shared_home_cohort.py": "81ad8f5012e51b327cdf3b4483e92766cd51c587c2cef9068b1274fe1bec3394",
+      "scripts/check_resident_ui_cohort.py": "7b8c41c7be55619fe1b8638bc4dd7360417950f1421d2ba0902d343f7bfcd0a5",
+      "scripts/compact_current_elf.py": "07936b7ccbc53809ef8d907b19d434b047e4b7e4a2a8501bd32bd9465f691d55"
+    },
+    "source_clean": true,
+    "exit_code": 1,
+    "output_written": false,
+    "next_failure": "x4/settings.elf internal: missing explicit original symbol evidence for Quick ownership"
+  },
+  "complete_product_admission": false,
+  "hardware_tested": false,
+  "prior_rejected_original_candidates": {
+    "path": "records/retained-nonmatches.json",
+    "sha256": "754836dbc545241732b15a03ca061f4eba303b9e6c2fd3d625e99b43f09f9218"
+  }
+}

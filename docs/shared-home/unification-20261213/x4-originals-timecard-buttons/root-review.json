@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "reviewer": "root",
+  "source": "0f537a5fc407e47dbf0f5b5fb6f32fb8fe2c3ba6",
+  "status": "passed",
+  "checks": [
+    {
+      "app": "timecard",
+      "selected_sha256": "9a03a9a97bdcfc90c50f5ef6c5b54e2b0d5e8d810ff2d58ed3d67308e3c17b53",
+      "original_sha256": "d0386b180859f446dafdb6dd36b6068bf7a3cb9efaed68ac9c1a14003d11b349",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "d0386b180859f446dafdb6dd36b6068bf7a3cb9efaed68ac9c1a14003d11b349",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "ble_buttons",
+      "selected_sha256": "2f0e6e69182b9a71a35471a35093ff69b2b26955c87032132650ed7d4895d1fd",
+      "original_sha256": "1bed2f46345d7fd16b7472ab3c2c615037c9df8aa25cc90c4e51267e4651b8ac",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "1bed2f46345d7fd16b7472ab3c2c615037c9df8aa25cc90c4e51267e4651b8ac",
+        "quick_renderers": []
+      }
+    }
+  ],
+  "complete_product_admission": false,
+  "hardware_tested": false
+}

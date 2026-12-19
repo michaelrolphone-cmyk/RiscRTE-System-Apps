@@ -1,0 +1,2 @@
+prepare: app provider unavailable
+runtime-test: /workspace/scratch/54ebd8356555/system-stopwatch-resident-integration/test/resident_app_delta/stopwatch_home_runtime.cpp:147: int main(int, char**): Assertion `prepared' failed.

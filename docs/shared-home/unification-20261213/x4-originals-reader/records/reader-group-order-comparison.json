@@ -1,0 +1,119 @@
+{
+  "sections": [
+    {
+      "section": ".data.rel.ro",
+      "selected_bytes": 10364,
+      "rebuilt_bytes": 10364,
+      "data_equal": false,
+      "header_diff": {},
+      "differing_bytes": 11,
+      "first_offsets": [
+        9916,
+        9920,
+        9948,
+        9952,
+        9968,
+        10044,
+        10152,
+        10192,
+        10220,
+        10236,
+        10240
+      ]
+    },
+    {
+      "section": ".symtab",
+      "selected_bytes": 46560,
+      "rebuilt_bytes": 46560,
+      "data_equal": false,
+      "header_diff": {},
+      "differing_bytes": 76,
+      "first_offsets": [
+        8580,
+        8581,
+        8596,
+        8597,
+        8612,
+        8613,
+        8628,
+        8644,
+        8660,
+        8676,
+        8692,
+        8708,
+        8724,
+        8740,
+        8788,
+        19316,
+        19332,
+        19348,
+        19364,
+        19396
+      ]
+    },
+    {
+      "section": ".text",
+      "selected_bytes": 518084,
+      "rebuilt_bytes": 518084,
+      "data_equal": false,
+      "header_diff": {},
+      "differing_bytes": 3466,
+      "first_offsets": [
+        18960,
+        24792,
+        89812,
+        119224,
+        135704,
+        141364,
+        146532,
+        150324,
+        153856,
+        156708,
+        171376,
+        182148,
+        190404,
+        193812,
+        202920,
+        203012,
+        203112,
+        204976,
+        253036,
+        253112
+      ]
+    },
+    {
+      "section": ".xt.prop",
+      "selected_bytes": 364656,
+      "rebuilt_bytes": 364656,
+      "data_equal": false,
+      "header_diff": {},
+      "differing_bytes": 11804,
+      "first_offsets": [
+        169044,
+        169045,
+        169046,
+        169060,
+        169064,
+        169065,
+        169068,
+        169072,
+        169076,
+        169080,
+        169081,
+        169082,
+        169088,
+        169089,
+        169096,
+        169100,
+        169104,
+        169105,
+        169108,
+        169112
+      ]
+    }
+  ],
+  "loaded_semantics_identical": false,
+  "ownership": {
+    "error": "Reader group reconstruction: symbol evidence changes loaded ELF semantics"
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "selected_file_order": [
+    "Epub.cpp",
+    "htmlEntities.cpp",
+    "WordStore.cpp",
+    "ParsedText.cpp",
+    "Section.cpp",
+    "Page.cpp",
+    "BookMetadataCache.cpp",
+    "CssParser.cpp",
+    "ContentOpfParser.cpp",
+    "TocNcxParser.cpp",
+    "ChapterHtmlSlimParser.cpp",
+    "ContainerParser.cpp",
+    "TocNavParser.cpp",
+    "TextBlock.cpp",
+    "ImageBlock.cpp",
+    "ImageDecoderFactory.cpp",
+    "PngToFramebufferConverter.cpp",
+    "ImageToFramebufferDecoder.cpp",
+    "ImageDimsProbe.cpp",
+    "JpegToFramebufferConverter.cpp",
+    "Hyphenator.cpp",
+    "HyphenationCommon.cpp",
+    "LanguageRegistry.cpp",
+    "LiangHyphenation.cpp",
+    "SdCardFontRegistry.cpp",
+    "TtfEpdFont.cpp",
+    "EpdFont.cpp",
+    "SdCardFont.cpp",
+    "EpdFontFamily.cpp",
+    "SdCardFontManager.cpp",
+    "FontDecompressor.cpp",
+    "FontCacheManager.cpp",
+    "GfxRenderer.cpp",
+    "Bitmap.cpp",
+    "Txt.cpp",
+    "TxtToHtml.cpp",
+    "ZipFile.cpp",
+    "LibraryFormat.cpp",
+    "LibraryIndexFile.cpp",
+    "LibraryBuilder.cpp",
+    "LibraryText.cpp",
+    "InflateReader.cpp",
+    "FsHelpers.cpp",
+    "Utf8.cpp",
+    "BidiUtils.cpp",
+    "BuildScratch.cpp",
+    "InflateStream.cpp",
+    "JpegToBmpConverter.cpp",
+    "ReaderFontSizes.cpp",
+    "FtFont.cpp",
+    "Gpos.cpp",
+    "Gsub.cpp",
+    "ReaderPort.cpp",
+    "ContentProtection.cpp",
+    "FileCheckpoint.cpp",
+    "ReaderPresentation.cpp",
+    "ReaderEngine.cpp",
+    "ReaderLinks.cpp",
+    "ReaderStore.cpp",
+    "BuiltinFonts.cpp",
+    "ReaderApp.cpp",
+    "RiscCppRuntime.cpp",
+    "tree.cc",
+    "hash_bytes.cc",
+    "PNGdec.cpp",
+    "JPEGDEC.cpp",
+    "minibidi.c",
+    "xmlparse.c",
+    "xmlrole.c",
+    "xmltok.c",
+    "miniz_impl.c",
+    "ft_sfnt.c",
+    "ft_ftbitmap.c",
+    "ft_ftmm.c",
+    "ft_truetype.c",
+    "ft_ftinit.c",
+    "ft_smooth.c",
+    "ft_ftbase.c",
+    "FontAlloc.c",
+    "tinflate.c",
+    "inffast.c",
+    "crc32.c",
+    "inftrees.c",
+    "adler32.c",
+    "inflate.c",
+    "BitmapHelpers.cpp",
+    "ft_ftdebug.c",
+    "zutil.c",
+    "libgcc2.c",
+    "libgcc2.c",
+    "libgcc2.c",
+    "PngToBmpConverter.cpp",
+    "ft_ftsystem.c",
+    "ft_ftglyph.c",
+    "infback.c",
+    "s_ceil.c",
+    "sf_floor.c",
+    "Offscreen.cpp",
+    ""
+  ],
+  "compiled_objects": [
+    {
+      "file": "Epub.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/cabcb68993bf-Epub.o"
+    },
+    {
+      "file": "BookMetadataCache.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/ecbe1ca76ee6-BookMetadataCache.o"
+    },
+    {
+      "file": "WordStore.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/623dcd57a0ff-WordStore.o"
+    },
+    {
+      "file": "Section.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/04a2a373096b-Section.o"
+    },
+    {
+      "file": "htmlEntities.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/6960886c6d14-htmlEntities.o"
+    },
+    {
+      "file": "ParsedText.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/0c3c1d1b0626-ParsedText.o"
+    },
+    {
+      "file": "Page.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/d19d160da5e9-Page.o"
+    },
+    {
+      "file": "ImageDecoderFactory.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/9ed2e4319ec7-ImageDecoderFactory.o"
+    },
+    {
+      "file": "JpegToFramebufferConverter.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/e2c52aa1040e-JpegToFramebufferConverter.o"
+    },
+    {
+      "file": "ImageToFramebufferDecoder.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/51279924d3d6-ImageToFramebufferDecoder.o"
+    },
+    {
+      "file": "PngToFramebufferConverter.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/1dd8053cc1f6-PngToFramebufferConverter.o"
+    },
+    {
+      "file": "ImageDimsProbe.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/da8614ea9199-ImageDimsProbe.o"
+    },
+    {
+      "file": "CssParser.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/b29d852336b6-CssParser.o"
+    },
+    {
+      "file": "TextBlock.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/8c0c66a3082f-TextBlock.o"
+    },
+    {
+      "file": "ImageBlock.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/a958e14d5bac-ImageBlock.o"
+    },
+    {
+      "file": "ContainerParser.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/6e354bc5f03d-ContainerParser.o"
+    },
+    {
+      "file": "TocNcxParser.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/6ce1bd88b6be-TocNcxParser.o"
+    },
+    {
+      "file": "TocNavParser.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/ee33af3ac036-TocNavParser.o"
+    },
+    {
+      "file": "ChapterHtmlSlimParser.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/7631ba549865-ChapterHtmlSlimParser.o"
+    },
+    {
+      "file": "ContentOpfParser.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/8068d869e2a4-ContentOpfParser.o"
+    },
+    {
+      "file": "HyphenationCommon.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/f9d80e69c4c8-HyphenationCommon.o"
+    },
+    {
+      "file": "Hyphenator.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/97dce90d3a67-Hyphenator.o"
+    },
+    {
+      "file": "LiangHyphenation.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/ee22a3bfd538-LiangHyphenation.o"
+    },
+    {
+      "file": "LanguageRegistry.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/c879c319981d-LanguageRegistry.o"
+    },
+    {
+      "file": "EpdFontFamily.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/0a83fefdbcb1-EpdFontFamily.o"
+    },
+    {
+      "file": "SdCardFontRegistry.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/28fe8a1d5ab2-SdCardFontRegistry.o"
+    },
+    {
+      "file": "FontDecompressor.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/c968891198de-FontDecompressor.o"
+    },
+    {
+      "file": "EpdFont.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/0dd3a1de5a3f-EpdFont.o"
+    },
+    {
+      "file": "SdCardFontManager.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/09c587823c37-SdCardFontManager.o"
+    },
+    {
+      "file": "SdCardFont.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/cfcfbce8eab9-SdCardFont.o"
+    },
+    {
+      "file": "TtfEpdFont.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/ad0d9a8d81a4-TtfEpdFont.o"
+    },
+    {
+      "file": "Bitmap.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/ba4ec340ba83-Bitmap.o"
+    },
+    {
+      "file": "GfxRenderer.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/a40025772360-GfxRenderer.o"
+    },
+    {
+      "file": "FontCacheManager.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/0124ab323418-FontCacheManager.o"
+    },
+    {
+      "file": "BitmapHelpers.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/bffba059489b-BitmapHelpers.o"
+    },
+    {
+      "file": "Txt.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/a75dcdc212be-Txt.o"
+    },
+    {
+      "file": "TxtToHtml.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/8a4cb11ac60a-TxtToHtml.o"
+    },
+    {
+      "file": "ZipFile.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/8dcb673d3469-ZipFile.o"
+    },
+    {
+      "file": "LibraryText.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/82340c0d2437-LibraryText.o"
+    },
+    {
+      "file": "LibraryIndexFile.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/2f44d1d12b1a-LibraryIndexFile.o"
+    },
+    {
+      "file": "LibraryBuilder.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/aaa40ea36d12-LibraryBuilder.o"
+    },
+    {
+      "file": "LibraryFormat.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/eef2028a6887-LibraryFormat.o"
+    },
+    {
+      "file": "InflateReader.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/9ceb81f45a8d-InflateReader.o"
+    },
+    {
+      "file": "FsHelpers.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/70141173a6c5-FsHelpers.o"
+    },
+    {
+      "file": "Utf8.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/180ac021080a-Utf8.o"
+    },
+    {
+      "file": "BidiUtils.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/e06d4627d63e-BidiUtils.o"
+    },
+    {
+      "file": "BuildScratch.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/dca3328f6d7a-BuildScratch.o"
+    },
+    {
+      "file": "InflateStream.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/e80a63e4d19c-InflateStream.o"
+    },
+    {
+      "file": "JpegToBmpConverter.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/3904a5c622f8-JpegToBmpConverter.o"
+    },
+    {
+      "file": "PngToBmpConverter.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/d66bced9bb2e-PngToBmpConverter.o"
+    },
+    {
+      "file": "ReaderFontSizes.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/89137820d543-ReaderFontSizes.o"
+    },
+    {
+      "file": "FtFont.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/ea8d27b49ff4-FtFont.o"
+    },
+    {
+      "file": "Gpos.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/99dae3924793-Gpos.o"
+    },
+    {
+      "file": "Gsub.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/e2f30d8a99fe-Gsub.o"
+    },
+    {
+      "file": "ReaderPort.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/e9c8fe9c72c6-ReaderPort.o"
+    },
+    {
+      "file": "ContentProtection.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/fdeab7962134-ContentProtection.o"
+    },
+    {
+      "file": "FileCheckpoint.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/0e9a65ff445e-FileCheckpoint.o"
+    },
+    {
+      "file": "Offscreen.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/bba732b335b0-Offscreen.o"
+    },
+    {
+      "file": "ReaderEngine.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/fde88380ae8b-ReaderEngine.o"
+    },
+    {
+      "file": "ReaderStore.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/eb7f7f3809f6-ReaderStore.o"
+    },
+    {
+      "file": "ReaderApp.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/8fcd71c8b476-ReaderApp.o"
+    },
+    {
+      "file": "ReaderLinks.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/8e7e4d8f32da-ReaderLinks.o"
+    },
+    {
+      "file": "ReaderPresentation.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/9bee0ce1e210-ReaderPresentation.o"
+    },
+    {
+      "file": "BuiltinFonts.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/ce16b4d0f38b-BuiltinFonts.o"
+    },
+    {
+      "file": "RiscCppRuntime.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/37f7e40fd8e5-RiscCppRuntime.o"
+    },
+    {
+      "file": "tree.cc",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/7e7b4081058b-tree.o"
+    },
+    {
+      "file": "hash_bytes.cc",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/e14dd8a5dcc0-hash_bytes.o"
+    },
+    {
+      "file": "PNGdec.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/6016983c2f36-PNGdec.o"
+    },
+    {
+      "file": "JPEGDEC.cpp",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/9f04d24ce5c1-JPEGDEC.o"
+    },
+    {
+      "file": "minibidi.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/5ec7dcda1e19-minibidi.o"
+    },
+    {
+      "file": "xmlparse.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/4ce19dad4817-xmlparse.o"
+    },
+    {
+      "file": "xmlrole.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/be1782b3f814-xmlrole.o"
+    },
+    {
+      "file": "xmltok.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/00aeea80a174-xmltok.o"
+    },
+    {
+      "file": "miniz_impl.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/0bb8056fd89a-miniz_impl.o"
+    },
+    {
+      "file": "ft_ftbase.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/c8a994abe54f-ft_ftbase.o"
+    },
+    {
+      "file": "ft_ftinit.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/8413d19084f9-ft_ftinit.o"
+    },
+    {
+      "file": "ft_ftmm.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/05541f69a4ec-ft_ftmm.o"
+    },
+    {
+      "file": "ft_psnames.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/9283395a4058-ft_psnames.o"
+    },
+    {
+      "file": "ft_smooth.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/278ff2e4f83d-ft_smooth.o"
+    },
+    {
+      "file": "ft_autofit.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/1ee9baa0652b-ft_autofit.o"
+    },
+    {
+      "file": "ft_ftglyph.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/05001e44bb29-ft_ftglyph.o"
+    },
+    {
+      "file": "ft_ftbitmap.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/54102556a573-ft_ftbitmap.o"
+    },
+    {
+      "file": "ft_ftdebug.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/9ba860952240-ft_ftdebug.o"
+    },
+    {
+      "file": "ft_raster.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/943c11393e09-ft_raster.o"
+    },
+    {
+      "file": "ft_ftsystem.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/afc511a00af2-ft_ftsystem.o"
+    },
+    {
+      "file": "ft_truetype.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/00bacaae6b12-ft_truetype.o"
+    },
+    {
+      "file": "ft_sfnt.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/3c0dd46ad04c-ft_sfnt.o"
+    },
+    {
+      "file": "ft_ftgzip.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/f3830749ba3c-ft_ftgzip.o"
+    },
+    {
+      "file": "FontAlloc.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/1d8564099820-FontAlloc.o"
+    },
+    {
+      "file": "tinflate.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/27774378d794-tinflate.o"
+    },
+    {
+      "file": "crc32.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/8aee4e3c124f-crc32.o"
+    },
+    {
+      "file": "inffast.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/1ba64f5c4983-inffast.o"
+    },
+    {
+      "file": "infback.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/32aaf7b2bee3-infback.o"
+    },
+    {
+      "file": "adler32.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/68cc1bcfabb8-adler32.o"
+    },
+    {
+      "file": "inftrees.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/72d3b892eff8-inftrees.o"
+    },
+    {
+      "file": "zutil.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/a61b30e29e2b-zutil.o"
+    },
+    {
+      "file": "inflate.c",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/0b69ed9b8cde-inflate.o"
+    }
+  ],
+  "unreferenced": [
+    "ft_psnames.c",
+    "ft_autofit.c",
+    "ft_raster.c",
+    "ft_ftgzip.c"
+  ]
+}

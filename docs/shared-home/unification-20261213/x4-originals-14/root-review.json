@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "source": "0f537a5fc407e47dbf0f5b5fb6f32fb8fe2c3ba6",
+  "custody_sha256": "692c3cff89c5c5962fa871c283e9220a115859276201354b44fff0b9f329da89",
+  "reviewer": "root",
+  "checks": [
+    {
+      "app": "springboard",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before/springboard.elf",
+      "sha256": "934807fc30336ab97eebec63657cb62102d0f836fba19f29c144284bd377a5e0",
+      "original_sha256": "934807fc30336ab97eebec63657cb62102d0f836fba19f29c144284bd377a5e0",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "934807fc30336ab97eebec63657cb62102d0f836fba19f29c144284bd377a5e0",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "ble_scanner",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before-sd/Apps/ble_scanner/image-2fd57fe781737b6203f7d35479152825e8c636705e0284594007c0f260c2754c/ble_scanner.elf",
+      "sha256": "2fd57fe781737b6203f7d35479152825e8c636705e0284594007c0f260c2754c",
+      "original_sha256": "6ad5b7c1603220c98089df3a8c6fbfaec1aeffeb13c09ca24e91e3b3a9cd5470",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "6ad5b7c1603220c98089df3a8c6fbfaec1aeffeb13c09ca24e91e3b3a9cd5470",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "points_in_time",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before-sd/Apps/points_in_time/image-cbc08f8c5846967b7c9cdc5cae4f832e2a0ec7c8a3534d565eebef804ae92a2d/points_in_time.elf",
+      "sha256": "cbc08f8c5846967b7c9cdc5cae4f832e2a0ec7c8a3534d565eebef804ae92a2d",
+      "original_sha256": "4c425708c58cd8d8c5a280609ec17b5e4a2d8ad079003221f7c7c1d4feac8883",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "4c425708c58cd8d8c5a280609ec17b5e4a2d8ad079003221f7c7c1d4feac8883",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "calculator",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before-sd/Apps/calculator/calculator.elf",
+      "sha256": "b18e7746b475ef4fb965b4aeb84ee1d56d52ccf608f7c708adf02a2566fbd2d3",
+      "original_sha256": "ac7b913479992ce71d6279d18dff7dc2e747920ac9453d2a275c5d27a02362f8",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "ac7b913479992ce71d6279d18dff7dc2e747920ac9453d2a275c5d27a02362f8",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "stopwatch",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before-sd/Apps/stopwatch/stopwatch.elf",
+      "sha256": "38815777c30764737436e806922f80632353c58c4248ea8dfc59b3dc4c4b75aa",
+      "original_sha256": "a12fb1eb2befdacd970d56f94f5bf599a7a1696d8b14dbefa0de4f46e92a0f51",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "a12fb1eb2befdacd970d56f94f5bf599a7a1696d8b14dbefa0de4f46e92a0f51",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "countdown",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before-sd/Apps/countdown/countdown.elf",
+      "sha256": "3bcc882c7e85c5c45dc54f45fb02fe4f51d972d759e2c13b83c2d07ad58f7e84",
+      "original_sha256": "9d8926ec96f7d7654094312716c397773f35c1702d6b97d96d7156932d6f2335",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "9d8926ec96f7d7654094312716c397773f35c1702d6b97d96d7156932d6f2335",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "alarms",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before/alarms.elf",
+      "sha256": "073379c9c7ad88bdf4e2c7bb2110db69fc46e593940912047809b101e82bb11e",
+      "original_sha256": "8fba8eb468fc2ffb4a2a7de50aac1a3b8bdd5b681e8e0fe51ab08e37fe1a30b6",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "8fba8eb468fc2ffb4a2a7de50aac1a3b8bdd5b681e8e0fe51ab08e37fe1a30b6",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "wifi_settings",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before/wifi_settings.elf",
+      "sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662",
+      "original_sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "ble_touchpad",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before-sd/Apps/ble_touchpad/ble_touchpad.elf",
+      "sha256": "4138f2364aca210d02a81dc7427c1665fa1ba89af1c76650b39e851b704550ec",
+      "original_sha256": "7ebcc2a41092e197abaf5d8b4c72d8bc6eed8d7c326691ff465832fded18c2de",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "7ebcc2a41092e197abaf5d8b4c72d8bc6eed8d7c326691ff465832fded18c2de",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "waterfall",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before-sd/Apps/waterfall/image-f670dc7ec2194a80a75057d818f87314d76721f3b0e811af4994568ef0618ac1/waterfall.elf",
+      "sha256": "f670dc7ec2194a80a75057d818f87314d76721f3b0e811af4994568ef0618ac1",
+      "original_sha256": "54c30164463af92f9d307bbfb4a430244900e992e71d3da47dd12d4308af85c5",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "54c30164463af92f9d307bbfb4a430244900e992e71d3da47dd12d4308af85c5",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "usb_sd_transfer",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before/usb_sd_transfer.elf",
+      "sha256": "cfff8f91f169cd555b5f7613c1f860cfd6b22619c528396d28c662d0fc97e6d6",
+      "original_sha256": "1e1f7ed66ddf5af35d72eb4bdd983a9d85a20edbe592db1e5543985734a6f8c0",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "1e1f7ed66ddf5af35d72eb4bdd983a9d85a20edbe592db1e5543985734a6f8c0",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "daily_digest",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before-sd/Apps/daily-digest/daily_digest.elf",
+      "sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa",
+      "original_sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "obd_dashboard",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before-sd/Apps/obd-dashboard/obd_dashboard.elf",
+      "sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c",
+      "original_sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c",
+        "quick_renderers": []
+      }
+    },
+    {
+      "app": "obd_test",
+      "selected": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed/x4/before-sd/Apps/obd-test/obd_test.elf",
+      "sha256": "9acdf0593b4b3131f4341dbece0e2b178412df16c94abf17bc4657bfd852ec0e",
+      "original_sha256": "9acdf0593b4b3131f4341dbece0e2b178412df16c94abf17bc4657bfd852ec0e",
+      "role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "9acdf0593b4b3131f4341dbece0e2b178412df16c94abf17bc4657bfd852ec0e",
+        "quick_renderers": []
+      }
+    }
+  ],
+  "complete_product_admission": false,
+  "hardware_tested": false,
+  "status": "passed"
+}

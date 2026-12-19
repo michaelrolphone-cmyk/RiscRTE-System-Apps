@@ -1,0 +1,236 @@
+{
+  "schema": "retained-x4-original-symbol-addendum-v1",
+  "scope": "One qualified Reader symbol input reconstructed from pinned public owning source. Selected product bytes, roles, routes, grants, firmware and gates remain unchanged.",
+  "base_checkpoint_exact_originals": 18,
+  "additional_original_symbol_inputs": [
+    {
+      "app": "ebook_reader",
+      "version": "0.1.9",
+      "kind": "qualified-public-source-reconstruction",
+      "method": "Unmodified owning builder produced all 97 objects. A producer-group reconstruction followed by two uniquely evidence-derived placements used the unchanged 97 objects and unmodified owning link_cpp_module.link. No source/ELF normalization or permutation search.",
+      "original_file": "originals/ebook_reader.elf",
+      "original_bytes": 1918724,
+      "original_sha256": "4bb62c0a4d5ae63c41168ff9ec8ae233f782d918414d3ff861cde3342b7b228f",
+      "selected_bytes": 1918724,
+      "selected_sha256": "395eb0ad04b1c86b26f713b2c82e7d3f2a7a26dd802778bf4d355a5b55b351b2",
+      "selected_route": "Apps/ebook-reader/ebook_reader.elf",
+      "whole_file_identical": false,
+      "loaded_semantics_identical": true,
+      "remaining_difference": {
+        "name": ".xt.prop",
+        "flags": 0,
+        "allocated": false,
+        "differing_bytes": 1310
+      },
+      "sources": {
+        "Productivity": {
+          "revision": "8f04e1bcb26c801e63ca57bf4bd95428c693d514",
+          "tree": "c006cc5178a19a769057db503580cfe2bcabed1d",
+          "tracked_source_dirty": false,
+          "verified_blob_count": 337,
+          "verified_manifest_sha256": "bcbe1a8f5686492897d19996f04c1990e9bc406df57a6426ede2ad1454030492",
+          "gitlinks": [
+            {
+              "path": "third_party/crosspoint",
+              "commit": "3607ea7bb95d65b4cf3edf1aa89b2b0970985793"
+            }
+          ]
+        },
+        "System": {
+          "revision": "c2889adff2a06bcd6c6207f11fbd0795fbbd99fa",
+          "tree": "6046e7a65d0ea1f97f8821be65154199eb4012bf",
+          "tracked_source_dirty": false,
+          "verified_blob_count": 1874,
+          "verified_manifest_sha256": "ad8db68579ddf0bde31f4029e6ff1fc614a49a35f42ded53ab0a121cb1300b1c",
+          "gitlinks": []
+        },
+        "Runtime": {
+          "revision": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70",
+          "tree": "f5b403c185b18d2ac89f2e0d2d8783b9369a44b0",
+          "tracked_source_dirty": false,
+          "verified_blob_count": 1530,
+          "verified_manifest_sha256": "a5a5e30870486fe9bb04228bb8804c56242249d307c0541d202712520bebe175",
+          "gitlinks": []
+        },
+        "CrossPoint": {
+          "revision": "3607ea7bb95d65b4cf3edf1aa89b2b0970985793",
+          "tree": "19a3def6ca836b6fed18a5594af5bbcdfb1e82ae",
+          "tracked_source_dirty": false,
+          "verified_blob_count": 920,
+          "verified_manifest_sha256": "d503b0c4043bcaff7460de900f280f0054d2d2b4d78a294ba3f806035c9e023d",
+          "gitlinks": [
+            {
+              "path": "freeink-sdk",
+              "commit": "425d200a8ea447326b4b9696e4e47dc84ad9d7f6"
+            }
+          ]
+        },
+        "CrossPoint/freeink-sdk": {
+          "revision": "425d200a8ea447326b4b9696e4e47dc84ad9d7f6",
+          "tree": "31d7c76148c12e2111ea9d159e4271fa87075b98",
+          "tracked_source_dirty": false,
+          "verified_blob_count": 890,
+          "verified_manifest_sha256": "aa321adf223ef580f665a5c40088fdcf3db7140ee3c0b5efd04cd67df076a1d0",
+          "gitlinks": [
+            {
+              "path": "libs/assets/Icons/lucide",
+              "commit": "c81680e066f45b640743ca78ae36cdedda3f0318"
+            }
+          ]
+        },
+        "png": {
+          "revision": "9a9c585fd39d148c5517597b02ce490e0fdb1bb4",
+          "tree": "01bdd18f5016944604f9b6272cccb41f1fbd2295",
+          "tracked_source_dirty": false,
+          "verified_blob_count": 64,
+          "verified_manifest_sha256": "c48f70a0308218d5b1cb21d43beadf4a7d414db66b64f8f923985e08d818f9e5",
+          "gitlinks": []
+        },
+        "jpeg": {
+          "revision": "86282979224c8a32fd51e091ed5a35b0c699a52b",
+          "tree": "fb067541fcb86401710cbbb4a6e06390e6da149a",
+          "tracked_source_dirty": false,
+          "verified_blob_count": 88,
+          "verified_manifest_sha256": "233cfed8ca5b7c4c038d66d0ed7e8a005d77219bbe148609eb40e5e556c23b6b",
+          "gitlinks": []
+        }
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-Productivity",
+        "commit": "8f04e1bcb26c801e63ca57bf4bd95428c693d514",
+        "path": "scripts/build_reader.py",
+        "sha256": "771fcd91596f9a155665c46d3ff15cd52bd46d7858cc720d977e0b9bf60bb4de",
+        "compiler_recipe_sha256": "a615c4ef32c7d64b7cdc8615d007856516c21bd99e27380482b62b56c9473032",
+        "upstream_staging_sha256": "908bc79cc4c99fa15d36bc793cfd122778294ec5fab424d37a87ab1c6d3e6487",
+        "sdk_staging_sha256": "ed34bb8bfbce64ac1312e3f1891c7be39fbe9de52a6f07b0e3ab032bd48f22e0"
+      },
+      "compiler_sha256": {
+        "gcc": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+        "g++": "5b30f4eb7c41b7954acd4f183895f03abdb612d8470346436d850208b8be2c98"
+      },
+      "verified_git_blobs": 5703,
+      "verified_staged_upstream_files": 595,
+      "verified_staged_sdk_files": 81,
+      "compiler_input_header_count": 436,
+      "verified_compiler_input_keys": 97,
+      "resident_role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "4bb62c0a4d5ae63c41168ff9ec8ae233f782d918414d3ff861cde3342b7b228f",
+        "quick_renderers": []
+      },
+      "symbol_table": {
+        "types": {
+          "STT_NOTYPE": 43,
+          "STT_SECTION": 25,
+          "STT_FILE": 99,
+          "STT_FUNC": 2351,
+          "STT_OBJECT": 392
+        },
+        "local_function_object_count": 2739
+      },
+      "candidate_bytes_changed": false,
+      "hardware_tested": false
+    }
+  ],
+  "total_new_original_symbol_inputs_verified": 19,
+  "records": {
+    "attempts.json": {
+      "path": "records/attempts.json",
+      "sha256": "a0f6c52324d97841967beeede08a3e5c14a9c47d371d40bd5eaed0ccf66b6a7f"
+    },
+    "reader-compile-inputs.json": {
+      "path": "records/reader-compile-inputs.json",
+      "sha256": "4e2550c14a22ba527d957f210e6ec8410325d8ae8bf6fd770530503cd99c9e22"
+    },
+    "reader-final-comparison.json": {
+      "path": "records/reader-final-comparison.json",
+      "sha256": "18fb3c01b8aa0dc100a49de7e576514d72891964556f263d0d67bc8979c5d139"
+    },
+    "reader-final-derivation.json": {
+      "path": "records/reader-final-derivation.json",
+      "sha256": "1a2f5aacf4708f13372fddf20c0d1447f2292ece5b203d83d0e248e0b4188b59"
+    },
+    "reader-final-receipt.json": {
+      "path": "records/reader-final-receipt.json",
+      "sha256": "4b315d0edf0fb83f91c85aabf5da0a58e342181365af674a6feb891c20f0d9af"
+    },
+    "reader-group-order-attribution.json": {
+      "path": "records/reader-group-order-attribution.json",
+      "sha256": "fd85c7bf050d10d65edf53ca3eb0f42b8e62b61dcd4786a9b5eb5814d4ffb585"
+    },
+    "reader-group-order-comparison.json": {
+      "path": "records/reader-group-order-comparison.json",
+      "sha256": "06f82cb72608ecde5f4ed00ca73324a1b3f7a22c8b21a618263984924f0a8cd5"
+    },
+    "reader-group-order-receipt.json": {
+      "path": "records/reader-group-order-receipt.json",
+      "sha256": "9caa968f427e9acb90c46af7a8a218e7f25400c6e6e1ac6c826d0abdacffb46e"
+    },
+    "reader-naive-order-comparison.json": {
+      "path": "records/reader-naive-order-comparison.json",
+      "sha256": "0f7ba2ae20adaa35677e8c959d2fdeb054ec842d90a59d2e835f062771f95c93"
+    },
+    "reader-object-file-map.json": {
+      "path": "records/reader-object-file-map.json",
+      "sha256": "d0616d6e2b0d8037be2364b6836e7993270c2622c3bf7e938c84458afc8252c2"
+    },
+    "reader-original-native-build.json": {
+      "path": "records/reader-original-native-build.json",
+      "sha256": "9a5ca016cd6b052c9e93adc6fb623bce20d7a7c7a14b9e18375a9529680e05f6"
+    },
+    "reader-reconstruction-native-validation.log": {
+      "path": "records/reader-reconstruction-native-validation.log",
+      "sha256": "2a05c9dfe99b3a762be7105d9a50c68093c8bd1fb0999ba53a5054f9a48abcb5"
+    },
+    "reader-selected-native-validation.log": {
+      "path": "records/reader-selected-native-validation.log",
+      "sha256": "2a05c9dfe99b3a762be7105d9a50c68093c8bd1fb0999ba53a5054f9a48abcb5"
+    },
+    "reader-source-build.json": {
+      "path": "records/reader-source-build.json",
+      "sha256": "317590f2fe9cdeff183309ab84053fc769b29dfcc43fce14d5c63ab8777378be"
+    },
+    "reader-source-verification.json": {
+      "path": "records/reader-source-verification.json",
+      "sha256": "deaa1a05a8bd7eed02aba0018ad5e449546f2c7afc1d78569bf56bcb85f1aecd"
+    },
+    "reader-staged-inputs.json": {
+      "path": "records/reader-staged-inputs.json",
+      "sha256": "7dde67845c6ac8b23d2a039a19acc2948b0f5292e53f47627cf91026d68e5d0b"
+    },
+    "reconstruct_reader_group_order.py": {
+      "path": "records/reconstruct_reader_group_order.py",
+      "sha256": "737e3eb3837edb3a604751fd138ccc4cfb43201fc2cd126f212f73ae995280b4"
+    },
+    "reconstruct_reader_two_positions.py": {
+      "path": "records/reconstruct_reader_two_positions.py",
+      "sha256": "9102a90f1a7ecce4c0310b3bbacc96da1b8989820b09544d6d4df9901a09be8e"
+    },
+    "verify_reader_source_custody.py": {
+      "path": "records/verify_reader_source_custody.py",
+      "sha256": "3ef114764897abbe9754e276e2ef4c91d37687f325b15ebec817da5e0acff583"
+    }
+  },
+  "all_failed_attempts_preserved": true,
+  "interpretation": "The source reconstruction is not the identical historical whole-file original. The unchanged gate accepts its full symbol evidence because all loaded evidence is identical; .symtab itself is identical. Only nonallocated .xt.prop differs by 1310 bytes. The retained selected ELF is never replaced.",
+  "known_unresolved_selected_originals": [
+    {
+      "app": "settings.elf",
+      "storage": "internal",
+      "route": "settings.elf",
+      "bytes": 153132,
+      "sha256": "1c4914ed12749cb076019dd255c40939d73a6be10f1eda069c4e5d68b48148b7"
+    },
+    {
+      "app": "battery.elf",
+      "storage": "internal",
+      "route": "battery.elf",
+      "bytes": 147036,
+      "sha256": "321ab1330e5850f697d615f6e505b0821ce6ccd2cc6cd070cb47241b6cbc188f"
+    }
+  ],
+  "prior_full_assembly_first_failure": "x4/settings.elf internal: missing explicit original symbol evidence for Quick ownership",
+  "full_assembly_rerun_for_this_addendum": false,
+  "full_product_admission": false,
+  "hardware_tested": false
+}

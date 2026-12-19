@@ -1,0 +1,223 @@
+{
+  "catalog_manifest_drift_preserved": {
+    "watch": [],
+    "wave": [
+      {
+        "catalog_authority": false,
+        "internal_sha256": "432121d023585450625b0d9711016b2f66a9c1baac08a37e50b9c41f9fcf8a56",
+        "internal_version": "0.5.0",
+        "manifest": "contexts.json",
+        "sd_path": "Apps/contexts/manifest.json",
+        "sd_sha256": "8e36f941f78f16084c1b4455f4e25c5a6e2a3511f51f4d9a3d22268530af7096",
+        "sd_version": "0.4.6"
+      },
+      {
+        "catalog_authority": false,
+        "internal_sha256": "71d5473a30ef0fa81e6fdb616f6f30baf8216b19d14711ae6d6ccb0c20a15725",
+        "internal_version": "1.6.1",
+        "manifest": "file_browser.json",
+        "sd_path": "Apps/file_browser/manifest.json",
+        "sd_sha256": "42469875467e8453da64faf74991d90760137b97bef7e679792a6b794d541d97",
+        "sd_version": "1.5.41"
+      },
+      {
+        "catalog_authority": false,
+        "internal_sha256": "23f404989386af0ddd61bfcfc220a5031e8375365846c15e291a31ef83197519",
+        "internal_version": "0.1.3",
+        "manifest": "lists.json",
+        "sd_path": "Apps/lists/manifest.json",
+        "sd_sha256": "e64999c19aa4c2edc69ff78ed721cc182afbb90e0ebfbace063e5890feca9807",
+        "sd_version": "0.1.2"
+      },
+      {
+        "catalog_authority": false,
+        "internal_sha256": "fe1ad46d6dfcdd19ccb27e9e620a817e21684526034e0d53baf54019c658d3ac",
+        "internal_version": "0.1.16",
+        "manifest": "lora_messages.json",
+        "sd_path": "Apps/lora_messages/manifest.json",
+        "sd_sha256": "6a07f83bb276c6f662000ffec7fd68c19ed00d4de1889a14e012b5fa09466743",
+        "sd_version": "0.1.17"
+      },
+      {
+        "catalog_authority": false,
+        "internal_sha256": "2abea87f2614cd24bc4aa0914520ff65b4ca2142dc736fdc77d109e53f0d9314",
+        "internal_version": "1.4.0",
+        "manifest": "model_viewer.json",
+        "sd_path": "Apps/model_viewer/manifest.json",
+        "sd_sha256": "5bec2a79d5afe2e90fb89dcffbdf18d325ebdb348502e10ea9a2a9f51d27f835",
+        "sd_version": "1.3.1"
+      }
+    ],
+    "x4": [
+      {
+        "catalog_authority": true,
+        "internal_sha256": "20e422da05d6c2f98039fb2aed2f8e5a0d81561589c85e0b6555085551bf7668",
+        "internal_version": "0.5.0",
+        "manifest": "contexts.json",
+        "sd_path": "Apps/contexts/image-60890de25747a929841df28346a21214b4509934261e2a1e21e0f008d37ce7a9/manifest.json",
+        "sd_sha256": "7ee1d8bd00c8cb5e9a5aad841f91ca89313ef391292587941e31e7441f27057c",
+        "sd_version": "0.4.5"
+      },
+      {
+        "catalog_authority": true,
+        "internal_sha256": "8f10b4ffba21ff316a9750fbc94d58b8c800f836518af368cb5a0a307b49cc85",
+        "internal_version": "0.1.3",
+        "manifest": "lists.json",
+        "sd_path": "Apps/lists/image-8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c/manifest.json",
+        "sd_sha256": "ff6b7d2ce1e61bde96ec736e23b1313f474fe488211e3d8ba8feb8b37b91f120",
+        "sd_version": "0.1.2"
+      },
+      {
+        "catalog_authority": true,
+        "internal_sha256": "457afa01257696dd07a1500e9b6db5a9ad30e09fcc3f47e1f6a376aaf72bfbb5",
+        "internal_version": "1.4.0",
+        "manifest": "model_viewer.json",
+        "sd_path": "Apps/model_viewer/manifest.json",
+        "sd_sha256": "89204d530af77e6323d083093a4a1fff904ecdae573f72252de257394b314dd2",
+        "sd_version": "1.3.0"
+      }
+    ]
+  },
+  "complete_cohort_gate": {
+    "message": "x4/springboard.elf internal: missing explicit original symbol evidence for Quick ownership",
+    "output_created": false,
+    "status": "failed",
+    "type": "ValueError"
+  },
+  "evidence": {
+    "native/dependencies.json": {
+      "bytes": 17934,
+      "sha256": "2d7f41b3bf53b7e7fbafbedce63c2ad4d0cb8a9540a43be33c36596f2b83ec39"
+    },
+    "native/packages.json": {
+      "bytes": 55189,
+      "sha256": "966eb9fce54b745e7fe49242ee8dba1407c585c1e4db24a8637665451bd50daf"
+    },
+    "native/packages/calculator/build.json": {
+      "bytes": 51712,
+      "sha256": "e8219f1ee096127501478fffd6130f053e028885055a2d17065336022cfb6f5f"
+    },
+    "original-recipe-native/packages.json": {
+      "bytes": 52947,
+      "sha256": "92512d0338976e86a5e0042807883c15e5e1d2a6c67555ffca5ff8b7565bb22f"
+    },
+    "partial-composition.json": {
+      "bytes": 39227,
+      "sha256": "55f6b618a3e8cc4d3bdd1b2be815f9fd2f404e134e19171ed68d096ee4313c45"
+    },
+    "plan.json": {
+      "bytes": 79703,
+      "sha256": "21dd8d3ea4f15f0c2f712a2af292c23cdb87e57438323fd416cfcf911f728fe1"
+    },
+    "product-regressions.log": {
+      "bytes": 16874,
+      "sha256": "fed32c272ef7992cc75dae022fd376783cb04a70d34c93b312b04fcdd559db47"
+    },
+    "recipe.json": {
+      "bytes": 16920,
+      "sha256": "11f5edb50a084a7ac2ef465d017669ed68fd137fe28d8124ee321223b3f46c70"
+    },
+    "runtime-normal/dependencies.json": {
+      "bytes": 165433,
+      "sha256": "885e0d76c6bfceff710efe5b246868db37525ff2e29977b74cc8443b2da3ef33"
+    },
+    "runtime-normal/results.json": {
+      "bytes": 1858,
+      "sha256": "338c93d8a689b12ce573e1bfbaa1035188121a356749a0e4a5c0a5e9443ee36d"
+    },
+    "runtime-sanitized/dependencies.json": {
+      "bytes": 167618,
+      "sha256": "150624ac5ba2f033b4bb0cba4c60073614a93e88158158a3801df66e877f0c57"
+    },
+    "runtime-sanitized/results.json": {
+      "bytes": 1857,
+      "sha256": "5de5e558b000c43b284e41bdab60759242006db30b10573a559f1fc71a738506"
+    },
+    "selected-runtime-normal/dependencies.json": {
+      "bytes": 168135,
+      "sha256": "828b24c6c352c84abdd27f0fa422a712df6b8d1042ac103cb09b8525109d1941"
+    },
+    "selected-runtime-normal/results.json": {
+      "bytes": 1858,
+      "sha256": "0cd10c61091fb04bcea25baa36c627e9c9f04140b33aabf26656fd4b51d7606a"
+    },
+    "selected-runtime-sanitized/dependencies.json": {
+      "bytes": 170320,
+      "sha256": "cda8be426b1ad4788da00ff4fa485309d59c0afec005d6e73f3d73af1460e236"
+    },
+    "selected-runtime-sanitized/results.json": {
+      "bytes": 1857,
+      "sha256": "66d37e5b6bf58b52fe73ec9f64718dc28145a71926e08e73d1a8ee1439539675"
+    },
+    "selection.json": {
+      "bytes": 33613,
+      "sha256": "77ffbf7d0f1827172540537e1dd6160a0dcdc3fba94919494ea6f2caf2822bf5"
+    },
+    "semantic-normal.log": {
+      "bytes": 957,
+      "sha256": "61a6352a7d26c03f94383983101667d95c8be1c3c61631f5bd9577a10dd9275a"
+    },
+    "semantic-sanitized.log": {
+      "bytes": 957,
+      "sha256": "61a6352a7d26c03f94383983101667d95c8be1c3c61631f5bd9577a10dd9275a"
+    }
+  },
+  "hardware_tested": false,
+  "native": {
+    "bytes": 14000,
+    "file": "packages/calculator/calculator.elf",
+    "local_definitions": 30,
+    "original_path": "packages/calculator/calculator.elf",
+    "original_public_recipe_byte_identical": true,
+    "quick_ownership": {
+      "quick_renderers": [],
+      "symbol_evidence_sha256": "6d45421d2a93312e1a4c1b1eb6e2922df2ba4b01f061d34571747e7be790f4a5"
+    },
+    "repeat": {
+      "matches": true,
+      "sha256": "6d45421d2a93312e1a4c1b1eb6e2922df2ba4b01f061d34571747e7be790f4a5",
+      "size_bytes": 14000
+    },
+    "resident_descriptor": [
+      1,
+      16,
+      2,
+      0
+    ],
+    "sha256": "6d45421d2a93312e1a4c1b1eb6e2922df2ba4b01f061d34571747e7be790f4a5",
+    "target_execution": false,
+    "version": "0.2.0"
+  },
+  "product_admission": false,
+  "schema": 1,
+  "scope": "Historical Calculator shared foreground selection; current hardware/product admission remains unqualified",
+  "source": {
+    "historical_selected_runtime_commit": "712ecc3f894dba99d9c9638941778a82f5856b97",
+    "historical_selected_scene_commit": "30923eed576cd8d8caf3bbec131e6675ce029a06",
+    "original_public_scene_recipe_commit": "734f3171a743bbcefc90fb8d843981b77965bc12",
+    "runtime_sdk_commit": "13eca114cb58469cf6004fafc3da84fbd9d29beb",
+    "system_base_commit": "526d827a3e3f8900b07db18ee87cae714d73ea90",
+    "system_base_tree": "ed46f611e8dc3eb2d583aeb44c94de11c1878a0f",
+    "utilities_local_commit": "37676235ef252d6f2c3450c12193ecec0850c9ce",
+    "utilities_published_commit": "3ce62827c50ad429ba54eee95a181997bc5475b1",
+    "utilities_tree": "c54e1bcffb3092d5b906e6a3870774d110af75c2"
+  },
+  "source_changes": {
+    "scripts/assemble_shared_home_cohort.py": "81ad8f5012e51b327cdf3b4483e92766cd51c587c2cef9068b1274fe1bec3394",
+    "scripts/prepare_resident_app_delta.py": "6c302887450f059f3c2732677e76ed4ad8e88a98cf103d184f5a9abb0803b536",
+    "scripts/test_resident_app_delta.py": "41041084639aaceb3df25a17750ebf69269b6551bf261b0d6c09c90e0185ce43"
+  },
+  "tests": {
+    "arithmetic_oracle_cases_per_run": 90000,
+    "runtime_current_cases_per_run": 7,
+    "runtime_current_normal": true,
+    "runtime_current_sanitized": true,
+    "runtime_scope": "Actual host Runtime/loader, Calculator and scene sources with physical doubles; ordinary launch/unload modes. Resident controls model/navigation preservation is exercised by semantic lifecycle tests, not device execution.",
+    "runtime_selected_normal": true,
+    "runtime_selected_sanitized": true,
+    "runtime_selected_source_cases_per_run": 7,
+    "semantic_cases_per_run": 27,
+    "semantic_normal": true,
+    "semantic_sanitized": true
+  }
+}

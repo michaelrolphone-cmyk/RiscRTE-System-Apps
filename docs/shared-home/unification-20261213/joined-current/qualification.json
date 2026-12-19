@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "kind": "current-source-shared-home-qualification",
+  "recorded_at_utc": "2026-12-14T07:02:45.701332+00:00",
+  "system_source": {
+    "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System",
+    "revision": "6fb0f63944541b0c744de21de1c54b81042d0bbf",
+    "tree": "e6b373fbda1e4ed44ff4398c4ef3ed0d3710029b",
+    "clean": true,
+    "archive_sha256": "3b17576afeb84fd13e9f26a8cfaa5943f75305061b8cc1f0bee1b743be4375f6"
+  },
+  "workflow_sha256": "66c7f672014876f98b9257fdd58d87ea9ec1f0073feb4cddcb79848ec76e1679",
+  "source_pins": {
+    "System": "6fb0f63944541b0c744de21de1c54b81042d0bbf",
+    "Watch": "c4f4927a6a45790a3326e00eead406a9f17654e2",
+    "WatchSystem": "bb0cadf3cec3445a64e11513b47b2676f3fdd92d",
+    "WatchUtilities": "4fdcad2495c33fe63f5f6faca9b11ced3c739a5b",
+    "Runtime": "0052d1fc42e9cfc82d626c5a247d460919c87935",
+    "Reader": "c98e4222048244b1e729869ed47aa99130025fd3",
+    "Interfaces": "6b7d1abe9b2dcc236f6086d07c0f619244c907cb",
+    "AlarmUtilities": "452c57bd4f59f3c1d1463763e6ea5b0f90e7d012"
+  },
+  "bootfs_source": "ab9ff33975680c5bb8d9a2e7ed346d0300732a4e",
+  "home": {
+    "sha256": "caff6c3cfde080baaeadfc9e8d13b1ef8e3eff7dc4c49a19f01aaf235494e145",
+    "bytes": 1003928,
+    "original_sha256": "732f839fe2cca8fed4af4f6a4e33b9676bf023253ffc1550fb1e9966419529c1",
+    "byte_identical_repeat": true,
+    "receipt_sha256": "b3cdebf9b187f76272c92dfc489105e27bc76a437c2245fde37bd36a46dcc6aa",
+    "deployed": "target/default.elf",
+    "original": "target/debug/default.elf",
+    "manifest_sha256": "934778cafba0d0a0b7fbfcb642a94ad9c5fac2b861e6e62e5f270f8b88b6cd18",
+    "manifest_version": "1.0.0",
+    "views": [
+      "native-faces",
+      "overview-retained-desk"
+    ],
+    "host_evidence": {
+      "schema": 1,
+      "source": "6fb0f63944541b0c744de21de1c54b81042d0bbf",
+      "file": "target/default.elf",
+      "sha256": "caff6c3cfde080baaeadfc9e8d13b1ef8e3eff7dc4c49a19f01aaf235494e145",
+      "role": 1,
+      "role_name": "host",
+      "original_file": "target/debug/default.elf",
+      "symbol_evidence_sha256": "732f839fe2cca8fed4af4f6a4e33b9676bf023253ffc1550fb1e9966419529c1",
+      "quick_renderers": [
+        "home_faces_pqa_render",
+        "home_overview_pqa_render"
+      ],
+      "product_admission": false,
+      "hardware_tested": false
+    }
+  },
+  "providers": {
+    "alarm-legacy": {
+      "elf_bytes": 2508,
+      "elf_sha256": "158ba08bfebe676c944ce6d296b9ee4240c6bf7d1892b6bf0cb691d657bb7d20",
+      "manifest_sha256": "d8e67224186527781103600d095c127ed5d40dce771273791101fbfcfb864c84",
+      "recipe_output": "alarm/legacy-clock-change",
+      "repeated_bytes_verified": true,
+      "after_compaction": {
+        "after_bytes": 2508,
+        "after_sha256": "158ba08bfebe676c944ce6d296b9ee4240c6bf7d1892b6bf0cb691d657bb7d20",
+        "original_elf_retained": true,
+        "retained_loader_sections_symbols_relocations_unchanged": true
+      }
+    },
+    "alarm-tagged": {
+      "elf_bytes": 2556,
+      "elf_sha256": "59a23833ebd9a8039a54a17817ad1766059a2253209416cd83e96142631d32ab",
+      "manifest_sha256": "152cdc1d1524f65ca18640cb13ed0fec2c69957efc4403d7772c490856a8a5de",
+      "recipe_output": "alarm/tagged-owner",
+      "repeated_bytes_verified": true,
+      "after_compaction": {
+        "after_bytes": 2556,
+        "after_sha256": "59a23833ebd9a8039a54a17817ad1766059a2253209416cd83e96142631d32ab",
+        "original_elf_retained": true,
+        "retained_loader_sections_symbols_relocations_unchanged": true
+      }
+    },
+    "civil-watch": {
+      "elf_bytes": 40664,
+      "elf_sha256": "a09e222788948272cfa02eb6e13a626c123c61a5083c82bca2d8176d7b50668a",
+      "manifest_sha256": "002a9420dc45dae648725e45e1ad938bc6dd8377edd19c8afe2f098a8812e3e4",
+      "recipe_output": "civil/watch",
+      "repeated_bytes_verified": true,
+      "after_compaction": {
+        "after_bytes": 33960,
+        "after_sha256": "3d860097475561cddcbbfbb5d5d06ee7c21c4f98e3266089c8ad1a379cafb4fd",
+        "original_elf_retained": true,
+        "retained_loader_sections_symbols_relocations_unchanged": true
+      }
+    },
+    "civil-x4": {
+      "elf_bytes": 41184,
+      "elf_sha256": "ad549c186fa2f070d5c734ec57144e0678276cc20b4257e617bc971cf810e6dd",
+      "manifest_sha256": "079f206c697539c1ebb5da699fd0af0922288f8d84872e5c6097dad316e56418",
+      "recipe_output": "civil/x4",
+      "repeated_bytes_verified": true,
+      "after_compaction": {
+        "after_bytes": 34180,
+        "after_sha256": "1d859fb0cc13ee68e70c72d57e4e1633aa19b9650f312a18efad5b1c604df9ec",
+        "original_elf_retained": true,
+        "retained_loader_sections_symbols_relocations_unchanged": true
+      }
+    },
+    "input": {
+      "elf_bytes": 6464,
+      "elf_sha256": "942ff611fc7fd03369817ae1f0fbd4e8bd2be0e5bd7a2b698277dd8a4c121e14",
+      "manifest_sha256": "9450b9718b2427c2a4d497f209b67af13b4bf124c91c9582f9a908c166299974",
+      "recipe_output": "canvas/canvas-input",
+      "repeated_bytes_verified": true,
+      "after_compaction": {
+        "after_bytes": 4372,
+        "after_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+        "original_elf_retained": true,
+        "retained_loader_sections_symbols_relocations_unchanged": true
+      }
+    },
+    "input-navigation": {
+      "elf_bytes": 6464,
+      "elf_sha256": "942ff611fc7fd03369817ae1f0fbd4e8bd2be0e5bd7a2b698277dd8a4c121e14",
+      "manifest_sha256": "6651d3b018008ca11a2e78ccd438c011bfcad50f97b78341acb3f69aaad52fb6",
+      "same_code_as": "input",
+      "repeated_bytes_verified": true,
+      "after_compaction": {
+        "after_bytes": 4372,
+        "after_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+        "original_elf_retained": true,
+        "retained_loader_sections_symbols_relocations_unchanged": true
+      }
+    },
+    "input-touch": {
+      "elf_bytes": 6464,
+      "elf_sha256": "942ff611fc7fd03369817ae1f0fbd4e8bd2be0e5bd7a2b698277dd8a4c121e14",
+      "manifest_sha256": "4e1cf0043f1dcd33e05b4d060800134316e5b362ac3eab9bbe5c51f7815c8fb5",
+      "same_code_as": "input",
+      "repeated_bytes_verified": true,
+      "after_compaction": {
+        "after_bytes": 4372,
+        "after_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+        "original_elf_retained": true,
+        "retained_loader_sections_symbols_relocations_unchanged": true
+      }
+    },
+    "presentation-faces": {
+      "elf_bytes": 2504,
+      "elf_sha256": "110c93ef0ee0561c98dd1740daf2ddff5d0883d93776790deb181c34ec139cf4",
+      "manifest_sha256": "f65439bfed800e978fe6ffbfaeb6e5908da0f36a2a404c904d0ca17e3f754999",
+      "recipe_output": "presentation/faces",
+      "repeated_bytes_verified": true,
+      "after_compaction": {
+        "after_bytes": 1916,
+        "after_sha256": "17341ec40ae1706b836319fb431715fe0af86e918a3bb9ba999c75fcb3920829",
+        "original_elf_retained": true,
+        "retained_loader_sections_symbols_relocations_unchanged": true
+      }
+    },
+    "presentation-overview": {
+      "elf_bytes": 2504,
+      "elf_sha256": "2701b58e79c60ab96328ad9dd47a4e34078e12b52c5732db92dfa119df3822a5",
+      "manifest_sha256": "b1c620a8180c4165e8109a66422ece102e88e12021059c53a23d05d0b529685a",
+      "recipe_output": "presentation/overview",
+      "repeated_bytes_verified": true,
+      "after_compaction": {
+        "after_bytes": 1916,
+        "after_sha256": "fe7d135e717376c11dd76f176c724e94f451b1d34a600a6ce4ff6b610ed7b9bf",
+        "original_elf_retained": true,
+        "retained_loader_sections_symbols_relocations_unchanged": true
+      }
+    },
+    "raster": {
+      "elf_bytes": 50304,
+      "elf_sha256": "b6729e8510f6fdfb017a80b32db2360ad547577d645a8e97db5d105c45e97fab",
+      "manifest_sha256": "166c02df41a3cef2b6f15c855b30925650d2a8b30e534bac0b08b653fb0ec1c7",
+      "recipe_output": "canvas/canvas-raster",
+      "repeated_bytes_verified": true,
+      "after_compaction": {
+        "after_bytes": 16744,
+        "after_sha256": "94558a8852a24c6059ee5810725c8a843deba1ff0f06b5a04f733663ba664d87",
+        "original_elf_retained": true,
+        "retained_loader_sections_symbols_relocations_unchanged": true
+      }
+    }
+  },
+  "stages": [
+    {
+      "label": "target",
+      "exit_code": 0,
+      "log": "target.log",
+      "log_sha256": "4cae781833ba0d79081216ace7772829e38c5d1432fba2d43180df1d265db5d6",
+      "duration_seconds": 26.824
+    },
+    {
+      "label": "repeat",
+      "exit_code": 0,
+      "log": "repeat.log",
+      "log_sha256": "4cae781833ba0d79081216ace7772829e38c5d1432fba2d43180df1d265db5d6",
+      "duration_seconds": 31.693
+    },
+    {
+      "label": "overview-adapter-compile",
+      "exit_code": 0,
+      "log": "overview-adapter-compile.log",
+      "log_sha256": "850a0c6c5ffdb0f72b28dd29f3d2b05ff400ad66f78ededf6893113a18bd3a44",
+      "duration_seconds": 3.449
+    },
+    {
+      "label": "dependencies",
+      "exit_code": 0,
+      "log": "dependencies.log",
+      "log_sha256": "ca2bb9a0cf0adbe39e421ba22eec70a966294e16708efabd6233e002e5706737",
+      "duration_seconds": 10.976
+    },
+    {
+      "label": "join",
+      "exit_code": 0,
+      "log": "join.log",
+      "log_sha256": "c3c7741370e5393015fa4d14e2b6bc3427732fed87ff83b0389d6d4afc5f8716",
+      "duration_seconds": 0.145
+    },
+    {
+      "label": "compact",
+      "exit_code": 0,
+      "log": "compact.log",
+      "log_sha256": "bc082a230f425c3192f379643f25d5fc9a20e8d83cb93fd79159c56cc8732ca2",
+      "duration_seconds": 2.412
+    },
+    {
+      "label": "prepare-plan",
+      "exit_code": 0,
+      "log": "prepare-plan.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "duration_seconds": 0.649
+    },
+    {
+      "label": "assemble",
+      "exit_code": 1,
+      "log": "assemble.log",
+      "log_sha256": "456c2899e7d2fa8fb52ca37b206d73215918da849af59116318c65c0e682e08b",
+      "duration_seconds": 1.414
+    }
+  ],
+  "input_records": {
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/sources.json": "4472ad85206acea795ec34b238f660643d2a2207723610aa9518410d531cfa69",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/inventory.json": "230c298eb443bcd78f9fd3e154c3bde3f3fe4ba8c6d38e606990057ff227d920",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/baseline-inventory.json": "feadea2c2c98a7ba74d674c854f51e005d4b5f8787d3b0084e8a225fa7df4e13",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/home-authority-inventory.json": "d67489be403cc4e045c759e758b59935bda5ccebeb4ab1ba5ea57b603fc6b7cb",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/native-dependencies/native/artifact-lock.json": "0bf9b65a14f44a388aea5fb2cf5d8b1fb5f00539681bf37485a667babab0a9e7",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/native-dependencies/historical-owning-ci.json": "e588ce7d2cf8d122e9b15af9e12bbf3353316114ffc38a2e0d03c46098814280",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/x4-bridge/x4/artifact-lock.json": "b73022a8e8107d445c9b2c03c41e42b91129cabc2a26f486d1fae08ca69912ca"
+  },
+  "joined_package_names": [
+    "alarm-legacy",
+    "alarm-tagged",
+    "civil-watch",
+    "civil-x4",
+    "contexts",
+    "input",
+    "input-navigation",
+    "input-touch",
+    "native-watch",
+    "native-wave",
+    "native-x4",
+    "presentation-faces",
+    "presentation-overview",
+    "raster",
+    "scene-color-dynamic",
+    "scene-full",
+    "scene-watch-compact",
+    "x4-display-power",
+    "x4-physical-power",
+    "x4-power"
+  ],
+  "compacted_elf_count": 16,
+  "first_failure": {
+    "stage": "assemble",
+    "exit_code": 1,
+    "detail": "Traceback (most recent call last):\n  File \"/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/assemble_shared_home_cohort.py\", line 480, in <module>\n    run(a.cohort,a.plan,a.home,a.packages,a.output,a.inputs,a.bootfs_tools,a.encoded_storage)\n  File \"/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/assemble_shared_home_cohort.py\", line 417, in run\n    resident_ui=check_cohort(resident_products,resident_spec.get('shared_apps'),symbol_evidence)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/check_resident_ui_cohort.py\", line 425, in check_cohort\n    results[lane] = check_lane(**product, label=lane, symbol_evidence=symbol_evidence)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/check_resident_ui_cohort.py\", line 345, in check_lane\n    require(isinstance(policy, dict), label + ': missing explicit resident_shell boot policy')\n  File \"/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/check_resident_ui_cohort.py\", line 45, in require\n    raise ValueError(message)\nValueError: watch: missing explicit resident_shell boot policy",
+    "log": "assemble.log"
+  },
+  "assembly_directory_written": false,
+  "product_admission": false,
+  "native_dependency_closure_verified": false,
+  "current_owning_ci_verified": false,
+  "hardware_tested": false,
+  "root_checkout": {
+    "path": "/workspace/scratch/54ebd8356555/system-app-unification",
+    "revision": "6fb0f63944541b0c744de21de1c54b81042d0bbf",
+    "clean": true
+  },
+  "receipt_files": {
+    "build-result.json": "59ff57e9b433816107f1c8ed05111a3c8c981085d9792ea06ebf27a17da019f3",
+    "assembly-result.json": "76016e0e9c0978c1ef766734480e89b1a14038512764bfac884a284829cb7452",
+    "target/build.json": "b3cdebf9b187f76272c92dfc489105e27bc76a437c2245fde37bd36a46dcc6aa",
+    "dependencies/dependencies.json": "176f8351e8036de2fad93c6669348a3ceaf3de67f2bc3f35ef8f614ffd8d496b",
+    "host-original-check.json": "65d99f81774d94a5c4dc353503df154e2a56f42c8c67a1ed41cb18685ef2c357",
+    "closure/packages/compaction.json": "bdc525aa6f4559f0840d6e1448cdf9489c98eb80b11b257864d871ccf2762ec6",
+    "closure/plan.json": "fe6e705bc71fe160ba6bbdac9bfa77f5743cb4e30d92d549949419f78f65a54e"
+  },
+  "limitations": [
+    "The assembler stopped at the first Watch policy failure; later lane checks and product packing were not reached.",
+    "Recovered native dependency custody is historical. No new owning CI or Runtime admission is claimed.",
+    "No boot policy, application role, capability grant, legacy exception or original-symbol evidence was synthesized.",
+    "The same Home bytes as the earlier fac7877 build were rebuilt twice here; current source-qualified receipts were generated and used rather than old receipts."
+  ]
+}
