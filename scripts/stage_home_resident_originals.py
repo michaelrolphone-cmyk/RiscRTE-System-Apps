@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage the three reviewed full link outputs for historical Home adoption."""
+"""Stage reviewed full link evidence for historical Home adoption."""
 import argparse
 import hashlib
 import json
@@ -63,7 +63,7 @@ def x4_evidence():
     return result
 
 
-def stage_x4(cohort, packages, reviewed, bundle=None):
+def stage_x4(cohort, packages, reviewed, bundle=None, require_complete=False):
     # An installed ELF counts as its own original ONLY for a reviewed direct
     # link whose producer has independently established the full-file hash.
     from assemble_shared_home_cohort import read_lane
@@ -72,15 +72,17 @@ def stage_x4(cohort, packages, reviewed, bundle=None):
     _, apps, _ = read_inventory(entries, sd, 'x4 original custody')
     images = {hashlib.sha256(data).hexdigest(): data
               for app in apps.values() for _, _, data in app['routes']}
-    return bind_x4(images, packages, reviewed, bundle)
+    return bind_x4(images, packages, reviewed, bundle, require_complete=require_complete)
 
 
-def bind_x4(images, packages, reviewed, bundle=None):
+def bind_x4(images, packages, reviewed, bundle=None, require_complete=False):
     evidence, pending, staged = {}, [], {}
+    names = set()
     for image, record in reviewed.items():
         name = Path(record['path']).name
-        if record['path'] != 'originals/' + name or not name.endswith('.elf') or name in staged:
+        if record['path'] != 'originals/' + name or not name.endswith('.elf') or name in names:
             raise ValueError('Unsafe or duplicate X4 evidence path')
+        names.add(name)
         if image not in images:
             raise ValueError('X4 image differs from reviewed inventory: ' + name)
         digest = record['sha256']
@@ -95,6 +97,8 @@ def bind_x4(images, packages, reviewed, bundle=None):
             raise ValueError('X4 original digest differs: ' + name)
         staged[name] = data
         evidence[image] = {'path': 'resident-originals/x4/' + name, 'sha256': digest}
+    if require_complete and pending:
+        raise ValueError('Missing reviewed X4 originals: ' + ', '.join(pending))
     target = packages / 'resident-originals' / 'x4'
     target.mkdir(exist_ok=False)
     for name, data in staged.items():
@@ -102,19 +106,24 @@ def bind_x4(images, packages, reviewed, bundle=None):
     return evidence, pending
 
 
-if __name__ == '__main__':
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('archive', 'lists', 'packages'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--cohort', type=Path, required=True)
     parser.add_argument('--symbols', type=Path, required=True)
     parser.add_argument('--x4-bundle', type=Path)
-    args = parser.parse_args()
+    parser.add_argument('--require-complete-x4', action='store_true',
+                        help='Reject incomplete reviewed X4 evidence before publishing the symbol map')
+    args = parser.parse_args(argv)
+    if args.require_complete_x4 and args.x4_bundle is None:
+        parser.error('--require-complete-x4 requires --x4-bundle')
     receipt = stage(args.archive, (args.packages / 'contexts/contexts.elf').read_bytes(),
                     args.lists.read_bytes(), args.packages,
                     json.loads((PINS / 'files-retained-original-verification.json').read_text()),
                     json.loads((PINS / 'original-symbols.json').read_text()))
-    added, missing = stage_x4(args.cohort, args.packages, x4_evidence(), args.x4_bundle)
+    added, missing = stage_x4(args.cohort, args.packages, x4_evidence(), args.x4_bundle,
+                              require_complete=args.require_complete_x4)
     if added.keys() & receipt['symbol_evidence'].keys():
         raise ValueError('X4 evidence conflicts with the existing shared originals')
     receipt['symbol_evidence'].update(added)
@@ -124,3 +133,7 @@ if __name__ == '__main__':
     with args.symbols.open('x') as handle:
         json.dump(receipt['symbol_evidence'], handle, indent=2, sort_keys=True)
     print(json.dumps(receipt, indent=2))
+
+
+if __name__ == '__main__':
+    main()

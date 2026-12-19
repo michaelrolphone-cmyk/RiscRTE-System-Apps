@@ -1,0 +1,37 @@
+[
+  {
+    "suite": "test_recover_home_x4_originals.py",
+    "exit_code": 0,
+    "summary": "Ran 21 tests in 0.057s; OK"
+  },
+  {
+    "suite": "test_stage_home_resident_originals.py",
+    "exit_code": 0,
+    "summary": "Ran 18 tests in 0.018s; OK"
+  },
+  {
+    "suite": "test_resident_ui_cohort.py",
+    "exit_code": 0,
+    "summary": "Ran 44 tests in 1.994s; OK"
+  },
+  {
+    "suite": "test_home_resident_adoption.py",
+    "exit_code": 0,
+    "summary": "Ran 13 tests in 0.866s; OK"
+  },
+  {
+    "suite": "test_resident_app_delta.py",
+    "exit_code": 0,
+    "summary": "Ran 30 tests in 1.502s; OK"
+  },
+  {
+    "suite": "test_shared_home_cohort.py",
+    "exit_code": 0,
+    "summary": "Ran 31 tests in 0.048s; OK"
+  },
+  {
+    "suite": "test_shared_app_cohort.py",
+    "exit_code": 0,
+    "summary": "Ran 21 tests in 0.013s; OK"
+  }
+]
