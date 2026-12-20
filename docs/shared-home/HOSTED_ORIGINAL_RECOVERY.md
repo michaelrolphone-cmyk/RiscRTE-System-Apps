@@ -117,14 +117,36 @@ ELF hashes and sizes, byte equality with the selected cohort file, foreground
 role, loaded equivalence and the existing Quick ownership checks. The build
 occurs in temporary storage. The selected application remains untouched.
 
+Battery 1.1.19 uses the public Utilities resident client, the X4 atomic preference
+profile and the same three pinned public checkouts as the recovered Scanner.
+Two clean target builds produced the same full link. The existing compactor
+reproduced the retained executable. Its manifest matches the deployed 794 bytes.
+The public Settings generator emits the same capability declarations in a
+different order. Its generated manifest is never selected. Neither recipe
+changes the cohort, package versions, requested grants or original evidence
+for the other nineteen applications.
+
 The assembly job transfers only the files selected and validated by the
 publisher. The downstream job repeats validation on that set. Neither the
 working directory nor the original-symbol copies in `packages/resident-originals`
 or `assembly/resident-symbols` are uploaded. Failure diagnostics contain the
-four previous JSON receipts plus the successful Settings check, as available.
+four previous JSON receipts plus Settings and Battery results, as available.
 
 The exact source checkouts and SDK inputs were verified locally. The retained
 RTC/save suite passed 33 host cases normally and 33 under ASan/UBSan with
-provider doubles. Hosted execution must establish target compiler output.
-Battery still requires independent original-symbol evidence. The full product,
-hardware and publication checks remain separate.
+provider doubles. Local target builds with the pinned GCC 8.4.0 produced
+both review inputs below. Against retained cohort artifact `15304622067`, both
+selected ELFs matched byte for byte and passed loaded semantics, descriptor and
+Quick ownership checks. These checks establish software evidence only. Hosted
+product assembly, product admission and physical hardware remain separate.
+
+| Input | Size | SHA-256 |
+| --- | ---: | --- |
+| Settings full link | 238,676 | `950c0b9554d571e7d7e89ca25aa5e8dc2e137f3712691e7f91874224d0c2a5fa` |
+| Settings selected | 153,132 | `1c4914ed12749cb076019dd255c40939d73a6be10f1eda069c4e5d68b48148b7` |
+| Battery full link | 219,760 | `848e104a729f7b0c51c83fe126c32582d564940529f74748845a0e2cd19ab38a` |
+| Battery selected | 147,036 | `321ab1330e5850f697d615f6e505b0821ce6ccd2cc6cd070cb47241b6cbc188f` |
+
+The nineteen-file recovery receipts describe their own frozen input set.
+The combined staging receipt records the final X4 count and outstanding
+producers. In the hosted path both additional producers are required.
