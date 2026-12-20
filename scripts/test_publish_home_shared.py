@@ -84,6 +84,8 @@ def make(root,fault):
  if fault=='missing-sanitized':del delivery['admissions']['sanitized']
  dependency=put(root,'dependency.bin',b'dependency')
  delivery['dependencies']=[{'receipt':put(root,'dependency.json',{'owning':'receipt'}),'artifacts':[dependency],'sources':[dependency],'licenses':[dependency]}]
+ # A shared driver can have the same name and digest in several packages.
+ delivery['dependencies'][0]['artifacts'].insert(0,put(root,'second/dependency.bin',b'dependency'))
  for field in ('source_archive','provenance','licenses','qualification'):
   delivery[field]=put(root,field+'.bin',b'fixture')
  delivery['source_lock']=put(root,'source-lock.json',{'commits':{'system_apps':COMMIT}})
@@ -121,6 +123,7 @@ for fault in ('resident-symbols','resident-originals','symbol-link','good','expl
       transfer=Path(scratch)/'transfer'
       publisher.run(root,False,COMMIT,stage_delivery=transfer)
       assert not any(f.read_bytes()==b'private' for f in transfer.rglob('*') if f.is_file())
+      assert (transfer/'dependency.bin').read_bytes()==(transfer/'second/dependency.bin').read_bytes()
       publisher.run(transfer,False,COMMIT)
       assert (transfer/'publication-plan.json').read_bytes()==(root/'publication-plan.json').read_bytes()
       try:publisher.run(root,False,COMMIT,stage_delivery=transfer)
@@ -132,6 +135,7 @@ for fault in ('resident-symbols','resident-originals','symbol-link','good','expl
    assert fault in ('good','explicit-source','encoded-good'),fault
    plan=json.loads((root/'publication-plan.json').read_text())['assets']
    for category in ('artifacts','sources','licenses'):assert any(name.startswith('dependency-0-'+category+'-') for name in plan)
+   assert sum(name.startswith('dependency-0-artifacts-') for name in plan)==1
    for lane in ('watch','wave','x4'):
     for category in ('store','sd'):assert any(name.startswith('product-'+lane+'-'+category+'-') for name in plan)
 print('Home publisher offline validator: raw and encoded complete fixtures accepted; partial/mismatched/unsafe closures rejected; no network or publication')

@@ -39,4 +39,27 @@ class Storage(unittest.TestCase):
   with self.assertRaises(ValueError):fit(data,1,pack)
   def broken(entries,size):raise RuntimeError('not capacity')
   with self.assertRaisesRegex(RuntimeError,'not capacity'):fit(data,1,broken)
+ def test_packer_reserve_applies_to_raw_and_encoded_candidates(self):
+  data=self.fixture()
+  data['next.elf']=b'\x7fELF'+b'x'*2044
+  data['next.json']=json.dumps({'type':'application','file_name':'next.elf'}).encode()
+  boot=json.loads(data['boot.json']);boot['app_capabilities'].append({'manifest':'next.json'})
+  data['boot.json']=json.dumps(boot).encode()
+  attempts=[]
+  def pack(entries,size):
+   self.assertEqual(size,12345)
+   attempts.append({p for p in entries if data[p]!=entries[p]})
+   if len(attempts[-1])<2:raise ValueError('Current bootfs lacks SPIFFS free-block reserve')
+  stored,record=fit(data,12345,pack)
+  self.assertEqual(attempts,[set(),{'default.elf'},{'default.elf','next.elf'}])
+  self.assertEqual(record['selected'],['default.elf','next.elf'])
+  self.assertTrue(record['canonical_recovery_verified'])
+  self.assertEqual(stored['mirror.elf'],data['mirror.elf'])
+ def test_only_exact_capacity_errors_retry(self):
+  for error in (ValueError('Current bootfs independent round trip differs'),
+                ValueError('Unexpected free-block reserve mismatch'),
+                RuntimeError('Current bootfs lacks SPIFFS free-block reserve')):
+   def broken(entries,size):raise error
+   with self.assertRaises(type(error)) as caught:fit(self.fixture(),12345,broken)
+   self.assertIs(caught.exception,error)
 if __name__=='__main__':unittest.main()

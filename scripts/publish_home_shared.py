@@ -105,6 +105,7 @@ def run(root, publish, expected_source=None, stage_delivery=None):
    if lane=='x4': require(result['retained_sd_serial_graph_bound'],'X4 retained SD/serial dependency closure missing')
   files['admission-'+mode+'.json']=path
  require(delivery['dependencies'],'Dependency artifact receipts required')
+ dependency_paths=[]
  for index,dependency in enumerate(delivery['dependencies']):
   # Preserve owning receipts verbatim; do not invent a replacement pass status.
   files['dependency-'+str(index)+'.json']=artifact(dependency['receipt'])
@@ -113,6 +114,9 @@ def run(root, publish, expected_source=None, stage_delivery=None):
    for item in dependency[category]:
     path=artifact(item)
     name='dependency-'+str(index)+'-'+category+'-'+item['sha256']+'-'+path.name
+    # Multiple products can reference identical drivers by different paths.
+    # The release uses one digest-named asset, but replay needs every path.
+    dependency_paths.append((name,path))
     files[name]=path
  require(set(delivery.get('product_assets',{}))=={'watch','wave','x4'},'All three packed product assets required')
  for lane,assets in delivery['product_assets'].items():
@@ -149,7 +153,7 @@ def run(root, publish, expected_source=None, stage_delivery=None):
   require(not output.is_relative_to(root) and not stage_delivery.is_symlink(),
           'Use a separate fresh transfer directory')
   output.mkdir(parents=True,exist_ok=False)
-  for name,path in files.items():
+  for name,path in [*files.items(),*dependency_paths]:
    target=output/path.relative_to(root)
    if target.exists():continue  # Reused license/source references.
    target.parent.mkdir(parents=True,exist_ok=True)

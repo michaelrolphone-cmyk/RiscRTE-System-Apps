@@ -150,3 +150,36 @@ product assembly, product admission and physical hardware remain separate.
 The nineteen-file recovery receipts describe their own frozen input set.
 The combined staging receipt records the final X4 count and outstanding
 producers. In the hosted path both additional producers are required.
+
+## Local fixed-store and admission replay
+
+A local replay paired the owning Home build and pinned dependency receipts
+from `95ef261f` with the updated public staging and Watch storage planner.
+The Watch packer can finish placing files and still reject a candidate
+because fewer than two free SPIFFS blocks remain. The planner now retries
+that exact reserve error, as it already does for `SpiffsFullError`. Every
+candidate must pass the original packer. Other failures propagate.
+
+Two builds produced the same 1,003,928-byte Home ELF, SHA-256
+`f31d8d8ccf973b3be579fffa3da901ded9a31394a4026373357f5e940ea7683b`.
+All three stores and SD archives passed independent round trips. The owning
+Runtime admitted each candidate in normal and sanitized host runs. X4 also
+passed the power graph and physical-owner collision tests in both modes.
+
+| Product | Store bytes | Files | Free blocks | Decoded images | Admitted ELFs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Watch | 5,570,560 | 135 | 14 | 7 | 66 |
+| Waveshare | 5,570,560 | 121 | 643 | 0 | 48 |
+| X4 | 5,308,416 | 121 | 75 | 0 | 50 |
+
+The replay used the earlier source receipts to preserve their exact bindings.
+Hosted CI must reproduce these results on the current revision. Physical
+devices and upgrade installation remain untested by this replay.
+
+A local dry run revalidated the transferred files and reproduced the same
+180-asset publication plan. Seventeen duplicate dependency paths were needed
+for that replay. The transfer preserves those validated paths, while the
+release map still uses one asset for identical names and digests within each
+dependency category. The only staged executable also matching a symbol input
+by digest was the already published Utilities Contexts application. No original
+symbol directories, private inputs or working trees entered the transfer.
