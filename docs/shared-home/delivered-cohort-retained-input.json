@@ -1,0 +1,33 @@
+{
+  "artifact": {
+    "artifact_url": "https://api.github.com/repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304622067",
+    "bytes": 166323326,
+    "created_at": "2026-11-29T09:24:58Z",
+    "expires_at": "2027-02-27T09:23:10Z",
+    "head_branch": "integration/pr223-pr225-20261115",
+    "head_sha": "8980029779021aa0acde4a2113b212389204a3c0",
+    "id": 15304622067,
+    "name": "preserved-shared-app-cohort-8980029779021aa0acde4a2113b212389204a3c0",
+    "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+    "repository_id": 1389548572,
+    "run_id": 46247145319,
+    "run_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/46247145319",
+    "sha256": "059af73cb89fad7ea2106c3c9833b5f245e4418285ec7ac7a7fea3e48f2edbce",
+    "workflow_id": 404372229,
+    "workflow_path": ".github/workflows/shared-home-complete.yml"
+  },
+  "content": {
+    "expanded_bytes": 195144432,
+    "file_inventory_sha256": "13670a7923c7fdd52e8e14c752f35f0432712f7e276ccac3c9e5e1bd65ab1eb0",
+    "members": 944,
+    "records": {
+      "baseline-inventory.json": "feadea2c2c98a7ba74d674c854f51e005d4b5f8787d3b0084e8a225fa7df4e13",
+      "composed/composition.json": "10835033e10bb19e3a908ce950f9af65ca4b7e247c254e37aef185e94c665841",
+      "home-authority-inventory.json": "d67489be403cc4e045c759e758b59935bda5ccebeb4ab1ba5ea57b603fc6b7cb",
+      "inventory.json": "230c298eb443bcd78f9fd3e154c3bde3f3fe4ba8c6d38e606990057ff227d920",
+      "sources.json": "4472ad85206acea795ec34b238f660643d2a2207723610aa9518410d531cfa69"
+    }
+  },
+  "schema": 1,
+  "scope": "Restore exact prior delivered inputs; no qualification of current source and no repair of historical gaps."
+}

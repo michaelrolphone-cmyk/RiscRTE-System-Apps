@@ -1,0 +1,95 @@
+{
+  "device_data_read_or_written": false,
+  "hardware_tested": false,
+  "home_integration_qualified": false,
+  "private_namespace": 2,
+  "records": [
+    {
+      "bytes": 20,
+      "encoding": "SW01",
+      "golden": "535730310000000078e001000000000065e9938e",
+      "key": "stopwatch"
+    },
+    {
+      "bytes": 20,
+      "encoding": "SWU1",
+      "golden": "535755310000000040f5060000000000f06bf0c8",
+      "key": "stopwatch_utc"
+    }
+  ],
+  "results": [
+    {
+      "cases": [
+        "both golden domains survive selection without writes",
+        "legacy raw-only record remains raw with a UTC clock available",
+        "raw actions cannot rewrite the UTC record",
+        "UTC actions cannot rewrite the raw record",
+        "domain magic is never reinterpreted in either direction",
+        "corrupt preferred record stays visible and is not replaced or hidden",
+        "read failure does not establish absence or initialize data",
+        "ambiguous save fences domain reset exit and resident controls",
+        "live ticks never introduce periodic storage writes",
+        "actual controller invocation acquires KV2 and leaves both records intact"
+      ],
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/validation/stopwatch-resident-delta/runtime-normal/sdk/include",
+        "-DSTOPWATCH_SCENE_FIXTURE=\"/workspace/scratch/54ebd8356555/utilities-waterfall-resident/test/scene/stopwatch_test.c\"",
+        "/workspace/scratch/54ebd8356555/system-stopwatch-resident-delta/test/resident_app_delta/stopwatch_storage.c",
+        "-o",
+        "/workspace/scratch/54ebd8356555/validation/stopwatch-resident-delta/storage/stopwatch-storage-normal"
+      ],
+      "executable_sha256": "0cb9f55684b7a10b1a7618abc81510fe5b2a18c4c66bad3e4f816bcda61f949c",
+      "mode": "normal",
+      "passed": true
+    },
+    {
+      "cases": [
+        "both golden domains survive selection without writes",
+        "legacy raw-only record remains raw with a UTC clock available",
+        "raw actions cannot rewrite the UTC record",
+        "UTC actions cannot rewrite the raw record",
+        "domain magic is never reinterpreted in either direction",
+        "corrupt preferred record stays visible and is not replaced or hidden",
+        "read failure does not establish absence or initialize data",
+        "ambiguous save fences domain reset exit and resident controls",
+        "live ticks never introduce periodic storage writes",
+        "actual controller invocation acquires KV2 and leaves both records intact"
+      ],
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/validation/stopwatch-resident-delta/runtime-normal/sdk/include",
+        "-DSTOPWATCH_SCENE_FIXTURE=\"/workspace/scratch/54ebd8356555/utilities-waterfall-resident/test/scene/stopwatch_test.c\"",
+        "/workspace/scratch/54ebd8356555/system-stopwatch-resident-delta/test/resident_app_delta/stopwatch_storage.c",
+        "-o",
+        "/workspace/scratch/54ebd8356555/validation/stopwatch-resident-delta/storage/stopwatch-storage-sanitized",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-no-pie"
+      ],
+      "executable_sha256": "0680ca28a457633793f056f9fe69a8e6131ccea8b18bd18fc3faa5768b36b23b",
+      "mode": "sanitized",
+      "passed": true
+    }
+  ],
+  "schema": 1,
+  "scope": "Unchanged owning shared controller, storage and clock doubles",
+  "sources": {
+    "/workspace/scratch/54ebd8356555/system-stopwatch-resident-delta/scripts/test_resident_stopwatch_storage.py": "f78f6756a3dd8d4ae3132494080cd47280448fa0ddf943592c32186d0bc2d525",
+    "/workspace/scratch/54ebd8356555/system-stopwatch-resident-delta/test/resident_app_delta/stopwatch_storage.c": "e55e2ec7b9e5c6140daabf81fa3fa0029248c325c6067c9c421c4e5f184b3e38",
+    "/workspace/scratch/54ebd8356555/utilities-waterfall-resident/Apps/stopwatch_core.h": "d6a5172101b5da60ab516c2fd6094d20b50f5309dd3fd70d0e4381284e9b51b3",
+    "/workspace/scratch/54ebd8356555/utilities-waterfall-resident/Apps/stopwatch_native_utc_core.h": "51327f976592521fdd835dcb9fb6c2436a07df9e37ed1c5775f6cae16e172b9e",
+    "/workspace/scratch/54ebd8356555/utilities-waterfall-resident/Apps/stopwatch_scene.c": "167f2cec61e7191ed0d48aff04b45b1e3f587a60f422368e9432abed2dfb7c0a",
+    "/workspace/scratch/54ebd8356555/utilities-waterfall-resident/test/scene/stopwatch_test.c": "34e3618b9eb06a2ea396714028bdaedd42e9376c38652b6f125047e7aef8718d"
+  }
+}

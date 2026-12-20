@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-12-14T09:32:36.485207+00:00",
+  "reviewer": "/root/product_unification",
+  "author": "/root/knowledge_alignment",
+  "execution_id": "a50d1e32-7a3d-409d-90d6-092827b7dd21",
+  "task_id": "0f11708f-5e6c-4020-8bd9-af18042d7ce3",
+  "delegation": "run-64a337a9bfde447d4280f3cfc28a6702cc58fa09",
+  "result": "accepted",
+  "blocking_findings": [],
+  "scope": "Independent read-only source review and actual host Runtime/Home/Scene/Stopwatch Controls integration. This accepts the bounded test and CI increment; product admission and hardware qualification remain separate.",
+  "source": {
+    "path": "/workspace/scratch/54ebd8356555/system-stopwatch-resident-integration",
+    "head": "ede5436f42b111c7096f5fbca18f107dc484b969",
+    "tree": "3b64179bba05cb27146332835f48066c5c3b3910",
+    "status": ""
+  },
+  "review_range": {
+    "base": "7910dda8d037e9fca07ead692d13b3310b239373",
+    "head": "ede5436f42b111c7096f5fbca18f107dc484b969",
+    "tree": "3b64179bba05cb27146332835f48066c5c3b3910"
+  },
+  "reviewed_file_sha256": {
+    ".github/workflows/shared-home-complete.yml": "dfcd49dd46260b580ea818a0dc024bb43de767d357f1aa344338245e25f33063",
+    "scripts/test_resident_stopwatch_home.py": "cc17b1fbf65e51133300e702ed10d6298ffe81c70882ce9d31c674916f49f4c0",
+    "test/resident_app_delta/stopwatch_home_client.c": "df6ec515798ae8970c1b276ea4d397c2aa3b492d6c3302491911b9c56afc05ad",
+    "test/resident_app_delta/stopwatch_home_faces.c": "83d8f4429db815b252602e86d199c7c2d88c4c04095bfcb48c61c533f8315701",
+    "test/resident_app_delta/stopwatch_home_provider.c": "52311e5a47f52c04c4e263506b60b1865559fe48b3c30c88d5770d4539e5c905",
+    "test/resident_app_delta/stopwatch_home_runtime.cpp": "b43e7f3adce56077b10249b524d6673f6a63cc7b0a273583b5d64184837bc1a1"
+  },
+  "independent_tests": {
+    "normal": {
+      "path": "/workspace/scratch/54ebd8356555/validation/stopwatch-home-independent-review/normal/receipt.json",
+      "sha256": "992134a4b5968877f2d1385c454a478f1022b9028c6fbbd7a5d46c060af03e09",
+      "bytes": 178443
+    },
+    "asan_ubsan": {
+      "path": "/workspace/scratch/54ebd8356555/validation/stopwatch-home-independent-review/sanitized/receipt.json",
+      "sha256": "19817a1aa2a46ecfce3b632267e3e68071594c1fa684476ec1d2effe31bf19a6",
+      "bytes": 184888
+    },
+    "case_count": 6,
+    "profiles": [
+      {
+        "home": "overview",
+        "width": 480,
+        "height": 800,
+        "format": "MONO1"
+      },
+      {
+        "home": "native faces",
+        "width": 240,
+        "height": 240,
+        "format": "RGB565"
+      },
+      {
+        "home": "native faces",
+        "width": 466,
+        "height": 466,
+        "format": "RGB565"
+      }
+    ],
+    "matching_results_normal_and_sanitized": true,
+    "leak_sanitizer_enabled": false
+  },
+  "source_integrity": {
+    "before": {
+      "path": "/workspace/scratch/54ebd8356555/validation/stopwatch-home-independent-review/source-before.json",
+      "sha256": "86d3ac6976ecfb4785e77b7e1106c4c0f2d5c8156eda5f26c6a7f46fe0f684d2",
+      "bytes": 473322
+    },
+    "after": {
+      "path": "/workspace/scratch/54ebd8356555/validation/stopwatch-home-independent-review/readback.json",
+      "sha256": "305d518c80a66a26777604c20cda38bca721aa828094d97d25da832b45a29dbf",
+      "bytes": 5126
+    },
+    "unchanged_source_hash_count": 2408,
+    "compiled_dependency_count_each_mode": 377,
+    "all_source_worktrees_clean": true,
+    "compiled_Stopwatch_files_match_CI_pin": {
+      "Apps/stopwatch_core.h": "d6a5172101b5da60ab516c2fd6094d20b50f5309dd3fd70d0e4381284e9b51b3",
+      "Apps/stopwatch_native_utc_core.h": "51327f976592521fdd835dcb9fb6c2436a07df9e37ed1c5775f6cae16e172b9e",
+      "Apps/stopwatch_scene.c": "167f2cec61e7191ed0d48aff04b45b1e3f587a60f422368e9432abed2dfb7c0a"
+    },
+    "CI_Utilities_pin": "3326ee2c762e726edf5a7439139a68d6a910d35c"
+  },
+  "findings": [
+    "The Stopwatch witness includes the unchanged owning controller and wraps the existing inline dispatch and poll only for observation. It invokes the actual bridge and actual Runtime callbacks; it does not substitute their results.",
+    "The native RGB fixture includes the owning crown.c and executes actual clock_resident_run, clock_resident_dispatch, clock_resident_controls, guarded clock_canvas and native Quick rendering. SHARED_HOME_BOOT, SHARED_HOME_RETAINED, RUNTIME_FEATURES and HOME_CANVAS_INPUT guards are enabled. Critical owning sources match the qualified native Home build.",
+    "Physical top-swipe is processed by actual Scene to request Controls. Physical Back closes Controls; later physical Home exits the foreground. The observer proves a single Stopwatch module init/fini/unload and bit-identical model/navigation state across the modal callback, before the unchanged controller ticks and reopens Scene.",
+    "The same display endpoint enforces exclusive held/pending frame custody and role-correct submit/status/release. The same touch endpoint permits one subscription. Both modal boundaries assert drained frames and released touch subscription; final shutdown balances provider starts/stops and all frame operations.",
+    "Pre-existing UTC elapsed456000ms and raw elapsed123000ms records are supplied with existing codecs. The selected UTC timer resumes, remains running across Controls, receives one intended KV2 start write, and the raw record remains byte-identical.",
+    "Actual Runtime712 also checks appExitBarrier for nonmodal POLL. The fixture correctly keeps display-custody fencing separate from the stronger modal no-input-subscription witness. providerStorageSafe is separate, matching the native port contract; the fixture physical storage and clock operations are synchronous and have no outstanding transaction.",
+    "The six-file increment changes only test witnesses, runner and owning CI. Existing production controller/provider behavior and historical native build pins are preserved; CI uses a separate exact StopwatchUtilities pin."
+  ],
+  "nonblocking_followup": {
+    "item": "Add Services/scene_host, Services/scene_profile and RiscScene/RiscSceneResident header paths to the owning workflow filter so a future Scene boundary change triggers this integration.",
+    "disposition": "Sent to author for a separate filter-only follow-up; production replay does not need repeating for a path-filter-only change."
+  },
+  "boundaries": {
+    "host_runtime_execution": true,
+    "physical_endpoints_doubled": true,
+    "full_boot_executed": false,
+    "target_execution": false,
+    "hardware_tested": false,
+    "product_selection_qualified": false,
+    "excluded": [
+      "physical sleep/wake",
+      "optional alarm, radio and context feature paths",
+      "complete product admission",
+      "private candidate parity",
+      "additional fault cases already covered by the separate canvas ownership qualification"
+    ]
+  },
+  "native_faces_source_reference": {
+    "path": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/home-first/faces/view.json",
+    "sha256": "2d42b49ed55461be6ec9decd9e8a44c44ef15c6a722cca0641064472b4aa9d96",
+    "critical_source_sha256": {
+      "/workspace/scratch/54ebd8356555/home-target-build/source/Watch/apps/clock/crown.c": "21058394b813ccafbeecdd3e353f3f46f8d6d787224cbeea7c77de30df2603c4",
+      "/workspace/scratch/54ebd8356555/home-target-build/source/Watch/apps/clock/clock_resident.inc": "19f0e955affc623ba193d81819fa3c0025671e13fad9854dfb525c7a5f1acb3d",
+      "/workspace/scratch/54ebd8356555/home-target-build/source/Watch/apps/clock/clock_canvas.inc": "e740345a9fdf33ff3e3d4c5b2aa55520de733e06717ec145702d3784797182e5",
+      "/workspace/scratch/54ebd8356555/home-target-build/source/Watch/apps/clock/launcher_touch.h": "56ab2afd4c5fc6d65778a5d99e85a728266e702b7418af1f3bbe97a57f6fc5d5"
+    }
+  },
+  "results": {
+    "normal": {
+      "receipt": "/workspace/scratch/54ebd8356555/validation/stopwatch-home-independent-review/normal/receipt.json",
+      "sha256": "992134a4b5968877f2d1385c454a478f1022b9028c6fbbd7a5d46c060af03e09",
+      "profiles": [
+        {
+          "profile": "paper",
+          "width": 480,
+          "height": 800,
+          "format": 1,
+          "stdout": "same Stopwatch invocation elapsed=482118 running=1 writes=1 controls_ms=818\nactual Home -> Stopwatch -> Controls -> same running Stopwatch -> Home PASS 480x800 format=1 host_frames=3 controls_frames=5 child_frames=7\n"
+        },
+        {
+          "profile": "color-240",
+          "width": 240,
+          "height": 240,
+          "format": 5,
+          "stdout": "same Stopwatch invocation elapsed=459090 running=1 writes=1 controls_ms=840\nactual Home -> Stopwatch -> Controls -> same running Stopwatch -> Home PASS 240x240 format=5 host_frames=2 controls_frames=25 child_frames=8\n"
+        },
+        {
+          "profile": "color-466",
+          "width": 466,
+          "height": 466,
+          "format": 5,
+          "stdout": "same Stopwatch invocation elapsed=460766 running=1 writes=1 controls_ms=816\nactual Home -> Stopwatch -> Controls -> same running Stopwatch -> Home PASS 466x466 format=5 host_frames=2 controls_frames=14 child_frames=8\n"
+        }
+      ],
+      "command_count": 50,
+      "compiled_dependency_count": 377,
+      "source_dirty": false
+    },
+    "sanitized": {
+      "receipt": "/workspace/scratch/54ebd8356555/validation/stopwatch-home-independent-review/sanitized/receipt.json",
+      "sha256": "19817a1aa2a46ecfce3b632267e3e68071594c1fa684476ec1d2effe31bf19a6",
+      "profiles": [
+        {
+          "profile": "paper",
+          "width": 480,
+          "height": 800,
+          "format": 1,
+          "stdout": "same Stopwatch invocation elapsed=482118 running=1 writes=1 controls_ms=818\nactual Home -> Stopwatch -> Controls -> same running Stopwatch -> Home PASS 480x800 format=1 host_frames=3 controls_frames=5 child_frames=7\n"
+        },
+        {
+          "profile": "color-240",
+          "width": 240,
+          "height": 240,
+          "format": 5,
+          "stdout": "same Stopwatch invocation elapsed=459090 running=1 writes=1 controls_ms=840\nactual Home -> Stopwatch -> Controls -> same running Stopwatch -> Home PASS 240x240 format=5 host_frames=2 controls_frames=25 child_frames=8\n"
+        },
+        {
+          "profile": "color-466",
+          "width": 466,
+          "height": 466,
+          "format": 5,
+          "stdout": "same Stopwatch invocation elapsed=460766 running=1 writes=1 controls_ms=816\nactual Home -> Stopwatch -> Controls -> same running Stopwatch -> Home PASS 466x466 format=5 host_frames=2 controls_frames=14 child_frames=8\n"
+        }
+      ],
+      "command_count": 50,
+      "compiled_dependency_count": 377,
+      "source_dirty": false
+    }
+  }
+}

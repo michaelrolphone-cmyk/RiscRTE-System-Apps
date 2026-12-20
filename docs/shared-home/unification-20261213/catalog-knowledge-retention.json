@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "bpmn_instance": "run-41fa9ca0abe44b44965177b34f8de7b45ad810a9",
+  "status": "completed",
+  "instance_version": 19,
+  "source": "source_1d030017-1993-4805-b4fa-6bb7f6ffa5da@5",
+  "case": "case_08aecff2-531e-4adc-8a6f-deb2e44282b5@5",
+  "inquiry": "inquiry_14e88417-eacd-4253-bae9-5c999c39532d@1",
+  "humus": [
+    {
+      "type": "pinned",
+      "namespace": "personal",
+      "logical_id": "riscrte-app-unification-knowledge-20261213",
+      "revision_digest": "c45370cc6fe9ac29f2711172a3766a9543124e39115ed064ff305d01b5b707c3",
+      "snapshot": {
+        "type": "snapshot",
+        "commit_digest": "26a10f6537547f2f9ce17a6b092f9da366435ee6071f09fb15d448328c316ea4"
+      }
+    },
+    {
+      "type": "pinned",
+      "namespace": "personal",
+      "logical_id": "riscrte-app-unification-catalog-checkpoint-20261214",
+      "revision_digest": "7a0c9bb7ae89f1970865a8b15ee18edee29f080bdb687c8cb3f1c70a45216abb",
+      "snapshot": {
+        "type": "snapshot",
+        "commit_digest": "26a10f6537547f2f9ce17a6b092f9da366435ee6071f09fb15d448328c316ea4"
+      }
+    }
+  ],
+  "readback_verified": true,
+  "requirement_signature_and_sketch_preserved": true,
+  "invented_observations": 0,
+  "generalization_update": "No new claim; existing shared stage claim already applies. Existing24-link bound respected without evidence deletion or duplicate claim.",
+  "whole_catalog_complete": false
+}

@@ -1,0 +1,61 @@
+12 geometry profile cases and refusal/captured-drag checks passed
+
+
+12 geometry profile cases and refusal/captured-drag checks passed
+
+
+Actual display-table lease/refusal/custody/polarity checks passed
+
+
+Actual display-table lease/refusal/custody/polarity checks passed
+
+
+Capability-table open/geometry/no-touch/input-cut/quiesce/close checks passed
+
+
+Capability-table open/geometry/no-touch/input-cut/quiesce/close checks passed
+
+
+Seventeen callback authority-revocation paths preserve custody and stop calls/frees
+
+
+Seventeen callback authority-revocation paths preserve custody and stop calls/frees
+
+
+Sixteen native entry profile combinations, dependency refusal and Runtime authority fence passed
+
+
+Sixteen native entry profile combinations, dependency refusal and Runtime authority fence passed
+
+
+Adaptive RGB565: all65536 colors exact, explicit monochrome intent, grayscale monotonicity, 40 native geometry/rotation/format cases PASS
+
+
+Adaptive RGB565: all65536 colors exact, explicit monochrome intent, grayscale monotonicity, 40 native geometry/rotation/format cases PASS
+
+
+Canvas presentation: existing base API preserved,8 rotated color/mono seed/repaint cases, same native lease, no seed refresh, semantic quality+damage, refusal retry and cancellation PASS
+
+
+Canvas presentation: existing base API preserved,8 rotated color/mono seed/repaint cases, same native lease, no seed refresh, semantic quality+damage, refusal retry and cancellation PASS
+
+
+Canvas semantic orientation:72 shape/base/orientation/reverse cases, exact raster transform, physical touch basis, idle-only mutation and input gaps PASS
+
+
+Canvas semantic orientation:72 shape/base/orientation/reverse cases, exact raster transform, physical touch basis, idle-only mutation and input gaps PASS
+
+
+Canvas completed snapshot:8 logical encoding/rotation cases, exact completed pixels, unchanged refusal/padding, no native lease/submit and stale revision rejection PASS
+
+
+Canvas completed snapshot:8 logical encoding/rotation cases, exact completed pixels, unchanged refusal/padding, no native lease/submit and stale revision rejection PASS
+
+
+Canvas split input:complete raster path without input callbacks, dependency-bound foreground activation, idempotent ownership and exact deactivation PASS
+
+
+Canvas split input:complete raster path without input callbacks, dependency-bound foreground activation, idempotent ownership and exact deactivation PASS
+
+
+All20 canvas provider normal/sanitized programs passed

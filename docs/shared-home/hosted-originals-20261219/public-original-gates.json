@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "source": "Public owning source reconstruction and pinned USB release",
+  "cohort_artifact": 16845298685,
+  "x4_staged_count": 19,
+  "pending": [],
+  "original_checks": [
+    {
+      "file": "springboard.elf",
+      "deployed_sha256": "934807fc30336ab97eebec63657cb62102d0f836fba19f29c144284bd377a5e0",
+      "original_sha256": "934807fc30336ab97eebec63657cb62102d0f836fba19f29c144284bd377a5e0",
+      "role": 2,
+      "original_equals_selected": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "934807fc30336ab97eebec63657cb62102d0f836fba19f29c144284bd377a5e0",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "ble_scanner.elf",
+      "deployed_sha256": "2fd57fe781737b6203f7d35479152825e8c636705e0284594007c0f260c2754c",
+      "original_sha256": "6ad5b7c1603220c98089df3a8c6fbfaec1aeffeb13c09ca24e91e3b3a9cd5470",
+      "role": 2,
+      "original_equals_selected": false,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "6ad5b7c1603220c98089df3a8c6fbfaec1aeffeb13c09ca24e91e3b3a9cd5470",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "points_in_time.elf",
+      "deployed_sha256": "cbc08f8c5846967b7c9cdc5cae4f832e2a0ec7c8a3534d565eebef804ae92a2d",
+      "original_sha256": "4c425708c58cd8d8c5a280609ec17b5e4a2d8ad079003221f7c7c1d4feac8883",
+      "role": 2,
+      "original_equals_selected": false,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "4c425708c58cd8d8c5a280609ec17b5e4a2d8ad079003221f7c7c1d4feac8883",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "calculator.elf",
+      "deployed_sha256": "b18e7746b475ef4fb965b4aeb84ee1d56d52ccf608f7c708adf02a2566fbd2d3",
+      "original_sha256": "ac7b913479992ce71d6279d18dff7dc2e747920ac9453d2a275c5d27a02362f8",
+      "role": 2,
+      "original_equals_selected": false,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "ac7b913479992ce71d6279d18dff7dc2e747920ac9453d2a275c5d27a02362f8",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "stopwatch.elf",
+      "deployed_sha256": "38815777c30764737436e806922f80632353c58c4248ea8dfc59b3dc4c4b75aa",
+      "original_sha256": "a12fb1eb2befdacd970d56f94f5bf599a7a1696d8b14dbefa0de4f46e92a0f51",
+      "role": 2,
+      "original_equals_selected": false,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "a12fb1eb2befdacd970d56f94f5bf599a7a1696d8b14dbefa0de4f46e92a0f51",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "countdown.elf",
+      "deployed_sha256": "3bcc882c7e85c5c45dc54f45fb02fe4f51d972d759e2c13b83c2d07ad58f7e84",
+      "original_sha256": "9d8926ec96f7d7654094312716c397773f35c1702d6b97d96d7156932d6f2335",
+      "role": 2,
+      "original_equals_selected": false,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "9d8926ec96f7d7654094312716c397773f35c1702d6b97d96d7156932d6f2335",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "alarms.elf",
+      "deployed_sha256": "073379c9c7ad88bdf4e2c7bb2110db69fc46e593940912047809b101e82bb11e",
+      "original_sha256": "8fba8eb468fc2ffb4a2a7de50aac1a3b8bdd5b681e8e0fe51ab08e37fe1a30b6",
+      "role": 2,
+      "original_equals_selected": false,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "8fba8eb468fc2ffb4a2a7de50aac1a3b8bdd5b681e8e0fe51ab08e37fe1a30b6",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "wifi_settings.elf",
+      "deployed_sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662",
+      "original_sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662",
+      "role": 2,
+      "original_equals_selected": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "ble_touchpad.elf",
+      "deployed_sha256": "4138f2364aca210d02a81dc7427c1665fa1ba89af1c76650b39e851b704550ec",
+      "original_sha256": "7ebcc2a41092e197abaf5d8b4c72d8bc6eed8d7c326691ff465832fded18c2de",
+      "role": 2,
+      "original_equals_selected": false,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "7ebcc2a41092e197abaf5d8b4c72d8bc6eed8d7c326691ff465832fded18c2de",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "waterfall.elf",
+      "deployed_sha256": "f670dc7ec2194a80a75057d818f87314d76721f3b0e811af4994568ef0618ac1",
+      "original_sha256": "54c30164463af92f9d307bbfb4a430244900e992e71d3da47dd12d4308af85c5",
+      "role": 2,
+      "original_equals_selected": false,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "54c30164463af92f9d307bbfb4a430244900e992e71d3da47dd12d4308af85c5",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "usb_sd_transfer.elf",
+      "deployed_sha256": "cfff8f91f169cd555b5f7613c1f860cfd6b22619c528396d28c662d0fc97e6d6",
+      "original_sha256": "1e1f7ed66ddf5af35d72eb4bdd983a9d85a20edbe592db1e5543985734a6f8c0",
+      "role": 2,
+      "original_equals_selected": false,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "1e1f7ed66ddf5af35d72eb4bdd983a9d85a20edbe592db1e5543985734a6f8c0",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "daily_digest.elf",
+      "deployed_sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa",
+      "original_sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa",
+      "role": 2,
+      "original_equals_selected": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "obd_dashboard.elf",
+      "deployed_sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c",
+      "original_sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c",
+      "role": 2,
+      "original_equals_selected": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "obd_test.elf",
+      "deployed_sha256": "9acdf0593b4b3131f4341dbece0e2b178412df16c94abf17bc4657bfd852ec0e",
+      "original_sha256": "9acdf0593b4b3131f4341dbece0e2b178412df16c94abf17bc4657bfd852ec0e",
+      "role": 2,
+      "original_equals_selected": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "9acdf0593b4b3131f4341dbece0e2b178412df16c94abf17bc4657bfd852ec0e",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "timecard.elf",
+      "deployed_sha256": "9a03a9a97bdcfc90c50f5ef6c5b54e2b0d5e8d810ff2d58ed3d67308e3c17b53",
+      "original_sha256": "d0386b180859f446dafdb6dd36b6068bf7a3cb9efaed68ac9c1a14003d11b349",
+      "role": 2,
+      "original_equals_selected": false,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "d0386b180859f446dafdb6dd36b6068bf7a3cb9efaed68ac9c1a14003d11b349",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "ble_buttons.elf",
+      "deployed_sha256": "2f0e6e69182b9a71a35471a35093ff69b2b26955c87032132650ed7d4895d1fd",
+      "original_sha256": "1bed2f46345d7fd16b7472ab3c2c615037c9df8aa25cc90c4e51267e4651b8ac",
+      "role": 2,
+      "original_equals_selected": false,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "1bed2f46345d7fd16b7472ab3c2c615037c9df8aa25cc90c4e51267e4651b8ac",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "ota_update.elf",
+      "deployed_sha256": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175",
+      "original_sha256": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175",
+      "role": 2,
+      "original_equals_selected": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "app_store.elf",
+      "deployed_sha256": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1",
+      "original_sha256": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1",
+      "role": 2,
+      "original_equals_selected": true,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1",
+        "quick_renderers": []
+      }
+    },
+    {
+      "file": "ebook_reader.elf",
+      "deployed_sha256": "395eb0ad04b1c86b26f713b2c82e7d3f2a7a26dd802778bf4d355a5b55b351b2",
+      "original_sha256": "4bb62c0a4d5ae63c41168ff9ec8ae233f782d918414d3ff861cde3342b7b228f",
+      "role": 2,
+      "original_equals_selected": false,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "4bb62c0a4d5ae63c41168ff9ec8ae233f782d918414d3ff861cde3342b7b228f",
+        "quick_renderers": []
+      }
+    }
+  ],
+  "selected_inputs_unchanged": true,
+  "settings_battery_added": false,
+  "product_qualified": false,
+  "hardware_tested": false
+}

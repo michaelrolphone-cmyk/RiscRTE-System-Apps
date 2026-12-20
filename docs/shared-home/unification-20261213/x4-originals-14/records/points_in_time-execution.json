@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/Productivity/scripts/build_x4_home_points.py",
+    "--common-system",
+    "--raster-snapshot",
+    "--baseline-target",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/points-baseline-target",
+    "--baseline-sdk",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/points-baseline-sdk/sdk",
+    "--system",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/points-source/System",
+    "--runtime",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/points-source/Runtime",
+    "--utilities",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/points-source/Utilities",
+    "--output",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/points-rebuild",
+    "--reservation",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/Productivity/docs/recovery/x4-057-version-reservation.json",
+    "--modal-policy"
+  ],
+  "sources": {
+    "System": "c4579cdb14f4ce185aed32d5de86f44a25733007",
+    "Runtime": "a91edf3fada6a559ec107186dd163d0c8da10d29",
+    "Utilities": "35c2141c68668971dc524d98702109b00c740815"
+  },
+  "app_source": "c671a34c5617ee4e33c92603e518fbc3dcad376f",
+  "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+  "baseline_fixture_hashes": {
+    "baseline-profile.json": "4db91aeec690e6b4168b553f75597b97e080b77c05f9f3b7794abacebf7648f2",
+    "baseline-sdk-source.tar.gz": "852cc4c17e3462f5eb8fbfd82680f32cfcd849882cacb1f5e444f1fde4f73ece"
+  },
+  "exit_code": 0,
+  "log_sha256": "2659708cab97d5a13ec72cf0ceefa4a51ad69c645cd6ad1f3196ecf04167ee10"
+}

@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "id": "measured-checkpoint-20261214-catalog-and-provider-boundary",
+  "task_id": "0f11708f-5e6c-4020-8bd9-af18042d7ce3",
+  "scope": "Published source and software qualification; current whole-catalog product adoption remains incomplete.",
+  "sources": {
+    "system": {
+      "remote": "84e06d63bbafb311aa53ba5d2504d1b47fff8c74",
+      "tree": "03a8aa8a6a7ede61a1fd6104dbbaf93ca92ae718",
+      "pr": 255
+    },
+    "utilities": {
+      "remote": "3326ee2c762e726edf5a7439139a68d6a910d35c",
+      "tree": "2eead668f8aba5461874ded4b0cbb48855a0a9eb",
+      "source_remote": "5a904a917043d34ae358b63dfa66507b8f28c793",
+      "pr": 126
+    }
+  },
+  "calculator": {
+    "bytes": 14000,
+    "sha256": "6d45421d2a93312e1a4c1b1eb6e2922df2ba4b01f061d34571747e7be790f4a5",
+    "role": 2,
+    "quick_implementations": 0,
+    "exact_product_delta": "Existing Watch internal and Wave/X4 SD identities and routes preserved; precise retired/added grant ledger and mirrors changed together.",
+    "validation": "157 integrated source cases pass locally and hosted. 27 semantic/lifecycle, 90000 arithmetic oracle samples and7 actual Runtime/scene cases per normal/sanitized run; hardware providers are doubles.",
+    "complete_product_admission": false
+  },
+  "lists": {
+    "bytes": 41524,
+    "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c",
+    "producer": "Productivityf83d79a + Systemf4b30f8 + Runtime1c1ed866 with --shared-text-input",
+    "source_reproduction": "Exact clean full output repeated locally and hosted job151488151350. Earlier33192-byte nonmatches preserved.",
+    "artifact": 16730041317
+  },
+  "waterfall": {
+    "source_local": "9154b70b694645ffa9b83c3b6df507eea6d1e474",
+    "bytes": 244876,
+    "sha256": "d2bd6cfc6c5921b44447516f9054470472067a1e3241b030dbdff98c19c5c1c2",
+    "original_bytes": 387364,
+    "original_sha256": "97f2e38f2d3dd9294266d2a417e31676901df530382acf53fc2d1afb2a4560a6",
+    "controller_model": "Current source unchanged; resident-only materializer selects shared canvas and refuses local Quick/sleep fallback.",
+    "host_runs": 144,
+    "contract_runs": 6,
+    "target_admissions": 4,
+    "runtime_shell_policy_checks": 108,
+    "independent_review": "04ca1a7785795e51264eccd2f097fd24504a6958be8b175b28dfe1fa854de86c",
+    "qualification": "0b91b3264020d9cabea77e1b7afadcc14c82ceaea2fc1619b062ff59c94d8a05",
+    "historical_default": "Actual strict replay fails all9 historical literal comparisons; all9 current/predecessor profiles and9 behavior runs pass. Frozen-stage hashes still fail locally; no lock change or waiver.",
+    "product_selection_qualified": false
+  },
+  "x4_originals": {
+    "root_independently_verified": 14,
+    "receipt": "645e65377ebbe008b472ef7d798ba9e75f4ae9eda94b42b6f461e16e0d286c71",
+    "additional_agent_results": "Timecard and Buttons exact originals reported; separate addendum and root review pending.",
+    "strict_assembly": "Unchanged clean System0f537 fails first at Settings missing original; no output package.",
+    "selected_bytes_changed": false
+  },
+  "ci": {
+    "source_run": 49241277899,
+    "source_tests_passed": 157,
+    "complete_home_run": 49241278641,
+    "complete_home_outcome": "failed at product-assembly job151490805073: watch missing explicit resident_shell boot policy; all other component/admission/source and Lists jobs pass",
+    "new_waterfall_run": 49244971798,
+    "new_waterfall_status": "queued at publication readback"
+  },
+  "analogy": {
+    "anchor": "case_08aecff2-531e-4adc-8a6f-deb2e44282b5@4",
+    "inquiry": "inquiry_14e88417-eacd-4253-bae9-5c999c39532d@1",
+    "retrieval": "retrieval_387e8247-7e85-4ceb-8f53-32c196bcdccf@1",
+    "coverage": "partial:64 comparable structural postings; response/temporal/sequence absent",
+    "source_case": "case_37267c3e-2f6c-4b20-9f34-5e3fb919be61@1",
+    "source_kind": "Guide-derived conjectural receiving/release preparation, not empirical software evidence.",
+    "generalization": "generalization_06948bb7-2989-48f5-bd60-bf305427f404@23",
+    "assessment": [
+      {
+        "question": "Release and next-owner activation both needed?",
+        "result": "Useful question. Root read actual CanvasSystem710 source and reran compiled real-provider boundary: occupied and quiesced session both return BUSY on second open; close releases. Product arrangements contain one shared raster/input instance. Logical session lifetime and active physical ownership must be distinguished."
+      },
+      {
+        "question": "Component success proves actual resident handoff?",
+        "result": "No. Independent144 controller/canvas cases use resident callback doubles. New actual Runtime/Home handoff test is being built; earliest fixture compilation failure is retained and is not a runtime failure."
+      },
+      {
+        "question": "Source/build success proves complete current product or hardware?",
+        "result": "No. Actual157 source passes coexist with missing Watch policy, missing Settings original and unresolved current private candidate. No software output here claims installation or physical result."
+      }
+    ],
+    "unmapped_roles": [
+      "attached",
+      "scrapeAvailable",
+      "receiverBelow"
+    ],
+    "transfer_failure_conditions": [
+      "Separate providers eliminate the disputed shared owner.",
+      "Concurrent active owners are part of a verified contract.",
+      "Source guide geometry is not a software ownership proof."
+    ],
+    "new_generalization": "Existing stage claim already covers this software domain and has24 evidence links. No duplicate claim or fabricated independent support is created.",
+    "training_performed": false
+  },
+  "pending": [
+    "Actual Home/shared-canvas session registry and quiesce/resume correction under execution8460d129-b4ca-4a7a-9fe0-c1db8b58ac79.",
+    "Preserve all current app features and catalog authority; later private source remains inaccessible through Mac authority socket.",
+    "Complete current product adoption, exact Settings and other originals, catalog mirror reconciliation.",
+    "Target instruction emulator, installation, physical behavior and upgrade sequence have not been executed."
+  ],
+  "whole_catalog_complete": false,
+  "hardware_tested": false
+}

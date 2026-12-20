@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "source_commit": "dee5b48411dd296a6fd7a108224f4d85d32cc7a5",
+  "runtime_commit": "712ecc3f894dba99d9c9638941778a82f5856b97",
+  "scope": "Actual selected Runtime static ELF/import admission with positive and three negative controls; target instructions and hardware are not executed",
+  "commands": [
+    {
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/driver",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/hardware",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/ArduinoJson/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/include",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/test/native_bank_stubs",
+        "-c",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/src/esp_elf_validate.c",
+        "-o",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal.o"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal-validator.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-Wno-unused-function",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/driver",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/hardware",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/ArduinoJson/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/include",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/test/native_bank_stubs",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/files_products/native",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native_admission.cpp",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal.o",
+        "-o",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/home-first/default.elf",
+        "application"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal-home.log",
+      "log_sha256": "1f13d5aa98c79e66b395b6f83543a7f33c0b665c124b286cdca8f5d90397cf35"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/home-first/debug/default.elf",
+        "application"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal-home-original.log",
+      "log_sha256": "1f13d5aa98c79e66b395b6f83543a7f33c0b665c124b286cdca8f5d90397cf35"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages/raster/driver.elf",
+        "driver"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal-raster.log",
+      "log_sha256": "1f13d5aa98c79e66b395b6f83543a7f33c0b665c124b286cdca8f5d90397cf35"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages/debug/raster/driver.elf",
+        "driver"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal-raster-original.log",
+      "log_sha256": "1f13d5aa98c79e66b395b6f83543a7f33c0b665c124b286cdca8f5d90397cf35"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages/input/driver.elf",
+        "driver"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal-input.log",
+      "log_sha256": "1f13d5aa98c79e66b395b6f83543a7f33c0b665c124b286cdca8f5d90397cf35"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages/debug/input/driver.elf",
+        "driver"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/normal-input-original.log",
+      "log_sha256": "1f13d5aa98c79e66b395b6f83543a7f33c0b665c124b286cdca8f5d90397cf35"
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-no-pie",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/driver",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/hardware",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/ArduinoJson/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/include",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/test/native_bank_stubs",
+        "-c",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/src/esp_elf_validate.c",
+        "-o",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized.o"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized-validator.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-Wno-unused-function",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-no-pie",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/driver",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/hardware",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/ArduinoJson/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/include",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/test/native_bank_stubs",
+        "-I/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/files_products/native",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native_admission.cpp",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized.o",
+        "-o",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/home-first/default.elf",
+        "application"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized-home.log",
+      "log_sha256": "1f13d5aa98c79e66b395b6f83543a7f33c0b665c124b286cdca8f5d90397cf35"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/home-first/debug/default.elf",
+        "application"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized-home-original.log",
+      "log_sha256": "1f13d5aa98c79e66b395b6f83543a7f33c0b665c124b286cdca8f5d90397cf35"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages/raster/driver.elf",
+        "driver"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized-raster.log",
+      "log_sha256": "1f13d5aa98c79e66b395b6f83543a7f33c0b665c124b286cdca8f5d90397cf35"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages/debug/raster/driver.elf",
+        "driver"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized-raster-original.log",
+      "log_sha256": "1f13d5aa98c79e66b395b6f83543a7f33c0b665c124b286cdca8f5d90397cf35"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages/input/driver.elf",
+        "driver"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized-input.log",
+      "log_sha256": "1f13d5aa98c79e66b395b6f83543a7f33c0b665c124b286cdca8f5d90397cf35"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized",
+        "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages/debug/input/driver.elf",
+        "driver"
+      ],
+      "returncode": 0,
+      "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native-admission/sanitized-input-original.log",
+      "log_sha256": "1f13d5aa98c79e66b395b6f83543a7f33c0b665c124b286cdca8f5d90397cf35"
+    }
+  ],
+  "artifacts": {
+    "home": {
+      "path": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/home-first/default.elf",
+      "sha256": "f31d8d8ccf973b3be579fffa3da901ded9a31394a4026373357f5e940ea7683b",
+      "bytes": 1003928,
+      "role": "application"
+    },
+    "home-original": {
+      "path": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/home-first/debug/default.elf",
+      "sha256": "59087dfac8a25e5643bb75b97151ea6ff6e383ca0fec0580db96c132a6ba12bf",
+      "bytes": 1348752,
+      "role": "application"
+    },
+    "raster": {
+      "path": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages/raster/driver.elf",
+      "sha256": "7639d07d37c4972238c54fc07877dc771d2538502dda4dcf8ac9f0e3dc734327",
+      "bytes": 20084,
+      "role": "driver"
+    },
+    "raster-original": {
+      "path": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages/debug/raster/driver.elf",
+      "sha256": "a437de07ecb0dedf8fee429d351fc215d7a7b8cd466d0efda23461b0d06360c7",
+      "bytes": 56628,
+      "role": "driver"
+    },
+    "input": {
+      "path": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages/input/driver.elf",
+      "sha256": "d2432a737e2289f016c9ea8b23da827122602c6a5aa03b9019c4d8fdbd74359a",
+      "bytes": 4852,
+      "role": "driver"
+    },
+    "input-original": {
+      "path": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages/debug/input/driver.elf",
+      "sha256": "4758406b99d94273ecdc1e589f77086f48a223f213c95fa56c25d3da9ba01f65",
+      "bytes": 7472,
+      "role": "driver"
+    }
+  },
+  "hardware_tested": false,
+  "status": "passed",
+  "sources": {
+    "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native_admission.py": "1d9916786ba240e4b850caa32003c28c6f7d150e290eb5576f9dfbf97e8fbe8a",
+    "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/native_admission.cpp": "ae10a2946871cade6043198ea7734e9782d7a92c6e36084d65e41c2a0e760e9d",
+    "/workspace/scratch/54ebd8356555/system-resident-canvas-ownership/test/files_products/native/cohort_elf_admission.h": "5b4301dad25a32d9082eca291bacc81f7933f02c5f4dda8af285238f1a6298fc",
+    "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/src/runtime/packages/ElfAdmission.h": "e10410b569dd4909a82483713871ec3577c8a2be30ee92a63b8ef1ba854824f3",
+    "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/src/esp_elf_validate.c": "eae1709151f3daeff27ed4644926cbb3cca6dae661dc2a18c93c622a97540131",
+    "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/src/runtime/drivers/NativeProviderPolicyValidationV1.h": "0bf6ebef2f836c5375ae51d4648ce63f79b3ed27f1b82a29a46fdd1df66fc584"
+  },
+  "sets": 12
+}

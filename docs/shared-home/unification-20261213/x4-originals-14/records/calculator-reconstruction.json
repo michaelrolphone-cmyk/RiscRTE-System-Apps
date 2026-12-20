@@ -1,0 +1,127 @@
+[
+  {
+    "profile": "loader-metadata-v3",
+    "before_bytes": 208352,
+    "after_bytes": 138876,
+    "before_sha256": "ac7b913479992ce71d6279d18dff7dc2e747920ac9453d2a275c5d27a02362f8",
+    "after_sha256": "b18e7746b475ef4fb965b4aeb84ee1d56d52ccf608f7c708adf02a2566fbd2d3",
+    "removed_sections": [
+      ".xt.lit",
+      ".xt.prop"
+    ],
+    "retained_loader_sections_symbols_relocations_unchanged": true,
+    "original_elf_retained": true,
+    "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223",
+    "options": [
+      "--remove-section=.xt.lit",
+      "--remove-section=.xt.prop",
+      "--discard-all"
+    ],
+    "app": "calculator",
+    "matches_deployed_sha256": true,
+    "quick_ownership": {
+      "symbol_evidence_sha256": "ac7b913479992ce71d6279d18dff7dc2e747920ac9453d2a275c5d27a02362f8",
+      "quick_renderers": []
+    }
+  },
+  {
+    "profile": "loader-metadata-v3",
+    "before_bytes": 212356,
+    "after_bytes": 142268,
+    "before_sha256": "a12fb1eb2befdacd970d56f94f5bf599a7a1696d8b14dbefa0de4f46e92a0f51",
+    "after_sha256": "38815777c30764737436e806922f80632353c58c4248ea8dfc59b3dc4c4b75aa",
+    "removed_sections": [
+      ".xt.lit",
+      ".xt.prop"
+    ],
+    "retained_loader_sections_symbols_relocations_unchanged": true,
+    "original_elf_retained": true,
+    "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223",
+    "options": [
+      "--remove-section=.xt.lit",
+      "--remove-section=.xt.prop",
+      "--discard-all"
+    ],
+    "app": "stopwatch",
+    "matches_deployed_sha256": true,
+    "quick_ownership": {
+      "symbol_evidence_sha256": "a12fb1eb2befdacd970d56f94f5bf599a7a1696d8b14dbefa0de4f46e92a0f51",
+      "quick_renderers": []
+    }
+  },
+  {
+    "profile": "loader-metadata-v3",
+    "before_bytes": 217680,
+    "after_bytes": 146368,
+    "before_sha256": "9d8926ec96f7d7654094312716c397773f35c1702d6b97d96d7156932d6f2335",
+    "after_sha256": "3bcc882c7e85c5c45dc54f45fb02fe4f51d972d759e2c13b83c2d07ad58f7e84",
+    "removed_sections": [
+      ".xt.lit",
+      ".xt.prop"
+    ],
+    "retained_loader_sections_symbols_relocations_unchanged": true,
+    "original_elf_retained": true,
+    "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223",
+    "options": [
+      "--remove-section=.xt.lit",
+      "--remove-section=.xt.prop",
+      "--discard-all"
+    ],
+    "app": "countdown",
+    "matches_deployed_sha256": true,
+    "quick_ownership": {
+      "symbol_evidence_sha256": "9d8926ec96f7d7654094312716c397773f35c1702d6b97d96d7156932d6f2335",
+      "quick_renderers": []
+    }
+  },
+  {
+    "profile": "loader-metadata-v3",
+    "before_bytes": 220240,
+    "after_bytes": 147120,
+    "before_sha256": "8fba8eb468fc2ffb4a2a7de50aac1a3b8bdd5b681e8e0fe51ab08e37fe1a30b6",
+    "after_sha256": "073379c9c7ad88bdf4e2c7bb2110db69fc46e593940912047809b101e82bb11e",
+    "removed_sections": [
+      ".xt.lit",
+      ".xt.prop"
+    ],
+    "retained_loader_sections_symbols_relocations_unchanged": true,
+    "original_elf_retained": true,
+    "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223",
+    "options": [
+      "--remove-section=.xt.lit",
+      "--remove-section=.xt.prop",
+      "--discard-all"
+    ],
+    "app": "alarms",
+    "matches_deployed_sha256": true,
+    "quick_ownership": {
+      "symbol_evidence_sha256": "8fba8eb468fc2ffb4a2a7de50aac1a3b8bdd5b681e8e0fe51ab08e37fe1a30b6",
+      "quick_renderers": []
+    }
+  },
+  {
+    "profile": "loader-metadata-v3",
+    "before_bytes": 229780,
+    "after_bytes": 155212,
+    "before_sha256": "7ebcc2a41092e197abaf5d8b4c72d8bc6eed8d7c326691ff465832fded18c2de",
+    "after_sha256": "4138f2364aca210d02a81dc7427c1665fa1ba89af1c76650b39e851b704550ec",
+    "removed_sections": [
+      ".xt.lit",
+      ".xt.prop"
+    ],
+    "retained_loader_sections_symbols_relocations_unchanged": true,
+    "original_elf_retained": true,
+    "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223",
+    "options": [
+      "--remove-section=.xt.lit",
+      "--remove-section=.xt.prop",
+      "--discard-all"
+    ],
+    "app": "ble_touchpad",
+    "matches_deployed_sha256": true,
+    "quick_ownership": {
+      "symbol_evidence_sha256": "7ebcc2a41092e197abaf5d8b4c72d8bc6eed8d7c326691ff465832fded18c2de",
+      "quick_renderers": []
+    }
+  }
+]

@@ -1,0 +1,308 @@
+{
+  "scope": "One final evidence-derived two-position relink; no permutation search.",
+  "prior_receipt_sha256": "9caa968f427e9acb90c46af7a8a218e7f25400c6e6e1ac6c826d0abdacffb46e",
+  "selected_sha256": "395eb0ad04b1c86b26f713b2c82e7d3f2a7a26dd802778bf4d355a5b55b351b2",
+  "offscreen": {
+    "selected_symbols": [
+      {
+        "name": "display",
+        "address": 1329388,
+        "bytes": 12,
+        "section": ".bss"
+      },
+      {
+        "name": "_ZZN10HalStorage11getInstanceEvE1s",
+        "address": 1329400,
+        "bytes": 1,
+        "section": ".bss"
+      }
+    ],
+    "definitions": [
+      {
+        "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/bba732b335b0-Offscreen.o",
+        "object_sha256": "28b59a847566809a90be4252edda5155997cfd894b6b2d90830cc262d8a2e2de",
+        "name": "display",
+        "section": ".bss.display",
+        "offset": 0,
+        "bytes": 12,
+        "binding": "STB_GLOBAL"
+      },
+      {
+        "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/e9c8fe9c72c6-ReaderPort.o",
+        "object_sha256": "41db7fde14b029a76701023870d2016e3e0750751d693458b0b488e8fac3c590",
+        "name": "_ZZN10HalStorage11getInstanceEvE1s",
+        "section": ".bss._ZZN10HalStorage11getInstanceEvE1s",
+        "offset": 0,
+        "bytes": 1,
+        "binding": "STB_LOCAL"
+      }
+    ],
+    "before": [
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/e9c8fe9c72c6-ReaderPort.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/fdeab7962134-ContentProtection.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/0e9a65ff445e-FileCheckpoint.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/bba732b335b0-Offscreen.o"
+    ],
+    "after": [
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/bba732b335b0-Offscreen.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/e9c8fe9c72c6-ReaderPort.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/fdeab7962134-ContentProtection.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/0e9a65ff445e-FileCheckpoint.o"
+    ],
+    "unique_slot": "Before ReaderPort; all remaining port objects keep their order."
+  },
+  "ft_debug": {
+    "selected_symbols": [
+      {
+        "name": "FT_Bitmap_Convert",
+        "address": 579648,
+        "bytes": 726,
+        "section": ".text"
+      },
+      {
+        "name": "FT_Trace_Disable",
+        "address": 649024,
+        "bytes": 5,
+        "section": ".text"
+      },
+      {
+        "name": "FT_Trace_Enable",
+        "address": 649032,
+        "bytes": 5,
+        "section": ".text"
+      },
+      {
+        "name": "ft_face_get_mm_service",
+        "address": 580380,
+        "bytes": 69,
+        "section": ".text"
+      }
+    ],
+    "definitions": [
+      {
+        "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/9ba860952240-ft_ftdebug.o",
+        "object_sha256": "f009baaf98bdcc923686e4475bbba5f9cb41cbb862fd011b2ef9b28ce6fc5eab",
+        "name": "FT_Trace_Disable",
+        "section": ".text.FT_Trace_Disable",
+        "offset": 0,
+        "bytes": 5,
+        "binding": "STB_GLOBAL"
+      },
+      {
+        "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/9ba860952240-ft_ftdebug.o",
+        "object_sha256": "f009baaf98bdcc923686e4475bbba5f9cb41cbb862fd011b2ef9b28ce6fc5eab",
+        "name": "FT_Trace_Enable",
+        "section": ".text.FT_Trace_Enable",
+        "offset": 0,
+        "bytes": 5,
+        "binding": "STB_GLOBAL"
+      },
+      {
+        "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/54102556a573-ft_ftbitmap.o",
+        "object_sha256": "9fd7aa6c0eba0d0ffae47942084bd3751d5dabb91be125559caad4d0feb6d7fa",
+        "name": "FT_Bitmap_Convert",
+        "section": ".text.FT_Bitmap_Convert",
+        "offset": 28,
+        "bytes": 726,
+        "binding": "STB_GLOBAL"
+      },
+      {
+        "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/05541f69a4ec-ft_ftmm.o",
+        "object_sha256": "b322bc39094e3a6ef28347c33651507ae669d3c0eb05618d88441ade16657c5a",
+        "name": "ft_face_get_mm_service",
+        "section": ".text.ft_face_get_mm_service",
+        "offset": 4,
+        "bytes": 69,
+        "binding": "STB_LOCAL"
+      }
+    ],
+    "property_record_index": 26678,
+    "selected_property_records": [
+      [
+        580374,
+        0,
+        8
+      ],
+      [
+        649024,
+        0,
+        10244
+      ],
+      [
+        649024,
+        5,
+        2
+      ],
+      [
+        649029,
+        0,
+        8
+      ],
+      [
+        649032,
+        0,
+        10244
+      ],
+      [
+        649032,
+        5,
+        2
+      ],
+      [
+        649037,
+        0,
+        8
+      ],
+      [
+        580376,
+        0,
+        10244
+      ],
+      [
+        580376,
+        4,
+        10241
+      ],
+      [
+        580380,
+        16,
+        2
+      ]
+    ],
+    "before": [
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/3c0dd46ad04c-ft_sfnt.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/54102556a573-ft_ftbitmap.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/05541f69a4ec-ft_ftmm.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/00bacaae6b12-ft_truetype.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/8413d19084f9-ft_ftinit.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/278ff2e4f83d-ft_smooth.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/c8a994abe54f-ft_ftbase.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/9ba860952240-ft_ftdebug.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/afc511a00af2-ft_ftsystem.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/05001e44bb29-ft_ftglyph.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/9283395a4058-ft_psnames.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/1ee9baa0652b-ft_autofit.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/943c11393e09-ft_raster.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/f3830749ba3c-ft_ftgzip.o"
+    ],
+    "after": [
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/3c0dd46ad04c-ft_sfnt.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/54102556a573-ft_ftbitmap.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/9ba860952240-ft_ftdebug.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/05541f69a4ec-ft_ftmm.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/00bacaae6b12-ft_truetype.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/8413d19084f9-ft_ftinit.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/278ff2e4f83d-ft_smooth.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/c8a994abe54f-ft_ftbase.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/afc511a00af2-ft_ftsystem.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/05001e44bb29-ft_ftglyph.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/9283395a4058-ft_psnames.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/1ee9baa0652b-ft_autofit.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/943c11393e09-ft_raster.o",
+      "/workspace/shared/x4-reader-regressions-evidence/target/objects/f3830749ba3c-ft_ftgzip.o"
+    ],
+    "unique_slot": "After ft_ftbitmap and before ft_ftmm, which are adjacent after removing only ft_ftdebug.",
+    "limitation": "Numeric text addresses alone are ambiguous; the unchanged linker script retains input property-record order."
+  },
+  "module_script_sha256": "6a3bf68722810058f92e1bcf2a863b732a785639a49eb0a32852c0939c88883c",
+  "all_other_order_unchanged": true,
+  "compiled_objects_sha256": {
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/cabcb68993bf-Epub.o": "abf8319b283746d0f5c44cb306c4369debda85d6746e1c55da16f1394a01df52",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/ecbe1ca76ee6-BookMetadataCache.o": "ff5f675a87bafa5430376edc48c907016dd8785b3fdfdeeeaf4adc548ef4eb2d",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/623dcd57a0ff-WordStore.o": "bf7a9efc4d882513dba7771f4446760bed904b9b2951db44e980002e7258bf44",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/04a2a373096b-Section.o": "00c1fce6906a412a88c2a2b23fb46d28e07861dd2ae97134cf3ae1a43fa9c0f6",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/6960886c6d14-htmlEntities.o": "1a2b1973079cccaf5e28750f6999c082b96f63e89a6ed8e495289f1336f866c4",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/0c3c1d1b0626-ParsedText.o": "908473d15aeef2a0b80c0dd5db0e9129fea468b13233a4a63e39e0ab9a9d5802",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/d19d160da5e9-Page.o": "8ff59f9b2c3579d14e371e3b91be5ed054be48ea9bb36558eaae281a07214e97",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/9ed2e4319ec7-ImageDecoderFactory.o": "32a4e53891fc25582a1fa4a68694b1c7a66ed6c95cd8ed4de598dc92ba966b99",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/e2c52aa1040e-JpegToFramebufferConverter.o": "05fadce0d384a8471fc06014b55a3763fd956185658d05d13bd56e729ae8e809",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/51279924d3d6-ImageToFramebufferDecoder.o": "0839af37d79d8d18023e43e079294765b8c127ae5a314a2d3c76aa23c81c7484",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/1dd8053cc1f6-PngToFramebufferConverter.o": "60ae39fbf3300d26bad82e225f909fd7c4df0c45b8468a485a24861861a90eab",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/da8614ea9199-ImageDimsProbe.o": "8f7745c0537d0695347b414cb88f2d89051a66e2778fdcafefd36871df771c96",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/b29d852336b6-CssParser.o": "446d34f6cb6be294a2324996e551d48e1b9ddae4c9511095344cd4bfe597aeb1",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/8c0c66a3082f-TextBlock.o": "7bf693ea9e575aff2fd10d6c076666746d8862884b9263fa21f955e67d8365c4",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/a958e14d5bac-ImageBlock.o": "74bdc3e68ed4147633bb6943b722768ff80acdcd3b720366ec722b847e6bf75e",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/6e354bc5f03d-ContainerParser.o": "a9fd87d740b8e3a6c5f52f34dd83d6bbfba3af8984b74d7f8d802b492fcbd5a4",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/6ce1bd88b6be-TocNcxParser.o": "c0b3d8c5f7b4097b604150b7fa231c8150b03985f95e4bff682b821691bec9a9",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/ee33af3ac036-TocNavParser.o": "a3bb4548f66adb478f5d07ef2cb361282bfaf0cb305eeaf8007fb5e301d41107",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/7631ba549865-ChapterHtmlSlimParser.o": "28b5e0959d0cb246846358ff67e1d804def55b414f0214fea9774f828fec9186",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/8068d869e2a4-ContentOpfParser.o": "e6e7c5eba228a95b870b71fc52b2e135b18ce71786a3727466de70045587fb3e",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/f9d80e69c4c8-HyphenationCommon.o": "bd9234edefa3a131d8445c8a766420f7e442a3a5d87066cf3f5fc15480830039",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/97dce90d3a67-Hyphenator.o": "e9f2d40a76f466123e9a2ffd72031d5d1c1fe52bc125f23163a0ebc12667b435",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/ee22a3bfd538-LiangHyphenation.o": "b159fbdf3109ade463725577419d679672630b4db9e9c6056f2575a1b66a92f2",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/c879c319981d-LanguageRegistry.o": "f6c418d959000a498721bbed9dbed6e59163d69e13794c49e7e2115825b0cabf",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/0a83fefdbcb1-EpdFontFamily.o": "f5b9fb3ce16cc2e598c407f976770c3dd56794c6c627dbc6379873f06e884716",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/28fe8a1d5ab2-SdCardFontRegistry.o": "8b9e8fb983706203f28b965a5828a55760590cf721650ad8b79d87e7d6f604ae",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/c968891198de-FontDecompressor.o": "d9a922b9727edf6f4b06a995002e008f34c41aeaddfd3fa51556ecbad11d9e7a",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/0dd3a1de5a3f-EpdFont.o": "8c628086fa6648b600a2316b0429050067e6b8a6a80a7f6c88951f589e04be34",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/09c587823c37-SdCardFontManager.o": "6005356d9ec1a4f8b91de932ee08e4eae376c1023a548a508126aabdfdb2b36a",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/cfcfbce8eab9-SdCardFont.o": "066ec020d769a22e4c4a0dbeb07a006b3c96d6a653cbe86ee84e26baaee0cd0b",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/ad0d9a8d81a4-TtfEpdFont.o": "09dc224c8c70c8c8597741f018da6706cf543f18ae7918da27e4881b5d172205",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/ba4ec340ba83-Bitmap.o": "a982926f14b9b1ab09c76e12f014963ca15189901d39d06757609752296dcbed",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/a40025772360-GfxRenderer.o": "ef24fd603b733222badab0813e338d6483964a37d88eaafa7608518b2b8319e3",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/0124ab323418-FontCacheManager.o": "537aaeb33c08b9f0b8ebe28b393b07ee8a1ead1a2b8b572c6fc086d28de6a4f9",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/bffba059489b-BitmapHelpers.o": "3e4d31b71a91647f1a91eecc9dd34377027d398f755dc96b598f507c732cdf3f",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/a75dcdc212be-Txt.o": "b88dd9183c4d0265205275f860a72599137e80d9d673d70619b44b7ec12bbc21",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/8a4cb11ac60a-TxtToHtml.o": "4ac6ca8d60517b5f500f15a27e3addfe39cd701e166848520253b418d30c621e",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/8dcb673d3469-ZipFile.o": "a311624685db36919ac5f72532f988ee750cc50072f1feb45829dfed9825ddd9",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/82340c0d2437-LibraryText.o": "5c9f4e1e3b98ddb1a4fa4a866aafef0414c3f8cd52b6b44018ffa6a3b39f00a8",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/2f44d1d12b1a-LibraryIndexFile.o": "8687ebfb160e218172d7441920aaffb7ee6d74abb62d99f7c782bf49b4bb5a09",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/aaa40ea36d12-LibraryBuilder.o": "0edad2b128fd3a8c4434ff5fbb61e90f4b03ccb0f095dff52687193f73b61a12",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/eef2028a6887-LibraryFormat.o": "449f8ba8a0f72a8548e6b0010f24e0e7b53c724f936c04a15250250344cfc0f4",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/9ceb81f45a8d-InflateReader.o": "54f5cf39cfe0c8e1d33f9661ea56790230a0620c89c7eb6173a2f661d77971a3",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/70141173a6c5-FsHelpers.o": "d753568a0dc51f1bed37ea6093ed6d119c8064ba2be83e74f780f2d075dbfca0",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/180ac021080a-Utf8.o": "0eab51aed4de666e0513ecf5a33ecac99f1641dd18652a054ad42f9d01a26b06",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/e06d4627d63e-BidiUtils.o": "f4c0f12d1c667ef48eef7177dadbb1a4ec094b494e41f73032b828b3e7ee29a1",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/dca3328f6d7a-BuildScratch.o": "331928cd908147607cd7d7c74052b2053bc8355c3dc6a626e392c5016d0f6708",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/e80a63e4d19c-InflateStream.o": "5ec4a53ba4109e04ad7ede89857f60ec7921ce0c608daf1199f08a69f4397a44",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/3904a5c622f8-JpegToBmpConverter.o": "681d68e0872efe03ac541ff946538bcd6d8a08df53df47209ab31636bd8256f4",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/d66bced9bb2e-PngToBmpConverter.o": "3d4df21a8b50db8e704e7decc816cc25adb915424009d67629821aa63aec5be1",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/89137820d543-ReaderFontSizes.o": "8b47426274447810958526a4c69b23a84f471018ae96839855ce406ead42503b",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/ea8d27b49ff4-FtFont.o": "ceed6f73f5ac7e420d64eba561601322985f630544662116c190f70a05b8096f",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/99dae3924793-Gpos.o": "a9a8a6ca6a5f4e58062a47691a011c11c6aec8c164c987de9b6b83d20b5a1271",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/e2f30d8a99fe-Gsub.o": "7364ce52e89ae766fe08bf539e027a598d325f0863c36f38fcf420a7026ca0a2",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/e9c8fe9c72c6-ReaderPort.o": "41db7fde14b029a76701023870d2016e3e0750751d693458b0b488e8fac3c590",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/fdeab7962134-ContentProtection.o": "051b6f84bbabdbaf64019f48764a82a33c1018dac7b53763a0deb6eb9f12f081",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/0e9a65ff445e-FileCheckpoint.o": "521c883aed31b50ccba79bc881594318d490d2230366f2cdbcbec5859cf537a0",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/bba732b335b0-Offscreen.o": "28b59a847566809a90be4252edda5155997cfd894b6b2d90830cc262d8a2e2de",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/fde88380ae8b-ReaderEngine.o": "a9d82ad16d012851f9eb2eb2140b7fbffb41b18bd353717a365c64e0db2f81ee",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/eb7f7f3809f6-ReaderStore.o": "3ad2172680f790aad389917a891d939fadf301d3222190a831440f4d2a2b8772",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/8fcd71c8b476-ReaderApp.o": "7751af5703a6b79a786bacef8fa75f1067463d5e7c7bdeeb9125ae33d74a6c9e",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/8e7e4d8f32da-ReaderLinks.o": "4ff647d5401a6800fee52387e60efeb93ce070ea76f50e2f60e70b3cc3407bd4",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/9bee0ce1e210-ReaderPresentation.o": "17e8e1b7b371e3eb4e6cca8d292dfbbd52b0d09b94a9ac39be7351038f56bd21",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/ce16b4d0f38b-BuiltinFonts.o": "bca37bd2c3ef7da04b4e5ca67189e5594ceded14e866494a4eae0123a72e95d8",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/37f7e40fd8e5-RiscCppRuntime.o": "e7a78b57a9eeabd1d7e3e28bdf342a48bfc3825966b58732567bc89e68cc5ae8",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/7e7b4081058b-tree.o": "2fb12db5a6697f8d533ee0a0023a9c3eb5713b7584abf5d92d2d4c17e08be135",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/e14dd8a5dcc0-hash_bytes.o": "92b22224998db31a15dc1c9440c7747b09e1e370c96853d36df7cd080467e5f6",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/6016983c2f36-PNGdec.o": "124435c728b14da167403ef4df97862fc4f394d48a05d4cf278b36150924cdb5",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/9f04d24ce5c1-JPEGDEC.o": "ab80c3c1b604a84783ff3f129f1826141a77103e569474c594540967502c021c",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/5ec7dcda1e19-minibidi.o": "c7325fb976875a121a512c85067ddbb87212902f55c05ba2cbdc06cd7634ce7f",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/4ce19dad4817-xmlparse.o": "0ff5a2750d464903cffd7e95cce034d72f56b26f3184a389c6595f82f45581f2",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/be1782b3f814-xmlrole.o": "de3d7afa9f7e04069c635e8adf6a8b4afb16e8d9cb7e535984ba97d72db5adac",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/00aeea80a174-xmltok.o": "c69da4b30565e8e18c079683391ba3da435a348c7d720ff747b0d6ea2ed6921b",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/0bb8056fd89a-miniz_impl.o": "10f993fe8a509b5bc72bff6015f7a3233dc578d9ad25f28178feb1ec50def4b6",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/c8a994abe54f-ft_ftbase.o": "d07572f0044b4ecf113a26164c19557ae14c7005b517acfd48dbcd3ea1bc08e3",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/8413d19084f9-ft_ftinit.o": "31e77787ebaf2423a96d5cc5239d0237d8a8c886bda3ef6399f291a030e9b150",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/05541f69a4ec-ft_ftmm.o": "b322bc39094e3a6ef28347c33651507ae669d3c0eb05618d88441ade16657c5a",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/9283395a4058-ft_psnames.o": "6d4dac3a6ea8bf4d2ee830f2f3ea4469157299d0b1ce24244568ae2a90faf717",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/278ff2e4f83d-ft_smooth.o": "74ba39cefabc7fb8d7fa5653187a2a16616b68ee1d9a02399839c86f9564c516",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/1ee9baa0652b-ft_autofit.o": "36758ea0466ca36cd0d841e5bc5c1b204f8fe6bb6836d00b8fc2ca4069e26119",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/05001e44bb29-ft_ftglyph.o": "86cef2fae90f4f12a3153a489610ab066c0341e2f4477abe06746a0d69dff9bb",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/54102556a573-ft_ftbitmap.o": "9fd7aa6c0eba0d0ffae47942084bd3751d5dabb91be125559caad4d0feb6d7fa",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/9ba860952240-ft_ftdebug.o": "f009baaf98bdcc923686e4475bbba5f9cb41cbb862fd011b2ef9b28ce6fc5eab",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/943c11393e09-ft_raster.o": "9a5312817da32eb1d60e8f97e5d01972656080d33484f77352884aa2e44b11a6",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/afc511a00af2-ft_ftsystem.o": "b8d24f88a097ddccdb59f61a17ae21898ed6d0450f5b286c881eeae0f4634665",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/00bacaae6b12-ft_truetype.o": "bd917ba09f4ab38695768cf790250557d36789bebc34c262a114f757c6e7d7cd",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/3c0dd46ad04c-ft_sfnt.o": "3be65bc566447f97f2bb7fffb34ae4d1c2522653657c0e69d67bdddbfc2366b1",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/f3830749ba3c-ft_ftgzip.o": "25195a32711f60e22b9d0fee31aa9e5ca7ae5bec071a42b23f7f25e987fc45d1",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/1d8564099820-FontAlloc.o": "56ad28e9003c3562a62c0894d92dee9c0cc52d6585d31ff4fbc93e9d50c249ef",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/27774378d794-tinflate.o": "52cf2ada264b6adb079e12609d77321d8ab11d5b4ae4f51d7d716e1e87d830a5",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/8aee4e3c124f-crc32.o": "837c2baa1bac99a49ca4aba327356ffaaa608f07392f6b337b132c148ee77a5a",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/1ba64f5c4983-inffast.o": "541a43253fda7378f8cd0e005f5196b9dba6fcf68cf905ff0eb428118ee97b1a",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/32aaf7b2bee3-infback.o": "b7e0e93a7de8668c3ec206ff93c339597a0a77a2d2a4452f8a8285b47a53ca1d",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/68cc1bcfabb8-adler32.o": "b8638203b8934b0ec4f90b1eadaf5a54efa438041f3da1d9623837c238faaed3",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/72d3b892eff8-inftrees.o": "d76c4b178f37ed9fbecb432e746d53b26852edbc2e503241e8ee664894d954c9",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/a61b30e29e2b-zutil.o": "d64b74c19dc45c8c7bdae9ece036cf45c9b7508616b35b621df1da3d2becfe21",
+    "/workspace/shared/x4-reader-regressions-evidence/target/objects/0b69ed9b8cde-inflate.o": "27d7aa0384e7ee582f58b274814ce93a69ac0ad180a7201aaf40ee250b5bb645"
+  }
+}

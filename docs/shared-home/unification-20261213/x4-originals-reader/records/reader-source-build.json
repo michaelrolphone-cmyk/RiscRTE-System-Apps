@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "scope": "Exact public Reader owning-source reconstruction; original absolute upstream path observed in selected ELF is reproduced without source or compiler-flag changes",
+  "start": "2026-12-14T08:56:27.345905+00:00",
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/scripts/build_reader.py",
+    "--crosspoint",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/CrossPoint",
+    "--runtime",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Runtime",
+    "--system",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/System",
+    "--png",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/png",
+    "--jpeg",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/jpeg",
+    "--output",
+    "/workspace/shared/x4-reader-regressions-evidence/target"
+  ],
+  "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+  "sources": {
+    "Productivity": {
+      "revision": "8f04e1bcb26c801e63ca57bf4bd95428c693d514",
+      "tree": "c006cc5178a19a769057db503580cfe2bcabed1d",
+      "dirty": false
+    },
+    "System": {
+      "revision": "c2889adff2a06bcd6c6207f11fbd0795fbbd99fa",
+      "tree": "6046e7a65d0ea1f97f8821be65154199eb4012bf",
+      "dirty": false
+    },
+    "Runtime": {
+      "revision": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70",
+      "tree": "f5b403c185b18d2ac89f2e0d2d8783b9369a44b0",
+      "dirty": false
+    },
+    "CrossPoint": {
+      "revision": "3607ea7bb95d65b4cf3edf1aa89b2b0970985793",
+      "tree": "19a3def6ca836b6fed18a5594af5bbcdfb1e82ae",
+      "dirty": false
+    },
+    "CrossPoint/freeink-sdk": {
+      "revision": "425d200a8ea447326b4b9696e4e47dc84ad9d7f6",
+      "tree": "31d7c76148c12e2111ea9d159e4271fa87075b98",
+      "dirty": false
+    },
+    "png": {
+      "revision": "9a9c585fd39d148c5517597b02ce490e0fdb1bb4",
+      "tree": "01bdd18f5016944604f9b6272cccb41f1fbd2295",
+      "dirty": false
+    },
+    "jpeg": {
+      "revision": "86282979224c8a32fd51e091ed5a35b0c699a52b",
+      "tree": "fb067541fcb86401710cbbb4a6e06390e6da149a",
+      "dirty": false
+    }
+  },
+  "exit_code": 0,
+  "end": "2026-12-14T08:57:50.534265+00:00",
+  "log_sha256": "aa7cc79604ea49d58ee0a9bb594fc087935380c2f3cb5d4b3975160028dc8a76",
+  "rebuilt_bytes": 1918780,
+  "rebuilt_sha256": "c49f8c6f0450e2fcdf093ea225b555ed236d8d76f8dce947c869edd8d289402c",
+  "selected_bytes": 1918724,
+  "selected_sha256": "395eb0ad04b1c86b26f713b2c82e7d3f2a7a26dd802778bf4d355a5b55b351b2",
+  "whole_file_identical": false
+}

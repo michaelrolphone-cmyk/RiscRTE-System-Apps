@@ -1,0 +1,14 @@
+{
+  "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94": {
+    "path": "resident-originals/file_browser.full.elf",
+    "sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9"
+  },
+  "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4": {
+    "path": "resident-originals/contexts.link.elf",
+    "sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4"
+  },
+  "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c": {
+    "path": "resident-originals/lists.owner-full.elf",
+    "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c"
+  }
+}

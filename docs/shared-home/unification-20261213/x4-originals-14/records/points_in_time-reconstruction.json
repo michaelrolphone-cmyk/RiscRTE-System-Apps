@@ -1,0 +1,25 @@
+{
+  "profile": "loader-metadata-v3",
+  "before_bytes": 409792,
+  "after_bytes": 264532,
+  "before_sha256": "4c425708c58cd8d8c5a280609ec17b5e4a2d8ad079003221f7c7c1d4feac8883",
+  "after_sha256": "cbc08f8c5846967b7c9cdc5cae4f832e2a0ec7c8a3534d565eebef804ae92a2d",
+  "removed_sections": [
+    ".xt.lit",
+    ".xt.prop"
+  ],
+  "retained_loader_sections_symbols_relocations_unchanged": true,
+  "original_elf_retained": true,
+  "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223",
+  "options": [
+    "--remove-section=.xt.lit",
+    "--remove-section=.xt.prop",
+    "--discard-all"
+  ],
+  "app": "points_in_time",
+  "matches_deployed_sha256": true,
+  "quick_ownership": {
+    "symbol_evidence_sha256": "4c425708c58cd8d8c5a280609ec17b5e4a2d8ad079003221f7c7c1d4feac8883",
+    "quick_renderers": []
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "retained-x4-usb-original-custody-v1",
+  "app": "usb_sd_transfer",
+  "method": "Published .118 owning qualification archive explicitly retains unstripped ELF and exact before/after compaction record.",
+  "archive": {
+    "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/download/test-t053-usb-0.1.118/x4-0.1.118-T053-Evidence-and-Components.zip",
+    "bytes": 285316,
+    "sha256": "8611d0737c9133f48e111b01f35b5096876865dc6873c9c1a648ca3e983724c8",
+    "published_sums_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/download/test-t053-usb-0.1.118/SHA256SUMS",
+    "sums_sha256": "e503462016313fbf64c88a87c526137340f1583bc9f68b88968a72ccba1ca1dd"
+  },
+  "owning_build_record_sha256": "1ea0b06459b179ee84394166e3596625278533b65278250568c03f2bb45608b7",
+  "source_commit": "5f224abf9a8693a443c94c74d282e97f79836bf9",
+  "source_files_checked": 299,
+  "source_record_check_sha256": "36d70960f8b65b7180a1f51254169251645f98c5c90f18a0e69ecb9b602a6846",
+  "source_pins": {
+    "reader": "322fc9c0fbe6713a9fc0f3175a19550970682eaa",
+    "runtime_wave": "354ced5bb0131fce499fb4ea0c59c2af734168c6",
+    "system": "5f224abf9a8693a443c94c74d282e97f79836bf9",
+    "wave": "96ccda13cabd34efd8d937fdb3e93a7f30554f09",
+    "x4": "fb8c7e2958d3c5912200d698829b686b39de4ea7",
+    "runtime_x4": "a91edf3fada6a559ec107186dd163d0c8da10d29",
+    "utilities": "da31d0a1c75463baba4b4ac279030f3045364375"
+  },
+  "original_path": "validation/x4-original-provenance/usb-retained/uncompacted-usb_sd_transfer.elf",
+  "original_bytes": 108156,
+  "original_sha256": "1e1f7ed66ddf5af35d72eb4bdd983a9d85a20edbe592db1e5543985734a6f8c0",
+  "deployed_bytes": 72832,
+  "deployed_sha256": "cfff8f91f169cd555b5f7613c1f860cfd6b22619c528396d28c662d0fc97e6d6",
+  "loaded_sections_symbols_relocations_equal": true,
+  "quick_ownership": {
+    "symbol_evidence_sha256": "1e1f7ed66ddf5af35d72eb4bdd983a9d85a20edbe592db1e5543985734a6f8c0",
+    "quick_renderers": []
+  },
+  "candidate_bytes_changed": false,
+  "hardware_tested": false
+}

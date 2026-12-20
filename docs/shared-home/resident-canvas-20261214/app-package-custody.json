@@ -1,0 +1,45 @@
+{
+  "packages": {
+    "calculator": {
+      "build.json": "e8219f1ee096127501478fffd6130f053e028885055a2d17065336022cfb6f5f",
+      "calculator.elf": "6d45421d2a93312e1a4c1b1eb6e2922df2ba4b01f061d34571747e7be790f4a5",
+      "calculator.json": "8ab7f48da7e47ce97176c08adc80052befb382202a560591c57beaa8ccfdd138"
+    },
+    "resident-originals": {
+      "alarms.owner-rebuilt.elf": "8fba8eb468fc2ffb4a2a7de50aac1a3b8bdd5b681e8e0fe51ab08e37fe1a30b6",
+      "app_store.owner-full.elf": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1",
+      "ble_buttons.owner-full.elf": "1bed2f46345d7fd16b7472ab3c2c615037c9df8aa25cc90c4e51267e4651b8ac",
+      "ble_scanner.owner-rebuilt.elf": "6ad5b7c1603220c98089df3a8c6fbfaec1aeffeb13c09ca24e91e3b3a9cd5470",
+      "ble_touchpad.owner-rebuilt.elf": "7ebcc2a41092e197abaf5d8b4c72d8bc6eed8d7c326691ff465832fded18c2de",
+      "calculator.owner-rebuilt.elf": "ac7b913479992ce71d6279d18dff7dc2e747920ac9453d2a275c5d27a02362f8",
+      "contexts.link.elf": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4",
+      "countdown.owner-rebuilt.elf": "9d8926ec96f7d7654094312716c397773f35c1702d6b97d96d7156932d6f2335",
+      "daily_digest.owner-full.elf": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa",
+      "file_browser.full.elf": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9",
+      "lists.owner-full.elf": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c",
+      "obd_dashboard.owner-full.elf": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c",
+      "obd_test.owner-full.elf": "9acdf0593b4b3131f4341dbece0e2b178412df16c94abf17bc4657bfd852ec0e",
+      "ota_update.owner-full.elf": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175",
+      "points_in_time.owner-rebuilt.elf": "4c425708c58cd8d8c5a280609ec17b5e4a2d8ad079003221f7c7c1d4feac8883",
+      "springboard.owner-output.elf": "934807fc30336ab97eebec63657cb62102d0f836fba19f29c144284bd377a5e0",
+      "stopwatch.owner-rebuilt.elf": "a12fb1eb2befdacd970d56f94f5bf599a7a1696d8b14dbefa0de4f46e92a0f51",
+      "timecard.owner-full.elf": "d0386b180859f446dafdb6dd36b6068bf7a3cb9efaed68ac9c1a14003d11b349",
+      "usb_sd_transfer.owner-full.elf": "1e1f7ed66ddf5af35d72eb4bdd983a9d85a20edbe592db1e5543985734a6f8c0",
+      "waterfall.owner-full.elf": "54c30164463af92f9d307bbfb4a430244900e992e71d3da47dd12d4308af85c5",
+      "wifi_settings.owner-full.elf": "b48f179a82666079dd27f6d045dca5f7c0a1ad76a6ceddc8d590ea2a88fa8662"
+    },
+    "stopwatch": {
+      "build.json": "1a6d14510b95f3b6b105569ac148c1cc0ee47b040eda1881e749dc17f92d1fa6",
+      "evidence/native-qualification.json": "df3b382a1d2d378b3faf649f6441fac83e878531da290a43cb6e9743ccf616ba",
+      "evidence/owning-source.json": "3f0ce7abf5867ea1476e117a438e13f1367f94480b539b5b9d00a0cd3cc0f575",
+      "evidence/runtime-normal-results.json": "ff7c4d41afcb9dd7013f572fc8b043f40a183745bfa61a62689e60bdffc4e30c",
+      "evidence/runtime-sanitized-results.json": "e3f7c4883775747514ae3fd7a859b4a19b87946b8a2f20db0f808d342f4f0ef5",
+      "evidence/storage-results.json": "3940c928107cb7b68edd075b7120fa5172aa6cc5216ab2acc511e8e523ef7ea4",
+      "stopwatch.elf": "3efa24cda8ce071fa8ce4345052d26a13d3180c24647e7b1b7d43aa6627d3384",
+      "stopwatch.json": "04b2817ab7ecfa7f0cd797eaca47d9e2e7c0f9ec1dea40cfb01809c054c307b3",
+      "storage-contract.json": "9ecd6bdde7db0324919c366d0aadb839f553a80e880d256260900ebd81b849fe"
+    }
+  },
+  "source": "/workspace/scratch/54ebd8356555/validation/stopwatch-resident-delta/packages",
+  "source_files_changed": false
+}

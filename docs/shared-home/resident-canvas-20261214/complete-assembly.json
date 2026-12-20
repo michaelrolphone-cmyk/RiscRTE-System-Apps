@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/combined-source/scripts/assemble_shared_home_cohort.py",
+    "--cohort",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed",
+    "--plan",
+    "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/combined-plan.json",
+    "--home",
+    "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/home-first",
+    "--packages",
+    "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/packages",
+    "--output",
+    "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/complete-candidate",
+    "--inputs",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/inputs",
+    "--bootfs-tools",
+    "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/Bootfs/scripts",
+    "--encoded-storage"
+  ],
+  "hardware_tested": false,
+  "log": "/workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/qualified/complete-assembly.log",
+  "log_sha256": "31e74ad8cc4fe094d16f62498ea7cc418bd50708f4b992a1a19a785279fbd2a6",
+  "output_created": false,
+  "product_admission": false,
+  "returncode": 1,
+  "source_commit": "ca6ba36ed6c054a90264c34edc1d60fc374e94c5"
+}

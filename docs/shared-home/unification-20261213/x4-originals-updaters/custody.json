@@ -1,0 +1,142 @@
+{
+  "schema": "retained-x4-original-addendum-v1",
+  "scope": "Two further original symbol inputs only. Exact selected bytes and all product roles/routes/grants/firmware remain unchanged.",
+  "base_checkpoint_originals": 16,
+  "additional_originals": [
+    {
+      "app": "ota_update",
+      "version": "1.2.15",
+      "method": "Unmodified public standard builder replay with explicit selected profile; full compiler output is byte-identical to the retained selected ELF. Historical CLI was reconstructed from public recipe and selected ELF evidence, not claimed recovered.",
+      "original_file": "originals/ota_update.elf",
+      "original_bytes": 214692,
+      "original_sha256": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175",
+      "selected_bytes": 214692,
+      "selected_sha256": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175",
+      "whole_file_byte_identical": true,
+      "sources": {
+        "system-apps": "c3d3aad0768e98eed968fc3e6ec87929dd1fd621",
+        "resident_runtime_sdk": "f541fdfcff26359fd2ca08689c3ad63c1f5f97e2",
+        "native_time_sdk": "274bc66f193cbe29018d2a85c9400cb0dce8aacc",
+        "tagged_alarm_sdk": "e80172353fcb9e6519ca9d9b2a4d43c69c1bc91d"
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+        "commit": "c3d3aad0768e98eed968fc3e6ec87929dd1fd621",
+        "path": "scripts/build_portable_updates.py"
+      },
+      "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+      "verified_system_files": 289,
+      "verified_sdk_inputs": 10,
+      "resident_role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175",
+        "quick_renderers": []
+      },
+      "candidate_bytes_changed": false,
+      "hardware_tested": false
+    },
+    {
+      "app": "app_store",
+      "version": "1.5.1",
+      "method": "Unmodified public standard builder replay with explicit selected profile; full compiler output is byte-identical to the retained selected ELF. Historical CLI was reconstructed from public recipe and selected ELF evidence, not claimed recovered.",
+      "original_file": "originals/app_store.elf",
+      "original_bytes": 220588,
+      "original_sha256": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1",
+      "selected_bytes": 220588,
+      "selected_sha256": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1",
+      "whole_file_byte_identical": true,
+      "sources": {
+        "system-apps": "c3d3aad0768e98eed968fc3e6ec87929dd1fd621",
+        "resident_runtime_sdk": "f541fdfcff26359fd2ca08689c3ad63c1f5f97e2",
+        "native_time_sdk": "274bc66f193cbe29018d2a85c9400cb0dce8aacc",
+        "tagged_alarm_sdk": "e80172353fcb9e6519ca9d9b2a4d43c69c1bc91d"
+      },
+      "owning_recipe": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+        "commit": "c3d3aad0768e98eed968fc3e6ec87929dd1fd621",
+        "path": "scripts/build_portable_updates.py"
+      },
+      "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+      "verified_system_files": 289,
+      "verified_sdk_inputs": 10,
+      "resident_role": 2,
+      "quick_ownership": {
+        "symbol_evidence_sha256": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1",
+        "quick_renderers": []
+      },
+      "candidate_bytes_changed": false,
+      "hardware_tested": false
+    }
+  ],
+  "total_new_originals_verified": 18,
+  "records": {
+    "app_store-build-record.json": {
+      "path": "records/app_store-build-record.json",
+      "sha256": "98da6ad87d763e6093357ff62188fd6e78c25fdb57aac459a68d1a5207740aeb"
+    },
+    "app_store-source-verification.json": {
+      "path": "records/app_store-source-verification.json",
+      "sha256": "4cd166f7deda6698482f54e14bdc41575be053ff06e5e450ebcb47a2e5fd5017"
+    },
+    "ota_update-build-record.json": {
+      "path": "records/ota_update-build-record.json",
+      "sha256": "5f71ace689d3f6acab706db6d2e5938a98a621857ef823e3c91b199655e21f26"
+    },
+    "ota_update-source-verification.json": {
+      "path": "records/ota_update-source-verification.json",
+      "sha256": "8e844ab57a1b33799380ff1926ecbd38cc2866b41aa35f98eff8f8d91a45cd0e"
+    },
+    "reconstruct_updates.py": {
+      "path": "records/reconstruct_updates.py",
+      "sha256": "62770b2286c6da11bea59e96e9fcf0e2ec265ab106e63292ed68a3c2ea88115a"
+    },
+    "reconstruct_updates_runtime68.py": {
+      "path": "records/reconstruct_updates_runtime68.py",
+      "sha256": "8da14f13f77144c3105229056e8d77ec192b10ce6feba5605e46c52e4dbc033f"
+    },
+    "updates-byte-comparison.json": {
+      "path": "records/updates-byte-comparison.json",
+      "sha256": "eb45c1614a529d527d634e0f62ec81cdeb822f2bf9cd658d4b429ecc7707c619"
+    },
+    "updates-reconstruction.json": {
+      "path": "records/updates-reconstruction.json",
+      "sha256": "ec31faafe6bb9127efb7e8c7bfe529ffc9a92be9c27f64857f23dc25ef25737d"
+    },
+    "updates-runtime-envelope-reconstruction.json": {
+      "path": "records/updates-runtime-envelope-reconstruction.json",
+      "sha256": "1b357e01a25353bf0f0d0bcb8d95055439d21676fd9dc6653c43c5b23fefd556"
+    },
+    "strict-assembly-eighteen.json": {
+      "path": "records/strict-assembly-eighteen.json",
+      "sha256": "0d4099ef22641eb8be2be42148cd0338259c5d3b9c5c6bd4095661ebddeca19a"
+    }
+  },
+  "first_attempt_mismatch_preserved": true,
+  "source_interpretation": "The first attempt selected a later72-byte Runtime API. The selected ELF records a68-byte app_custody_runtime. Replacing only the SDK with the unmodified pre-crown Runtime f541fdf exactly reproduces both complete ELF files. No SDK patch or byte normalization was used.",
+  "known_unresolved_selected_originals": [
+    {
+      "app": "settings.elf",
+      "storage": "internal",
+      "route": "settings.elf",
+      "bytes": 153132,
+      "sha256": "1c4914ed12749cb076019dd255c40939d73a6be10f1eda069c4e5d68b48148b7"
+    },
+    {
+      "app": "battery.elf",
+      "storage": "internal",
+      "route": "battery.elf",
+      "bytes": 147036,
+      "sha256": "321ab1330e5850f697d615f6e505b0821ce6ccd2cc6cd070cb47241b6cbc188f"
+    },
+    {
+      "app": "ebook_reader.elf",
+      "storage": "external",
+      "route": "Apps/ebook-reader/ebook_reader.elf",
+      "bytes": 1918724,
+      "sha256": "395eb0ad04b1c86b26f713b2c82e7d3f2a7a26dd802778bf4d355a5b55b351b2"
+    }
+  ],
+  "first_unchanged_gate_failure": "x4/settings.elf internal: missing explicit original symbol evidence for Quick ownership",
+  "full_product_admission": false,
+  "hardware_tested": false
+}

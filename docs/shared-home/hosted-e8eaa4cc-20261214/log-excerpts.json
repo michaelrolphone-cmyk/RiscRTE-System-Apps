@@ -1,0 +1,547 @@
+{
+  "scope": "Selected lines from original GitHub job logs; omitted log content is not represented as included. Full original hashes and job URLs are in review.json.",
+  "logs": [
+    {
+      "source_log": "job-151526520394.log",
+      "source_sha256": "17fc789d215cb4ec8a8acbcb0594b37df2bc2c7e9f7ffe5b1bba68d1a73222cf",
+      "source_bytes": 21162,
+      "excerpt_lines": [
+        {
+          "line": 186,
+          "text": "2026-12-14T09:18:21.3547293Z Ran 21 tests in 0.006s"
+        },
+        {
+          "line": 191,
+          "text": "2026-12-14T09:18:21.4244345Z Ran 23 tests in 0.027s"
+        },
+        {
+          "line": 196,
+          "text": "2026-12-14T09:18:22.5550193Z Ran 44 tests in 1.084s"
+        },
+        {
+          "line": 201,
+          "text": "2026-12-14T09:18:23.1219965Z Ran 13 tests in 0.515s"
+        },
+        {
+          "line": 206,
+          "text": "2026-12-14T09:18:24.2336277Z Ran 30 tests in 1.061s"
+        },
+        {
+          "line": 211,
+          "text": "2026-12-14T09:18:25.9676673Z Ran 3 tests in 1.689s"
+        },
+        {
+          "line": 216,
+          "text": "2026-12-14T09:18:26.2088398Z Ran 14 tests in 0.085s"
+        },
+        {
+          "line": 221,
+          "text": "2026-12-14T09:18:26.4533942Z Ran 18 tests in 0.184s"
+        },
+        {
+          "line": 251,
+          "text": "2026-12-14T09:18:27.4520198Z Artifact app-unification-contracts-e8eaa4cc8ec6f6ceafea136200891f6967fda461.zip successfully finalized. Artifact ID 16735095456"
+        },
+        {
+          "line": 252,
+          "text": "2026-12-14T09:18:27.4521207Z Artifact app-unification-contracts-e8eaa4cc8ec6f6ceafea136200891f6967fda461 has been successfully uploaded! Final size is 1623 bytes. Artifact ID is 16735095456"
+        }
+      ]
+    },
+    {
+      "source_log": "job-151526520740.log",
+      "source_sha256": "6d260a9fc5ba1b9c293cfd937a2b9a859b1116cdb0670064cf765d3f219fffde",
+      "source_bytes": 67517,
+      "excerpt_lines": [
+        {
+          "line": 320,
+          "text": "2026-12-14T09:19:24.0393716Z HEAD is now at 712ecc3 Version qualified ordinary image envelope Runtime successor 0.4.20"
+        },
+        {
+          "line": 445,
+          "text": "2026-12-14T09:19:25.2843666Z \u001b[36;1m    --include out/stopwatch/runtime-normal/sdk/include \\\u001b[0m"
+        },
+        {
+          "line": 449,
+          "text": "2026-12-14T09:19:25.2845568Z \u001b[36;1m    --system-apps deps/Scene --include out/stopwatch/runtime-normal/sdk/include \\\u001b[0m"
+        },
+        {
+          "line": 454,
+          "text": "2026-12-14T09:19:25.2847860Z \u001b[36;1m  --utilities deps/Utilities --include out/stopwatch/runtime-normal/sdk/include \\\u001b[0m"
+        },
+        {
+          "line": 463,
+          "text": "2026-12-14T09:19:35.5535988Z actual Runtime Stopwatch 800x480 demand PASS inits=2 finis=2 actual-unloads=2 frames=6"
+        },
+        {
+          "line": 478,
+          "text": "2026-12-14T09:19:35.5545382Z actual Runtime Stopwatch 800x480 retained-providers PASS inits=2 finis=2 actual-unloads=2 frames=6"
+        },
+        {
+          "line": 491,
+          "text": "2026-12-14T09:19:35.5552817Z actual Runtime Stopwatch 800x480 no-ui PASS inits=2 finis=2 actual-unloads=2 frames=0"
+        },
+        {
+          "line": 506,
+          "text": "2026-12-14T09:19:35.5559151Z actual Runtime Stopwatch 240x240 demand PASS inits=2 finis=2 actual-unloads=2 frames=6"
+        },
+        {
+          "line": 521,
+          "text": "2026-12-14T09:19:35.5566772Z actual Runtime Stopwatch 240x240 retained-providers PASS inits=2 finis=2 actual-unloads=2 frames=6"
+        },
+        {
+          "line": 534,
+          "text": "2026-12-14T09:19:35.5572636Z actual Runtime Stopwatch 240x240 no-ui PASS inits=2 finis=2 actual-unloads=2 frames=0"
+        },
+        {
+          "line": 549,
+          "text": "2026-12-14T09:19:35.5578633Z actual Runtime Stopwatch 410x502 demand PASS inits=2 finis=2 actual-unloads=2 frames=6"
+        },
+        {
+          "line": 564,
+          "text": "2026-12-14T09:19:35.5585390Z actual Runtime Stopwatch 410x502 retained-providers PASS inits=2 finis=2 actual-unloads=2 frames=6"
+        },
+        {
+          "line": 577,
+          "text": "2026-12-14T09:19:35.5590848Z actual Runtime Stopwatch 410x502 no-ui PASS inits=2 finis=2 actual-unloads=2 frames=0"
+        },
+        {
+          "line": 590,
+          "text": "2026-12-14T09:19:35.7806960Z Stopwatch shared scene: 31 behavioral/lifecycle scenarios passed"
+        },
+        {
+          "line": 591,
+          "text": "2026-12-14T09:19:36.0005856Z Stopwatch shared scene: 31 behavioral/lifecycle scenarios passed"
+        },
+        {
+          "line": 599,
+          "text": "2026-12-14T09:19:56.8912768Z actual Runtime Stopwatch 800x480 demand PASS inits=2 finis=2 actual-unloads=2 frames=6"
+        },
+        {
+          "line": 614,
+          "text": "2026-12-14T09:19:56.8924599Z actual Runtime Stopwatch 800x480 retained-providers PASS inits=2 finis=2 actual-unloads=2 frames=6"
+        },
+        {
+          "line": 627,
+          "text": "2026-12-14T09:19:56.8934453Z actual Runtime Stopwatch 800x480 no-ui PASS inits=2 finis=2 actual-unloads=2 frames=0"
+        },
+        {
+          "line": 642,
+          "text": "2026-12-14T09:19:56.8944858Z actual Runtime Stopwatch 240x240 demand PASS inits=2 finis=2 actual-unloads=2 frames=6"
+        },
+        {
+          "line": 657,
+          "text": "2026-12-14T09:19:56.8956068Z actual Runtime Stopwatch 240x240 retained-providers PASS inits=2 finis=2 actual-unloads=2 frames=6"
+        },
+        {
+          "line": 670,
+          "text": "2026-12-14T09:19:56.8965138Z actual Runtime Stopwatch 240x240 no-ui PASS inits=2 finis=2 actual-unloads=2 frames=0"
+        },
+        {
+          "line": 685,
+          "text": "2026-12-14T09:19:56.8973411Z actual Runtime Stopwatch 410x502 demand PASS inits=2 finis=2 actual-unloads=2 frames=6"
+        },
+        {
+          "line": 700,
+          "text": "2026-12-14T09:19:56.8980351Z actual Runtime Stopwatch 410x502 retained-providers PASS inits=2 finis=2 actual-unloads=2 frames=6"
+        },
+        {
+          "line": 713,
+          "text": "2026-12-14T09:19:56.8986093Z actual Runtime Stopwatch 410x502 no-ui PASS inits=2 finis=2 actual-unloads=2 frames=0"
+        },
+        {
+          "line": 726,
+          "text": "2026-12-14T09:19:57.4176746Z Stopwatch shared scene: 31 behavioral/lifecycle scenarios passed"
+        },
+        {
+          "line": 727,
+          "text": "2026-12-14T09:19:57.9849481Z Stopwatch shared scene: 31 behavioral/lifecycle scenarios passed"
+        },
+        {
+          "line": 733,
+          "text": "2026-12-14T09:20:04.2673685Z Stopwatch existing storage: 10 scenarios passed normally and with sanitizers"
+        },
+        {
+          "line": 756,
+          "text": "2026-12-14T09:20:07.3784395Z Artifact stopwatch-existing-state-e8eaa4cc8ec6f6ceafea136200891f6967fda461.zip successfully finalized. Artifact ID 16734067349"
+        },
+        {
+          "line": 757,
+          "text": "2026-12-14T09:20:07.3786380Z Artifact stopwatch-existing-state-e8eaa4cc8ec6f6ceafea136200891f6967fda461 has been successfully uploaded! Final size is 18182571 bytes. Artifact ID is 16734067349"
+        }
+      ]
+    },
+    {
+      "source_log": "job-151526521515.log",
+      "source_sha256": "3fa30f83683b236e4d4d7b7d02b9c9860c4e67e2ba2ae2dc725c95a41d8914cf",
+      "source_bytes": 42592,
+      "excerpt_lines": [
+        {
+          "line": 240,
+          "text": "2026-12-14T09:19:35.0836328Z Ran 7 tests in 0.004s"
+        },
+        {
+          "line": 277,
+          "text": "2026-12-14T09:20:05.8214625Z Adaptive RGB565: all65536 colors exact, explicit monochrome intent, grayscale monotonicity, 40 native geometry/rotation/format cases PASS"
+        },
+        {
+          "line": 280,
+          "text": "2026-12-14T09:20:05.8216134Z Adaptive RGB565: all65536 colors exact, explicit monochrome intent, grayscale monotonicity, 40 native geometry/rotation/format cases PASS"
+        },
+        {
+          "line": 283,
+          "text": "2026-12-14T09:20:05.8223621Z Canvas presentation: existing base API preserved,8 rotated color/mono seed/repaint cases, same native lease, no seed refresh, semantic quality+damage, refusal retry and cancellation PASS"
+        },
+        {
+          "line": 286,
+          "text": "2026-12-14T09:20:05.8225860Z Canvas presentation: existing base API preserved,8 rotated color/mono seed/repaint cases, same native lease, no seed refresh, semantic quality+damage, refusal retry and cancellation PASS"
+        },
+        {
+          "line": 289,
+          "text": "2026-12-14T09:20:05.8227080Z Canvas semantic orientation:72 shape/base/orientation/reverse cases, exact raster transform, physical touch basis, idle-only mutation and input gaps PASS"
+        },
+        {
+          "line": 292,
+          "text": "2026-12-14T09:20:05.8228145Z Canvas semantic orientation:72 shape/base/orientation/reverse cases, exact raster transform, physical touch basis, idle-only mutation and input gaps PASS"
+        },
+        {
+          "line": 295,
+          "text": "2026-12-14T09:20:05.8229270Z Canvas completed snapshot:8 logical encoding/rotation cases, exact completed pixels, unchanged refusal/padding, no native lease/submit and stale revision rejection PASS"
+        },
+        {
+          "line": 298,
+          "text": "2026-12-14T09:20:05.8230407Z Canvas completed snapshot:8 logical encoding/rotation cases, exact completed pixels, unchanged refusal/padding, no native lease/submit and stale revision rejection PASS"
+        },
+        {
+          "line": 301,
+          "text": "2026-12-14T09:20:05.8231793Z Canvas split input:complete raster path without input callbacks, dependency-bound foreground activation, idempotent ownership and exact deactivation PASS"
+        },
+        {
+          "line": 304,
+          "text": "2026-12-14T09:20:05.8232885Z Canvas split input:complete raster path without input callbacks, dependency-bound foreground activation, idempotent ownership and exact deactivation PASS"
+        },
+        {
+          "line": 307,
+          "text": "2026-12-14T09:20:05.8234018Z Canvas sessions: RGB/MONO1 shared Home/foreground binding, pending/lease exclusion, isolated geometry, stable identities and aggregate retained custody PASS"
+        },
+        {
+          "line": 310,
+          "text": "2026-12-14T09:20:05.8235072Z Canvas sessions: RGB/MONO1 shared Home/foreground binding, pending/lease exclusion, isolated geometry, stable identities and aggregate retained custody PASS"
+        },
+        {
+          "line": 313,
+          "text": "2026-12-14T09:20:05.8236875Z Canvas multi-session power mode 0: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 316,
+          "text": "2026-12-14T09:20:05.8238211Z Canvas multi-session power mode 1: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 319,
+          "text": "2026-12-14T09:20:05.8239570Z Canvas multi-session power mode 2: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 322,
+          "text": "2026-12-14T09:20:05.8241176Z Canvas multi-session power mode 3: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 325,
+          "text": "2026-12-14T09:20:05.8242493Z Canvas multi-session power mode 4: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 328,
+          "text": "2026-12-14T09:20:05.8243792Z Canvas multi-session power mode 5: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 331,
+          "text": "2026-12-14T09:20:05.8245295Z Canvas multi-session power mode 6: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 334,
+          "text": "2026-12-14T09:20:05.8246615Z Canvas multi-session power mode 7: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 337,
+          "text": "2026-12-14T09:20:05.8247917Z Canvas multi-session power mode 0: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 340,
+          "text": "2026-12-14T09:20:05.8249227Z Canvas multi-session power mode 1: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 343,
+          "text": "2026-12-14T09:20:05.8250557Z Canvas multi-session power mode 2: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 346,
+          "text": "2026-12-14T09:20:05.8251889Z Canvas multi-session power mode 3: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 349,
+          "text": "2026-12-14T09:20:05.8253275Z Canvas multi-session power mode 4: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 352,
+          "text": "2026-12-14T09:20:05.8254658Z Canvas multi-session power mode 5: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 355,
+          "text": "2026-12-14T09:20:05.8256202Z Canvas multi-session power mode 6: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 358,
+          "text": "2026-12-14T09:20:05.8257554Z Canvas multi-session power mode 7: exact owner, retry reservation, old-prefix refusal and aggregate custody PASS"
+        },
+        {
+          "line": 362,
+          "text": "2026-12-14T09:20:05.8350648Z ##[group]Run python3 System/scripts/test_canvas_runtime.py --runtime Runtime --output runtime-normal"
+        },
+        {
+          "line": 363,
+          "text": "2026-12-14T09:20:05.8351409Z \u001b[36;1mpython3 System/scripts/test_canvas_runtime.py --runtime Runtime --output runtime-normal\u001b[0m"
+        },
+        {
+          "line": 370,
+          "text": "2026-12-14T09:20:13.2555829Z ##[group]Run python3 System/scripts/test_canvas_runtime.py --runtime Runtime --output runtime-sanitized --sanitize"
+        },
+        {
+          "line": 371,
+          "text": "2026-12-14T09:20:13.2556708Z \u001b[36;1mpython3 System/scripts/test_canvas_runtime.py --runtime Runtime --output runtime-sanitized --sanitize\u001b[0m"
+        },
+        {
+          "line": 456,
+          "text": "runtime-normal/"
+        },
+        {
+          "line": 457,
+          "text": "runtime-sanitized/"
+        },
+        {
+          "line": 480,
+          "text": "2026-12-14T09:20:44.1672306Z Artifact canvas-provider-27ab352bf7a0844cc4c734296b0e17ea01fcfe28.zip successfully finalized. Artifact ID 16733703046"
+        },
+        {
+          "line": 481,
+          "text": "2026-12-14T09:20:44.1674181Z Artifact canvas-provider-27ab352bf7a0844cc4c734296b0e17ea01fcfe28 has been successfully uploaded! Final size is 9914320 bytes. Artifact ID is 16733703046"
+        }
+      ]
+    },
+    {
+      "source_log": "job-151526523299.log",
+      "source_sha256": "639ee18a7884b5a88eedde7e401dfb61bb367afc56d147510bcc1fc6e66d7d9f",
+      "source_bytes": 1202964,
+      "excerpt_lines": [
+        {
+          "line": 621,
+          "text": "2026-12-14T09:21:29.5577130Z HEAD is now at 712ecc3 Version qualified ordinary image envelope Runtime successor 0.4.20"
+        },
+        {
+          "line": 1281,
+          "text": "2026-12-14T09:21:49.4546831Z Ran 3 tests in 2.358s"
+        },
+        {
+          "line": 1286,
+          "text": "2026-12-14T09:21:49.7977917Z Ran 14 tests in 0.132s"
+        },
+        {
+          "line": 1291,
+          "text": "2026-12-14T09:21:50.1367190Z Ran 18 tests in 0.260s"
+        },
+        {
+          "line": 1296,
+          "text": "2026-12-14T09:21:51.5447619Z Ran 44 tests in 1.335s"
+        },
+        {
+          "line": 1301,
+          "text": "2026-12-14T09:21:52.3012584Z Ran 13 tests in 0.688s"
+        },
+        {
+          "line": 1306,
+          "text": "2026-12-14T09:21:54.0879805Z Ran 30 tests in 1.725s"
+        },
+        {
+          "line": 1311,
+          "text": "2026-12-14T09:21:54.1526831Z Ran 21 tests in 0.008s"
+        },
+        {
+          "line": 1316,
+          "text": "2026-12-14T09:21:54.3479454Z Ran 23 tests in 0.142s"
+        },
+        {
+          "line": 1319,
+          "text": "2026-12-14T09:21:54.3740110Z Common Home manifest:28 unique declarations, optional foreground input/device/storage features, API2 alarm and no physical input authority PASS"
+        },
+        {
+          "line": 1322,
+          "text": "2026-12-14T09:21:54.7105749Z Ran 4 tests in 0.299s"
+        },
+        {
+          "line": 1327,
+          "text": "2026-12-14T09:21:54.7638685Z Ran 5 tests in 0.006s"
+        },
+        {
+          "line": 1332,
+          "text": "2026-12-14T09:21:54.8094280Z Ran 3 tests in 0.001s"
+        },
+        {
+          "line": 1337,
+          "text": "2026-12-14T09:21:54.8600384Z Ran 2 tests in 0.008s"
+        },
+        {
+          "line": 1340,
+          "text": "2026-12-14T09:21:54.9518808Z Actual common controller SDK compile and mixed-header negative control PASS"
+        },
+        {
+          "line": 1343,
+          "text": "2026-12-14T09:21:55.0096087Z Ran 3 tests in 0.012s"
+        },
+        {
+          "line": 1349,
+          "text": "2026-12-14T09:21:55.0587268Z Ran 5 tests in 0.002s"
+        },
+        {
+          "line": 8570,
+          "text": "2026-12-14T09:23:08.4465710Z Complete shared Home target structural/import/export qualification PASS f31d8d8ccf973b3be579fffa3da901ded9a31394a4026373357f5e940ea7683b 1003928"
+        },
+        {
+          "line": 15617,
+          "text": "2026-12-14T09:23:21.5339396Z Complete shared Home target structural/import/export qualification PASS f31d8d8ccf973b3be579fffa3da901ded9a31394a4026373357f5e940ea7683b 1003928"
+        },
+        {
+          "line": 15618,
+          "text": "2026-12-14T09:23:23.1729818Z Actual overview strict compile and two historical negative controls PASS"
+        },
+        {
+          "line": 15624,
+          "text": "2026-12-14T09:23:23.1916515Z \u001b[36;1m  python3 System/scripts/test_resident_canvas_runtime.py --runtime ResidentRuntime --display-sdk out/target/overview-stage/paper-sdk/include --output \"out/resident-canvas-$mode\" \"${flags[@]}\"\u001b[0m"
+        },
+        {
+          "line": 15753,
+          "text": "2026-12-14T09:24:10.1946961Z Artifact complete-shared-home-e8eaa4cc8ec6f6ceafea136200891f6967fda461.zip successfully finalized. Artifact ID 16734117865"
+        },
+        {
+          "line": 15754,
+          "text": "2026-12-14T09:24:10.1948373Z Artifact complete-shared-home-e8eaa4cc8ec6f6ceafea136200891f6967fda461 has been successfully uploaded! Final size is 571673994 bytes. Artifact ID is 16734117865"
+        }
+      ]
+    },
+    {
+      "source_log": "job-151530179280.log",
+      "source_sha256": "aae3d0730c74ac0de7afbfe300d24c49673bab38da713ce9c587f6132023c9ff",
+      "source_bytes": 137361,
+      "excerpt_lines": [
+        {
+          "line": 222,
+          "text": "2026-12-14T09:24:23.0100020Z HEAD is now at 712ecc3 Version qualified ordinary image envelope Runtime successor 0.4.20"
+        },
+        {
+          "line": 953,
+          "text": "2026-12-14T09:24:41.5437462Z Artifact download completed successfully."
+        },
+        {
+          "line": 955,
+          "text": "2026-12-14T09:24:41.5443350Z Download artifact has finished successfully"
+        },
+        {
+          "line": 973,
+          "text": "2026-12-14T09:24:49.8565553Z Artifact download completed successfully."
+        },
+        {
+          "line": 975,
+          "text": "2026-12-14T09:24:49.8569652Z Download artifact has finished successfully"
+        },
+        {
+          "line": 993,
+          "text": "2026-12-14T09:24:50.9044291Z Artifact download completed successfully."
+        },
+        {
+          "line": 995,
+          "text": "2026-12-14T09:24:50.9047613Z Download artifact has finished successfully"
+        },
+        {
+          "line": 1013,
+          "text": "2026-12-14T09:24:59.5313713Z Artifact download completed successfully."
+        },
+        {
+          "line": 1015,
+          "text": "2026-12-14T09:24:59.5317514Z Download artifact has finished successfully"
+        },
+        {
+          "line": 1033,
+          "text": "2026-12-14T09:25:03.9654902Z Artifact download completed successfully."
+        },
+        {
+          "line": 1035,
+          "text": "2026-12-14T09:25:03.9658788Z Download artifact has finished successfully"
+        },
+        {
+          "line": 1053,
+          "text": "2026-12-14T09:25:07.5789825Z Artifact download completed successfully."
+        },
+        {
+          "line": 1055,
+          "text": "2026-12-14T09:25:07.5794664Z Download artifact has finished successfully"
+        },
+        {
+          "line": 1073,
+          "text": "2026-12-14T09:25:08.3622654Z Artifact download completed successfully."
+        },
+        {
+          "line": 1075,
+          "text": "2026-12-14T09:25:08.3625863Z Download artifact has finished successfully"
+        },
+        {
+          "line": 1299,
+          "text": "2026-12-14T09:25:22.7866507Z Traceback (most recent call last):"
+        },
+        {
+          "line": 1309,
+          "text": "2026-12-14T09:25:22.7883423Z     require(isinstance(policy, dict), label + ': missing explicit resident_shell boot policy')"
+        },
+        {
+          "line": 1311,
+          "text": "2026-12-14T09:25:22.7885050Z     raise ValueError(message)"
+        },
+        {
+          "line": 1312,
+          "text": "2026-12-14T09:25:22.7885625Z ValueError: watch: missing explicit resident_shell boot policy"
+        },
+        {
+          "line": 1493,
+          "text": "2026-12-14T09:25:51.2498305Z Artifact shared-home-qualified-products-e8eaa4cc8ec6f6ceafea136200891f6967fda461.zip successfully finalized. Artifact ID 16733314675"
+        },
+        {
+          "line": 1494,
+          "text": "2026-12-14T09:25:51.2499025Z Artifact shared-home-qualified-products-e8eaa4cc8ec6f6ceafea136200891f6967fda461 has been successfully uploaded! Final size is 1278785901 bytes. Artifact ID is 16733314675"
+        }
+      ]
+    },
+    {
+      "source_log": "job-151530179451.log",
+      "source_sha256": "c13807c10b522f263d404aa318cb6066469f0aa01ba127bb2e71eff808b14ad9",
+      "source_bytes": 17345,
+      "excerpt_lines": [
+        {
+          "line": 152,
+          "text": "2026-12-14T09:25:03.8285098Z Artifact download completed successfully."
+        },
+        {
+          "line": 154,
+          "text": "2026-12-14T09:25:03.8291063Z Download artifact has finished successfully"
+        },
+        {
+          "line": 159,
+          "text": "2026-12-14T09:25:04.3153576Z {\"schema\": 1, \"measurement_only\": true, \"input_bytes\": 1003928, \"input_sha256\": \"f31d8d8ccf973b3be579fffa3da901ded9a31394a4026373357f5e940ea7683b\", \"lz4_block_bytes\": 778685, \"raw_deflate_bytes\": 652328, \"deployment_decoder_qualified\": false}"
+        },
+        {
+          "line": 180,
+          "text": "2026-12-14T09:25:05.2969267Z Artifact home-image-storage-measurement-e8eaa4cc8ec6f6ceafea136200891f6967fda461.zip successfully finalized. Artifact ID 16735470644"
+        },
+        {
+          "line": 181,
+          "text": "2026-12-14T09:25:05.2970763Z Artifact home-image-storage-measurement-e8eaa4cc8ec6f6ceafea136200891f6967fda461 has been successfully uploaded! Final size is 316 bytes. Artifact ID is 16735470644"
+        }
+      ]
+    }
+  ]
+}

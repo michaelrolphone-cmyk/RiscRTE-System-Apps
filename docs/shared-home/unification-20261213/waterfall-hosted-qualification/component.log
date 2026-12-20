@@ -1,0 +1,1251 @@
+﻿2026-12-14T08:33:35.2932947Z Current runner version: '2.338.2'
+2026-12-14T08:33:35.2959291Z ##[group]Runner Image Provisioner
+2026-12-14T08:33:35.2960250Z Hosted Compute Agent
+2026-12-14T08:33:35.2961057Z Version: 20261111.635
+2026-12-14T08:33:35.2961775Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T08:33:35.2962664Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T08:33:35.2963449Z Worker ID: {74720c93-92b7-44cf-acd3-77788c2947f3}
+2026-12-14T08:33:35.2964244Z Region: westus
+2026-12-14T08:33:35.2965336Z Cloud: Azure
+2026-12-14T08:33:35.2965934Z ##[endgroup]
+2026-12-14T08:33:35.2967448Z ##[group]Operating System
+2026-12-14T08:33:35.2968210Z Ubuntu
+2026-12-14T08:33:35.2968761Z 24.04.5
+2026-12-14T08:33:35.2969357Z LTS
+2026-12-14T08:33:35.2969901Z ##[endgroup]
+2026-12-14T08:33:35.2970489Z ##[group]Runner Image
+2026-12-14T08:33:35.2971165Z Image: ubuntu-24.04
+2026-12-14T08:33:35.2971741Z Version: 20261129.29.1
+2026-12-14T08:33:35.2973110Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-14T08:33:35.2975024Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-14T08:33:35.2976148Z ##[endgroup]
+2026-12-14T08:33:35.2977276Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T08:33:35.2979312Z Contents: read
+2026-12-14T08:33:35.2979950Z Metadata: read
+2026-12-14T08:33:35.2980595Z ##[endgroup]
+2026-12-14T08:33:35.2982903Z Secret source: Actions
+2026-12-14T08:33:35.2984006Z Cache mode: write
+2026-12-14T08:33:35.2984936Z Prepare workflow directory
+2026-12-14T08:33:35.3447068Z Prepare all required actions
+2026-12-14T08:33:35.3496401Z Getting action download info
+2026-12-14T08:33:35.8214651Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-14T08:33:35.9579279Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-14T08:33:36.0448195Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T08:33:36.3934334Z Complete job name: component
+2026-12-14T08:33:36.5239913Z ##[group]Run actions/checkout@v4
+2026-12-14T08:33:36.5240797Z with:
+2026-12-14T08:33:36.5241274Z   ref: 3326ee2c762e726edf5a7439139a68d6a910d35c
+2026-12-14T08:33:36.5241887Z   persist-credentials: false
+2026-12-14T08:33:36.5242485Z   repository: michaelrolphone-cmyk/RiscRTE-Utilities
+2026-12-14T08:33:36.5247987Z   token: ***
+2026-12-14T08:33:36.5249472Z   ssh-strict: true
+2026-12-14T08:33:36.5251039Z   ssh-user: git
+2026-12-14T08:33:36.5252557Z   clean: true
+2026-12-14T08:33:36.5254037Z   sparse-checkout-cone-mode: true
+2026-12-14T08:33:36.5256205Z   fetch-depth: 1
+2026-12-14T08:33:36.5257672Z   fetch-tags: false
+2026-12-14T08:33:36.5259111Z   show-progress: true
+2026-12-14T08:33:36.5260491Z   lfs: false
+2026-12-14T08:33:36.5261923Z   submodules: false
+2026-12-14T08:33:36.5263492Z   set-safe-directory: true
+2026-12-14T08:33:36.5265483Z   allow-unsafe-pr-checkout: false
+2026-12-14T08:33:36.5268206Z env:
+2026-12-14T08:33:36.5269927Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:33:36.5272181Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:33:36.5274010Z ##[endgroup]
+2026-12-14T08:33:36.8625074Z Syncing repository: michaelrolphone-cmyk/RiscRTE-Utilities
+2026-12-14T08:33:36.8627875Z ##[group]Getting Git version info
+2026-12-14T08:33:36.8629188Z Working directory is '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities'
+2026-12-14T08:33:36.8631051Z [command]/usr/bin/git version
+2026-12-14T08:33:36.8756255Z git version 2.56.1
+2026-12-14T08:33:36.8769494Z ##[endgroup]
+2026-12-14T08:33:36.8805364Z Temporarily overriding HOME='/home/runner/work/_temp/de852444-e163-488d-918c-1e949d236c49' before making global git config changes
+2026-12-14T08:33:36.8808231Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:33:36.8811472Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities
+2026-12-14T08:33:36.8886058Z Deleting the contents of '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities'
+2026-12-14T08:33:36.8889087Z ##[group]Initializing the repository
+2026-12-14T08:33:36.8894642Z [command]/usr/bin/git init /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities
+2026-12-14T08:33:36.9022891Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T08:33:36.9025399Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T08:33:36.9027931Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T08:33:36.9029899Z hint: call:
+2026-12-14T08:33:36.9031037Z hint:
+2026-12-14T08:33:36.9032386Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T08:33:36.9033594Z hint:
+2026-12-14T08:33:36.9039754Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T08:33:36.9041694Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T08:33:36.9043096Z hint:
+2026-12-14T08:33:36.9043881Z hint: 	git branch -m <name>
+2026-12-14T08:33:36.9045192Z hint:
+2026-12-14T08:33:36.9046431Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T08:33:36.9048501Z Initialized empty Git repository in /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.git/
+2026-12-14T08:33:36.9062127Z [command]/usr/bin/git remote add origin https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities
+2026-12-14T08:33:36.9131786Z ##[endgroup]
+2026-12-14T08:33:36.9137463Z ##[group]Disabling automatic garbage collection
+2026-12-14T08:33:36.9138958Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T08:33:36.9183471Z ##[endgroup]
+2026-12-14T08:33:36.9185997Z ##[group]Setting up auth
+2026-12-14T08:33:36.9195195Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:36.9238257Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:36.9682896Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:36.9728129Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:36.9974211Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:37.0019386Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:37.0261484Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T08:33:37.0311505Z ##[endgroup]
+2026-12-14T08:33:37.0313176Z ##[group]Fetching the repository
+2026-12-14T08:33:37.0323966Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 3326ee2c762e726edf5a7439139a68d6a910d35c
+2026-12-14T08:33:37.8404407Z From https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities
+2026-12-14T08:33:37.8408007Z  * branch            3326ee2c762e726edf5a7439139a68d6a910d35c -> FETCH_HEAD
+2026-12-14T08:33:37.8414083Z ##[endgroup]
+2026-12-14T08:33:37.8416551Z ##[group]Determining the checkout info
+2026-12-14T08:33:37.8418960Z ##[endgroup]
+2026-12-14T08:33:37.8434933Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T08:33:37.8511418Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T08:33:37.8557900Z ##[group]Checking out the ref
+2026-12-14T08:33:37.8562961Z [command]/usr/bin/git checkout --progress --force 3326ee2c762e726edf5a7439139a68d6a910d35c
+2026-12-14T08:33:37.9845578Z Note: switching to '3326ee2c762e726edf5a7439139a68d6a910d35c'.
+2026-12-14T08:33:37.9846169Z 
+2026-12-14T08:33:37.9846608Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T08:33:37.9847755Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T08:33:37.9848323Z state without impacting any branches by switching back to a branch.
+2026-12-14T08:33:37.9848663Z 
+2026-12-14T08:33:37.9848927Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T08:33:37.9849443Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T08:33:37.9849745Z 
+2026-12-14T08:33:37.9849889Z   git switch -c <new-branch-name>
+2026-12-14T08:33:37.9850141Z 
+2026-12-14T08:33:37.9850276Z Or undo this operation with:
+2026-12-14T08:33:37.9850478Z 
+2026-12-14T08:33:37.9850591Z   git switch -
+2026-12-14T08:33:37.9850777Z 
+2026-12-14T08:33:37.9851073Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T08:33:37.9851417Z 
+2026-12-14T08:33:37.9851782Z HEAD is now at 3326ee2 Record reviewed Waterfall component qualification and unresolved product boundaries
+2026-12-14T08:33:37.9862702Z ##[endgroup]
+2026-12-14T08:33:37.9917335Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T08:33:37.9951924Z 3326ee2c762e726edf5a7439139a68d6a910d35c
+2026-12-14T08:33:37.9962523Z ##[group]Removing auth
+2026-12-14T08:33:37.9967462Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:38.0008404Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:38.0249871Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:38.0285807Z http.https://github.com/.extraheader
+2026-12-14T08:33:38.0295630Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T08:33:38.0337789Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:38.0577727Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:38.0620322Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:38.0860626Z ##[endgroup]
+2026-12-14T08:33:38.1201661Z ##[group]Run actions/checkout@v4
+2026-12-14T08:33:38.1202043Z with:
+2026-12-14T08:33:38.1202377Z   repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-12-14T08:33:38.1202799Z   ref: 96742a20af660808cae6cd3a36eadd12a83a460f
+2026-12-14T08:33:38.1203168Z   path: .dependencies/InstalledSystem
+2026-12-14T08:33:38.1203503Z   persist-credentials: false
+2026-12-14T08:33:38.1206405Z   token: ***
+2026-12-14T08:33:38.1206686Z   ssh-strict: true
+2026-12-14T08:33:38.1206952Z   ssh-user: git
+2026-12-14T08:33:38.1207205Z   clean: true
+2026-12-14T08:33:38.1207475Z   sparse-checkout-cone-mode: true
+2026-12-14T08:33:38.1207794Z   fetch-depth: 1
+2026-12-14T08:33:38.1208084Z   fetch-tags: false
+2026-12-14T08:33:38.1208347Z   show-progress: true
+2026-12-14T08:33:38.1208609Z   lfs: false
+2026-12-14T08:33:38.1208849Z   submodules: false
+2026-12-14T08:33:38.1209119Z   set-safe-directory: true
+2026-12-14T08:33:38.1209428Z   allow-unsafe-pr-checkout: false
+2026-12-14T08:33:38.1209729Z env:
+2026-12-14T08:33:38.1210028Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:33:38.1210385Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:33:38.1210680Z ##[endgroup]
+2026-12-14T08:33:38.2101701Z Syncing repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-12-14T08:33:38.2111039Z ##[group]Getting Git version info
+2026-12-14T08:33:38.2112414Z Working directory is '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/InstalledSystem'
+2026-12-14T08:33:38.2154759Z [command]/usr/bin/git version
+2026-12-14T08:33:38.2203835Z git version 2.56.1
+2026-12-14T08:33:38.2238550Z ##[endgroup]
+2026-12-14T08:33:38.2246191Z Temporarily overriding HOME='/home/runner/work/_temp/7e017182-c734-4f1c-a15a-53c6dbf458f4' before making global git config changes
+2026-12-14T08:33:38.2247783Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:33:38.2250476Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/InstalledSystem
+2026-12-14T08:33:38.2288767Z ##[group]Initializing the repository
+2026-12-14T08:33:38.2294131Z [command]/usr/bin/git init /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/InstalledSystem
+2026-12-14T08:33:38.2340272Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T08:33:38.2341733Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T08:33:38.2343303Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T08:33:38.2344078Z hint: call:
+2026-12-14T08:33:38.2344771Z hint:
+2026-12-14T08:33:38.2346685Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T08:33:38.2347764Z hint:
+2026-12-14T08:33:38.2348471Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T08:33:38.2349282Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T08:33:38.2349885Z hint:
+2026-12-14T08:33:38.2350319Z hint: 	git branch -m <name>
+2026-12-14T08:33:38.2350759Z hint:
+2026-12-14T08:33:38.2351316Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T08:33:38.2352369Z Initialized empty Git repository in /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/InstalledSystem/.git/
+2026-12-14T08:33:38.2355823Z [command]/usr/bin/git remote add origin https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-12-14T08:33:38.2397997Z ##[endgroup]
+2026-12-14T08:33:38.2398817Z ##[group]Disabling automatic garbage collection
+2026-12-14T08:33:38.2404056Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T08:33:38.2439328Z ##[endgroup]
+2026-12-14T08:33:38.2440086Z ##[group]Setting up auth
+2026-12-14T08:33:38.2447812Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:38.2500623Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:38.2795915Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:38.2840625Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:38.3166103Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:38.3217316Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:38.3499760Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T08:33:38.3604614Z ##[endgroup]
+2026-12-14T08:33:38.3605645Z ##[group]Fetching the repository
+2026-12-14T08:33:38.3616601Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 96742a20af660808cae6cd3a36eadd12a83a460f
+2026-12-14T08:33:39.1071682Z From https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-12-14T08:33:39.1072374Z  * branch            96742a20af660808cae6cd3a36eadd12a83a460f -> FETCH_HEAD
+2026-12-14T08:33:39.1077676Z ##[endgroup]
+2026-12-14T08:33:39.1078534Z ##[group]Determining the checkout info
+2026-12-14T08:33:39.1081066Z ##[endgroup]
+2026-12-14T08:33:39.1087444Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T08:33:39.1148112Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T08:33:39.1187763Z ##[group]Checking out the ref
+2026-12-14T08:33:39.1193799Z [command]/usr/bin/git checkout --progress --force 96742a20af660808cae6cd3a36eadd12a83a460f
+2026-12-14T08:33:39.2614957Z Note: switching to '96742a20af660808cae6cd3a36eadd12a83a460f'.
+2026-12-14T08:33:39.2615360Z 
+2026-12-14T08:33:39.2615628Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T08:33:39.2616309Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T08:33:39.2616955Z state without impacting any branches by switching back to a branch.
+2026-12-14T08:33:39.2617324Z 
+2026-12-14T08:33:39.2617573Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T08:33:39.2618161Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T08:33:39.2618494Z 
+2026-12-14T08:33:39.2618634Z   git switch -c <new-branch-name>
+2026-12-14T08:33:39.2618857Z 
+2026-12-14T08:33:39.2618984Z Or undo this operation with:
+2026-12-14T08:33:39.2619193Z 
+2026-12-14T08:33:39.2619298Z   git switch -
+2026-12-14T08:33:39.2619667Z 
+2026-12-14T08:33:39.2620297Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T08:33:39.2620945Z 
+2026-12-14T08:33:39.2621394Z HEAD is now at 96742a2 Restore shared Watch brightness after first complete frame
+2026-12-14T08:33:39.2626124Z ##[endgroup]
+2026-12-14T08:33:39.2679550Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T08:33:39.2715077Z 96742a20af660808cae6cd3a36eadd12a83a460f
+2026-12-14T08:33:39.2724605Z ##[group]Removing auth
+2026-12-14T08:33:39.2728476Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:39.2770167Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:39.3024788Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:39.3058722Z http.https://github.com/.extraheader
+2026-12-14T08:33:39.3068091Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T08:33:39.3120959Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:39.3398733Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:39.3446630Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:39.3714901Z ##[endgroup]
+2026-12-14T08:33:39.3946112Z ##[group]Run actions/checkout@v4
+2026-12-14T08:33:39.3946391Z with:
+2026-12-14T08:33:39.3946661Z   repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-12-14T08:33:39.3947018Z   ref: 710b200021b983ea55eb86a6fbddbbf5ce10a984
+2026-12-14T08:33:39.3947318Z   path: .dependencies/CanvasSystem
+2026-12-14T08:33:39.3947605Z   persist-credentials: false
+2026-12-14T08:33:39.3950007Z   token: ***
+2026-12-14T08:33:39.3950210Z   ssh-strict: true
+2026-12-14T08:33:39.3950410Z   ssh-user: git
+2026-12-14T08:33:39.3950598Z   clean: true
+2026-12-14T08:33:39.3950807Z   sparse-checkout-cone-mode: true
+2026-12-14T08:33:39.3951056Z   fetch-depth: 1
+2026-12-14T08:33:39.3951252Z   fetch-tags: false
+2026-12-14T08:33:39.3951457Z   show-progress: true
+2026-12-14T08:33:39.3951663Z   lfs: false
+2026-12-14T08:33:39.3951848Z   submodules: false
+2026-12-14T08:33:39.3952052Z   set-safe-directory: true
+2026-12-14T08:33:39.3952302Z   allow-unsafe-pr-checkout: false
+2026-12-14T08:33:39.3952543Z env:
+2026-12-14T08:33:39.3952784Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:33:39.3953075Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:33:39.3953310Z ##[endgroup]
+2026-12-14T08:33:39.4819807Z Syncing repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-12-14T08:33:39.4821092Z ##[group]Getting Git version info
+2026-12-14T08:33:39.4823097Z Working directory is '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/CanvasSystem'
+2026-12-14T08:33:39.4863969Z [command]/usr/bin/git version
+2026-12-14T08:33:39.4911172Z git version 2.56.1
+2026-12-14T08:33:39.4932762Z ##[endgroup]
+2026-12-14T08:33:39.4947848Z Temporarily overriding HOME='/home/runner/work/_temp/d7e635e0-b1fa-4859-83e7-cc4b2af7066d' before making global git config changes
+2026-12-14T08:33:39.4949268Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:33:39.4953992Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/CanvasSystem
+2026-12-14T08:33:39.4994122Z ##[group]Initializing the repository
+2026-12-14T08:33:39.4999811Z [command]/usr/bin/git init /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/CanvasSystem
+2026-12-14T08:33:39.5044127Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T08:33:39.5045715Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T08:33:39.5046816Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T08:33:39.5047660Z hint: call:
+2026-12-14T08:33:39.5048146Z hint:
+2026-12-14T08:33:39.5048563Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T08:33:39.5049069Z hint:
+2026-12-14T08:33:39.5049613Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T08:33:39.5050516Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T08:33:39.5051222Z hint:
+2026-12-14T08:33:39.5051634Z hint: 	git branch -m <name>
+2026-12-14T08:33:39.5052047Z hint:
+2026-12-14T08:33:39.5052412Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T08:33:39.5053136Z Initialized empty Git repository in /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/CanvasSystem/.git/
+2026-12-14T08:33:39.5059145Z [command]/usr/bin/git remote add origin https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-12-14T08:33:39.5097656Z ##[endgroup]
+2026-12-14T08:33:39.5098298Z ##[group]Disabling automatic garbage collection
+2026-12-14T08:33:39.5102160Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T08:33:39.5137327Z ##[endgroup]
+2026-12-14T08:33:39.5137986Z ##[group]Setting up auth
+2026-12-14T08:33:39.5146076Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:39.5199670Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:39.5517760Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:39.5558625Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:39.5863722Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:39.5913540Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:39.6162615Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T08:33:39.6213030Z ##[endgroup]
+2026-12-14T08:33:39.6213471Z ##[group]Fetching the repository
+2026-12-14T08:33:39.6224655Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 710b200021b983ea55eb86a6fbddbbf5ce10a984
+2026-12-14T08:33:40.3823891Z From https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-12-14T08:33:40.3825118Z  * branch            710b200021b983ea55eb86a6fbddbbf5ce10a984 -> FETCH_HEAD
+2026-12-14T08:33:40.3830711Z ##[endgroup]
+2026-12-14T08:33:40.3831750Z ##[group]Determining the checkout info
+2026-12-14T08:33:40.3833707Z ##[endgroup]
+2026-12-14T08:33:40.3840098Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T08:33:40.3895569Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T08:33:40.3938313Z ##[group]Checking out the ref
+2026-12-14T08:33:40.3942281Z [command]/usr/bin/git checkout --progress --force 710b200021b983ea55eb86a6fbddbbf5ce10a984
+2026-12-14T08:33:40.5885214Z Note: switching to '710b200021b983ea55eb86a6fbddbbf5ce10a984'.
+2026-12-14T08:33:40.5885688Z 
+2026-12-14T08:33:40.5886041Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T08:33:40.5886880Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T08:33:40.5887627Z state without impacting any branches by switching back to a branch.
+2026-12-14T08:33:40.5888075Z 
+2026-12-14T08:33:40.5888367Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T08:33:40.5889094Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T08:33:40.5889524Z 
+2026-12-14T08:33:40.5889701Z   git switch -c <new-branch-name>
+2026-12-14T08:33:40.5889983Z 
+2026-12-14T08:33:40.5890139Z Or undo this operation with:
+2026-12-14T08:33:40.5890402Z 
+2026-12-14T08:33:40.5890534Z   git switch -
+2026-12-14T08:33:40.5890730Z 
+2026-12-14T08:33:40.5891079Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T08:33:40.5891585Z 
+2026-12-14T08:33:40.5892136Z HEAD is now at 710b200 Reset accepted event sequence at actual scene session reopen; mirror provider behavior in fixture
+2026-12-14T08:33:40.5899894Z ##[endgroup]
+2026-12-14T08:33:40.5953662Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T08:33:40.5990940Z 710b200021b983ea55eb86a6fbddbbf5ce10a984
+2026-12-14T08:33:40.6000387Z ##[group]Removing auth
+2026-12-14T08:33:40.6004671Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:40.6045786Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:40.6299293Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:40.6335444Z http.https://github.com/.extraheader
+2026-12-14T08:33:40.6343245Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T08:33:40.6388024Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:40.6638237Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:40.6683046Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:40.6928324Z ##[endgroup]
+2026-12-14T08:33:40.7104755Z ##[group]Run actions/checkout@v4
+2026-12-14T08:33:40.7105064Z with:
+2026-12-14T08:33:40.7105334Z   repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-12-14T08:33:40.7105698Z   ref: aa9b0db30c4c265e480f62b7b193fb2ffe8f10c4
+2026-12-14T08:33:40.7106009Z   path: .dependencies/CohortSystem
+2026-12-14T08:33:40.7106279Z   persist-credentials: false
+2026-12-14T08:33:40.7108667Z   token: ***
+2026-12-14T08:33:40.7108869Z   ssh-strict: true
+2026-12-14T08:33:40.7109072Z   ssh-user: git
+2026-12-14T08:33:40.7109263Z   clean: true
+2026-12-14T08:33:40.7109478Z   sparse-checkout-cone-mode: true
+2026-12-14T08:33:40.7109730Z   fetch-depth: 1
+2026-12-14T08:33:40.7109929Z   fetch-tags: false
+2026-12-14T08:33:40.7110132Z   show-progress: true
+2026-12-14T08:33:40.7110335Z   lfs: false
+2026-12-14T08:33:40.7110523Z   submodules: false
+2026-12-14T08:33:40.7110730Z   set-safe-directory: true
+2026-12-14T08:33:40.7110972Z   allow-unsafe-pr-checkout: false
+2026-12-14T08:33:40.7111407Z env:
+2026-12-14T08:33:40.7111644Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:33:40.7111944Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:33:40.7112183Z ##[endgroup]
+2026-12-14T08:33:40.8008643Z Syncing repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-12-14T08:33:40.8009879Z ##[group]Getting Git version info
+2026-12-14T08:33:40.8011070Z Working directory is '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/CohortSystem'
+2026-12-14T08:33:40.8067537Z [command]/usr/bin/git version
+2026-12-14T08:33:40.8118710Z git version 2.56.1
+2026-12-14T08:33:40.8143120Z ##[endgroup]
+2026-12-14T08:33:40.8158509Z Temporarily overriding HOME='/home/runner/work/_temp/30c91105-c6bd-432c-a19b-2d5641d0db1f' before making global git config changes
+2026-12-14T08:33:40.8159771Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:33:40.8164756Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/CohortSystem
+2026-12-14T08:33:40.8203997Z ##[group]Initializing the repository
+2026-12-14T08:33:40.8209212Z [command]/usr/bin/git init /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/CohortSystem
+2026-12-14T08:33:40.8253962Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T08:33:40.8255247Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T08:33:40.8257303Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T08:33:40.8257945Z hint: call:
+2026-12-14T08:33:40.8258236Z hint:
+2026-12-14T08:33:40.8258574Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T08:33:40.8258957Z hint:
+2026-12-14T08:33:40.8259617Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T08:33:40.8260702Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T08:33:40.8261561Z hint:
+2026-12-14T08:33:40.8261957Z hint: 	git branch -m <name>
+2026-12-14T08:33:40.8262307Z hint:
+2026-12-14T08:33:40.8263236Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T08:33:40.8264781Z Initialized empty Git repository in /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/CohortSystem/.git/
+2026-12-14T08:33:40.8268750Z [command]/usr/bin/git remote add origin https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-12-14T08:33:40.8305911Z ##[endgroup]
+2026-12-14T08:33:40.8306547Z ##[group]Disabling automatic garbage collection
+2026-12-14T08:33:40.8310679Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T08:33:40.8345507Z ##[endgroup]
+2026-12-14T08:33:40.8346079Z ##[group]Setting up auth
+2026-12-14T08:33:40.8354751Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:40.8394847Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:40.8701438Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:40.8747534Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:40.9021177Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:40.9070788Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:40.9341441Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T08:33:40.9391811Z ##[endgroup]
+2026-12-14T08:33:40.9392409Z ##[group]Fetching the repository
+2026-12-14T08:33:40.9402137Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin aa9b0db30c4c265e480f62b7b193fb2ffe8f10c4
+2026-12-14T08:33:42.4460250Z From https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-12-14T08:33:42.4461217Z  * branch            aa9b0db30c4c265e480f62b7b193fb2ffe8f10c4 -> FETCH_HEAD
+2026-12-14T08:33:42.4466377Z ##[endgroup]
+2026-12-14T08:33:42.4467142Z ##[group]Determining the checkout info
+2026-12-14T08:33:42.4469256Z ##[endgroup]
+2026-12-14T08:33:42.4475363Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T08:33:42.4533921Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T08:33:42.4574766Z ##[group]Checking out the ref
+2026-12-14T08:33:42.4579322Z [command]/usr/bin/git checkout --progress --force aa9b0db30c4c265e480f62b7b193fb2ffe8f10c4
+2026-12-14T08:33:42.6980125Z Note: switching to 'aa9b0db30c4c265e480f62b7b193fb2ffe8f10c4'.
+2026-12-14T08:33:42.6980603Z 
+2026-12-14T08:33:42.6980928Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T08:33:42.6981764Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T08:33:42.6982506Z state without impacting any branches by switching back to a branch.
+2026-12-14T08:33:42.6982948Z 
+2026-12-14T08:33:42.6983241Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T08:33:42.6983960Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T08:33:42.6984367Z 
+2026-12-14T08:33:42.6984786Z   git switch -c <new-branch-name>
+2026-12-14T08:33:42.6985072Z 
+2026-12-14T08:33:42.6997385Z Or undo this operation with:
+2026-12-14T08:33:42.6997682Z 
+2026-12-14T08:33:42.6997822Z   git switch -
+2026-12-14T08:33:42.6998036Z 
+2026-12-14T08:33:42.6998362Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T08:33:42.6998745Z 
+2026-12-14T08:33:42.6999050Z HEAD is now at aa9b0db Run resident adoption regressions and retain reviewed qualification evidence
+2026-12-14T08:33:42.7000046Z ##[endgroup]
+2026-12-14T08:33:42.7051862Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T08:33:42.7086334Z aa9b0db30c4c265e480f62b7b193fb2ffe8f10c4
+2026-12-14T08:33:42.7096047Z ##[group]Removing auth
+2026-12-14T08:33:42.7099779Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:42.7140261Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:42.7391335Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:42.7424274Z http.https://github.com/.extraheader
+2026-12-14T08:33:42.7432121Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T08:33:42.7474778Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:42.7717945Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:42.7760301Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:42.8002254Z ##[endgroup]
+2026-12-14T08:33:42.8182931Z ##[group]Run actions/checkout@v4
+2026-12-14T08:33:42.8183203Z with:
+2026-12-14T08:33:42.8183422Z   repository: michaelrolphone-cmyk/RiscRTE
+2026-12-14T08:33:42.8183734Z   ref: 712ecc3f894dba99d9c9638941778a82f5856b97
+2026-12-14T08:33:42.8184028Z   path: .dependencies/Runtime
+2026-12-14T08:33:42.8184282Z   persist-credentials: false
+2026-12-14T08:33:42.8186900Z   token: ***
+2026-12-14T08:33:42.8187109Z   ssh-strict: true
+2026-12-14T08:33:42.8187307Z   ssh-user: git
+2026-12-14T08:33:42.8187496Z   clean: true
+2026-12-14T08:33:42.8187711Z   sparse-checkout-cone-mode: true
+2026-12-14T08:33:42.8187966Z   fetch-depth: 1
+2026-12-14T08:33:42.8188352Z   fetch-tags: false
+2026-12-14T08:33:42.8188563Z   show-progress: true
+2026-12-14T08:33:42.8188774Z   lfs: false
+2026-12-14T08:33:42.8188959Z   submodules: false
+2026-12-14T08:33:42.8189168Z   set-safe-directory: true
+2026-12-14T08:33:42.8189421Z   allow-unsafe-pr-checkout: false
+2026-12-14T08:33:42.8189666Z env:
+2026-12-14T08:33:42.8189903Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:33:42.8190209Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:33:42.8190452Z ##[endgroup]
+2026-12-14T08:33:42.9116399Z Syncing repository: michaelrolphone-cmyk/RiscRTE
+2026-12-14T08:33:42.9117289Z ##[group]Getting Git version info
+2026-12-14T08:33:42.9125899Z Working directory is '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/Runtime'
+2026-12-14T08:33:42.9159807Z [command]/usr/bin/git version
+2026-12-14T08:33:42.9210230Z git version 2.56.1
+2026-12-14T08:33:42.9240592Z ##[endgroup]
+2026-12-14T08:33:42.9248443Z Temporarily overriding HOME='/home/runner/work/_temp/adccb6a5-6acd-4734-9b9c-3e65cfb7b7fe' before making global git config changes
+2026-12-14T08:33:42.9249839Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:33:42.9253340Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/Runtime
+2026-12-14T08:33:42.9294999Z ##[group]Initializing the repository
+2026-12-14T08:33:42.9299863Z [command]/usr/bin/git init /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/Runtime
+2026-12-14T08:33:42.9348161Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T08:33:42.9349226Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T08:33:42.9350380Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T08:33:42.9351364Z hint: call:
+2026-12-14T08:33:42.9351858Z hint:
+2026-12-14T08:33:42.9352443Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T08:33:42.9353164Z hint:
+2026-12-14T08:33:42.9353830Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T08:33:42.9355042Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T08:33:42.9355832Z hint:
+2026-12-14T08:33:42.9356374Z hint: 	git branch -m <name>
+2026-12-14T08:33:42.9356959Z hint:
+2026-12-14T08:33:42.9357664Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T08:33:42.9359000Z Initialized empty Git repository in /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/Runtime/.git/
+2026-12-14T08:33:42.9364625Z [command]/usr/bin/git remote add origin https://github.com/michaelrolphone-cmyk/RiscRTE
+2026-12-14T08:33:42.9405102Z ##[endgroup]
+2026-12-14T08:33:42.9405776Z ##[group]Disabling automatic garbage collection
+2026-12-14T08:33:42.9410190Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T08:33:42.9446788Z ##[endgroup]
+2026-12-14T08:33:42.9447513Z ##[group]Setting up auth
+2026-12-14T08:33:42.9454257Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:42.9504347Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:42.9812116Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:42.9853247Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:43.0133118Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:43.0189113Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:43.0452140Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T08:33:43.0502943Z ##[endgroup]
+2026-12-14T08:33:43.0503669Z ##[group]Fetching the repository
+2026-12-14T08:33:43.0513439Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 712ecc3f894dba99d9c9638941778a82f5856b97
+2026-12-14T08:33:44.0665121Z From https://github.com/michaelrolphone-cmyk/RiscRTE
+2026-12-14T08:33:44.0665766Z  * branch            712ecc3f894dba99d9c9638941778a82f5856b97 -> FETCH_HEAD
+2026-12-14T08:33:44.0671516Z ##[endgroup]
+2026-12-14T08:33:44.0671937Z ##[group]Determining the checkout info
+2026-12-14T08:33:44.0674303Z ##[endgroup]
+2026-12-14T08:33:44.0681376Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T08:33:44.0742073Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T08:33:44.0782245Z ##[group]Checking out the ref
+2026-12-14T08:33:44.0787729Z [command]/usr/bin/git checkout --progress --force 712ecc3f894dba99d9c9638941778a82f5856b97
+2026-12-14T08:33:44.3247882Z Note: switching to '712ecc3f894dba99d9c9638941778a82f5856b97'.
+2026-12-14T08:33:44.3248390Z 
+2026-12-14T08:33:44.3248726Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T08:33:44.3249552Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T08:33:44.3250305Z state without impacting any branches by switching back to a branch.
+2026-12-14T08:33:44.3250752Z 
+2026-12-14T08:33:44.3251038Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T08:33:44.3251783Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T08:33:44.3252211Z 
+2026-12-14T08:33:44.3252380Z   git switch -c <new-branch-name>
+2026-12-14T08:33:44.3252659Z 
+2026-12-14T08:33:44.3252817Z Or undo this operation with:
+2026-12-14T08:33:44.3253079Z 
+2026-12-14T08:33:44.3253221Z   git switch -
+2026-12-14T08:33:44.3253417Z 
+2026-12-14T08:33:44.3253776Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T08:33:44.3254299Z 
+2026-12-14T08:33:44.3254948Z HEAD is now at 712ecc3 Version qualified ordinary image envelope Runtime successor 0.4.20
+2026-12-14T08:33:44.3271609Z ##[endgroup]
+2026-12-14T08:33:44.3323570Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T08:33:44.3358481Z 712ecc3f894dba99d9c9638941778a82f5856b97
+2026-12-14T08:33:44.3368421Z ##[group]Removing auth
+2026-12-14T08:33:44.3371877Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:44.3413462Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:44.3660930Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:44.3695054Z http.https://github.com/.extraheader
+2026-12-14T08:33:44.3705232Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T08:33:44.3750166Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:44.3997858Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:44.4041024Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:44.4281646Z ##[endgroup]
+2026-12-14T08:33:44.4481215Z ##[group]Run actions/checkout@v4
+2026-12-14T08:33:44.4481503Z with:
+2026-12-14T08:33:44.4481737Z   repository: michaelrolphone-cmyk/RiscRTE
+2026-12-14T08:33:44.4482056Z   ref: e5ee871ea647a6718651a983d76985f67d10db75
+2026-12-14T08:33:44.4482367Z   path: .dependencies/RuntimeContract
+2026-12-14T08:33:44.4482650Z   persist-credentials: false
+2026-12-14T08:33:44.4485479Z   token: ***
+2026-12-14T08:33:44.4485696Z   ssh-strict: true
+2026-12-14T08:33:44.4485910Z   ssh-user: git
+2026-12-14T08:33:44.4486104Z   clean: true
+2026-12-14T08:33:44.4486314Z   sparse-checkout-cone-mode: true
+2026-12-14T08:33:44.4486573Z   fetch-depth: 1
+2026-12-14T08:33:44.4486771Z   fetch-tags: false
+2026-12-14T08:33:44.4486979Z   show-progress: true
+2026-12-14T08:33:44.4487187Z   lfs: false
+2026-12-14T08:33:44.4487373Z   submodules: false
+2026-12-14T08:33:44.4487582Z   set-safe-directory: true
+2026-12-14T08:33:44.4487828Z   allow-unsafe-pr-checkout: false
+2026-12-14T08:33:44.4488068Z env:
+2026-12-14T08:33:44.4488316Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:33:44.4488619Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:33:44.4488860Z ##[endgroup]
+2026-12-14T08:33:44.5344947Z Syncing repository: michaelrolphone-cmyk/RiscRTE
+2026-12-14T08:33:44.5349738Z ##[group]Getting Git version info
+2026-12-14T08:33:44.5350659Z Working directory is '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/RuntimeContract'
+2026-12-14T08:33:44.5404357Z [command]/usr/bin/git version
+2026-12-14T08:33:44.5453105Z git version 2.56.1
+2026-12-14T08:33:44.5478203Z ##[endgroup]
+2026-12-14T08:33:44.5511233Z Temporarily overriding HOME='/home/runner/work/_temp/a9ce7991-581b-4287-a48b-25ccc5fef0de' before making global git config changes
+2026-12-14T08:33:44.5519159Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:33:44.5520725Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/RuntimeContract
+2026-12-14T08:33:44.5567427Z ##[group]Initializing the repository
+2026-12-14T08:33:44.5568523Z [command]/usr/bin/git init /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/RuntimeContract
+2026-12-14T08:33:44.5615150Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T08:33:44.5626047Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T08:33:44.5627570Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T08:33:44.5628532Z hint: call:
+2026-12-14T08:33:44.5629000Z hint:
+2026-12-14T08:33:44.5629571Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T08:33:44.5630610Z hint:
+2026-12-14T08:33:44.5631308Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T08:33:44.5632731Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T08:33:44.5633683Z hint:
+2026-12-14T08:33:44.5634235Z hint: 	git branch -m <name>
+2026-12-14T08:33:44.5634976Z hint:
+2026-12-14T08:33:44.5635709Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T08:33:44.5637215Z Initialized empty Git repository in /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/RuntimeContract/.git/
+2026-12-14T08:33:44.5639746Z [command]/usr/bin/git remote add origin https://github.com/michaelrolphone-cmyk/RiscRTE
+2026-12-14T08:33:44.5697293Z ##[endgroup]
+2026-12-14T08:33:44.5698152Z ##[group]Disabling automatic garbage collection
+2026-12-14T08:33:44.5698896Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T08:33:44.5764774Z ##[endgroup]
+2026-12-14T08:33:44.5765613Z ##[group]Setting up auth
+2026-12-14T08:33:44.5766401Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:44.5828095Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:44.6140219Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:44.6186054Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:44.6468239Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:44.6558154Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:44.6801389Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T08:33:44.6851038Z ##[endgroup]
+2026-12-14T08:33:44.6851736Z ##[group]Fetching the repository
+2026-12-14T08:33:44.6861639Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin e5ee871ea647a6718651a983d76985f67d10db75
+2026-12-14T08:33:45.7244127Z From https://github.com/michaelrolphone-cmyk/RiscRTE
+2026-12-14T08:33:45.7244976Z  * branch            e5ee871ea647a6718651a983d76985f67d10db75 -> FETCH_HEAD
+2026-12-14T08:33:45.7250721Z ##[endgroup]
+2026-12-14T08:33:45.7251160Z ##[group]Determining the checkout info
+2026-12-14T08:33:45.7253631Z ##[endgroup]
+2026-12-14T08:33:45.7267029Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T08:33:45.7320375Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T08:33:45.7360530Z ##[group]Checking out the ref
+2026-12-14T08:33:45.7365254Z [command]/usr/bin/git checkout --progress --force e5ee871ea647a6718651a983d76985f67d10db75
+2026-12-14T08:33:45.9807711Z Note: switching to 'e5ee871ea647a6718651a983d76985f67d10db75'.
+2026-12-14T08:33:45.9808205Z 
+2026-12-14T08:33:45.9808528Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T08:33:45.9809336Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T08:33:45.9810078Z state without impacting any branches by switching back to a branch.
+2026-12-14T08:33:45.9810513Z 
+2026-12-14T08:33:45.9810797Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T08:33:45.9811519Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T08:33:45.9811966Z 
+2026-12-14T08:33:45.9812131Z   git switch -c <new-branch-name>
+2026-12-14T08:33:45.9812414Z 
+2026-12-14T08:33:45.9812567Z Or undo this operation with:
+2026-12-14T08:33:45.9812834Z 
+2026-12-14T08:33:45.9812967Z   git switch -
+2026-12-14T08:33:45.9813163Z 
+2026-12-14T08:33:45.9813508Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T08:33:45.9814021Z 
+2026-12-14T08:33:45.9814390Z HEAD is now at e5ee871 Rebind inherited worker source lock in Runtime test evidence
+2026-12-14T08:33:45.9830401Z ##[endgroup]
+2026-12-14T08:33:45.9884859Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T08:33:45.9920440Z e5ee871ea647a6718651a983d76985f67d10db75
+2026-12-14T08:33:45.9930176Z ##[group]Removing auth
+2026-12-14T08:33:45.9933971Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:45.9976067Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:46.0228207Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:46.0260955Z http.https://github.com/.extraheader
+2026-12-14T08:33:46.0268763Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T08:33:46.0314950Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:46.0562837Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:46.0605973Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:46.0849871Z ##[endgroup]
+2026-12-14T08:33:46.1087516Z ##[group]Run actions/checkout@v4
+2026-12-14T08:33:46.1087950Z with:
+2026-12-14T08:33:46.1088192Z   repository: michaelrolphone-cmyk/RiscRTE-Watch
+2026-12-14T08:33:46.1088523Z   ref: 6e82fdcaec0b73ed700d2104cfb4d94f011c19d4
+2026-12-14T08:33:46.1088822Z   path: .dependencies/Watch
+2026-12-14T08:33:46.1089067Z   persist-credentials: false
+2026-12-14T08:33:46.1091457Z   token: ***
+2026-12-14T08:33:46.1091664Z   ssh-strict: true
+2026-12-14T08:33:46.1091865Z   ssh-user: git
+2026-12-14T08:33:46.1092053Z   clean: true
+2026-12-14T08:33:46.1092265Z   sparse-checkout-cone-mode: true
+2026-12-14T08:33:46.1092519Z   fetch-depth: 1
+2026-12-14T08:33:46.1092715Z   fetch-tags: false
+2026-12-14T08:33:46.1092919Z   show-progress: true
+2026-12-14T08:33:46.1093123Z   lfs: false
+2026-12-14T08:33:46.1093306Z   submodules: false
+2026-12-14T08:33:46.1093512Z   set-safe-directory: true
+2026-12-14T08:33:46.1093764Z   allow-unsafe-pr-checkout: false
+2026-12-14T08:33:46.1094002Z env:
+2026-12-14T08:33:46.1094229Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:33:46.1094668Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:33:46.1094906Z ##[endgroup]
+2026-12-14T08:33:46.2000730Z Syncing repository: michaelrolphone-cmyk/RiscRTE-Watch
+2026-12-14T08:33:46.2003910Z ##[group]Getting Git version info
+2026-12-14T08:33:46.2005345Z Working directory is '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/Watch'
+2026-12-14T08:33:46.2052026Z [command]/usr/bin/git version
+2026-12-14T08:33:46.2099699Z git version 2.56.1
+2026-12-14T08:33:46.2152841Z ##[endgroup]
+2026-12-14T08:33:46.2167699Z Temporarily overriding HOME='/home/runner/work/_temp/19789c87-8ea9-4ba0-82fb-3a69229928fb' before making global git config changes
+2026-12-14T08:33:46.2169041Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:33:46.2172832Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/Watch
+2026-12-14T08:33:46.2214017Z ##[group]Initializing the repository
+2026-12-14T08:33:46.2219697Z [command]/usr/bin/git init /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/Watch
+2026-12-14T08:33:46.2266909Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T08:33:46.2267994Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T08:33:46.2269174Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T08:33:46.2270008Z hint: call:
+2026-12-14T08:33:46.2270470Z hint:
+2026-12-14T08:33:46.2271020Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T08:33:46.2271681Z hint:
+2026-12-14T08:33:46.2272833Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T08:33:46.2273845Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T08:33:46.2275622Z hint:
+2026-12-14T08:33:46.2276133Z hint: 	git branch -m <name>
+2026-12-14T08:33:46.2276696Z hint:
+2026-12-14T08:33:46.2277399Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T08:33:46.2278715Z Initialized empty Git repository in /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/Watch/.git/
+2026-12-14T08:33:46.2281411Z [command]/usr/bin/git remote add origin https://github.com/michaelrolphone-cmyk/RiscRTE-Watch
+2026-12-14T08:33:46.2319081Z ##[endgroup]
+2026-12-14T08:33:46.2319761Z ##[group]Disabling automatic garbage collection
+2026-12-14T08:33:46.2324730Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T08:33:46.2363809Z ##[endgroup]
+2026-12-14T08:33:46.2364732Z ##[group]Setting up auth
+2026-12-14T08:33:46.2376937Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:46.2418095Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:46.2711185Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:46.2757594Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:46.3038662Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:46.3088532Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:46.3345609Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T08:33:46.3398118Z ##[endgroup]
+2026-12-14T08:33:46.3398769Z ##[group]Fetching the repository
+2026-12-14T08:33:46.3408999Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 6e82fdcaec0b73ed700d2104cfb4d94f011c19d4
+2026-12-14T08:33:46.8091204Z From https://github.com/michaelrolphone-cmyk/RiscRTE-Watch
+2026-12-14T08:33:46.8095753Z  * branch            6e82fdcaec0b73ed700d2104cfb4d94f011c19d4 -> FETCH_HEAD
+2026-12-14T08:33:46.8097658Z ##[endgroup]
+2026-12-14T08:33:46.8098439Z ##[group]Determining the checkout info
+2026-12-14T08:33:46.8099664Z ##[endgroup]
+2026-12-14T08:33:46.8106197Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T08:33:46.8165825Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T08:33:46.8203647Z ##[group]Checking out the ref
+2026-12-14T08:33:46.8207756Z [command]/usr/bin/git checkout --progress --force 6e82fdcaec0b73ed700d2104cfb4d94f011c19d4
+2026-12-14T08:33:46.8492676Z Note: switching to '6e82fdcaec0b73ed700d2104cfb4d94f011c19d4'.
+2026-12-14T08:33:46.8493279Z 
+2026-12-14T08:33:46.8493808Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T08:33:46.8494873Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T08:33:46.8495692Z state without impacting any branches by switching back to a branch.
+2026-12-14T08:33:46.8496178Z 
+2026-12-14T08:33:46.8496479Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T08:33:46.8497219Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T08:33:46.8497655Z 
+2026-12-14T08:33:46.8497818Z   git switch -c <new-branch-name>
+2026-12-14T08:33:46.8498114Z 
+2026-12-14T08:33:46.8498295Z Or undo this operation with:
+2026-12-14T08:33:46.8498490Z 
+2026-12-14T08:33:46.8498585Z   git switch -
+2026-12-14T08:33:46.8498711Z 
+2026-12-14T08:33:46.8498945Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T08:33:46.8499268Z 
+2026-12-14T08:33:46.8499571Z HEAD is now at 6e82fdc Generalize app navigation and full-height sleep with retained authority fences
+2026-12-14T08:33:46.8503865Z ##[endgroup]
+2026-12-14T08:33:46.8551901Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T08:33:46.8585737Z 6e82fdcaec0b73ed700d2104cfb4d94f011c19d4
+2026-12-14T08:33:46.8595240Z ##[group]Removing auth
+2026-12-14T08:33:46.8598873Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:33:46.8639041Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:33:46.8880892Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:33:46.8912570Z http.https://github.com/.extraheader
+2026-12-14T08:33:46.8920813Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T08:33:46.8967113Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:33:46.9208852Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:33:46.9250722Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:33:46.9486172Z ##[endgroup]
+2026-12-14T08:33:46.9657852Z ##[group]Run actions/setup-python@v5
+2026-12-14T08:33:46.9658144Z with:
+2026-12-14T08:33:46.9658336Z   python-version: 3.11
+2026-12-14T08:33:46.9658557Z   check-latest: false
+2026-12-14T08:33:46.9660949Z   token: ***
+2026-12-14T08:33:46.9661162Z   update-environment: true
+2026-12-14T08:33:46.9661402Z   allow-prereleases: false
+2026-12-14T08:33:46.9661628Z   freethreaded: false
+2026-12-14T08:33:46.9661830Z env:
+2026-12-14T08:33:46.9662042Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:33:46.9662342Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:33:46.9662580Z ##[endgroup]
+2026-12-14T08:33:47.1072918Z ##[group]Installed versions
+2026-12-14T08:33:47.1187783Z (node:3605) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T08:33:47.1188541Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T08:33:47.1189674Z Successfully set up CPython (3.11.18)
+2026-12-14T08:33:47.1190425Z ##[endgroup]
+2026-12-14T08:33:47.1355632Z ##[group]Run set -euo pipefail
+2026-12-14T08:33:47.1356048Z [36;1mset -euo pipefail[0m
+2026-12-14T08:33:47.1356365Z [36;1mpython -m pip install pyelftools==0.32[0m
+2026-12-14T08:33:47.1357293Z [36;1mcurl --fail --location --retry 3 -o .dependencies/compiler.tar.xz https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20251204/xtensa-esp-elf-15.2.0_20251204-x86_64-linux-gnu.tar.xz[0m
+2026-12-14T08:33:47.1358473Z [36;1mecho '3d50f5cd5f173acfd524e07c1cd69bc99585731a415ca2e5bce879997fe602b8  .dependencies/compiler.tar.xz' | sha256sum -c -[0m
+2026-12-14T08:33:47.1359145Z [36;1mtar -xf .dependencies/compiler.tar.xz -C .dependencies[0m
+2026-12-14T08:33:47.1419328Z shell: /usr/bin/bash -e {0}
+2026-12-14T08:33:47.1419886Z env:
+2026-12-14T08:33:47.1420439Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:33:47.1421141Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:33:47.1421752Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:33:47.1422592Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T08:33:47.1423324Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:33:47.1423954Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:33:47.1424815Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:33:47.1425453Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T08:33:47.1425991Z ##[endgroup]
+2026-12-14T08:33:48.0020005Z Collecting pyelftools==0.32
+2026-12-14T08:33:48.0728995Z   Downloading pyelftools-0.32-py3-none-any.whl.metadata (372 bytes)
+2026-12-14T08:33:48.0878105Z Downloading pyelftools-0.32-py3-none-any.whl (188 kB)
+2026-12-14T08:33:48.1802514Z Installing collected packages: pyelftools
+2026-12-14T08:33:48.2909337Z Successfully installed pyelftools-0.32
+2026-12-14T08:33:48.2919324Z 
+2026-12-14T08:33:48.2920017Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-14T08:33:48.2920849Z [notice] To update, run: pip install --upgrade pip
+2026-12-14T08:33:48.3439663Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-14T08:33:48.3440548Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-14T08:33:48.3441035Z 
+2026-12-14T08:33:48.5289882Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-14T08:33:48.5290830Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-14T08:33:48.7514350Z 
+2026-12-14T08:33:49.2484142Z  27  172M   27 47.2M    0     0   115M      0  0:00:01 --:--:--  0:00:01  115M
+2026-12-14T08:33:49.2485021Z 100  172M  100  172M    0     0   190M      0 --:--:-- --:--:-- --:--:--  251M
+2026-12-14T08:33:49.3848008Z .dependencies/compiler.tar.xz: OK
+2026-12-14T08:34:02.5024329Z ##[group]Run python scripts/build_resident_sdr.py --system .dependencies/InstalledSystem --canvas-system .dependencies/CanvasSystem --runtime .dependencies/Runtime --runtime-contract .dependencies/RuntimeContract --watch .dependencies/Watch --compiler .dependencies/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc --output build/resident-waterfall/native
+2026-12-14T08:34:02.5027281Z [36;1mpython scripts/build_resident_sdr.py --system .dependencies/InstalledSystem --canvas-system .dependencies/CanvasSystem --runtime .dependencies/Runtime --runtime-contract .dependencies/RuntimeContract --watch .dependencies/Watch --compiler .dependencies/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc --output build/resident-waterfall/native[0m
+2026-12-14T08:34:02.5073088Z shell: /usr/bin/bash -e {0}
+2026-12-14T08:34:02.5073347Z env:
+2026-12-14T08:34:02.5073579Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:34:02.5073902Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:34:02.5074267Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:34:02.5074996Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T08:34:02.5075435Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:34:02.5075841Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:34:02.5076221Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:34:02.5076600Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T08:34:02.5076928Z ##[endgroup]
+2026-12-14T08:34:15.4476598Z {"sha256": "d2bd6cfc6c5921b44447516f9054470472067a1e3241b030dbdff98c19c5c1c2", "bytes": 244876, "original": {"path": "/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/build/resident-waterfall/native/first/waterfall.full.elf", "sha256": "97f2e38f2d3dd9294266d2a417e31676901df530382acf53fc2d1afb2a4560a6", "bytes": 387364}, "complete_repeat_identical": true}
+2026-12-14T08:34:15.4647455Z ##[group]Run python scripts/test_resident_sdr_target.py --shared build/resident-waterfall/native/first --runtime .dependencies/Runtime --canvas-system .dependencies/CanvasSystem --cohort-system .dependencies/CohortSystem --output build/resident-waterfall/target
+2026-12-14T08:34:15.4649383Z [36;1mpython scripts/test_resident_sdr_target.py --shared build/resident-waterfall/native/first --runtime .dependencies/Runtime --canvas-system .dependencies/CanvasSystem --cohort-system .dependencies/CohortSystem --output build/resident-waterfall/target[0m
+2026-12-14T08:34:15.4693908Z shell: /usr/bin/bash -e {0}
+2026-12-14T08:34:15.4694173Z env:
+2026-12-14T08:34:15.4694402Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:34:15.4694995Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:34:15.4695320Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:34:15.4695782Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T08:34:15.4696255Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:34:15.4696678Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:34:15.4697083Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:34:15.4697483Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T08:34:15.4697818Z ##[endgroup]
+2026-12-14T08:34:19.0438712Z {"status": "passed", "role": 2, "quick_ownership": {"symbol_evidence_sha256": "97f2e38f2d3dd9294266d2a417e31676901df530382acf53fc2d1afb2a4560a6", "quick_renderers": []}, "selected_runtime_admissions": 4, "product_selection_qualified": false}
+2026-12-14T08:34:19.0617391Z ##[group]Run python scripts/test_resident_sdr_canvas.py --shared build/resident-waterfall/native/first --canvas-system .dependencies/CanvasSystem --output build/resident-waterfall/host
+2026-12-14T08:34:19.0618706Z [36;1mpython scripts/test_resident_sdr_canvas.py --shared build/resident-waterfall/native/first --canvas-system .dependencies/CanvasSystem --output build/resident-waterfall/host[0m
+2026-12-14T08:34:19.0662175Z shell: /usr/bin/bash -e {0}
+2026-12-14T08:34:19.0662438Z env:
+2026-12-14T08:34:19.0662669Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:34:19.0662988Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:34:19.0663316Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:34:19.0663773Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T08:34:19.0664220Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:34:19.0664749Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:34:19.0665181Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:34:19.0665586Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T08:34:19.0665925Z ##[endgroup]
+2026-12-14T08:34:25.2768359Z geometry-0 False resident-canvas admitted=1 checks=15 frames=24 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:25.4798892Z geometry-1 False resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:25.7216431Z geometry-2 False resident-canvas admitted=1 checks=29 frames=30 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:26.0197102Z geometry-3 False resident-canvas admitted=1 checks=29 frames=30 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:26.2712156Z geometry-4 False resident-canvas admitted=1 checks=29 frames=30 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:26.5247917Z geometry-5 False resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:26.7431194Z geometry-6 False resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:27.0577519Z geometry-7 False resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:27.3915211Z geometry-8 False resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:27.7056979Z geometry-9 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:27.9661903Z geometry-10 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:28.3112042Z geometry-11 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:28.5610448Z geometry-12 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:28.8684630Z geometry-13 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:29.1391757Z geometry-14 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:29.4355923Z geometry-15 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:29.7099405Z geometry-16 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:30.0267934Z geometry-17 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:30.3055881Z geometry-18 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:30.6147832Z geometry-19 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:30.9025094Z geometry-20 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:31.2565912Z geometry-21 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:31.5165434Z geometry-22 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:31.8114809Z geometry-23 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:32.0651094Z geometry-24 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:32.3712378Z geometry-25 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:32.6353084Z geometry-26 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:32.9547713Z geometry-27 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:33.3326231Z geometry-28 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:33.6802631Z geometry-29 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:33.9783918Z geometry-30 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:34.3036136Z geometry-31 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:34.5549482Z geometry-32 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:34.8641205Z geometry-33 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:35.1182466Z geometry-34 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:35.4643342Z geometry-35 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:35.7399311Z geometry-36 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:36.0639390Z geometry-37 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:36.3146049Z geometry-38 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:36.6197066Z geometry-39 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:36.8799382Z geometry-40 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:37.1349266Z geometry-41 False resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:37.3767291Z geometry-42 False resident-canvas admitted=1 checks=27 frames=30 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:37.6187018Z geometry-43 False resident-canvas admitted=1 checks=10 frames=24 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:37.7862866Z geometry-44 False resident-canvas admitted=1 checks=14 frames=17 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:38.0180539Z geometry-45 False resident-canvas admitted=1 checks=27 frames=30 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:38.2304095Z geometry-46 False resident-canvas admitted=1 checks=10 frames=24 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:38.3802375Z geometry-47 False resident-canvas admitted=1 checks=14 frames=17 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:38.3847124Z geometry-48 False resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:38.3896564Z geometry-49 False resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:38.5963113Z geometry-50 False resident-canvas admitted=1 checks=18 frames=26 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:38.8017704Z geometry-51 False resident-canvas admitted=1 checks=18 frames=26 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:39.0979006Z geometry-52 False resident-canvas admitted=1 checks=18 frames=26 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:39.3534149Z geometry-53 False resident-canvas admitted=1 checks=18 frames=25 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:39.3581911Z geometry-54 False resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:39.3620763Z geometry-55 False resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:39.4722163Z controls-return False resident-canvas admitted=1 checks=7 frames=13 gaps=0 geometry=0 controls=1 policies=0 launches=0
+2026-12-14T08:34:39.5900215Z controls-busy-return False resident-canvas admitted=1 checks=7 frames=14 gaps=0 geometry=0 controls=2 policies=0 launches=0
+2026-12-14T08:34:39.6908866Z controls-pending-frame False resident-canvas admitted=1 checks=5 frames=8 gaps=0 geometry=0 controls=1 policies=0 launches=0
+2026-12-14T08:34:39.7833855Z capture-retry-policy False resident-canvas admitted=1 checks=19 frames=11 gaps=0 geometry=0 controls=0 policies=1 launches=0
+2026-12-14T08:34:39.8367225Z resident-home False resident-canvas admitted=1 checks=2 frames=6 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:39.8900583Z root-back-route False resident-canvas admitted=1 checks=2 frames=6 gaps=0 geometry=0 controls=0 policies=0 launches=1
+2026-12-14T08:34:39.8947423Z bind-1 False resident-canvas admitted=1 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:39.8986586Z bind-2 False resident terminal custody preserved
+2026-12-14T08:34:39.9025699Z bind-3 False resident terminal custody preserved
+2026-12-14T08:34:39.9565537Z controls-exit False resident-canvas admitted=1 checks=2 frames=6 gaps=0 geometry=0 controls=1 policies=0 launches=0
+2026-12-14T08:34:40.0095107Z controls-denied False resident terminal custody preserved
+2026-12-14T08:34:40.0627607Z controls-unknown-retained False resident terminal custody preserved
+2026-12-14T08:34:40.0859284Z absent-radio False resident-canvas admitted=1 checks=3 frames=2 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:40.1097401Z unreadable-policy False resident-canvas admitted=1 checks=3 frames=2 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:40.1139194Z broadcast-acquire-denied False resident configured broadcast acquire-denied retained before frame
+2026-12-14T08:34:40.1179906Z broadcast-pause-refused False resident configured broadcast pause-refused retained before frame
+2026-12-14T08:34:54.5242818Z geometry-0 True resident-canvas admitted=1 checks=15 frames=24 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:34:54.8418460Z geometry-1 True resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:55.2241697Z geometry-2 True resident-canvas admitted=1 checks=29 frames=30 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:55.7835988Z geometry-3 True resident-canvas admitted=1 checks=29 frames=30 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:56.2028908Z geometry-4 True resident-canvas admitted=1 checks=29 frames=30 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:56.6715873Z geometry-5 True resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:57.0257229Z geometry-6 True resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:57.7114024Z geometry-7 True resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:58.4295115Z geometry-8 True resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:58.9549935Z geometry-9 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:34:59.4329255Z geometry-10 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:00.0107206Z geometry-11 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:00.4375185Z geometry-12 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:00.9529620Z geometry-13 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:01.4717004Z geometry-14 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:01.9430907Z geometry-15 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:02.4451723Z geometry-16 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:02.9874311Z geometry-17 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:03.5140779Z geometry-18 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:04.0374236Z geometry-19 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:04.5970337Z geometry-20 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:05.1984959Z geometry-21 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:05.6638326Z geometry-22 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:06.1466248Z geometry-23 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:06.5850199Z geometry-24 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:07.0871815Z geometry-25 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:07.5729511Z geometry-26 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:08.1226802Z geometry-27 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:08.5421832Z geometry-28 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:09.0589124Z geometry-29 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:09.5582076Z geometry-30 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:10.0982441Z geometry-31 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:10.5399693Z geometry-32 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:11.0478249Z geometry-33 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:11.4699366Z geometry-34 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:12.0590806Z geometry-35 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:12.5827663Z geometry-36 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:13.1276673Z geometry-37 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:13.5606615Z geometry-38 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:14.0670979Z geometry-39 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:14.5278998Z geometry-40 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:14.9851697Z geometry-41 True resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:15.3467675Z geometry-42 True resident-canvas admitted=1 checks=27 frames=30 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:15.7420239Z geometry-43 True resident-canvas admitted=1 checks=10 frames=24 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:16.0176895Z geometry-44 True resident-canvas admitted=1 checks=14 frames=17 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:16.3646013Z geometry-45 True resident-canvas admitted=1 checks=27 frames=30 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:16.7200699Z geometry-46 True resident-canvas admitted=1 checks=10 frames=24 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:16.9743286Z geometry-47 True resident-canvas admitted=1 checks=14 frames=17 gaps=0 geometry=2 controls=0 policies=0 launches=0
+2026-12-14T08:35:16.9916032Z geometry-48 True resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:17.0102100Z geometry-49 True resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:17.3493719Z geometry-50 True resident-canvas admitted=1 checks=18 frames=26 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:17.6815109Z geometry-51 True resident-canvas admitted=1 checks=18 frames=26 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:18.2792631Z geometry-52 True resident-canvas admitted=1 checks=18 frames=26 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:18.7788611Z geometry-53 True resident-canvas admitted=1 checks=18 frames=25 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:18.7952689Z geometry-54 True resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:18.8091567Z geometry-55 True resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:19.0045302Z controls-return True resident-canvas admitted=1 checks=7 frames=13 gaps=0 geometry=0 controls=1 policies=0 launches=0
+2026-12-14T08:35:19.2163092Z controls-busy-return True resident-canvas admitted=1 checks=7 frames=14 gaps=0 geometry=0 controls=2 policies=0 launches=0
+2026-12-14T08:35:19.3742442Z controls-pending-frame True resident-canvas admitted=1 checks=5 frames=8 gaps=0 geometry=0 controls=1 policies=0 launches=0
+2026-12-14T08:35:19.5445453Z capture-retry-policy True resident-canvas admitted=1 checks=19 frames=11 gaps=0 geometry=0 controls=0 policies=1 launches=0
+2026-12-14T08:35:19.6443737Z resident-home True resident-canvas admitted=1 checks=2 frames=6 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:19.7557242Z root-back-route True resident-canvas admitted=1 checks=2 frames=6 gaps=0 geometry=0 controls=0 policies=0 launches=1
+2026-12-14T08:35:19.7717062Z bind-1 True resident-canvas admitted=1 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:19.7867235Z bind-2 True resident terminal custody preserved
+2026-12-14T08:35:19.7982783Z bind-3 True resident terminal custody preserved
+2026-12-14T08:35:19.9016440Z controls-exit True resident-canvas admitted=1 checks=2 frames=6 gaps=0 geometry=0 controls=1 policies=0 launches=0
+2026-12-14T08:35:20.0109269Z controls-denied True resident terminal custody preserved
+2026-12-14T08:35:20.1044869Z controls-unknown-retained True resident terminal custody preserved
+2026-12-14T08:35:20.1551256Z absent-radio True resident-canvas admitted=1 checks=3 frames=2 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:20.2203154Z unreadable-policy True resident-canvas admitted=1 checks=3 frames=2 gaps=0 geometry=0 controls=0 policies=0 launches=0
+2026-12-14T08:35:20.2348288Z broadcast-acquire-denied True resident configured broadcast acquire-denied retained before frame
+2026-12-14T08:35:20.2471548Z broadcast-pause-refused True resident configured broadcast pause-refused retained before frame
+2026-12-14T08:35:20.2582491Z ##[group]Run set -euo pipefail
+2026-12-14T08:35:20.2582818Z [36;1mset -euo pipefail[0m
+2026-12-14T08:35:20.2583123Z [36;1mmkdir -p build/resident-waterfall/runtime[0m
+2026-12-14T08:35:20.2583470Z [36;1mfor mode in 0 1; do[0m
+2026-12-14T08:35:20.2584062Z [36;1m  SANITIZE="$mode" bash .dependencies/Runtime/test/run_resident_shell_test.sh 2>&1 | tee "build/resident-waterfall/runtime/shell-$mode.log"[0m
+2026-12-14T08:35:20.2585234Z [36;1m  SANITIZE="$mode" bash .dependencies/Runtime/test/run_resident_policy_test.sh 2>&1 | tee "build/resident-waterfall/runtime/policy-$mode.log"[0m
+2026-12-14T08:35:20.2585830Z [36;1mdone[0m
+2026-12-14T08:35:20.2627976Z shell: /usr/bin/bash -e {0}
+2026-12-14T08:35:20.2628231Z env:
+2026-12-14T08:35:20.2628459Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:35:20.2628773Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:35:20.2629102Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:35:20.2629573Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T08:35:20.2629999Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:35:20.2630396Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:35:20.2630776Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:35:20.2631154Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T08:35:20.2631484Z ##[endgroup]
+2026-12-14T08:35:27.8922747Z Resident shell: normal PASS
+2026-12-14T08:35:27.8999937Z Resident shell: wake-host PASS
+2026-12-14T08:35:27.9089860Z Resident shell: streams PASS
+2026-12-14T08:35:27.9178303Z Resident shell: stream-retained PASS
+2026-12-14T08:35:27.9260019Z Resident shell: busy PASS
+2026-12-14T08:35:27.9363214Z Resident shell: exit PASS
+2026-12-14T08:35:27.9443051Z Resident shell: home PASS
+2026-12-14T08:35:27.9529095Z Resident shell: file-open PASS
+2026-12-14T08:35:27.9611427Z Resident shell: descriptor PASS
+2026-12-14T08:35:27.9692564Z Resident shell: init-failure PASS
+2026-12-14T08:35:27.9772982Z Resident shell: load-failure PASS
+2026-12-14T08:35:27.9851763Z Resident shell: context-oom PASS
+2026-12-14T08:35:27.9927858Z Resident shell: inventory-oom PASS
+2026-12-14T08:35:28.0005957Z Resident shell: names-oom PASS
+2026-12-14T08:35:28.0083604Z Resident shell: child-retained PASS
+2026-12-14T08:35:28.0163682Z Resident shell: callback-retained PASS
+2026-12-14T08:35:28.0243650Z Resident shell: fini-retained PASS
+2026-12-14T08:35:28.0334265Z Resident shell: native-retained PASS
+2026-12-14T08:35:28.0428217Z Resident shell: invalid-callback PASS
+2026-12-14T08:35:28.0512701Z Resident shell: provider-retained PASS
+2026-12-14T08:35:28.0624099Z Resident shell: release-retained PASS
+2026-12-14T08:35:28.0703488Z Resident policy refusal PASS
+2026-12-14T08:35:28.0783807Z Resident policy refusal PASS
+2026-12-14T08:35:28.0882166Z Resident policy refusal PASS
+2026-12-14T08:35:28.0965506Z Resident policy refusal PASS
+2026-12-14T08:35:28.1044667Z Resident policy refusal PASS
+2026-12-14T08:35:28.1127456Z Resident shell: failure-callback-retained PASS
+2026-12-14T08:35:28.1208958Z Resident shell: prelaunch-retained PASS
+2026-12-14T08:35:28.1285657Z Resident shell: register-retained PASS
+2026-12-14T08:35:37.8180222Z Resident .89 Runtime/Graph/ELF policy: flags PASS
+2026-12-14T08:35:37.8270522Z Resident .89 Runtime/Graph/ELF policy: invalid PASS
+2026-12-14T08:35:37.8374371Z Resident .89 Runtime/Graph/ELF policy: handshake PASS
+2026-12-14T08:35:37.8470368Z Resident .89 Runtime/Graph/ELF policy: aliases PASS
+2026-12-14T08:35:37.8564036Z Resident .89 Runtime/Graph/ELF policy: graph-busy PASS
+2026-12-14T08:35:37.8661205Z Resident .89 Runtime/Graph/ELF policy: cleanup-isolation PASS
+2026-12-14T08:35:37.8758500Z Resident .89 Runtime/Graph/ELF policy: chain-isolation PASS
+2026-12-14T08:35:37.8854346Z Resident .89 Runtime/Graph/ELF policy: exit PASS
+2026-12-14T08:35:37.8949105Z Resident .89 Runtime/Graph/ELF policy: home PASS
+2026-12-14T08:35:37.9038305Z Resident .89 Runtime/Graph/ELF policy: old-semantics PASS
+2026-12-14T08:35:37.9125874Z Resident .89 Runtime/Graph/ELF policy: deep-gate PASS
+2026-12-14T08:35:37.9213633Z Resident .89 Runtime/Graph/ELF policy: malformed-controls PASS
+2026-12-14T08:35:37.9301922Z Resident .89 Runtime/Graph/ELF policy: malformed-policy PASS
+2026-12-14T08:35:37.9389811Z Resident .89 Runtime/Graph/ELF policy: malformed-inhibited PASS
+2026-12-14T08:35:37.9477104Z Resident .89 Runtime/Graph/ELF policy: malformed-busy PASS
+2026-12-14T08:35:37.9563059Z Resident .89 Runtime/Graph/ELF policy: malformed-exit PASS
+2026-12-14T08:35:37.9649843Z Resident .89 Runtime/Graph/ELF policy: malformed-failed PASS
+2026-12-14T08:35:37.9736686Z Resident .89 Runtime/Graph/ELF policy: malformed-exit-request PASS
+2026-12-14T08:35:37.9827262Z Resident .89 Runtime/Graph/ELF policy: malformed-bits PASS
+2026-12-14T08:35:37.9913440Z Resident .89 Runtime/Graph/ELF policy: malformed-size PASS
+2026-12-14T08:35:38.0001371Z Resident .89 Runtime/Graph/ELF policy: malformed-busy-redraw PASS
+2026-12-14T08:35:38.0091736Z Resident .89 Runtime/Graph/ELF policy: retained-callback PASS
+2026-12-14T08:35:38.0180781Z Resident .89 Runtime/Graph/ELF policy: retained-restoration PASS
+2026-12-14T08:35:38.0273459Z Resident .89 Runtime/Graph/ELF policy: retained-stream PASS
+2026-12-14T08:35:38.0363478Z Resident .89 Runtime/Graph/ELF policy: retained-unsafe-poll PASS
+2026-12-14T08:35:53.9106512Z Resident shell: normal PASS
+2026-12-14T08:35:53.9381512Z Resident shell: wake-host PASS
+2026-12-14T08:35:53.9675319Z Resident shell: streams PASS
+2026-12-14T08:35:54.0011578Z Resident shell: stream-retained PASS
+2026-12-14T08:35:54.0307448Z Resident shell: busy PASS
+2026-12-14T08:35:54.0580749Z Resident shell: exit PASS
+2026-12-14T08:35:54.0842460Z Resident shell: home PASS
+2026-12-14T08:35:54.1125485Z Resident shell: file-open PASS
+2026-12-14T08:35:54.1406111Z Resident shell: descriptor PASS
+2026-12-14T08:35:54.1673388Z Resident shell: init-failure PASS
+2026-12-14T08:35:54.2023072Z Resident shell: load-failure PASS
+2026-12-14T08:35:54.2273084Z Resident shell: context-oom PASS
+2026-12-14T08:35:54.2533928Z Resident shell: inventory-oom PASS
+2026-12-14T08:35:54.2819785Z Resident shell: names-oom PASS
+2026-12-14T08:35:54.3138261Z Resident shell: child-retained PASS
+2026-12-14T08:35:54.3446317Z Resident shell: callback-retained PASS
+2026-12-14T08:35:54.3683143Z Resident shell: fini-retained PASS
+2026-12-14T08:35:54.3944786Z Resident shell: native-retained PASS
+2026-12-14T08:35:54.4221771Z Resident shell: invalid-callback PASS
+2026-12-14T08:35:54.4520258Z Resident shell: provider-retained PASS
+2026-12-14T08:35:54.4818512Z Resident shell: release-retained PASS
+2026-12-14T08:35:54.5116680Z Resident policy refusal PASS
+2026-12-14T08:35:54.5395163Z Resident policy refusal PASS
+2026-12-14T08:35:54.5651347Z Resident policy refusal PASS
+2026-12-14T08:35:54.5909150Z Resident policy refusal PASS
+2026-12-14T08:35:54.6163738Z Resident policy refusal PASS
+2026-12-14T08:35:54.6416887Z Resident shell: failure-callback-retained PASS
+2026-12-14T08:35:54.6685923Z Resident shell: prelaunch-retained PASS
+2026-12-14T08:35:54.6957795Z Resident shell: register-retained PASS
+2026-12-14T08:36:13.8395556Z Resident .89 Runtime/Graph/ELF policy: flags PASS
+2026-12-14T08:36:13.8695294Z Resident .89 Runtime/Graph/ELF policy: invalid PASS
+2026-12-14T08:36:13.9065213Z Resident .89 Runtime/Graph/ELF policy: handshake PASS
+2026-12-14T08:36:13.9407334Z Resident .89 Runtime/Graph/ELF policy: aliases PASS
+2026-12-14T08:36:13.9747429Z Resident .89 Runtime/Graph/ELF policy: graph-busy PASS
+2026-12-14T08:36:14.0121203Z Resident .89 Runtime/Graph/ELF policy: cleanup-isolation PASS
+2026-12-14T08:36:14.0456204Z Resident .89 Runtime/Graph/ELF policy: chain-isolation PASS
+2026-12-14T08:36:14.0830085Z Resident .89 Runtime/Graph/ELF policy: exit PASS
+2026-12-14T08:36:14.1166172Z Resident .89 Runtime/Graph/ELF policy: home PASS
+2026-12-14T08:36:14.1472577Z Resident .89 Runtime/Graph/ELF policy: old-semantics PASS
+2026-12-14T08:36:14.1762421Z Resident .89 Runtime/Graph/ELF policy: deep-gate PASS
+2026-12-14T08:36:14.2036836Z Resident .89 Runtime/Graph/ELF policy: malformed-controls PASS
+2026-12-14T08:36:14.2393966Z Resident .89 Runtime/Graph/ELF policy: malformed-policy PASS
+2026-12-14T08:36:14.2735349Z Resident .89 Runtime/Graph/ELF policy: malformed-inhibited PASS
+2026-12-14T08:36:14.3027711Z Resident .89 Runtime/Graph/ELF policy: malformed-busy PASS
+2026-12-14T08:36:14.3342196Z Resident .89 Runtime/Graph/ELF policy: malformed-exit PASS
+2026-12-14T08:36:14.3671806Z Resident .89 Runtime/Graph/ELF policy: malformed-failed PASS
+2026-12-14T08:36:14.3956205Z Resident .89 Runtime/Graph/ELF policy: malformed-exit-request PASS
+2026-12-14T08:36:14.4256072Z Resident .89 Runtime/Graph/ELF policy: malformed-bits PASS
+2026-12-14T08:36:14.4569476Z Resident .89 Runtime/Graph/ELF policy: malformed-size PASS
+2026-12-14T08:36:14.4875623Z Resident .89 Runtime/Graph/ELF policy: malformed-busy-redraw PASS
+2026-12-14T08:36:14.5166472Z Resident .89 Runtime/Graph/ELF policy: retained-callback PASS
+2026-12-14T08:36:14.5478672Z Resident .89 Runtime/Graph/ELF policy: retained-restoration PASS
+2026-12-14T08:36:14.5781885Z Resident .89 Runtime/Graph/ELF policy: retained-stream PASS
+2026-12-14T08:36:14.6103070Z Resident .89 Runtime/Graph/ELF policy: retained-unsafe-poll PASS
+2026-12-14T08:36:14.6233447Z ##[group]Run actions/upload-artifact@v4
+2026-12-14T08:36:14.6233906Z with:
+2026-12-14T08:36:14.6234639Z   name: resident-waterfall-component-3326ee2c762e726edf5a7439139a68d6a910d35c
+2026-12-14T08:36:14.6238096Z   path: build/resident-waterfall/native/receipt.json
+build/resident-waterfall/native/*/build.json
+build/resident-waterfall/native/*/waterfall.elf
+build/resident-waterfall/native/*/waterfall.full.elf
+build/resident-waterfall/native/*/waterfall.json
+build/resident-waterfall/target/
+build/resident-waterfall/host/evidence.json
+build/resident-waterfall/host/*.log
+build/resident-waterfall/host/*/run.log
+build/resident-waterfall/host/*/actions.txt
+build/resident-waterfall/runtime/
+
+2026-12-14T08:36:14.6241360Z   if-no-files-found: error
+2026-12-14T08:36:14.6241738Z   compression-level: 6
+2026-12-14T08:36:14.6242087Z   overwrite: false
+2026-12-14T08:36:14.6242436Z   include-hidden-files: false
+2026-12-14T08:36:14.6242807Z env:
+2026-12-14T08:36:14.6243171Z   ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+2026-12-14T08:36:14.6243649Z   UBSAN_OPTIONS: halt_on_error=1
+2026-12-14T08:36:14.6244145Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:36:14.6245000Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T08:36:14.6245691Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:36:14.6246305Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:36:14.6246921Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T08:36:14.6247553Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T08:36:14.6248079Z ##[endgroup]
+2026-12-14T08:36:14.8064383Z (node:4701) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T08:36:14.8065887Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T08:36:14.9532167Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-14T08:36:14.9536216Z The least common ancestor is /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/build/resident-waterfall. This will be the root directory of the artifact
+2026-12-14T08:36:14.9538109Z With the provided path, there will be 335 files uploaded
+2026-12-14T08:36:14.9542547Z Artifact name is valid!
+2026-12-14T08:36:14.9543492Z Root directory input is valid!
+2026-12-14T08:36:15.3292223Z Beginning upload of artifact content to blob storage
+2026-12-14T08:36:15.6215115Z (node:4701) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T08:36:16.2908832Z Uploaded bytes 918231
+2026-12-14T08:36:16.3700689Z Finished uploading artifact content to blob storage!
+2026-12-14T08:36:16.3701790Z SHA256 digest of uploaded artifact zip is 6e429c37baa9810d5b7bd29cd05673270fb2fd006cc21f55ae152fdeb5712105
+2026-12-14T08:36:16.3703862Z Finalizing artifact upload
+2026-12-14T08:36:16.7416131Z Artifact resident-waterfall-component-3326ee2c762e726edf5a7439139a68d6a910d35c.zip successfully finalized. Artifact ID 16730223890
+2026-12-14T08:36:16.7418791Z Artifact resident-waterfall-component-3326ee2c762e726edf5a7439139a68d6a910d35c has been successfully uploaded! Final size is 918231 bytes. Artifact ID is 16730223890
+2026-12-14T08:36:16.7424671Z Artifact download URL: https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities/actions/runs/49244971798/artifacts/16730223890
+2026-12-14T08:36:16.7657663Z Post job cleanup.
+2026-12-14T08:36:16.8868044Z (node:4714) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T08:36:16.8869016Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T08:36:16.9041697Z Post job cleanup.
+2026-12-14T08:36:17.0116129Z [command]/usr/bin/git version
+2026-12-14T08:36:17.0167810Z git version 2.56.1
+2026-12-14T08:36:17.0209574Z Temporarily overriding HOME='/home/runner/work/_temp/5b872dbf-5b8b-437b-a821-9b9d68b6f7f7' before making global git config changes
+2026-12-14T08:36:17.0210984Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:36:17.0238456Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/Watch
+2026-12-14T08:36:17.0261053Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:36:17.0303973Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:36:17.0612474Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:36:17.0657911Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:36:17.0947959Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:36:17.1001261Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:36:17.1483783Z Post job cleanup.
+2026-12-14T08:36:17.2381461Z [command]/usr/bin/git version
+2026-12-14T08:36:17.2430217Z git version 2.56.1
+2026-12-14T08:36:17.2471707Z Temporarily overriding HOME='/home/runner/work/_temp/2dc46764-2086-4c5e-ab00-0c8777edc62f' before making global git config changes
+2026-12-14T08:36:17.2475563Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:36:17.2479089Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/RuntimeContract
+2026-12-14T08:36:17.2554696Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:36:17.2597779Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:36:17.2925433Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:36:17.2969903Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:36:17.3269209Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:36:17.3328740Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:36:17.3761549Z Post job cleanup.
+2026-12-14T08:36:17.4666995Z [command]/usr/bin/git version
+2026-12-14T08:36:17.4717184Z git version 2.56.1
+2026-12-14T08:36:17.4763099Z Temporarily overriding HOME='/home/runner/work/_temp/b71adc54-ecfc-43ef-b686-e3cb78cb6915' before making global git config changes
+2026-12-14T08:36:17.4764706Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:36:17.4770565Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/Runtime
+2026-12-14T08:36:17.4822200Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:36:17.4877211Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:36:17.5204038Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:36:17.5245645Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:36:17.5565567Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:36:17.5607835Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:36:17.6075177Z Post job cleanup.
+2026-12-14T08:36:17.6963342Z [command]/usr/bin/git version
+2026-12-14T08:36:17.7011984Z git version 2.56.1
+2026-12-14T08:36:17.7085445Z Temporarily overriding HOME='/home/runner/work/_temp/59c21447-7305-4dcf-b837-e220784de47e' before making global git config changes
+2026-12-14T08:36:17.7086876Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:36:17.7095564Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/CohortSystem
+2026-12-14T08:36:17.7138459Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:36:17.7181237Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:36:17.7589963Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:36:17.7640842Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:36:17.7924598Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:36:17.7972669Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:36:17.8438593Z Post job cleanup.
+2026-12-14T08:36:17.9344299Z [command]/usr/bin/git version
+2026-12-14T08:36:17.9425816Z git version 2.56.1
+2026-12-14T08:36:17.9469571Z Temporarily overriding HOME='/home/runner/work/_temp/53506dfa-1223-4bc7-ad82-6835c08cf0a2' before making global git config changes
+2026-12-14T08:36:17.9470866Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:36:17.9476529Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/CanvasSystem
+2026-12-14T08:36:17.9520901Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:36:17.9565123Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:36:17.9875413Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:36:17.9931828Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:36:18.0246509Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:36:18.0311845Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:36:18.0762727Z Post job cleanup.
+2026-12-14T08:36:18.1668883Z [command]/usr/bin/git version
+2026-12-14T08:36:18.1747835Z git version 2.56.1
+2026-12-14T08:36:18.1788586Z Temporarily overriding HOME='/home/runner/work/_temp/f74a2374-415e-450d-aa31-28e95eafebed' before making global git config changes
+2026-12-14T08:36:18.1789980Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:36:18.1793881Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/InstalledSystem
+2026-12-14T08:36:18.1839450Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:36:18.1880043Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:36:18.2185307Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:36:18.2235434Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:36:18.2510918Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:36:18.2562910Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:36:18.3033315Z Post job cleanup.
+2026-12-14T08:36:18.3951789Z [command]/usr/bin/git version
+2026-12-14T08:36:18.3999529Z git version 2.56.1
+2026-12-14T08:36:18.4039315Z Temporarily overriding HOME='/home/runner/work/_temp/87edc701-5ba5-4005-b3f2-c419adf5194b' before making global git config changes
+2026-12-14T08:36:18.4040638Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T08:36:18.4044705Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities
+2026-12-14T08:36:18.4088545Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T08:36:18.4128850Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T08:36:18.4441621Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T08:36:18.4478059Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T08:36:18.4785911Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T08:36:18.4843728Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T08:36:18.5283608Z Cleaning up orphan processes
+2026-12-14T08:36:18.5744114Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

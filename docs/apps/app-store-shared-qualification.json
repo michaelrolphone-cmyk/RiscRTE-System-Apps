@@ -1,0 +1,474 @@
+{
+  "schema": 1,
+  "qualification_date": "2026-12-13",
+  "task_id": "782562f6-2dc7-424b-8474-01d2fc489672",
+  "existing_integration_pr": 255,
+  "source": {
+    "system": {
+      "revision": "6e4c78a0a6f8e45bb42806ffed7494e832f883ee",
+      "tree": "45865057abedf05e8b0e96da153f5a5b099ab440",
+      "original_app_store_revision": "8a52d47dbc634bc0bf112a46872e12670a15767c",
+      "ancestry_merge": "0973ee53f32ab6e2277ff8bb2dc28f9ab7164471"
+    },
+    "runtime": "13eca114cb58469cf6004fafc3da84fbd9d29beb",
+    "utilities": "e817612532beb613376d69a502cd1e11b94ac8c4",
+    "clean_build_inputs": true
+  },
+  "evidence_paths_relative_to": "app-store qualification artifact root (the local validation/app-store/qualified directory)",
+  "native": {
+    "files": {
+      "application": {
+        "path": "target/packages/app_store/app_store.elf",
+        "sha256": "d08c36b16fbd98652764bad3f5a4c6b1aa89889803f3de604b07d0b563b251d1",
+        "bytes": 86992
+      },
+      "manifest": {
+        "path": "target/packages/app_store/app_store.json",
+        "sha256": "b04fdda6d802f43518bf7e42107289b489c1dca17a0f98e5481e17ff9a6133b0",
+        "bytes": 1464
+      },
+      "original": {
+        "path": "target/debug/app_store.elf",
+        "sha256": "d08c36b16fbd98652764bad3f5a4c6b1aa89889803f3de604b07d0b563b251d1",
+        "bytes": 86992
+      },
+      "build_receipt": {
+        "path": "target/receipt.json",
+        "sha256": "68f76331412301050fa8103e0836b46ea50426146ef0e54cebb7c39614762303",
+        "bytes": 111861
+      },
+      "symbol_evidence": {
+        "path": "target/resident-ui.json",
+        "sha256": "a8d63ec67287a037fca83e59730f504cc06077124da76031c3bab9223b9914d5",
+        "bytes": 231
+      }
+    },
+    "compiler": "xtensa-esp32s3-elf-gcc (crosstool-NG esp-2021r2-patch5) 8.4.0",
+    "reproducibility": {
+      "sha256": "d08c36b16fbd98652764bad3f5a4c6b1aa89889803f3de604b07d0b563b251d1",
+      "size_bytes": 86992,
+      "identical": true
+    },
+    "resident_ui": {
+      "role": "foreground",
+      "descriptor_api": 1,
+      "descriptor_size": 16,
+      "original_stage": "link-output-before-metadata-compaction",
+      "metadata_compacted": false,
+      "symbol_evidence": {
+        "d08c36b16fbd98652764bad3f5a4c6b1aa89889803f3de604b07d0b563b251d1": {
+          "path": "debug/app_store.elf",
+          "sha256": "d08c36b16fbd98652764bad3f5a4c6b1aa89889803f3de604b07d0b563b251d1"
+        }
+      },
+      "symbol_evidence_sha256": "d08c36b16fbd98652764bad3f5a4c6b1aa89889803f3de604b07d0b563b251d1",
+      "quick_renderers": [],
+      "compiled_quick_implementation": false
+    },
+    "exports": [
+      "app_main",
+      "risc_resident_app_descriptor_v1"
+    ],
+    "imports": [
+      "memchr",
+      "memcmp",
+      "memcpy",
+      "memset",
+      "risc_runtime_get_api",
+      "snprintf",
+      "strcmp",
+      "strlen",
+      "strncmp"
+    ],
+    "selected_runtime_validator": true,
+    "selections": {
+      "watch": {
+        "sha256": "d08c36b16fbd98652764bad3f5a4c6b1aa89889803f3de604b07d0b563b251d1",
+        "manifest_sha256": "b04fdda6d802f43518bf7e42107289b489c1dca17a0f98e5481e17ff9a6133b0"
+      },
+      "wave": {
+        "sha256": "d08c36b16fbd98652764bad3f5a4c6b1aa89889803f3de604b07d0b563b251d1",
+        "manifest_sha256": "b04fdda6d802f43518bf7e42107289b489c1dca17a0f98e5481e17ff9a6133b0"
+      },
+      "x4": {
+        "sha256": "d08c36b16fbd98652764bad3f5a4c6b1aa89889803f3de604b07d0b563b251d1",
+        "manifest_sha256": "b04fdda6d802f43518bf7e42107289b489c1dca17a0f98e5481e17ff9a6133b0"
+      }
+    }
+  },
+  "tests": [
+    {
+      "suite": "controller",
+      "mode": "normal",
+      "status": "passed",
+      "cases": 57,
+      "receipt": "controller-normal/receipt.json",
+      "receipt_sha256": "a529477e92fce69ee61eb451e394230e51794827d76339044aa52a84706af3cb",
+      "matched_current_system_inputs": {
+        "test/app_store_scene/controller_test.c": "7aea57de6ec4a1bb4eb29a84924c03d52e13a057c2e542635a8a8d3e392cd4fa",
+        "Apps/app_store_controller.h": "44e95dc2d296cb087f50a966f7508adc2874b64d58ed352b9500fa7c3cf98cd0",
+        "lib/PortableApps/include/RiscRuntimeV1.h": "6e114c69b4de04a8faa254d89e92143b11549824f53d63b8e75d7e09cd216387",
+        "lib/PortableApps/include/SoftwareUpdateV1.h": "42ed3027d62443d398432956264920cf7341bb9800dea4602a143d712806ca3d",
+        "lib/PortableApps/include/PortableWifiSavedNetwork.h": "9d61ddb8d6f5741e731c4b78123afeaf904a6447103b7231bc1d70842dd7e9ea",
+        "lib/PortableApps/include/PortableWifiCredentials.h": "a6fd61ac64d3607de04b01185633fe9653678df73a467c22e458f9cc43393d29",
+        "lib/PortableApps/include/RiscKeyValueV1.h": "0e73bf29c402be030baf52f5b2b324f5b872549cdf58aa31f45b72bd70977179",
+        "lib/PortableApps/include/WifiApi.h": "eddb48c2e4284a592f32a540e10e02572bf251e3145783e9083278afd1aa0159",
+        "lib/PortableApps/include/RiscRadioScanV1.h": "696227eecfd124f941023673680e0a15917d5b03c8f769756ed12ec34f7ccc9b",
+        "lib/PortableApps/include/RiscRadioAsyncV1.h": "2b5a916cfe9e1fb6520043c2b8f3e8c13ea8e022166fcbdfa6b50ce691ebfe48",
+        "lib/PortableApps/include/PortableRadioPolicy.h": "560cf6d492bcf3453b2ee260e6e4dfa102afece7fb1d406a77f2fa32465d1ae3",
+        "lib/PortableApps/include/PortableQuickPreferences.h": "bc0de08849d553da4049cee1608d765db1f48d89aa27524094088ea31d8b1b91",
+        "Apps/app_store_presenter.inc": "d9979bb7f4c6dc4ad7559f769f925faf6bce93302b965036e84aa2b3ea9bfc67",
+        "sdk/app/RiscSceneComponentsV1.h": "763cd3595cee36ea6f399aefad0eb75e5b0c8cadc11c286e480bc7ccc87b84ce",
+        "sdk/app/RiscSceneLifecycleV1.h": "52a3d5dcfc6a9be8d598e0c93bf9bf6c6f824674280ef03ee0c0043a01eb31f5",
+        "sdk/app/RiscSceneV1.h": "11d99e7e2cb1b598c53fba42ca19681bf4a68cc90e223cc8a7fbe391ff7d3b24",
+        "scripts/test_app_store_scene.py": "2be5d5a8e488e88b093825613ce280959a383c8cde92caef7725060f137c40ea"
+      }
+    },
+    {
+      "suite": "controller",
+      "mode": "sanitized",
+      "status": "passed",
+      "cases": 57,
+      "receipt": "controller-sanitized/receipt.json",
+      "receipt_sha256": "9513e15976c433d39de784631d8253609d190a08c18a1c8899a9c97d33d41baa",
+      "matched_current_system_inputs": {
+        "test/app_store_scene/controller_test.c": "7aea57de6ec4a1bb4eb29a84924c03d52e13a057c2e542635a8a8d3e392cd4fa",
+        "Apps/app_store_controller.h": "44e95dc2d296cb087f50a966f7508adc2874b64d58ed352b9500fa7c3cf98cd0",
+        "lib/PortableApps/include/RiscRuntimeV1.h": "6e114c69b4de04a8faa254d89e92143b11549824f53d63b8e75d7e09cd216387",
+        "lib/PortableApps/include/SoftwareUpdateV1.h": "42ed3027d62443d398432956264920cf7341bb9800dea4602a143d712806ca3d",
+        "lib/PortableApps/include/PortableWifiSavedNetwork.h": "9d61ddb8d6f5741e731c4b78123afeaf904a6447103b7231bc1d70842dd7e9ea",
+        "lib/PortableApps/include/PortableWifiCredentials.h": "a6fd61ac64d3607de04b01185633fe9653678df73a467c22e458f9cc43393d29",
+        "lib/PortableApps/include/RiscKeyValueV1.h": "0e73bf29c402be030baf52f5b2b324f5b872549cdf58aa31f45b72bd70977179",
+        "lib/PortableApps/include/WifiApi.h": "eddb48c2e4284a592f32a540e10e02572bf251e3145783e9083278afd1aa0159",
+        "lib/PortableApps/include/RiscRadioScanV1.h": "696227eecfd124f941023673680e0a15917d5b03c8f769756ed12ec34f7ccc9b",
+        "lib/PortableApps/include/RiscRadioAsyncV1.h": "2b5a916cfe9e1fb6520043c2b8f3e8c13ea8e022166fcbdfa6b50ce691ebfe48",
+        "lib/PortableApps/include/PortableRadioPolicy.h": "560cf6d492bcf3453b2ee260e6e4dfa102afece7fb1d406a77f2fa32465d1ae3",
+        "lib/PortableApps/include/PortableQuickPreferences.h": "bc0de08849d553da4049cee1608d765db1f48d89aa27524094088ea31d8b1b91",
+        "Apps/app_store_presenter.inc": "d9979bb7f4c6dc4ad7559f769f925faf6bce93302b965036e84aa2b3ea9bfc67",
+        "sdk/app/RiscSceneComponentsV1.h": "763cd3595cee36ea6f399aefad0eb75e5b0c8cadc11c286e480bc7ccc87b84ce",
+        "sdk/app/RiscSceneLifecycleV1.h": "52a3d5dcfc6a9be8d598e0c93bf9bf6c6f824674280ef03ee0c0043a01eb31f5",
+        "sdk/app/RiscSceneV1.h": "11d99e7e2cb1b598c53fba42ca19681bf4a68cc90e223cc8a7fbe391ff7d3b24",
+        "scripts/test_app_store_scene.py": "2be5d5a8e488e88b093825613ce280959a383c8cde92caef7725060f137c40ea"
+      }
+    },
+    {
+      "suite": "inventory",
+      "mode": "normal",
+      "status": "passed",
+      "cases": 43,
+      "receipt": "inventory-normal/receipt.json",
+      "receipt_sha256": "2e73fadd30f03051793376e0db5cf47028cb48be63a6ea557f0af9a238dc2593",
+      "matched_current_system_inputs": {
+        "Apps/app_store_inventory.c": "39fdf586d8b2a547bc81f85c86053cee6a15ad716f43bd961c157c5edb529e29",
+        "lib/PortableApps/include/InstalledAppsProvisionV1.h": "6563f0e6c48fb22dc8fbcdddaf2f61f2e03e19086e738fcbb17c6e2d46698be5",
+        "test/app_store_inventory/controller_test.c": "c171fc99f31d5fadf980b8c1d8b54e68c3b0dfbeec010b84f8a5d2c87aeb230e",
+        "lib/PortableApps/include/InstalledAppsV1.h": "0575bfdc3d54ca9430cc9689ca536384013a0e40b24c9002c28abfe2cc3f5d00",
+        "lib/PortableApps/include/InstalledAppsFeedV1.h": "351e0b19e53fee1d58c411791f65ea57d74e18e101f56e14b3e75b288f1d55cd",
+        "lib/PortableApps/include/SoftwareUpdateV1.h": "42ed3027d62443d398432956264920cf7341bb9800dea4602a143d712806ca3d",
+        "Apps/app_store_inventory.h": "c478e21ee3a2f22caf373ad1324e6556d2312c7c91f52b88fc0972b91264f82e",
+        "scripts/test_app_store_inventory.py": "c815d9adb7b88833ce2ffdae826da31aa8265e393561bdc5193e3b3cbbe23114"
+      }
+    },
+    {
+      "suite": "inventory",
+      "mode": "sanitized",
+      "status": "passed",
+      "cases": 43,
+      "receipt": "inventory-sanitized/receipt.json",
+      "receipt_sha256": "509cc17c589fb17c3dabacfc89f1108b1b1bff9a0b0cfd0f083cb3b4a5e38975",
+      "matched_current_system_inputs": {
+        "lib/PortableApps/include/InstalledAppsV1.h": "0575bfdc3d54ca9430cc9689ca536384013a0e40b24c9002c28abfe2cc3f5d00",
+        "lib/PortableApps/include/InstalledAppsFeedV1.h": "351e0b19e53fee1d58c411791f65ea57d74e18e101f56e14b3e75b288f1d55cd",
+        "lib/PortableApps/include/SoftwareUpdateV1.h": "42ed3027d62443d398432956264920cf7341bb9800dea4602a143d712806ca3d",
+        "test/app_store_inventory/controller_test.c": "c171fc99f31d5fadf980b8c1d8b54e68c3b0dfbeec010b84f8a5d2c87aeb230e",
+        "Apps/app_store_inventory.c": "39fdf586d8b2a547bc81f85c86053cee6a15ad716f43bd961c157c5edb529e29",
+        "lib/PortableApps/include/InstalledAppsProvisionV1.h": "6563f0e6c48fb22dc8fbcdddaf2f61f2e03e19086e738fcbb17c6e2d46698be5",
+        "Apps/app_store_inventory.h": "c478e21ee3a2f22caf373ad1324e6556d2312c7c91f52b88fc0972b91264f82e",
+        "scripts/test_app_store_inventory.py": "c815d9adb7b88833ce2ffdae826da31aa8265e393561bdc5193e3b3cbbe23114"
+      }
+    },
+    {
+      "suite": "ble",
+      "mode": "normal",
+      "status": "passed",
+      "cases": 18,
+      "receipt": "ble-normal/receipt.json",
+      "receipt_sha256": "6fc44d32d4f0a3f5b0b8eeda53886924ae77c7ce18d54f13a8196e9e65a7e981",
+      "matched_current_system_inputs": {
+        "test/app_store_background/controller_test.c": "8131f548bc511cfcf0614c64fcb1fd2dd9fa48fedb511432fd6c13115dbdd177",
+        "Apps/app_store_background.h": "38ffac1b845074f006c51fc360cd104bd994d3bc6fba87e85f8bbd6cc235c864"
+      }
+    },
+    {
+      "suite": "ble",
+      "mode": "sanitized",
+      "status": "passed",
+      "cases": 18,
+      "receipt": "ble-sanitized/receipt.json",
+      "receipt_sha256": "ea5ee52f8c37e7232e1eb55e126b5da29de48fc00720727e7545aac2d142be0f",
+      "matched_current_system_inputs": {
+        "test/app_store_background/controller_test.c": "8131f548bc511cfcf0614c64fcb1fd2dd9fa48fedb511432fd6c13115dbdd177",
+        "Apps/app_store_background.h": "38ffac1b845074f006c51fc360cd104bd994d3bc6fba87e85f8bbd6cc235c864"
+      }
+    },
+    {
+      "suite": "main-loop",
+      "mode": "normal",
+      "status": "passed",
+      "cases": 11,
+      "receipt": "main-loop-normal/receipt.json",
+      "receipt_sha256": "a97e7dfa0dd9ab0c5cb71a7c970159fde0cb30eec7c6fb36d92bd128cdb5d7c8",
+      "matched_current_system_inputs": {
+        "Apps/app_store_inventory.c": "39fdf586d8b2a547bc81f85c86053cee6a15ad716f43bd961c157c5edb529e29",
+        "Apps/app_store_inventory.h": "c478e21ee3a2f22caf373ad1324e6556d2312c7c91f52b88fc0972b91264f82e",
+        "Apps/app_store_scene_background.c": "8dc14f23097d56aec0350da758c2eb2143b72941a1d4bc80c4b33704587d0836",
+        "Apps/app_store_scene_background.h": "d1bc6930b093d9a5aef7f0bef6fc482d7b80d4e82609fc2841483eaef765e22a",
+        "Apps/shared_scene_background.inc": "d2720add22374f4b8758a59c1c928b75831cd5cc6986f61f805cda080ef7f0fb",
+        "Apps/app_store_controller.h": "44e95dc2d296cb087f50a966f7508adc2874b64d58ed352b9500fa7c3cf98cd0",
+        "Apps/app_store_presenter.inc": "d9979bb7f4c6dc4ad7559f769f925faf6bce93302b965036e84aa2b3ea9bfc67",
+        "Apps/app_store_scene.c": "54f7a4503ecbe4724b12d633e5786a37639dd77011426ed6733491c7be06f864",
+        "Apps/files_scene_effects.h": "f349480fc57f02bafbaf244b04cf61a9b9efa0c1129231dca6c989d801242cb3",
+        "test/app_store_scene/main_loop_test.c": "75e916f530cc2da9ea6a424149f09a2261daff65e3218a5257b6eec1fc1c0307",
+        "scripts/test_app_store_main_loop.py": "63abc4c84825715e4cdb2b76b97d923b77d9b630192bfd44b78a49bba1de4b16"
+      }
+    },
+    {
+      "suite": "main-loop",
+      "mode": "sanitized",
+      "status": "passed",
+      "cases": 11,
+      "receipt": "main-loop-sanitized/receipt.json",
+      "receipt_sha256": "0eb45c3adbf594c7a8eb0f861f7aad08a6430e7a6f6435841bb34595ac1100f0",
+      "matched_current_system_inputs": {
+        "Apps/app_store_inventory.c": "39fdf586d8b2a547bc81f85c86053cee6a15ad716f43bd961c157c5edb529e29",
+        "Apps/app_store_inventory.h": "c478e21ee3a2f22caf373ad1324e6556d2312c7c91f52b88fc0972b91264f82e",
+        "Apps/app_store_scene_background.c": "8dc14f23097d56aec0350da758c2eb2143b72941a1d4bc80c4b33704587d0836",
+        "Apps/app_store_scene_background.h": "d1bc6930b093d9a5aef7f0bef6fc482d7b80d4e82609fc2841483eaef765e22a",
+        "Apps/shared_scene_background.inc": "d2720add22374f4b8758a59c1c928b75831cd5cc6986f61f805cda080ef7f0fb",
+        "Apps/app_store_controller.h": "44e95dc2d296cb087f50a966f7508adc2874b64d58ed352b9500fa7c3cf98cd0",
+        "Apps/app_store_presenter.inc": "d9979bb7f4c6dc4ad7559f769f925faf6bce93302b965036e84aa2b3ea9bfc67",
+        "Apps/app_store_scene.c": "54f7a4503ecbe4724b12d633e5786a37639dd77011426ed6733491c7be06f864",
+        "Apps/files_scene_effects.h": "f349480fc57f02bafbaf244b04cf61a9b9efa0c1129231dca6c989d801242cb3",
+        "test/app_store_scene/main_loop_test.c": "75e916f530cc2da9ea6a424149f09a2261daff65e3218a5257b6eec1fc1c0307",
+        "scripts/test_app_store_main_loop.py": "63abc4c84825715e4cdb2b76b97d923b77d9b630192bfd44b78a49bba1de4b16"
+      }
+    },
+    {
+      "suite": "contexts",
+      "mode": "normal",
+      "status": "passed",
+      "cases": 18,
+      "receipt": "contexts-normal/receipt.json",
+      "receipt_sha256": "48cc3da8e8ed30fed514ca01ce5f2447276f0331106ac70fbbd3dbc725f0b0ea",
+      "matched_current_system_inputs": {
+        "test/app_store_scene/context_root_test.c": "2fda5055cb0ce3987d398e0fc8a2b40ebdf5ba6c041120c4bb39ce43182b7b38",
+        "test/app_store_scene/main_loop_test.c": "75e916f530cc2da9ea6a424149f09a2261daff65e3218a5257b6eec1fc1c0307",
+        "Apps/app_store_scene.c": "54f7a4503ecbe4724b12d633e5786a37639dd77011426ed6733491c7be06f864",
+        "Apps/app_store_controller.h": "44e95dc2d296cb087f50a966f7508adc2874b64d58ed352b9500fa7c3cf98cd0",
+        "Apps/app_store_inventory.h": "c478e21ee3a2f22caf373ad1324e6556d2312c7c91f52b88fc0972b91264f82e",
+        "Apps/app_store_scene_background.h": "d1bc6930b093d9a5aef7f0bef6fc482d7b80d4e82609fc2841483eaef765e22a",
+        "Apps/files_scene_effects.h": "f349480fc57f02bafbaf244b04cf61a9b9efa0c1129231dca6c989d801242cb3",
+        "Apps/app_store_presenter.inc": "d9979bb7f4c6dc4ad7559f769f925faf6bce93302b965036e84aa2b3ea9bfc67",
+        "Apps/app_store_scene_background.c": "8dc14f23097d56aec0350da758c2eb2143b72941a1d4bc80c4b33704587d0836",
+        "Apps/shared_scene_background.inc": "d2720add22374f4b8758a59c1c928b75831cd5cc6986f61f805cda080ef7f0fb",
+        "Apps/app_store_inventory.c": "39fdf586d8b2a547bc81f85c86053cee6a15ad716f43bd961c157c5edb529e29"
+      }
+    },
+    {
+      "suite": "contexts",
+      "mode": "sanitized",
+      "status": "passed",
+      "cases": 18,
+      "receipt": "contexts-sanitized/receipt.json",
+      "receipt_sha256": "14af96c93dd7c5b543f0d42491c704cf3e7d0b57df2d4e28677bfd2d94fcba12",
+      "matched_current_system_inputs": {
+        "test/app_store_scene/context_root_test.c": "2fda5055cb0ce3987d398e0fc8a2b40ebdf5ba6c041120c4bb39ce43182b7b38",
+        "test/app_store_scene/main_loop_test.c": "75e916f530cc2da9ea6a424149f09a2261daff65e3218a5257b6eec1fc1c0307",
+        "Apps/app_store_scene.c": "54f7a4503ecbe4724b12d633e5786a37639dd77011426ed6733491c7be06f864",
+        "Apps/app_store_controller.h": "44e95dc2d296cb087f50a966f7508adc2874b64d58ed352b9500fa7c3cf98cd0",
+        "Apps/app_store_inventory.h": "c478e21ee3a2f22caf373ad1324e6556d2312c7c91f52b88fc0972b91264f82e",
+        "Apps/app_store_scene_background.h": "d1bc6930b093d9a5aef7f0bef6fc482d7b80d4e82609fc2841483eaef765e22a",
+        "Apps/files_scene_effects.h": "f349480fc57f02bafbaf244b04cf61a9b9efa0c1129231dca6c989d801242cb3",
+        "Apps/app_store_presenter.inc": "d9979bb7f4c6dc4ad7559f769f925faf6bce93302b965036e84aa2b3ea9bfc67",
+        "Apps/app_store_scene_background.c": "8dc14f23097d56aec0350da758c2eb2143b72941a1d4bc80c4b33704587d0836",
+        "Apps/shared_scene_background.inc": "d2720add22374f4b8758a59c1c928b75831cd5cc6986f61f805cda080ef7f0fb",
+        "Apps/app_store_inventory.c": "39fdf586d8b2a547bc81f85c86053cee6a15ad716f43bd961c157c5edb529e29"
+      }
+    },
+    {
+      "suite": "runtime",
+      "mode": "normal",
+      "status": "passed",
+      "cases": 18,
+      "receipt": "runtime-normal/receipt.json",
+      "receipt_sha256": "eb894b58c6800423340d3ee3d96c5feba6842f5ad64560f6766335359bf39918",
+      "matched_current_system_inputs": {
+        "Apps/app_store_controller.h": "44e95dc2d296cb087f50a966f7508adc2874b64d58ed352b9500fa7c3cf98cd0",
+        "Apps/app_store_inventory.c": "39fdf586d8b2a547bc81f85c86053cee6a15ad716f43bd961c157c5edb529e29",
+        "Apps/app_store_inventory.h": "c478e21ee3a2f22caf373ad1324e6556d2312c7c91f52b88fc0972b91264f82e",
+        "Apps/app_store_presenter.inc": "d9979bb7f4c6dc4ad7559f769f925faf6bce93302b965036e84aa2b3ea9bfc67",
+        "Apps/app_store_scene.c": "54f7a4503ecbe4724b12d633e5786a37639dd77011426ed6733491c7be06f864",
+        "Apps/app_store_scene_background.c": "8dc14f23097d56aec0350da758c2eb2143b72941a1d4bc80c4b33704587d0836",
+        "Apps/app_store_scene_background.h": "d1bc6930b093d9a5aef7f0bef6fc482d7b80d4e82609fc2841483eaef765e22a",
+        "Apps/files_scene_effects.h": "f349480fc57f02bafbaf244b04cf61a9b9efa0c1129231dca6c989d801242cb3",
+        "Apps/shared_scene_background.inc": "d2720add22374f4b8758a59c1c928b75831cd5cc6986f61f805cda080ef7f0fb",
+        "Services/canvas_host/canvas_frames.h": "d5bcc750b7b3dfbdea9cb5a8b1e6fe5b37c5d6328dc14a03b4d1554e1483203c",
+        "Services/canvas_host/canvas_geometry.h": "457d3d2eb1e046726906ae5f177ddd1c61898eef16b7049e81cca72d7a6b400f",
+        "Services/canvas_host/canvas_provider.h": "4ac5d578f8ded96d3b53e74c2be14b58b567221ccbd7e6fab56ac099910cb4bd",
+        "Services/canvas_host/canvas_snapshot.h": "f8228b65ccffadb0f90b261ab3fc7ad2a790d306500c9161267e38646de93916",
+        "Services/scene_host/components.inc": "1633d1aab1b6dc0c269ae18439efd816ec9a0feddbf1823d4b3025b7eaae573a",
+        "Services/scene_host/fonts/components.inc": "28b6fd58ac4ccd2a923f441862f80d3eb6d80284e50fe1b00ef88d367a979774",
+        "Services/scene_host/fonts/document_icons.inc": "ae101b0fd441bb6e9caa14d30f7431a2c116ad3c7d04e2e91d5cb41dc130b949",
+        "Services/scene_host/fonts/telemetry.inc": "928e6c01d863767a2fbb641963a8c9f63e76243c95d52208caaa62961909f7a6",
+        "Services/scene_host/fonts/telemetry_icons.inc": "3150daa22df5e206398ca766ee456ff912001bdd164e05e995fbabc0119f79c5",
+        "Services/scene_host/fonts/text.inc": "0a5effa6e62d08d8a32c827a996c9527f70d2dfc14fdb606391817e52224c89b",
+        "Services/scene_host/glyphs.inc": "5f3e8fa90c8852b241f16dd4aad5957392bad468f7aa31b61b5445ea05fe5760",
+        "Services/scene_host/hold.inc": "024088c1cadb97627b1b299f870b66fe220496331c3407203683efbdb5df7f0d",
+        "Services/scene_host/hold_api.inc": "dbadc45d63326093a76340b5e5db689ad42e3d186aa00703db92ac44e1f8ca4f",
+        "Services/scene_host/host.c": "31c4162c8c04c315acfff66286d535eb6da5751467b66610e84d0544e3ac5441",
+        "Services/scene_host/keyboard.inc": "0f86d52efbfa570a7be7c3bd6aa313d0fc811284aae69d4f371a26e0ded5bc04",
+        "Services/scene_host/keyboard_compact.inc": "0388c5605ab8a6a15895caf44faa210e1e7c6539c0920fea757c7d03fb11da20",
+        "Services/scene_host/keyboard_paper.inc": "c748627b4ecc595b59ff2d28b86a25846266d7f9436aff0ca2ad712ab969c8c7",
+        "Services/scene_host/page.inc": "f3bc81c58261cd3028efc6089867ce5c8c7dbbc69d99b8f4e71a3a354556ca53",
+        "Services/scene_host/pointer.inc": "6e31283bdb191f42c79d456a510302d552f11274ed8489fcffffea73b8aefc29",
+        "Services/scene_host/pointer_api.inc": "01fe2b5f05251132e35a29eaf32666d3a7409657845983d4c48574af0c9cb303",
+        "Services/scene_host/pointer_gesture.h": "3f5a5ca85b89dd0422a21c5b5c6b728f9fca0f29dfa91bf11e6e3edca93cbabb",
+        "Services/scene_host/reading.inc": "77880b5ba0763e0b1f95c8b432755ef2e7ca6b47670179647ac54c9dac0b0ec8",
+        "Services/scene_host/scene_canvas.inc": "812fddfdbdfa655a59e9d1d903ec4fd4b2df85032a6bc5bcab47c737206829c8",
+        "Services/scene_host/telemetry.inc": "4978eb35a5317bc2995659a9d21e4a7189bee3d6b45d01fc06834ab3ed527a2b",
+        "Services/scene_host/telemetry_draw.inc": "9c65969119425d5956b350e501323820d1b353004939a725c8a79b7e658ce78f",
+        "Services/scene_profile/SceneProfileV1.h": "d687e02a50837161e833103006d93c179b22a063fa4ac3410b3e87e43ac66fc5",
+        "Services/scene_profile/profile.c": "ae72dc5de62ca7d212b46194406d4b4ce8a1be4767682efd8a4dce9ea2476c17",
+        "Services/text_input/SceneKeyboardV1.h": "f2f5c01d6e867926f5bec8fa776cb1d335263bafddfd415b8166c1c40427207c",
+        "scripts/test_app_store_runtime.py": "7fc8ec1a78e0d336c7829212f56dd3991e4a3174d8d530ddbd98083cef714d80",
+        "test/app_store_runtime/README.md": "1a5c751debb38af6a01b5838aca6bf5255eedc5a32782af6334f85d1bc193fc9",
+        "test/app_store_runtime/app.c": "a893208cbf4bd5c75bad85962fe6af25d558a92f1c0ea821682fc6e5630fd1f8",
+        "test/app_store_runtime/observer.h": "a4af78c21756c658b1477fe3c53662fc5012342379adf48bf01c2a50320fd833",
+        "test/app_store_runtime/provider.c": "60d8ca4205773b2d607300e56c7fe75731d6731ea79e3f741836629267300014",
+        "test/app_store_runtime/runtime_test.cpp": "8dc54b4903efef85d596f4cd9098286ce2fb27c6e847415fa1d7151fdfe9d64e"
+      }
+    },
+    {
+      "suite": "runtime",
+      "mode": "sanitized",
+      "status": "passed",
+      "cases": 18,
+      "receipt": "runtime-sanitized/receipt.json",
+      "receipt_sha256": "b32f8b3464eb89ac7dbef98c56d5578efe7b5fecd3007a00f2a5819204fd2384",
+      "matched_current_system_inputs": {
+        "Apps/app_store_controller.h": "44e95dc2d296cb087f50a966f7508adc2874b64d58ed352b9500fa7c3cf98cd0",
+        "Apps/app_store_inventory.c": "39fdf586d8b2a547bc81f85c86053cee6a15ad716f43bd961c157c5edb529e29",
+        "Apps/app_store_inventory.h": "c478e21ee3a2f22caf373ad1324e6556d2312c7c91f52b88fc0972b91264f82e",
+        "Apps/app_store_presenter.inc": "d9979bb7f4c6dc4ad7559f769f925faf6bce93302b965036e84aa2b3ea9bfc67",
+        "Apps/app_store_scene.c": "54f7a4503ecbe4724b12d633e5786a37639dd77011426ed6733491c7be06f864",
+        "Apps/app_store_scene_background.c": "8dc14f23097d56aec0350da758c2eb2143b72941a1d4bc80c4b33704587d0836",
+        "Apps/app_store_scene_background.h": "d1bc6930b093d9a5aef7f0bef6fc482d7b80d4e82609fc2841483eaef765e22a",
+        "Apps/files_scene_effects.h": "f349480fc57f02bafbaf244b04cf61a9b9efa0c1129231dca6c989d801242cb3",
+        "Apps/shared_scene_background.inc": "d2720add22374f4b8758a59c1c928b75831cd5cc6986f61f805cda080ef7f0fb",
+        "Services/canvas_host/canvas_frames.h": "d5bcc750b7b3dfbdea9cb5a8b1e6fe5b37c5d6328dc14a03b4d1554e1483203c",
+        "Services/canvas_host/canvas_geometry.h": "457d3d2eb1e046726906ae5f177ddd1c61898eef16b7049e81cca72d7a6b400f",
+        "Services/canvas_host/canvas_provider.h": "4ac5d578f8ded96d3b53e74c2be14b58b567221ccbd7e6fab56ac099910cb4bd",
+        "Services/canvas_host/canvas_snapshot.h": "f8228b65ccffadb0f90b261ab3fc7ad2a790d306500c9161267e38646de93916",
+        "Services/scene_host/components.inc": "1633d1aab1b6dc0c269ae18439efd816ec9a0feddbf1823d4b3025b7eaae573a",
+        "Services/scene_host/fonts/components.inc": "28b6fd58ac4ccd2a923f441862f80d3eb6d80284e50fe1b00ef88d367a979774",
+        "Services/scene_host/fonts/document_icons.inc": "ae101b0fd441bb6e9caa14d30f7431a2c116ad3c7d04e2e91d5cb41dc130b949",
+        "Services/scene_host/fonts/telemetry.inc": "928e6c01d863767a2fbb641963a8c9f63e76243c95d52208caaa62961909f7a6",
+        "Services/scene_host/fonts/telemetry_icons.inc": "3150daa22df5e206398ca766ee456ff912001bdd164e05e995fbabc0119f79c5",
+        "Services/scene_host/fonts/text.inc": "0a5effa6e62d08d8a32c827a996c9527f70d2dfc14fdb606391817e52224c89b",
+        "Services/scene_host/glyphs.inc": "5f3e8fa90c8852b241f16dd4aad5957392bad468f7aa31b61b5445ea05fe5760",
+        "Services/scene_host/hold.inc": "024088c1cadb97627b1b299f870b66fe220496331c3407203683efbdb5df7f0d",
+        "Services/scene_host/hold_api.inc": "dbadc45d63326093a76340b5e5db689ad42e3d186aa00703db92ac44e1f8ca4f",
+        "Services/scene_host/host.c": "31c4162c8c04c315acfff66286d535eb6da5751467b66610e84d0544e3ac5441",
+        "Services/scene_host/keyboard.inc": "0f86d52efbfa570a7be7c3bd6aa313d0fc811284aae69d4f371a26e0ded5bc04",
+        "Services/scene_host/keyboard_compact.inc": "0388c5605ab8a6a15895caf44faa210e1e7c6539c0920fea757c7d03fb11da20",
+        "Services/scene_host/keyboard_paper.inc": "c748627b4ecc595b59ff2d28b86a25846266d7f9436aff0ca2ad712ab969c8c7",
+        "Services/scene_host/page.inc": "f3bc81c58261cd3028efc6089867ce5c8c7dbbc69d99b8f4e71a3a354556ca53",
+        "Services/scene_host/pointer.inc": "6e31283bdb191f42c79d456a510302d552f11274ed8489fcffffea73b8aefc29",
+        "Services/scene_host/pointer_api.inc": "01fe2b5f05251132e35a29eaf32666d3a7409657845983d4c48574af0c9cb303",
+        "Services/scene_host/pointer_gesture.h": "3f5a5ca85b89dd0422a21c5b5c6b728f9fca0f29dfa91bf11e6e3edca93cbabb",
+        "Services/scene_host/reading.inc": "77880b5ba0763e0b1f95c8b432755ef2e7ca6b47670179647ac54c9dac0b0ec8",
+        "Services/scene_host/scene_canvas.inc": "812fddfdbdfa655a59e9d1d903ec4fd4b2df85032a6bc5bcab47c737206829c8",
+        "Services/scene_host/telemetry.inc": "4978eb35a5317bc2995659a9d21e4a7189bee3d6b45d01fc06834ab3ed527a2b",
+        "Services/scene_host/telemetry_draw.inc": "9c65969119425d5956b350e501323820d1b353004939a725c8a79b7e658ce78f",
+        "Services/scene_profile/SceneProfileV1.h": "d687e02a50837161e833103006d93c179b22a063fa4ac3410b3e87e43ac66fc5",
+        "Services/scene_profile/profile.c": "ae72dc5de62ca7d212b46194406d4b4ce8a1be4767682efd8a4dce9ea2476c17",
+        "Services/text_input/SceneKeyboardV1.h": "f2f5c01d6e867926f5bec8fa776cb1d335263bafddfd415b8166c1c40427207c",
+        "scripts/test_app_store_runtime.py": "7fc8ec1a78e0d336c7829212f56dd3991e4a3174d8d530ddbd98083cef714d80",
+        "test/app_store_runtime/README.md": "1a5c751debb38af6a01b5838aca6bf5255eedc5a32782af6334f85d1bc193fc9",
+        "test/app_store_runtime/app.c": "a893208cbf4bd5c75bad85962fe6af25d558a92f1c0ea821682fc6e5630fd1f8",
+        "test/app_store_runtime/observer.h": "a4af78c21756c658b1477fe3c53662fc5012342379adf48bf01c2a50320fd833",
+        "test/app_store_runtime/provider.c": "60d8ca4205773b2d607300e56c7fe75731d6731ea79e3f741836629267300014",
+        "test/app_store_runtime/runtime_test.cpp": "8dc54b4903efef85d596f4cd9098286ce2fb27c6e847415fa1d7151fdfe9d64e"
+      }
+    },
+    {
+      "suite": "shared-background",
+      "mode": "normal",
+      "status": "passed",
+      "cases": null,
+      "receipt": "shared-background-normal/receipt.json",
+      "receipt_sha256": "52d79e1ca7fd0db20354cfd14522d20be005282ed65e3b08b17c873b8e7bf340",
+      "matched_current_system_inputs": {
+        "test/ota_update_scene/background_test.c": "0fe75702852090343e2a293bdf545675c81f62e71840f8a5ca967fd27f4e0c10",
+        "Apps/ota_update_scene_background.c": "8cd90d1561a4292ccdc37bd70c8bcd9ec362870aed62ad2c9a10bd80da7d2bc5",
+        "Apps/ota_update_scene_background.h": "ea9694817074e211d482e94fdae747371ccd136b09f8dd88eb4d5978c7ba407b",
+        "Apps/shared_scene_background.inc": "d2720add22374f4b8758a59c1c928b75831cd5cc6986f61f805cda080ef7f0fb"
+      },
+      "canonical_controller_receipt": {
+        "path": "shared-background-normal/controller/receipt.json",
+        "sha256": "809047b1e71df5eb5e00ceafb251180278864da8a8d47eb69bcc5162bd5dc57e"
+      },
+      "case_groups": [
+        "67 canonical custody/UTC/capture cases",
+        "canonical automatic settings, partial failure, no-replay, workflow, sharing scenarios",
+        "15 civil authority/absence/error/custody cases",
+        "Firmware Update adapter pause/unsafe zero-I/O regression"
+      ]
+    },
+    {
+      "suite": "shared-background",
+      "mode": "sanitized",
+      "status": "passed",
+      "cases": null,
+      "receipt": "shared-background-sanitized/receipt.json",
+      "receipt_sha256": "b10423819dfe1130fc739715ddc25cb8f3970dc8b9d02489c76de799cacca01d",
+      "matched_current_system_inputs": {
+        "test/ota_update_scene/background_test.c": "0fe75702852090343e2a293bdf545675c81f62e71840f8a5ca967fd27f4e0c10",
+        "Apps/ota_update_scene_background.c": "8cd90d1561a4292ccdc37bd70c8bcd9ec362870aed62ad2c9a10bd80da7d2bc5",
+        "Apps/ota_update_scene_background.h": "ea9694817074e211d482e94fdae747371ccd136b09f8dd88eb4d5978c7ba407b",
+        "Apps/shared_scene_background.inc": "d2720add22374f4b8758a59c1c928b75831cd5cc6986f61f805cda080ef7f0fb"
+      },
+      "canonical_controller_receipt": {
+        "path": "shared-background-sanitized/controller/receipt.json",
+        "sha256": "a6a322335b78d5a8eb79676e8002c318558e3c04980585568ffa1a92fac95fac"
+      },
+      "case_groups": [
+        "67 canonical custody/UTC/capture cases",
+        "canonical automatic settings, partial failure, no-replay, workflow, sharing scenarios",
+        "15 civil authority/absence/error/custody cases",
+        "Firmware Update adapter pause/unsafe zero-I/O regression"
+      ]
+    }
+  ],
+  "independent_review": {
+    "status": "reported defects resolved; no further concrete defect found in focused source re-review",
+    "findings_resolved": [
+      "Defer Context storage acquisition until existing update custody is observed and safe",
+      "Settle update/inventory before bounded background close",
+      "Suppress resident checkpoint during capture and foreground radio/HTTP/storage custody"
+    ],
+    "reviewer_reran_tests": false
+  },
+  "scope": {
+    "actual_runtime_executed": true,
+    "actual_runtime_context_and_resident_integration": false,
+    "context_root_with_checked_endpoint_doubles": true,
+    "one_identical_target_app_across_modalities": true,
+    "original_elf_symbol_evidence_verified": true,
+    "compiled_quick_implementation": false,
+    "target_instruction_execution": false,
+    "product_admission": false,
+    "hardware_tested": false,
+    "frozen_historical_receipts_changed": false
+  }
+}

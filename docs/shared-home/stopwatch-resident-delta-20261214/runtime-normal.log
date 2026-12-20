@@ -1,0 +1,129 @@
+Stopwatch observed elapsed=0 running=1 writes=1
+Stopwatch observed elapsed=5000 running=0 writes=2
+actual Runtime Stopwatch 800x480 demand PASS inits=2 finis=2 actual-unloads=2 frames=6
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7f3aa754f500 kv=0x7ffda3505f08 utc=0x7ffda3506870 terminal=0 loaded=1 notice=RUNNING session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7f3aa754f500 kv=0x7ffda3505f08 utc=0x7ffda3506870 terminal=0 loaded=1 notice=PAUSED - APPROXIMATE session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Stopwatch observed elapsed=0 running=1 writes=1
+Stopwatch observed elapsed=5000 running=0 writes=2
+actual Runtime Stopwatch 800x480 retained-providers PASS inits=2 finis=2 actual-unloads=2 frames=6
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7fbda7d18500 kv=0x7ffc09025f58 utc=0x7ffc090268c0 terminal=0 loaded=1 notice=RUNNING session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7fbda7d18500 kv=0x7ffc09025f58 utc=0x7ffc090268c0 terminal=0 loaded=1 notice=PAUSED - APPROXIMATE session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+actual Runtime Stopwatch 800x480 no-ui PASS inits=2 finis=2 actual-unloads=2 frames=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=(nil) kv=(nil) utc=(nil) terminal=0 loaded=0 notice= session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=(nil) kv=(nil) utc=(nil) terminal=0 loaded=0 notice= session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Stopwatch observed elapsed=0 running=1 writes=1
+Stopwatch observed elapsed=3000 running=0 writes=2
+actual Runtime Stopwatch 240x240 demand PASS inits=2 finis=2 actual-unloads=2 frames=6
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7fbc63503500 kv=0x7ffea99f3fb8 utc=0x7ffea99f4920 terminal=0 loaded=1 notice=RUNNING session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7fbc63503500 kv=0x7ffea99f3fb8 utc=0x7ffea99f4920 terminal=0 loaded=1 notice=PAUSED - APPROXIMATE session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Stopwatch observed elapsed=0 running=1 writes=1
+Stopwatch observed elapsed=3000 running=0 writes=2
+actual Runtime Stopwatch 240x240 retained-providers PASS inits=2 finis=2 actual-unloads=2 frames=6
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7fe5d80b7500 kv=0x7ffc69317e48 utc=0x7ffc693187b0 terminal=0 loaded=1 notice=RUNNING session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7fe5d80b7500 kv=0x7ffc69317e48 utc=0x7ffc693187b0 terminal=0 loaded=1 notice=PAUSED - APPROXIMATE session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+actual Runtime Stopwatch 240x240 no-ui PASS inits=2 finis=2 actual-unloads=2 frames=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=(nil) kv=(nil) utc=(nil) terminal=0 loaded=0 notice= session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=(nil) kv=(nil) utc=(nil) terminal=0 loaded=0 notice= session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Stopwatch observed elapsed=0 running=1 writes=1
+Stopwatch observed elapsed=4000 running=0 writes=2
+actual Runtime Stopwatch 410x502 demand PASS inits=2 finis=2 actual-unloads=2 frames=6
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7fe8eb1df500 kv=0x7ffe350234c8 utc=0x7ffe35023e30 terminal=0 loaded=1 notice=RUNNING session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7fe8eb1df500 kv=0x7ffe350234c8 utc=0x7ffe35023e30 terminal=0 loaded=1 notice=PAUSED - APPROXIMATE session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Stopwatch observed elapsed=0 running=1 writes=1
+Stopwatch observed elapsed=4000 running=0 writes=2
+actual Runtime Stopwatch 410x502 retained-providers PASS inits=2 finis=2 actual-unloads=2 frames=6
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7fe343241500 kv=0x7ffc738a93c8 utc=0x7ffc738a9d30 terminal=0 loaded=1 notice=RUNNING session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7fe343241500 kv=0x7ffc738a93c8 utc=0x7ffc738a9d30 terminal=0 loaded=1 notice=PAUSED - APPROXIMATE session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+actual Runtime Stopwatch 410x502 no-ui PASS inits=2 finis=2 actual-unloads=2 frames=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=(nil) kv=(nil) utc=(nil) terminal=0 loaded=0 notice= session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=(nil) kv=(nil) utc=(nil) terminal=0 loaded=0 notice= session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned

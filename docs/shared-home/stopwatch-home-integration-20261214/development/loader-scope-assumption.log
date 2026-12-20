@@ -1,0 +1,4 @@
+Runtime: RTE_APP phase=entry
+event=1 value=1 role=1 time=81 frames=1 writes=0
+event=8 value=1 role=0 time=140 frames=2 writes=0
+runtime-test: /workspace/scratch/54ebd8356555/system-stopwatch-resident-integration/test/resident_app_delta/stopwatch_home_runtime.cpp:38: void canvas_resident_event(unsigned int, int): Assertion `role()==2&&++inits==1' failed.

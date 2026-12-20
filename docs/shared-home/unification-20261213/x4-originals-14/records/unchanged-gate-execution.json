@@ -1,0 +1,34 @@
+{
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/gate-source/System/scripts/assemble_shared_home_cohort.py",
+    "--cohort",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed",
+    "--plan",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/adoption-replay-springboard/plan.json",
+    "--home",
+    "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/application",
+    "--packages",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/adoption-replay-springboard/packages",
+    "--output",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/adoption-replay-springboard/assembly-fourteen-originals",
+    "--inputs",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/inputs",
+    "--bootfs-tools",
+    "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/Bootfs/scripts",
+    "--encoded-storage"
+  ],
+  "exit_code": 1,
+  "source_head": "0f537a5fc407e47dbf0f5b5fb6f32fb8fe2c3ba6",
+  "source_tree": "03a8aa8a6a7ede61a1fd6104dbbaf93ca92ae718",
+  "source_scripts_sha256": {
+    "scripts/assemble_shared_home_cohort.py": "81ad8f5012e51b327cdf3b4483e92766cd51c587c2cef9068b1274fe1bec3394",
+    "scripts/check_resident_ui_cohort.py": "7b8c41c7be55619fe1b8638bc4dd7360417950f1421d2ba0902d343f7bfcd0a5",
+    "scripts/compact_current_elf.py": "07936b7ccbc53809ef8d907b19d434b047e4b7e4a2a8501bd32bd9465f691d55"
+  },
+  "source_clean": true,
+  "plan_sha256": "aa934be6e5a47931e8f9e31a306fafdc48ca47e7e49b4e4712cd46c824f39634",
+  "log_sha256": "cbf7fe6a175224ff518e7b55a37d67d865d54583ab020d536cd0bbfb0e9a6a5f",
+  "output_written": false,
+  "next_failure": "x4/settings.elf internal: missing explicit original symbol evidence for Quick ownership"
+}

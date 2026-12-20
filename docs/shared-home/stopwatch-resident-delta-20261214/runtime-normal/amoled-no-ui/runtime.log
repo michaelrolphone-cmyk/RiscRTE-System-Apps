@@ -1,0 +1,13 @@
+actual Runtime Stopwatch 410x502 no-ui PASS inits=2 finis=2 actual-unloads=2 frames=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=(nil) kv=(nil) utc=(nil) terminal=0 loaded=0 notice= session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=(nil) kv=(nil) utc=(nil) terminal=0 loaded=0 notice= session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned

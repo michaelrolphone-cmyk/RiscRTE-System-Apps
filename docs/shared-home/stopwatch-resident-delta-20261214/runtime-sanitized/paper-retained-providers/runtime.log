@@ -1,0 +1,15 @@
+Stopwatch observed elapsed=0 running=1 writes=1
+Stopwatch observed elapsed=6000 running=0 writes=2
+actual Runtime Stopwatch 800x480 retained-providers PASS inits=2 finis=2 actual-unloads=2 frames=6
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7f1b365719e0 kv=0x7ffd7e303228 utc=0x7ffd7e303b90 terminal=0 loaded=1 notice=RUNNING session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+stopwatch witness ui=0x7f1b3620c9e0 kv=0x7ffd7e303228 utc=0x7ffd7e303b90 terminal=0 loaded=1 notice=PAUSED - APPROXIMATE session=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned

@@ -1,0 +1,184 @@
+{
+  "preexisting_catalog_drift": {
+    "watch": [],
+    "wave": [
+      {
+        "catalog_authority": false,
+        "internal_sha256": "432121d023585450625b0d9711016b2f66a9c1baac08a37e50b9c41f9fcf8a56",
+        "manifest": "contexts.json",
+        "mirror": "Apps/contexts/manifest.json",
+        "mirror_sha256": "8e36f941f78f16084c1b4455f4e25c5a6e2a3511f51f4d9a3d22268530af7096"
+      },
+      {
+        "catalog_authority": false,
+        "internal_sha256": "71d5473a30ef0fa81e6fdb616f6f30baf8216b19d14711ae6d6ccb0c20a15725",
+        "manifest": "file_browser.json",
+        "mirror": "Apps/file_browser/manifest.json",
+        "mirror_sha256": "42469875467e8453da64faf74991d90760137b97bef7e679792a6b794d541d97"
+      },
+      {
+        "catalog_authority": false,
+        "internal_sha256": "23f404989386af0ddd61bfcfc220a5031e8375365846c15e291a31ef83197519",
+        "manifest": "lists.json",
+        "mirror": "Apps/lists/manifest.json",
+        "mirror_sha256": "e64999c19aa4c2edc69ff78ed721cc182afbb90e0ebfbace063e5890feca9807"
+      },
+      {
+        "catalog_authority": false,
+        "internal_sha256": "fe1ad46d6dfcdd19ccb27e9e620a817e21684526034e0d53baf54019c658d3ac",
+        "manifest": "lora_messages.json",
+        "mirror": "Apps/lora_messages/manifest.json",
+        "mirror_sha256": "6a07f83bb276c6f662000ffec7fd68c19ed00d4de1889a14e012b5fa09466743"
+      },
+      {
+        "catalog_authority": false,
+        "internal_sha256": "2abea87f2614cd24bc4aa0914520ff65b4ca2142dc736fdc77d109e53f0d9314",
+        "manifest": "model_viewer.json",
+        "mirror": "Apps/model_viewer/manifest.json",
+        "mirror_sha256": "5bec2a79d5afe2e90fb89dcffbdf18d325ebdb348502e10ea9a2a9f51d27f835"
+      }
+    ],
+    "x4": [
+      {
+        "catalog_authority": true,
+        "internal_sha256": "20e422da05d6c2f98039fb2aed2f8e5a0d81561589c85e0b6555085551bf7668",
+        "manifest": "contexts.json",
+        "mirror": "Apps/contexts/image-60890de25747a929841df28346a21214b4509934261e2a1e21e0f008d37ce7a9/manifest.json",
+        "mirror_sha256": "7ee1d8bd00c8cb5e9a5aad841f91ca89313ef391292587941e31e7441f27057c"
+      },
+      {
+        "catalog_authority": true,
+        "internal_sha256": "8f10b4ffba21ff316a9750fbc94d58b8c800f836518af368cb5a0a307b49cc85",
+        "manifest": "lists.json",
+        "mirror": "Apps/lists/image-8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c/manifest.json",
+        "mirror_sha256": "ff6b7d2ce1e61bde96ec736e23b1313f474fe488211e3d8ba8feb8b37b91f120"
+      },
+      {
+        "catalog_authority": true,
+        "internal_sha256": "457afa01257696dd07a1500e9b6db5a9ad30e09fcc3f47e1f6a376aaf72bfbb5",
+        "manifest": "model_viewer.json",
+        "mirror": "Apps/model_viewer/manifest.json",
+        "mirror_sha256": "89204d530af77e6323d083093a4a1fff904ecdae573f72252de257394b314dd2"
+      }
+    ]
+  },
+  "products": {
+    "watch": {
+      "all_non_grant_policy_fields_unchanged": true,
+      "all_other_internal_files_unchanged": true,
+      "all_other_sd_files_unchanged": true,
+      "catalog_authority": false,
+      "changed_internal": [
+        "boot.json",
+        "stopwatch.elf",
+        "stopwatch.json"
+      ],
+      "changed_sd": [],
+      "clock_grants": [
+        {
+          "api": 2,
+          "capability": "rtc.clock",
+          "instance_id": 8
+        }
+      ],
+      "device_data_read_or_written": false,
+      "image_source": null,
+      "key_value_grants": [
+        {
+          "api": 1,
+          "capability": "storage.key-value",
+          "instance_id": 2
+        },
+        {
+          "api": 1,
+          "capability": "storage.key-value",
+          "instance_id": 1
+        },
+        {
+          "api": 1,
+          "capability": "storage.key-value",
+          "instance_id": 3
+        }
+      ],
+      "namespace_migration": false
+    },
+    "wave": {
+      "all_non_grant_policy_fields_unchanged": true,
+      "all_other_internal_files_unchanged": true,
+      "all_other_sd_files_unchanged": true,
+      "catalog_authority": false,
+      "changed_internal": [
+        "boot.json",
+        "stopwatch.json"
+      ],
+      "changed_sd": [
+        "Apps/stopwatch/manifest.json",
+        "Apps/stopwatch/stopwatch.elf"
+      ],
+      "clock_grants": [
+        {
+          "api": 2,
+          "capability": "rtc.clock",
+          "instance_id": 8
+        }
+      ],
+      "device_data_read_or_written": false,
+      "image_source": {
+        "path": "Apps/stopwatch/stopwatch.elf",
+        "volume_instance": 12
+      },
+      "key_value_grants": [
+        {
+          "api": 1,
+          "capability": "storage.key-value",
+          "instance_id": 2
+        },
+        {
+          "api": 1,
+          "capability": "storage.key-value",
+          "instance_id": 1
+        }
+      ],
+      "namespace_migration": false
+    },
+    "x4": {
+      "all_non_grant_policy_fields_unchanged": true,
+      "all_other_internal_files_unchanged": true,
+      "all_other_sd_files_unchanged": true,
+      "catalog_authority": true,
+      "changed_internal": [
+        "boot.json",
+        "stopwatch.json"
+      ],
+      "changed_sd": [
+        "Apps/stopwatch/manifest.json",
+        "Apps/stopwatch/stopwatch.elf"
+      ],
+      "clock_grants": [
+        {
+          "api": 1,
+          "capability": "runtime.realtime",
+          "instance_id": 0
+        }
+      ],
+      "device_data_read_or_written": false,
+      "image_source": {
+        "path": "Apps/stopwatch/stopwatch.elf",
+        "volume_instance": 9
+      },
+      "key_value_grants": [
+        {
+          "api": 1,
+          "capability": "storage.key-value",
+          "instance_id": 1
+        },
+        {
+          "api": 1,
+          "capability": "storage.key-value",
+          "instance_id": 2
+        }
+      ],
+      "namespace_migration": false
+    }
+  }
+}

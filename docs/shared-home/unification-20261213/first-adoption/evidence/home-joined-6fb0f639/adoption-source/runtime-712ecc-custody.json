@@ -1,0 +1,17 @@
+{
+  "watch": {
+    "tar_sha256": "afadb623ec25318a5765df81d63fc22930e72937c025dde9be5e8ef173a079b8",
+    "pax_headers": {
+      "comment": "712ecc3f894dba99d9c9638941778a82f5856b97"
+    },
+    "source_lock_revision": "712ecc3f894dba99d9c9638941778a82f5856b97",
+    "retained_source_files": 2163
+  },
+  "wave": {
+    "tar_sha256": "afadb623ec25318a5765df81d63fc22930e72937c025dde9be5e8ef173a079b8",
+    "pax_headers": {
+      "comment": "712ecc3f894dba99d9c9638941778a82f5856b97"
+    },
+    "source_lock_revision": "712ecc3f894dba99d9c9638941778a82f5856b97"
+  }
+}

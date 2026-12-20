@@ -1,0 +1,122 @@
+{
+  "sections": [
+    {
+      "section": ".text",
+      "a_size": 518084,
+      "b_size": 518084,
+      "data_equal": false,
+      "header_diff": {},
+      "differing_bytes": 12794,
+      "first_offsets": [
+        18960,
+        24792,
+        89812,
+        95776,
+        95780,
+        96132,
+        96144,
+        96152,
+        106728,
+        106740,
+        106748,
+        109600,
+        109604,
+        119224,
+        119880
+      ]
+    },
+    {
+      "section": ".data.rel.ro",
+      "a_size": 10364,
+      "b_size": 10364,
+      "data_equal": false,
+      "header_diff": {},
+      "differing_bytes": 120,
+      "first_offsets": [
+        2996,
+        3024,
+        3040,
+        3696,
+        3716,
+        3728,
+        3732,
+        4060,
+        4080,
+        4092,
+        4096,
+        4424,
+        4444,
+        4456,
+        4457
+      ]
+    },
+    {
+      "section": ".bss",
+      "a_size": 5568,
+      "b_size": 5572,
+      "data_equal": false,
+      "header_diff": {
+        "sh_size": [
+          5568,
+          5572
+        ]
+      },
+      "differing_bytes": 0,
+      "first_offsets": []
+    },
+    {
+      "section": ".xt.prop",
+      "a_size": 364656,
+      "b_size": 364656,
+      "data_equal": false,
+      "header_diff": {},
+      "differing_bytes": 56123,
+      "first_offsets": [
+        137220,
+        137221,
+        137222,
+        137232,
+        137233,
+        137234,
+        137236,
+        137240,
+        137241,
+        137244,
+        137245,
+        137246,
+        137252,
+        137253,
+        137256
+      ]
+    },
+    {
+      "section": ".symtab",
+      "a_size": 46560,
+      "b_size": 46560,
+      "data_equal": false,
+      "header_diff": {},
+      "differing_bytes": 247,
+      "first_offsets": [
+        6500,
+        6564,
+        6756,
+        6820,
+        6836,
+        6884,
+        6900,
+        6948,
+        7172,
+        7268,
+        7508,
+        7732,
+        7764,
+        8068,
+        8084
+      ]
+    }
+  ],
+  "loaded_semantics_identical": false,
+  "ownership": {
+    "error": "Reader: symbol evidence changes loaded ELF semantics"
+  }
+}

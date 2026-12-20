@@ -1,0 +1,380 @@
+{
+  "schema": "bounded-public-source-access-review-v1",
+  "observed_at": "2026-12-14T09:30:56.711309+00:00",
+  "scope": "Only the parent-specified newer X4 commit, its bench125 recipe, directly referenced bench124 receipts and pinned App Store index. No rebuild, benchmark execution, source/ELF modification, product selection or device action.",
+  "repository": "michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO",
+  "commit": "a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d",
+  "tree": "33cbc9274b25950335b1aa8e90b4cd9421716baa",
+  "source_files_reviewed": [
+    {
+      "path": "tools/x4_bench_125/README.md",
+      "git_blob": "78f614527b2c77a7febd0335162e80929bb3c8f4",
+      "sha256": "e5f259d7d784afbca8788c2f9ae3f8152e4b04bcab1ef1258b4ed6b13caf65a5",
+      "bytes": 2415,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/tools/x4_bench_125/README.md"
+    },
+    {
+      "path": "tools/x4_bench_125/build.py",
+      "git_blob": "e4d5911626ed50bf6ed5c0da3ac29d0b31d9b9e8",
+      "sha256": "8e206ef78a30999d6e3eb4731817ced4421d749b7ad085d80628df3dbb8f5f33",
+      "bytes": 3671,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/tools/x4_bench_125/build.py"
+    },
+    {
+      "path": "tools/x4_bench_125/rebuild.sh",
+      "git_blob": "16accf4f10cfd1ccd2ea28c9b6c78391757fff05",
+      "sha256": "1b6a66c74e38b88bdbb9ad271b4dd14af758638e04850efd27978e21d397ff81",
+      "bytes": 2007,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/tools/x4_bench_125/rebuild.sh"
+    },
+    {
+      "path": "tools/x4_bench_125/test_125.py",
+      "git_blob": "5fea6c7ca1c7c384a70a75ddcf8280fd1033d67b",
+      "sha256": "88608d6f5542a24b7612f4bd12d4d5c15f1a1126f2df9660be616f60fad8e0f0",
+      "bytes": 3453,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/tools/x4_bench_125/test_125.py"
+    },
+    {
+      "path": "tools/x4_bench_125/test_pair.py",
+      "git_blob": "76982ca8fcab737f690962d8e856134b61445e8b",
+      "sha256": "2872169af71656522995a2ed3e8564e856d13e9c6182ce583aa6c41d572d9179",
+      "bytes": 1124,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/tools/x4_bench_125/test_pair.py"
+    },
+    {
+      "path": "tools/x4_bench_125/verify_125.py",
+      "git_blob": "de713c19bb725da89a08b2bfe2e96726ac745f03",
+      "sha256": "e703ffa7ed99d13bc34d40de7d6f122e25bc916232ef4f3a8422c27f097c5fff",
+      "bytes": 6378,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/tools/x4_bench_125/verify_125.py"
+    },
+    {
+      "path": "docs/native-paired-125/source-inputs.json",
+      "git_blob": "724fb8b837ac37740bdb01f09afef6cf0f04ea25",
+      "sha256": "2035379500423b4c7557b4acce7a20e00b8135f961ee288dc27a8574dabd9035",
+      "bytes": 1141,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/docs/native-paired-125/source-inputs.json"
+    },
+    {
+      "path": "tools/x4_bench_124/README.md",
+      "git_blob": "787f9c8324a3fafbcb87489e685130aa17dbb635",
+      "sha256": "eee40bc9fed8e77108727b2d213f76dba58f9e70a4ebb0312fe0bf99c2398802",
+      "bytes": 2033,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/tools/x4_bench_124/README.md"
+    },
+    {
+      "path": "tools/x4_bench_124/verify_x4.py",
+      "git_blob": "f95aa0b01cd68dac1d24cc77d1788dc778316b2b",
+      "sha256": "595195647a24a54db70b1ace8655bf53093305ea3a348dcf208d9dce1be98b0a",
+      "bytes": 10025,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/tools/x4_bench_124/verify_x4.py"
+    },
+    {
+      "path": "docs/native-paired-124/README.md",
+      "git_blob": "fcbefdb3c0b051d3e12dec5813da6bf9fad98dab",
+      "sha256": "d5e462c61e915d250d6f264c8151696a79876881de99a1e9881eaadc13f21b0b",
+      "bytes": 7064,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/docs/native-paired-124/README.md"
+    },
+    {
+      "path": "docs/native-paired-124/source-inputs.json",
+      "git_blob": "f0d6afe0b6794011e37e09ae2af6debecf19ff1f",
+      "sha256": "1e3acff10d4eb213566d8b479f7c6d9de7b2523f81b37f12863ddb675c2f0762",
+      "bytes": 1370,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/docs/native-paired-124/source-inputs.json"
+    },
+    {
+      "path": "docs/native-paired-124/released-baseline.json",
+      "git_blob": "cb3dfe4f5d24e4298b03a7d96ff2800168ae77b1",
+      "sha256": "4f66c207eaf4b2d479b4dfd2b8b7623340a5362803036481fb29e17cb5c2c24b",
+      "bytes": 56880,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/docs/native-paired-124/released-baseline.json"
+    },
+    {
+      "path": "docs/native-paired-124/payload-contract.json",
+      "git_blob": "6a48816e0280818f4fa7d57c36bb03706793a05c",
+      "sha256": "4ce99c80daf193b22963fa118f92ca294e583398edd621b8f3ec5d8642077abf",
+      "bytes": 19008,
+      "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d/docs/native-paired-124/payload-contract.json"
+    }
+  ],
+  "target_payloads_in_referenced_baseline": {
+    "settings.elf": {
+      "bytes": 153132,
+      "sha256": "1c4914ed12749cb076019dd255c40939d73a6be10f1eda069c4e5d68b48148b7"
+    },
+    "settings.json": {
+      "bytes": 947,
+      "sha256": "58b88f817a94fd9224c0f24b56b9786af6397c15f0c71f7e979c88e4f301d42f"
+    },
+    "battery.elf": {
+      "bytes": 147036,
+      "sha256": "321ab1330e5850f697d615f6e505b0821ce6ccd2cc6cd070cb47241b6cbc188f"
+    },
+    "battery.json": {
+      "bytes": 794,
+      "sha256": "809050c87e3bfeb04dbc448a6bd7e326a7dcb0f15d9a2cf5ecfc354ce3eb54cb"
+    }
+  },
+  "sources_125": {
+    "candidate_version": "0.1.125",
+    "hardware_profile": "x4",
+    "hardware_revision_verified": false,
+    "publication_enabled": false,
+    "schema": 1,
+    "sources": {
+      "image_helper": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-T-Watch-S3",
+        "revision": "74f7491dc470b92dfa41fce41bf0c500f3714a94"
+      },
+      "runtime": {
+        "repository": "michaelrolphone-cmyk/RiscRTE",
+        "revision": "115edeed1a6904154e7f8a7aa4b032b4d4d05aca"
+      },
+      "system": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+        "revision": "a9867806f05cda807d8ff1b7266b21bfc437cf9f"
+      },
+      "utilities": {
+        "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+        "revision": "e80172353fcb9e6519ca9d9b2a4d43c69c1bc91d"
+      }
+    },
+    "baseline_sha256": "cce69a8eb3012b066a33cdaca5ef33f92eabba22cddb45bead5f63d45cded088",
+    "baseline_commit": "6cfe184f07116be2ad8195c7ab1b7eb2eb033970",
+    "sdk_commit": "fff9895c82d744c7237be8847347bdd1b07c6643",
+    "scope": "Offline candidate. Replace native app, Files manifest and ELF, cohort, regenerated SPIFFS and bank checksums. Preserve other payloads and SD from baseline."
+  },
+  "derived_recipe_facts": {
+    "rebuilt_app": "file_browser",
+    "rebuilt_app_version": "1.5.39",
+    "rebuilt_native_runtime_version": "0.4.16",
+    "only_internal_changed_paths_asserted_by_test_pair": [
+      "file_browser.json",
+      "file_browser.elf",
+      "cohort.json"
+    ],
+    "other_payload_and_sd_bytes_inherited_from_124": true,
+    "settings_or_battery_producer_recipe_added": false,
+    "settings_or_battery_full_symbol_original_added": false,
+    "baseline_document_disclaims_historical_retained_payload_producer_reconstruction": true,
+    "top_level_system_source_pin_is_not_attributed_to_retained_settings_or_battery": true,
+    "ui_test_scope": [
+      "files",
+      "store",
+      "settings",
+      "store"
+    ],
+    "ui_bench_executed_in_this_review": false
+  },
+  "catalog_reference": {
+    "commit": "3db2473cc36b60a40524a5e13da487079fd90c73",
+    "path": "native-packages-v1.json",
+    "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/blob/3db2473cc36b60a40524a5e13da487079fd90c73/native-packages-v1.json",
+    "retained_path": "referenced-native-packages-v1.json",
+    "sha256": "ea0a1cd9954c9912d9be30fe2533b044dbe4875e51234c87d126b6952f070461",
+    "app_count": 18,
+    "apps": [
+      {
+        "id": "ble_scanner",
+        "version": "0.2.26",
+        "bytes": 162860,
+        "sha256": "2fd57fe781737b6203f7d35479152825e8c636705e0284594007c0f260c2754c",
+        "ui_capabilities": [
+          "display.output",
+          "ui.text-input"
+        ]
+      },
+      {
+        "id": "points_in_time",
+        "version": "0.6.18",
+        "bytes": 264532,
+        "sha256": "cbc08f8c5846967b7c9cdc5cae4f832e2a0ec7c8a3534d565eebef804ae92a2d",
+        "ui_capabilities": [
+          "display.output",
+          "ui.text-input"
+        ]
+      },
+      {
+        "id": "calculator",
+        "version": "0.1.25",
+        "bytes": 138876,
+        "sha256": "b18e7746b475ef4fb965b4aeb84ee1d56d52ccf608f7c708adf02a2566fbd2d3",
+        "ui_capabilities": [
+          "display.output"
+        ]
+      },
+      {
+        "id": "stopwatch",
+        "version": "0.1.25",
+        "bytes": 142268,
+        "sha256": "38815777c30764737436e806922f80632353c58c4248ea8dfc59b3dc4c4b75aa",
+        "ui_capabilities": [
+          "display.output"
+        ]
+      },
+      {
+        "id": "countdown",
+        "version": "0.1.24",
+        "bytes": 146368,
+        "sha256": "3bcc882c7e85c5c45dc54f45fb02fe4f51d972d759e2c13b83c2d07ad58f7e84",
+        "ui_capabilities": [
+          "display.output"
+        ]
+      },
+      {
+        "id": "ble_touchpad",
+        "version": "0.1.23",
+        "bytes": 155212,
+        "sha256": "4138f2364aca210d02a81dc7427c1665fa1ba89af1c76650b39e851b704550ec",
+        "ui_capabilities": [
+          "display.output"
+        ]
+      },
+      {
+        "id": "ble_buttons",
+        "version": "0.1.25",
+        "bytes": 155244,
+        "sha256": "91497b0f2dd97e307258dbd50128a7f7e94d444c3711f7db0b9fe82e024289c4",
+        "ui_capabilities": [
+          "display.output"
+        ]
+      },
+      {
+        "id": "waterfall",
+        "version": "0.3.5",
+        "bytes": 284800,
+        "sha256": "f670dc7ec2194a80a75057d818f87314d76721f3b0e811af4994568ef0618ac1",
+        "ui_capabilities": [
+          "display.output",
+          "ui.text-input"
+        ]
+      },
+      {
+        "id": "gameboy",
+        "version": "1.3.24",
+        "bytes": 164604,
+        "sha256": "4e3f218fdee9c8344ca38ac040c337bebfd72ad76fc67832df077e999c7ea794",
+        "ui_capabilities": [
+          "display.output"
+        ]
+      },
+      {
+        "id": "model_viewer",
+        "version": "1.3.0",
+        "bytes": 39284,
+        "sha256": "24b73fff728355ab88e5b34f9eae1caeb9442bbbc36240bd6bc8c29f0708fed0",
+        "ui_capabilities": [
+          "display.output"
+        ]
+      },
+      {
+        "id": "hollow_trail",
+        "version": "1.2.2",
+        "bytes": 449580,
+        "sha256": "465d71581bb7655b9e2ec5de5c94b09a8fb3375f916c148497b15b431bdbfdbb",
+        "ui_capabilities": [
+          "display.output"
+        ]
+      },
+      {
+        "id": "ebook-reader",
+        "version": "0.1.9",
+        "bytes": 1918724,
+        "sha256": "395eb0ad04b1c86b26f713b2c82e7d3f2a7a26dd802778bf4d355a5b55b351b2",
+        "ui_capabilities": [
+          "ui.scene"
+        ]
+      },
+      {
+        "id": "daily-digest",
+        "version": "0.1.0",
+        "bytes": 27656,
+        "sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa",
+        "ui_capabilities": [
+          "ui.scene"
+        ]
+      },
+      {
+        "id": "timecard",
+        "version": "0.2.17",
+        "bytes": 175412,
+        "sha256": "9a03a9a97bdcfc90c50f5ef6c5b54e2b0d5e8d810ff2d58ed3d67308e3c17b53",
+        "ui_capabilities": [
+          "display.output",
+          "ui.text-input"
+        ]
+      },
+      {
+        "id": "contexts",
+        "version": "0.4.5",
+        "bytes": 96896,
+        "sha256": "60890de25747a929841df28346a21214b4509934261e2a1e21e0f008d37ce7a9",
+        "ui_capabilities": [
+          "ui.scene",
+          "ui.text-input"
+        ]
+      },
+      {
+        "id": "lists",
+        "version": "0.1.2",
+        "bytes": 41524,
+        "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c",
+        "ui_capabilities": [
+          "ui.scene",
+          "ui.text-input"
+        ]
+      },
+      {
+        "id": "obd-dashboard",
+        "version": "0.2.2",
+        "bytes": 77504,
+        "sha256": "ecf5c2b7f61bb7de2091c7a2b37c434604dbb640ada51111b8ae9ec19d4e977c",
+        "ui_capabilities": [
+          "ui.scene"
+        ]
+      },
+      {
+        "id": "obd-test",
+        "version": "0.2.3",
+        "bytes": 77720,
+        "sha256": "7fa2b91aef867d32f9b99e404307caf30daa2acfd70e000d039ac458862cb40d",
+        "ui_capabilities": [
+          "ui.scene"
+        ]
+      }
+    ],
+    "contains_settings_or_battery": false,
+    "selects_new_shared_calculator_or_stopwatch": false,
+    "live_catalog_read": false
+  },
+  "exact_target_hash_reference_paths": [
+    "docs/native-idf61/released-baseline.json",
+    "docs/native-paired-124/released-baseline.json",
+    "docs/native-provision-123/released-baseline.json",
+    "docs/t039/evidence/assembly-report.json",
+    "docs/t039/evidence/elf-results.json",
+    "docs/t046/evidence/assembly-report.json",
+    "minimal/recovery-106/105-build-report.json",
+    "minimal/recovery-107/evidence/admission-normal/elf-results.json",
+    "minimal/recovery-107/evidence/admission-undefined/elf-results.json",
+    "minimal/recovery-107/evidence/assembly-report.json",
+    "minimal/recovery-108/evidence/admission-normal/elf-results.json",
+    "minimal/recovery-108/evidence/admission-undefined/elf-results.json",
+    "minimal/recovery-108/evidence/assembly-report.json",
+    "minimal/recovery-109/evidence/admission-normal/elf-results.json",
+    "minimal/recovery-109/evidence/admission-undefined/elf-results.json",
+    "minimal/recovery-109/evidence/assembly-report.json",
+    "minimal/recovery-110/evidence/admission-normal/elf-results.json",
+    "minimal/recovery-110/evidence/admission-undefined/elf-results.json",
+    "minimal/recovery-110/evidence/assembly-report.json",
+    "minimal/recovery-111/evidence/admission-normal/elf-results.json",
+    "minimal/recovery-111/evidence/admission-undefined/elf-results.json",
+    "minimal/recovery-111/evidence/assembly-report.json",
+    "minimal/recovery-115/evidence/assembly-report.json"
+  ],
+  "conclusion": "The new125 recipe preserves the same Settings and Battery bytes through the124 baseline. It adds a concrete Files resident-client selection and native Runtime update, but no new Settings/Battery producer attribution, original symbol input, or replacement selector. The two original-source gaps remain.",
+  "original_mapping_changed": false,
+  "selected_image_changed": false,
+  "new_builds_performed": 0
+}

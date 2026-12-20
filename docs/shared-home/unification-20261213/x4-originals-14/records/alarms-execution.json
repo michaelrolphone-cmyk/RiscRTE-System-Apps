@@ -1,0 +1,38 @@
+{
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/legacy62-source/Utilities/scripts/build_x4_resident_clients.py",
+    "--resident-shell-client",
+    "--raster-snapshot",
+    "--system-apps",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/legacy62-source/System",
+    "--system-revision",
+    "5b28172e979b5f008da19e9a00a3b98e35937974",
+    "--runtime",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/legacy62-source/Runtime",
+    "--runtime-revision",
+    "b25b1d467a557e8d693211cff2eff959eb9c79de",
+    "--display-sdk",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/scanner-source/Utilities/docs/recovery/x4-scanner-025/display-sdk",
+    "--output",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/legacy62-rebuild",
+    "--app",
+    "calculator",
+    "--app",
+    "stopwatch",
+    "--app",
+    "countdown",
+    "--app",
+    "alarms",
+    "--app",
+    "ble_touchpad"
+  ],
+  "source_reconstruction": true,
+  "sources": {
+    "Utilities": "b7b3e879791ddf61a4e20b1ba123da9a13835045",
+    "System": "5b28172e979b5f008da19e9a00a3b98e35937974",
+    "Runtime": "b25b1d467a557e8d693211cff2eff959eb9c79de"
+  },
+  "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+  "exit_code": 0
+}
