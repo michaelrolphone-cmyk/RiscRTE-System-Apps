@@ -911,7 +911,7 @@
         "implementation_ref": {
           "kind": "risc-native-static",
           "profile": "waveshare-esp32-s3-relay-6ch",
-          "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+          "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
         },
         "provides": [
           {
@@ -954,8 +954,8 @@
         "capability_id": "scheduler.drive",
         "provider_id": "waveshare-relay6ch-scheduler-drive",
         "revision": 6,
-        "definition_digest": "e51cbe12901ba686e14de895139b1d4ef3f4c0ddd1125b8dd2c9268da578ee5f",
-        "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+        "definition_digest": "5803872075f016479e4eef0bb1ee16ffd17cbcb7d4e320d752a34f4e1ecad300",
+        "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
       }
     },
     {
@@ -965,7 +965,7 @@
         "implementation_ref": {
           "kind": "risc-native-static",
           "profile": "waveshare-esp32-s3-relay-6ch",
-          "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+          "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
         },
         "provides": [
           {
@@ -1008,8 +1008,8 @@
         "capability_id": "service.reconcile",
         "provider_id": "waveshare-relay6ch-service-reconcile",
         "revision": 6,
-        "definition_digest": "7ce58373598ecf490fa97fab3a62917bb31df78db13ff2d2d84296215bb8d11e",
-        "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+        "definition_digest": "e28654842ed3ccdaf4b64cca65e93ed7615c9a5b5492d294df58476e7584c5c8",
+        "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
       }
     },
     {
@@ -1019,7 +1019,7 @@
         "implementation_ref": {
           "kind": "risc-native-static",
           "profile": "waveshare-esp32-s3-relay-6ch",
-          "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+          "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
         },
         "provides": [
           {
@@ -1062,8 +1062,8 @@
         "capability_id": "service.health.observe",
         "provider_id": "waveshare-relay6ch-service-health-observe",
         "revision": 6,
-        "definition_digest": "6f4db0fefa131fc38c1121cf3417bbf27253d0ea0fb5b31a3ca3be3579f9479e",
-        "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+        "definition_digest": "143dbf2af6ed1064d12b9e2f0c6a78dbcb9e06f5c08bd85e2e3e10731b4778bb",
+        "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
       }
     },
     {
@@ -1073,7 +1073,7 @@
         "implementation_ref": {
           "kind": "risc-native-static",
           "profile": "waveshare-esp32-s3-relay-6ch",
-          "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+          "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
         },
         "provides": [
           {
@@ -1116,8 +1116,8 @@
         "capability_id": "source.poll",
         "provider_id": "waveshare-relay6ch-source-poll",
         "revision": 6,
-        "definition_digest": "a2a594063c91cc18e5b48829215e5d7a8339ff58650091342714072c40147927",
-        "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+        "definition_digest": "8c1d145caa08455f275b0d5ae665f48ec40468a9341aa7b105f75ae1da7f8a8c",
+        "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
       }
     },
     {
@@ -1128,7 +1128,7 @@
         "implementation_ref": {
           "kind": "risc-native-static",
           "profile": "waveshare-esp32-s3-relay-6ch",
-          "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+          "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
         },
         "provides": [
           {
@@ -1163,8 +1163,8 @@
         "capability_id": "relay.bank",
         "provider_id": "waveshare-relay6ch-relay-bank",
         "revision": 6,
-        "definition_digest": "e2b88a029b3c540f9a4b9eb13ec06669ecb1db54b07d30f510236c763ddf606b",
-        "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+        "definition_digest": "bdfb366bb7f05b6e4aa30bf2057cd136e528d361489ace9c9b27a878534bf5ec",
+        "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
       }
     },
     {
@@ -1175,7 +1175,7 @@
         "implementation_ref": {
           "kind": "risc-native-static",
           "profile": "waveshare-esp32-s3-relay-6ch",
-          "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+          "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
         },
         "provides": [
           {
@@ -1210,8 +1210,8 @@
         "capability_id": "serial.rs485",
         "provider_id": "waveshare-relay6ch-serial-rs485",
         "revision": 6,
-        "definition_digest": "546f293adfeb28794267314aa74f4bec9b55c7e2395e1c1fe609f6f0a5d3405c",
-        "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+        "definition_digest": "b2f033b833ec422a526ca3b95e654a1bf37e761e426cf55edf6e08c749aed420",
+        "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
       }
     },
     {
@@ -1222,7 +1222,7 @@
         "implementation_ref": {
           "kind": "risc-native-static",
           "profile": "waveshare-esp32-s3-relay-6ch",
-          "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+          "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
         },
         "provides": [
           {
@@ -1257,8 +1257,8 @@
         "capability_id": "sound.buzzer",
         "provider_id": "waveshare-relay6ch-sound-buzzer",
         "revision": 6,
-        "definition_digest": "2cb2d55f37f05dc5206ac3c1fa71e57da5f1eacc5f49257dcca4d6af60da2e24",
-        "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+        "definition_digest": "1c855621495b69674cd8647ef7c0b31577db73f76a72ad014e2c74f060ced90e",
+        "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
       }
     },
     {
@@ -1269,7 +1269,7 @@
         "implementation_ref": {
           "kind": "risc-native-static",
           "profile": "waveshare-esp32-s3-relay-6ch",
-          "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+          "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
         },
         "provides": [
           {
@@ -1304,8 +1304,8 @@
         "capability_id": "light.rgb",
         "provider_id": "waveshare-relay6ch-light-rgb",
         "revision": 6,
-        "definition_digest": "807b7b3f97b8d31283a66d4cee8656c226310702d5245e325302b423cc886b2b",
-        "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+        "definition_digest": "e50fbbc0679fef17da968d0af69353842e15e9161a6ed61a3f571ff27d885068",
+        "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
       }
     },
     {
@@ -1316,7 +1316,7 @@
         "implementation_ref": {
           "kind": "risc-native-static",
           "profile": "waveshare-esp32-s3-relay-6ch",
-          "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+          "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
         },
         "provides": [
           {
@@ -1351,8 +1351,8 @@
         "capability_id": "device.outputs.batch",
         "provider_id": "waveshare-relay6ch-device-outputs-batch",
         "revision": 6,
-        "definition_digest": "ef96554e79222c89d28fc2c57b76677dfea13b11c5c2d2303b4802416f750f1c",
-        "package_digest": "78d2071483ef2fce885e5c1c0853d97a871417e83cfe1f1f24650b3a31424b9d"
+        "definition_digest": "2de7dab307e575edafa8f2e6c09cfbcc96d86b5e532d093a996ada3cec5ea453",
+        "package_digest": "2016728a6b7d13907711a51ae0bf3ffc89fef4508e0667199ed968f9d00b0990"
       }
     }
   ]

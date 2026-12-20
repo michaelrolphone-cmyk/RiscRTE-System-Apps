@@ -14,12 +14,24 @@
       "sha256": "6b505cc5cc8a9e492e686365a312c12e0de0668d3c670374f3d7abb4a7b63705"
     },
     {
+      "path": "AHRS_PERSISTENCE.md",
+      "sha256": "da5c1e1a47e35adabaf82814d6d29f3eef22d53a43235d9fdee6bbc8dbf5c611"
+    },
+    {
       "path": "CAMERA_EXPOSURE.md",
       "sha256": "db20670ac36ed91b69e39a76ff44f89c6e8dacfefd17377b96457d27c2c2d472"
     },
     {
+      "path": "IMU_EVENTS.md",
+      "sha256": "22256134e25437ddc764bc087b08328197570130b41c071ba2166251868f1963"
+    },
+    {
       "path": "LICENSE",
       "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "RADIO_STREAM_COEXISTENCE.md",
+      "sha256": "f0a7b5db36af51b53221fc87d7bc43d9919585a14c06fd342e755d21da8f83d9"
     },
     {
       "path": "README.md",
@@ -46,12 +58,16 @@
       "sha256": "68a0ed20c2985bc04b0c11b86d8d9ade4a4c6e18e2219ebe386b54ee2d3efeb2"
     },
     {
+      "path": "overlay/include/ahrs_persistence_model.h",
+      "sha256": "e8791fc83626a317c28d42d05f8f2c3ee83a086c25cedb0ec1e60f9aa9ebbd5c"
+    },
+    {
       "path": "overlay/include/ahrs_telemetry.h",
-      "sha256": "b3740b1c0488b978a5156427ca8918484d785f7d651b44ee261896ed861b97af"
+      "sha256": "304242fbbf96b675903b8b3818b538cb21dbdfe3cccd867a35c8e0f465819213"
     },
     {
       "path": "overlay/include/ahrs_telemetry_model.h",
-      "sha256": "dafbad970cdfaaaba0ae31d1de252d7d494f2e83b209a204f5226a308b266372"
+      "sha256": "f57718a491f312f3cbd5dfcb97bf3275c18c4279b9bc3fd71ba5b65f5cf0b6b7"
     },
     {
       "path": "overlay/include/camera_exposure.h",
@@ -67,7 +83,7 @@
     },
     {
       "path": "overlay/include/radio_telemetry.h",
-      "sha256": "272059807fcdb1dde016c5c9663e566fae41714594d33c88ff169388e7a68c1b"
+      "sha256": "79276426de88ca576c9e199155a7d500a11a75b758abf34752e2c29e7cccbdd9"
     },
     {
       "path": "overlay/include/radio_telemetry_model.h",
@@ -91,7 +107,7 @@
     },
     {
       "path": "overlay/src/ahrs_telemetry.cpp",
-      "sha256": "a0b7f98a43bd037614db2b2081f9473e88542e4700d08eadb246fe49ada3842f"
+      "sha256": "ec473fb556b0c692c64eb61e1a66ce34636c4b6f1a2b47fcb97cd07e0a8d34fb"
     },
     {
       "path": "overlay/src/camera_exposure.cpp",
@@ -103,7 +119,7 @@
     },
     {
       "path": "overlay/src/radio_telemetry.cpp",
-      "sha256": "9a60cdfcaaa6eaf64d8f38b4007c70f7a0116b72ec05e7586e5738e323d0efe5"
+      "sha256": "e8d26e4585ef77c86af5502e045fa91d23320d74c3393349e7217fc59d7087c0"
     },
     {
       "path": "overlay/src/ultrasonic_telemetry.cpp",
@@ -130,6 +146,18 @@
       "sha256": "8763f634902b042385f1577a5f7fd26621fb445684496132782a7890cf664738"
     },
     {
+      "path": "overlay/tests/ahrs_bias_continuity.cpp",
+      "sha256": "d9a361fe7c4c3f4fdb766ca58a7eceba0d79440551e2c317264e5aaf88499fbb"
+    },
+    {
+      "path": "overlay/tests/ahrs_persistence.cpp",
+      "sha256": "84bdd5b4a434c162e4ef64698675e6fcd2a80ecfdc65c059ad88a1077d6751c4"
+    },
+    {
+      "path": "overlay/tests/test_magnetic_fit.py",
+      "sha256": "207e70e9d25106901e5f61cea12dcb20d2650c00d36381e685f984fcf6ca3827"
+    },
+    {
       "path": "overlay/tests/test_telemetry_receiver.py",
       "sha256": "718cd13df443ea6247ccb09e95aa413024dc3ed784f51bc08835101859570009"
     },
@@ -146,8 +174,8 @@
       "sha256": "fa751b2263fecef9e4ab324656f493b04da649ca4bf9b3cdb6d8b7a35bdef25b"
     },
     {
-      "path": "RADIO_STREAM_COEXISTENCE.md",
-      "sha256": "f0a7b5db36af51b53221fc87d7bc43d9919585a14c06fd342e755d21da8f83d9"
+      "path": "tools/calibrate_magnetometer.py",
+      "sha256": "c2fa3d301a34ab5f79327f72914096faed84f3c675220e233ef069360b148bab"
     }
   ]
 }

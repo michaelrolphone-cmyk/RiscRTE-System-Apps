@@ -1,5 +1,6 @@
 #include "OutputStream.h"
 #include "FreshIntent.h"
+#include "PendingAcks.h"
 #include "PlacementCommand.h"
 #include <nvs.h>
 #include "CompensatedClock.h"
@@ -33,7 +34,8 @@ struct OutputStream::State {
  esp_websocket_client_handle_t socket=nullptr;
  FreshIntent intent;JsonDocument grant;char url[1024]{},headers[4096]{},buffer[2049]{};
  size_t used=0;bool assembling=false,started=false;std::atomic<bool> connected{false},failed{false};
- uint64_t lastApplied=0,lastRejectedLog=0,lastAckFailureLog=0,ackDue=0;std::mutex ackMutex;
+ PendingAcks pending;
+ uint64_t lastRejectedLog=0,lastAckFailureLog=0,ackDue=0;std::mutex ackMutex;
  PlacementFence floor; nvs_handle_t storage=0; bool storageReady=false;
  uint64_t preparedAt=0; char challenge[25]{};
  ~State(){if(storage)nvs_close(storage);}
@@ -55,8 +57,8 @@ struct OutputStream::State {
   return true;
  }
  bool ack(const char* stage,uint64_t sequence){
-  std::lock_guard<std::mutex> guard(ackMutex);
-  if(!connected.load()||sequence>(UINT64_MAX-2)/2)return false;
+  std::unique_lock<std::mutex> guard(ackMutex);
+  if(!connected.load()||intent.maintenance||sequence>(UINT64_MAX-2)/2)return false;
   const bool applied=!strcmp(stage,"applied");
   if(sequence*2+(applied?2:1)<=intent.ackSequence)return true;
   return intent.acknowledge(sequence,applied,[&](uint64_t next){
@@ -70,7 +72,11 @@ struct OutputStream::State {
     stamp["service_id"]=floor.service;stamp["boot_epoch"]=floor.epoch;stamp["grant_generation"]=floor.generation;
    }
    char data[1024];const size_t n=serializeJson(value,data,sizeof(data));
+   // Capture placement evidence under the input lock. Only the poller
+   // writes acknowledgments, and no transport operation owns this lock.
+   guard.unlock();
    const int sent=n<sizeof(data)?esp_websocket_client_send_text(socket,data,n,pdMS_TO_TICKS(20)):-1;
+   guard.lock();
    if(sent==int(n))return true;
    const uint64_t now=esp_timer_get_time()/1000;
    if(now-lastAckFailureLog>=5000){
@@ -116,8 +122,8 @@ struct OutputStream::State {
    if(command.challenge && adopt(command.claim)){
     strcpy(challenge,command.challenge);preparedAt=intent.sequence;
    }
+   pending.accepted(intent.sequence);
   }
-  ack("received",intent.sequence);
  }
  static void event(void* context,esp_event_base_t,int32_t id,void* data){
   auto* self=static_cast<State*>(context);
@@ -167,9 +173,10 @@ void OutputStream::tick(){
  }
  const uint64_t applied=RelayBoard::streamApplied();
  const uint64_t now=esp_timer_get_time()/1000;
- if(applied!=state->lastApplied&&now>=state->ackDue){
-  if(state->ack("applied",applied))state->lastApplied=applied;
-  else state->ackDue=now+20;
+ if(state->connected.load()&&now>=state->ackDue){
+  if(!state->pending.drain(applied,[&](bool done,uint64_t seq){
+    return state->ack(done?"applied":"received",seq);
+  }))state->ackDue=now+20;
  }
 }
 void OutputStream::close(){

@@ -52,6 +52,15 @@ jobs:
           for script in scripts:
               subprocess.run(['node', '--check', '-'], input=script, text=True, check=True)
           PY
+      - name: Install numerical test dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Qualify persistent bias, reference orientation and calibration
+        working-directory: firmware/esp32cam-rtsp-radio/overlay
+        run: |
+          for name in ahrs_bias_continuity ahrs_persistence; do
+            c++ -std=c++11 -Wall -Wextra -Werror -Iinclude "tests/$name.cpp" -o "$RUNNER_TEMP/$name"
+            "$RUNNER_TEMP/$name"
+          done
       - name: Test UDP collector
         working-directory: firmware/esp32cam-rtsp-radio/overlay
         run: python -m unittest discover -s tests -p 'test_*.py' -v

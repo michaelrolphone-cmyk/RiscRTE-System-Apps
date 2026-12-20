@@ -1135,6 +1135,24 @@ void handleAhrsCalibration() {
     httpServer->send(202, "application/json", "{\"status\":\"queued\"}");
 }
 
+void handleAhrsProfileGet() {
+    if(!authorized())return;
+    DynamicJsonDocument doc(4096);ahrs_telemetry::writeCalibrationJson(doc.to<JsonObject>());
+    if(doc.overflowed()){sendError(503,"Calibration snapshot allocation failed");return;}
+    String body;serializeJson(doc,body);httpServer->sendHeader("Cache-Control","no-store");httpServer->send(200,"application/json",body);
+}
+void handleAhrsProfileSet() {
+    if(!authorized()||!requireJsonContentType())return;
+    DynamicJsonDocument doc(4096);
+    const String body=httpServer->arg("plain");
+    if(body.length()>4096){sendError(413,"Calibration request body is too large");return;}
+    if(deserializeJson(doc,body)||!doc.is<JsonObject>()){sendError(400,"Invalid calibration JSON");return;}
+    const auto result=ahrs_telemetry::configureCalibration(doc.as<JsonObjectConst>());
+    if(result==ahrs_telemetry::CalibrationRequest::Invalid){sendError(400,"Invalid calibration schema, values or reference");return;}
+    if(result!=ahrs_telemetry::CalibrationRequest::Accepted){sendError(result==ahrs_telemetry::CalibrationRequest::Busy?409:503,"Calibration worker unavailable or busy");return;}
+    httpServer->sendHeader("Cache-Control","no-store");httpServer->send(202,"application/json","{\"status\":\"queued\"}");
+}
+
 void handleSetConfig() {
     if (!authorized() || !requireJsonContentType()) return;
     const String body = httpServer->arg("plain");
@@ -1229,7 +1247,7 @@ void handleFtm() {
 }
 } // namespace
 
-bool writeFrameJson(JsonObject output, uint64_t captureUs) {
+bool writeFrameJson(JsonObject output, uint64_t captureUs, uint64_t sinceUs) {
     if (!stateMutex) return false;
     uint32_t sequence;
     Config config;
@@ -1240,7 +1258,7 @@ bool writeFrameJson(JsonObject output, uint64_t captureUs) {
     char identity[64];snprintf(identity,sizeof(identity),"%s:%llu",bootId,static_cast<unsigned long long>(captureUs));output["frame_id"]=String(identity);
     JsonObject ahrs=output.createNestedObject("ahrs");
     putEnvelope(ahrs,"ahrs",sequence);ahrs["uptime_ms"]=static_cast<uint32_t>(captureUs/1000);
-    if (!ahrs_telemetry::writeJsonAt(ahrs.createNestedObject("ahrs"),captureUs)) output["ahrs"]=nullptr;
+    if (!ahrs_telemetry::writeJsonAt(ahrs.createNestedObject("ahrs"),captureUs,sinceUs)) output["ahrs"]=nullptr;
     JsonObject sonar=output.createNestedObject("ultrasonic");
     putEnvelope(sonar,"ultrasonic",sequence);
     sonar["uptime_ms"]=static_cast<uint32_t>(captureUs/1000);
@@ -1280,6 +1298,8 @@ void begin(WebServer &server, bool (*authorize)()) {
     server.on("/api/telemetry/ftm", HTTP_POST, handleFtm);
     server.on("/api/ahrs", HTTP_GET, handleAhrs);
     server.on("/api/ahrs/calibrate", HTTP_POST, handleAhrsCalibration);
+    server.on("/api/ahrs/calibration", HTTP_GET, handleAhrsProfileGet);
+    server.on("/api/ahrs/calibration", HTTP_POST, handleAhrsProfileSet);
     ahrs_telemetry::begin();
     ultrasonic_telemetry::begin();
     server.on("/api/ultrasonic", HTTP_GET, handleUltrasonic);
