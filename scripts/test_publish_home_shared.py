@@ -92,10 +92,16 @@ def make(root,fault):
  if fault=='missing-view':
   delivery['application']['build']=put(root,'target/build.json',{'shared_elf':elf['sha256'],'manifest_sha256':manifest['sha256'],'size_bytes':elf['size'],'views':['native-faces']})
  if fault=='wrong-source':delivery['source_commit']='b'*40
+ if fault in ('resident-symbols','resident-originals'):
+  delivery['dependencies'][0]['artifacts']=[put(root,fault+'/sensitive.elf',b'original')]
+ if fault=='symbol-link':
+  source=root/'dependency.bin'
+  source.rename(root/'private.bin')
+  source.symlink_to(root/'private.bin')
  if fault=='traversal':delivery['application']['elf']['path']='../escape'
  (root/'home-delivery.json').write_text(json.dumps(delivery))
  if fault=='tampered':(root/'target/default.elf').write_bytes(b'changed')
-for fault in ('good','explicit-source','wrong-explicit-source','encoded-good','encoded-wrong-runtime','encoded-no-recovery','encoded-wrong-codec','encoded-no-reader','encoded-wrong-order','encoded-missing-guide','encoded-missing-sanitized-proof','missing-product-lane','missing-product-assets','missing-home-route','unrecorded-stored-change','missing-stored','unrecorded-decoding','wrong-native','missing-native','wrong-native-cohort','wrong-product','changed-input-map','null-binding','wrong-build','missing-view','unpacked','different-elf','prepare-only','failed-admission','wrong-tree','wrong-assembly','hardware','missing-sanitized','wrong-source','traversal','tampered'):
+for fault in ('resident-symbols','resident-originals','symbol-link','good','explicit-source','wrong-explicit-source','encoded-good','encoded-wrong-runtime','encoded-no-recovery','encoded-wrong-codec','encoded-no-reader','encoded-wrong-order','encoded-missing-guide','encoded-missing-sanitized-proof','missing-product-lane','missing-product-assets','missing-home-route','unrecorded-stored-change','missing-stored','unrecorded-decoding','wrong-native','missing-native','wrong-native-cohort','wrong-product','changed-input-map','null-binding','wrong-build','missing-view','unpacked','different-elf','prepare-only','failed-admission','wrong-tree','wrong-assembly','hardware','missing-sanitized','wrong-source','traversal','tampered'):
  with tempfile.TemporaryDirectory() as temporary:
   root=Path(temporary);make(root,fault)
   try:
@@ -107,6 +113,19 @@ for fault in ('good','explicit-source','wrong-explicit-source','encoded-good','e
     elif fault=='wrong-explicit-source':publisher.run(root,False,'b'*40)
     else:publisher.run(root,False)
     if fault=='encoded-good':assert verifier.call_count==2
+    if fault in ('good','encoded-good'):
+     for path in ('packages/resident-originals/x4/one.elf','assembly/resident-symbols/two.elf',
+                  'application/debug/default.elf','qualification/scratch.json','arbitrary-unreviewed.elf'):
+      put(root,path,b'private')
+     with tempfile.TemporaryDirectory() as scratch:
+      transfer=Path(scratch)/'transfer'
+      publisher.run(root,False,COMMIT,stage_delivery=transfer)
+      assert not any(f.read_bytes()==b'private' for f in transfer.rglob('*') if f.is_file())
+      publisher.run(transfer,False,COMMIT)
+      assert (transfer/'publication-plan.json').read_bytes()==(root/'publication-plan.json').read_bytes()
+      try:publisher.run(root,False,COMMIT,stage_delivery=transfer)
+      except FileExistsError:pass
+      else:raise AssertionError('A previously populated transfer was reused')
   except (ValueError,TypeError,KeyError):
    assert fault not in ('good','explicit-source','encoded-good'),fault
   else:

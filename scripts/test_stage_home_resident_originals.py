@@ -209,7 +209,8 @@ class ResidentOriginals(unittest.TestCase):
         arguments.extend(['--x4-bundle', str(bundle)])
         output = io.StringIO()
 
-        def bind_inventory(cohort, packages, selected, supplied_bundle=None, *, require_complete=False):
+        def bind_inventory(cohort, packages, selected, supplied_bundle=None, *, require_complete=False, settings=None):
+            self.assertIsNone(settings)
             self.assertEqual(cohort, self.root / 'cohort')
             self.assertEqual(supplied_bundle, bundle)
             self.assertTrue(require_complete)
@@ -233,7 +234,8 @@ class ResidentOriginals(unittest.TestCase):
         (bundle / 'originals/ble_scanner.elf').unlink()
         arguments.extend(['--x4-bundle', str(bundle)])
 
-        def bind_inventory(cohort, packages, selected, supplied_bundle=None, *, require_complete=False):
+        def bind_inventory(cohort, packages, selected, supplied_bundle=None, *, require_complete=False, settings=None):
+            self.assertIsNone(settings)
             return bind_x4(images, packages, selected, supplied_bundle,
                            require_complete=require_complete)
 

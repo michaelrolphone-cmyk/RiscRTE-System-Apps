@@ -1,7 +1,7 @@
 name: Complete shared Home ELF
 on:
   pull_request:
-    paths: ['scripts/reconstruct_home_x4_originals.py', 'scripts/reconstruct_home_x4_reader.py', 'scripts/recover_home_x4_originals.py', 'scripts/test_recover_home_x4_originals.py', 'scripts/stage_home_resident_originals.py', 'scripts/test_stage_home_resident_originals.py', 'docs/shared-home/unification-20261213/first-adoption/*.json', 'Services/canvas_host/**', 'Services/canvas_input/**', 'sdk/app/RiscCanvas*.h', 'test/canvas_runtime/**', 'test/canvas_provider/**', 'scripts/test_canvas_provider.py', 'scripts/test_resident_canvas_runtime.py', 'scripts/test_resident_stopwatch_home.py', 'test/resident_app_delta/**', 'Services/scene_host/**', 'Services/scene_profile/**', 'Services/text_input/SceneKeyboardV1.h', 'sdk/app/RiscScene*.h', 'lib/PortableApps/include/PortableSafeViewport.h', 'lib/PortableApps/src/quick_*.c', 'lib/PortableApps/include/PortableQuick*.h', 'scripts/build_canvas_services.py', 'scripts/scene_sdk.py', 'lib/PortableApps/src/resident_*.inc', 'lib/PortableApps/src/shared_home_canvas_adapter.inc', 'lib/PortableApps/include/PortableHome*.h', 'Apps/shared_home.c', 'Apps/shared_home.json', 'scripts/test_shared_home_manifest.py', 'lib/PortableApps/src/PortableHome*.c', 'scripts/build_shared_home.py', 'scripts/build_home_dependencies.py', 'scripts/stage_home_native_dependencies.py', 'scripts/test_stage_home_native_dependencies.py', 'scripts/join_home_packages.py', 'scripts/build_home_delivery.py', 'scripts/archive_home_evidence.py', 'scripts/verify_home_owning_ci.py', 'scripts/stage_home_x4_bridge.py', 'scripts/test_stage_home_x4_bridge.py', 'scripts/test_home_overview_adapter_compile.py', 'scripts/shared_home_sdk.py', 'scripts/test_shared_home_sdk.py', 'scripts/test_shared_home_common_sdk.py', 'scripts/prepare_home_cohort_plan.py', 'scripts/prepare_home_resident_adoption.py', 'scripts/test_home_resident_adoption.py', 'scripts/prepare_resident_app_delta.py', 'scripts/test_resident_app_delta.py', 'scripts/compact_home_dependency_packages.py', 'scripts/stage_home_published_dependencies.py', 'docs/shared-home/**', 'scripts/shared_home_objects.py', 'scripts/test_shared_home_quick_sources.py', 'scripts/check_resident_ui_cohort.py', 'scripts/test_resident_ui_cohort.py', 'scripts/compose_shared_app_cohort.py', 'scripts/test_shared_app_cohort.py', 'scripts/assemble_shared_home_cohort.py', 'scripts/test_shared_home_cohort.py', 'scripts/prepare_delivered_app_cohort.py', 'scripts/recover_delivered_app_cohort.py', 'scripts/test_recover_delivered_app_cohort.py', 'scripts/recover_home_dependency_inputs.py', 'scripts/test_recover_home_dependency_inputs.py', 'scripts/build_paper_clock.py', 'lib/PortableApps/include/PortableAlarm*.h', 'scripts/test_home_alarm_facade_client.py', 'test/native_apps/portable_alarm_v2_test.c', 'scripts/test_home_points_custody.py', 'test/native_apps/home_points_custody_test.c', 'scripts/test_home_crash_bindings.py', 'scripts/test_home_product_admission.py', 'scripts/test_home_admission_binding.py', 'scripts/publish_home_shared.py', 'scripts/test_publish_home_shared.py', '.github/workflows/shared-home-complete.yml']
+    paths: ['scripts/reconstruct_home_x4_settings.py', 'scripts/test_reconstruct_home_x4_settings.py', 'scripts/reconstruct_home_x4_originals.py', 'scripts/reconstruct_home_x4_reader.py', 'scripts/recover_home_x4_originals.py', 'scripts/test_recover_home_x4_originals.py', 'scripts/stage_home_resident_originals.py', 'scripts/test_stage_home_resident_originals.py', 'docs/shared-home/unification-20261213/first-adoption/*.json', 'Services/canvas_host/**', 'Services/canvas_input/**', 'sdk/app/RiscCanvas*.h', 'test/canvas_runtime/**', 'test/canvas_provider/**', 'scripts/test_canvas_provider.py', 'scripts/test_resident_canvas_runtime.py', 'scripts/test_resident_stopwatch_home.py', 'test/resident_app_delta/**', 'Services/scene_host/**', 'Services/scene_profile/**', 'Services/text_input/SceneKeyboardV1.h', 'sdk/app/RiscScene*.h', 'lib/PortableApps/include/PortableSafeViewport.h', 'lib/PortableApps/src/quick_*.c', 'lib/PortableApps/include/PortableQuick*.h', 'scripts/build_canvas_services.py', 'scripts/scene_sdk.py', 'lib/PortableApps/src/resident_*.inc', 'lib/PortableApps/src/shared_home_canvas_adapter.inc', 'lib/PortableApps/include/PortableHome*.h', 'Apps/shared_home.c', 'Apps/shared_home.json', 'scripts/test_shared_home_manifest.py', 'lib/PortableApps/src/PortableHome*.c', 'scripts/build_shared_home.py', 'scripts/build_home_dependencies.py', 'scripts/stage_home_native_dependencies.py', 'scripts/test_stage_home_native_dependencies.py', 'scripts/join_home_packages.py', 'scripts/build_home_delivery.py', 'scripts/archive_home_evidence.py', 'scripts/verify_home_owning_ci.py', 'scripts/stage_home_x4_bridge.py', 'scripts/test_stage_home_x4_bridge.py', 'scripts/test_home_overview_adapter_compile.py', 'scripts/shared_home_sdk.py', 'scripts/test_shared_home_sdk.py', 'scripts/test_shared_home_common_sdk.py', 'scripts/prepare_home_cohort_plan.py', 'scripts/prepare_home_resident_adoption.py', 'scripts/test_home_resident_adoption.py', 'scripts/prepare_resident_app_delta.py', 'scripts/test_resident_app_delta.py', 'scripts/compact_home_dependency_packages.py', 'scripts/stage_home_published_dependencies.py', 'docs/shared-home/**', 'scripts/shared_home_objects.py', 'scripts/test_shared_home_quick_sources.py', 'scripts/check_resident_ui_cohort.py', 'scripts/test_resident_ui_cohort.py', 'scripts/compose_shared_app_cohort.py', 'scripts/test_shared_app_cohort.py', 'scripts/assemble_shared_home_cohort.py', 'scripts/test_shared_home_cohort.py', 'scripts/prepare_delivered_app_cohort.py', 'scripts/recover_delivered_app_cohort.py', 'scripts/test_recover_delivered_app_cohort.py', 'scripts/recover_home_dependency_inputs.py', 'scripts/test_recover_home_dependency_inputs.py', 'scripts/build_paper_clock.py', 'lib/PortableApps/include/PortableAlarm*.h', 'scripts/test_home_alarm_facade_client.py', 'test/native_apps/portable_alarm_v2_test.c', 'scripts/test_home_points_custody.py', 'test/native_apps/home_points_custody_test.c', 'scripts/test_home_crash_bindings.py', 'scripts/test_home_product_admission.py', 'scripts/test_home_admission_binding.py', 'scripts/publish_home_shared.py', 'scripts/test_publish_home_shared.py', '.github/workflows/shared-home-complete.yml']
 permissions:
   contents: read
 jobs:
@@ -82,6 +82,7 @@ jobs:
           python3 System/scripts/test_home_resident_adoption.py
           python3 System/scripts/test_stage_home_resident_originals.py
           python3 System/scripts/test_recover_home_x4_originals.py
+          python3 System/scripts/test_reconstruct_home_x4_settings.py
           python3 System/scripts/test_resident_app_delta.py
           python3 System/scripts/test_shared_app_cohort.py
           python3 System/scripts/test_shared_home_cohort.py
@@ -667,12 +668,19 @@ jobs:
             --bundle "$RUNNER_TEMP/public-x4-originals" --output incoming/x4-originals \
             | tee closure/qualification/x4-original-recovery.json
           cp "$RUNNER_TEMP/public-x4-originals/reconstruction.json" closure/qualification/x4-original-reconstruction.json
+      - name: Verify the retained Settings producer against its exact public reconstruction
+        run: |
+          python3 System/scripts/reconstruct_home_x4_settings.py \
+            --work "$RUNNER_TEMP/x4-settings" \
+            --compiler "$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc" \
+            --receipt closure/qualification/x4-settings.json
       - name: Select the reviewed Watch and Waveshare resident boot policies
         run: |
           set -euo pipefail
           python3 System/scripts/stage_home_resident_originals.py \
             --archive "$RUNNER_TEMP/files-original.zip" --lists incoming/lists/target/lists/lists.elf \
             --packages closure/packages --cohort incoming/cohort/composed \
+            --x4-settings "$RUNNER_TEMP/x4-settings/build" \
             --x4-bundle incoming/x4-originals --require-complete-x4 \
             --symbols closure/qualification/resident-symbols.json | tee closure/qualification/first-adoption-originals.json
           python3 System/scripts/prepare_home_cohort_plan.py --cohort incoming/cohort/composed \
@@ -703,12 +711,12 @@ jobs:
           set -euo pipefail
           python3 System/scripts/archive_home_evidence.py --incoming incoming --closure closure --system System
           python3 System/scripts/build_home_delivery.py --root closure --system System
-          python3 System/scripts/publish_home_shared.py --build closure --expected-source '${{ github.event.pull_request.head.sha }}'
+          python3 System/scripts/publish_home_shared.py --build closure --stage-delivery verified-products --expected-source '${{ github.event.pull_request.head.sha }}'
       - uses: actions/upload-artifact@v4
         if: ${{ success() }}
         with:
           name: shared-home-qualified-products-${{ github.event.pull_request.head.sha }}
-          path: closure/
+          path: verified-products/
           include-hidden-files: true
           if-no-files-found: error
       - name: Retain staging receipts independently of product qualification
@@ -719,6 +727,7 @@ jobs:
           path: |
             closure/qualification/x4-original-reconstruction.json
             closure/qualification/x4-original-recovery.json
+            closure/qualification/x4-settings.json
             closure/qualification/first-adoption-originals.json
             closure/qualification/watch-wave-resident.json
           if-no-files-found: ignore

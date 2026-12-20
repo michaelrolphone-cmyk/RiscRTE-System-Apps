@@ -101,3 +101,30 @@ execute the updated path on the committed revision and preserve its own
 receipts. Settings/Battery admission, complete product admission, installation,
 physical lifecycle checks, and hardware qualification remain separate. No
 release publication, merge, or flashing is part of this repair.
+
+## Subsequent hosted result and Settings recovery
+
+[Run 50521783906, job 155890837138](https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/50521783906/job/155890837138)
+passed the nineteen-original public recovery and strict staging steps at
+`95ef261f`. Assembly stopped at the X4 Settings original-symbol check.
+
+The historical [Settings 1.3.29 producer receipt](https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/tree/cb093157dcddae07165d130d6117d4aef9f59dc0/receipts/x4-settings129-exact-retained-20261016)
+identifies the full link and its exact retained output. The hosted job now
+replays this separate public recipe using the pinned System, Runtime, and
+Utilities inputs. The nineteen-file set and its offline archive stay unchanged.
+The Settings check requires all 258 source hashes, 110 staged SDK hashes, both
+ELF hashes and sizes, byte equality with the selected cohort file, foreground
+role, loaded equivalence and the existing Quick ownership checks. The build
+occurs in temporary storage. The selected application remains untouched.
+
+The assembly job transfers only the files selected and validated by the
+publisher. The downstream job repeats validation on that set. Neither the
+working directory nor the original-symbol copies in `packages/resident-originals`
+or `assembly/resident-symbols` are uploaded. Failure diagnostics contain the
+four previous JSON receipts plus the successful Settings check, as available.
+
+The exact source checkouts and SDK inputs were verified locally. The retained
+RTC/save suite passed 33 host cases normally and 33 under ASan/UBSan with
+provider doubles. Hosted execution must establish target compiler output.
+Battery still requires independent original-symbol evidence. The full product,
+hardware and publication checks remain separate.

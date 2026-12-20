@@ -63,7 +63,7 @@ def x4_evidence():
     return result
 
 
-def stage_x4(cohort, packages, reviewed, bundle=None, require_complete=False):
+def stage_x4(cohort, packages, reviewed, bundle=None, require_complete=False, settings=None):
     # An installed ELF counts as its own original ONLY for a reviewed direct
     # link whose producer has independently established the full-file hash.
     from assemble_shared_home_cohort import read_lane
@@ -72,7 +72,13 @@ def stage_x4(cohort, packages, reviewed, bundle=None, require_complete=False):
     _, apps, _ = read_inventory(entries, sd, 'x4 original custody')
     images = {hashlib.sha256(data).hexdigest(): data
               for app in apps.values() for _, _, data in app['routes']}
-    return bind_x4(images, packages, reviewed, bundle, require_complete=require_complete)
+    bound, pending = bind_x4(images, packages, reviewed, bundle, require_complete=require_complete)
+    if settings is not None:
+        from reconstruct_home_x4_settings import bind_settings, SELECTED
+        if SELECTED in reviewed:
+            raise ValueError('Settings is already in the X4 evidence set')
+        bound.update(bind_settings(settings, images, packages))
+    return bound, pending
 
 
 def bind_x4(images, packages, reviewed, bundle=None, require_complete=False):
@@ -113,6 +119,7 @@ def main(argv=None):
     parser.add_argument('--cohort', type=Path, required=True)
     parser.add_argument('--symbols', type=Path, required=True)
     parser.add_argument('--x4-bundle', type=Path)
+    parser.add_argument('--x4-settings', type=Path)
     parser.add_argument('--require-complete-x4', action='store_true',
                         help='Reject incomplete reviewed X4 evidence before publishing the symbol map')
     args = parser.parse_args(argv)
@@ -123,13 +130,13 @@ def main(argv=None):
                     json.loads((PINS / 'files-retained-original-verification.json').read_text()),
                     json.loads((PINS / 'original-symbols.json').read_text()))
     added, missing = stage_x4(args.cohort, args.packages, x4_evidence(), args.x4_bundle,
-                              require_complete=args.require_complete_x4)
+                              require_complete=args.require_complete_x4, settings=args.x4_settings)
     if added.keys() & receipt['symbol_evidence'].keys():
         raise ValueError('X4 evidence conflicts with the existing shared originals')
     receipt['symbol_evidence'].update(added)
     receipt['x4_staged_count'] = len(added)
     receipt['x4_reviewed_but_not_staged'] = missing
-    receipt['x4_unresolved_producers'] = ['settings.elf', 'battery.elf']
+    receipt['x4_unresolved_producers'] = (['settings.elf'] if args.x4_settings is None else []) + ['battery.elf']
     with args.symbols.open('x') as handle:
         json.dump(receipt['symbol_evidence'], handle, indent=2, sort_keys=True)
     print(json.dumps(receipt, indent=2))

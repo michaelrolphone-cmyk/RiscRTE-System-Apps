@@ -5,7 +5,8 @@ from pathlib import Path
 def digest(data): return hashlib.sha256(data).hexdigest()
 def require(ok, message):
  if not ok: raise ValueError(message)
-def run(root, publish, expected_source=None):
+def run(root, publish, expected_source=None, stage_delivery=None):
+ require(not (publish and stage_delivery is not None),'Stage and publish are separate operations')
  repo=os.environ['GITHUB_REPOSITORY']; commit=expected_source if expected_source is not None else os.environ['GITHUB_SHA']
  require(repo=='michaelrolphone-cmyk/RiscRTE-System-Apps','Owning repository required')
  require(re.fullmatch('[0-9a-f]{40}',commit),'Exact source commit required')
@@ -15,9 +16,12 @@ def run(root, publish, expected_source=None):
   require(not relative.is_absolute() and '..' not in relative.parts,'Unsafe artifact path')
   path=(root/relative).resolve()
   require(path.is_relative_to(root) and path.is_file(),'Artifact must be in the joined closure')
+  require(path == root/relative and not {'resident-originals','resident-symbols'}.intersection(relative.parts),
+          'Symbol inputs and symlinked paths cannot be delivered')
   data=path.read_bytes()
   require(digest(data)==item['sha256'] and len(data)==item['size'],'Artifact hash/size mismatch: '+str(relative))
   return path
+ require(not (root/'home-delivery.json').is_symlink(),'Delivery manifest must be a regular file')
  delivery=json.loads((root/'home-delivery.json').read_text())
  print('Delivery source binding: receipt='+str(delivery.get('source_commit'))+' expected='+str(commit),flush=True)
  require(delivery['source_commit']==commit,'Exact delivery source required: receipt='+str(delivery.get('source_commit'))+' expected='+str(commit))
@@ -138,6 +142,20 @@ def run(root, publish, expected_source=None):
  require(len(names)==len(set(names)),'Duplicate assets')
  plan={name:{'sha256':digest(path.read_bytes()),'size':path.stat().st_size} for name,path in files.items()}
  (root/'publication-plan.json').write_text(json.dumps({'source_commit':commit,'assets':plan,'physical_testing':'not performed'},indent=2)+'\n')
+ if stage_delivery is not None:
+  # Transfer the exact validated asset set. The assembly working directory
+  # also contains original ELFs, before/after trees and compiler scratch.
+  output=stage_delivery.resolve()
+  require(not output.is_relative_to(root) and not stage_delivery.is_symlink(),
+          'Use a separate fresh transfer directory')
+  output.mkdir(parents=True,exist_ok=False)
+  for name,path in files.items():
+   target=output/path.relative_to(root)
+   if target.exists():continue  # Reused license/source references.
+   target.parent.mkdir(parents=True,exist_ok=True)
+   data=path.read_bytes()
+   require(digest(data)==plan[name]['sha256'],'Asset changed during transfer')
+   with target.open('xb') as handle:handle.write(data)
  if not publish: return
  token=os.environ['GITHUB_TOKEN']; base='https://api.github.com/repos/'+repo
  def request(url,body=None,method=None,binary=False,raw=False):
@@ -184,4 +202,5 @@ def run(root, publish, expected_source=None):
  print(json.dumps(receipt,indent=2))
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--build',type=Path,required=True);p.add_argument('--publish',action='store_true');p.add_argument('--expected-source')
- a=p.parse_args();run(a.build,a.publish,a.expected_source)
+ p.add_argument('--stage-delivery',type=Path,help='Copy only verified delivery assets to this fresh directory')
+ a=p.parse_args();run(a.build,a.publish,a.expected_source,a.stage_delivery)
