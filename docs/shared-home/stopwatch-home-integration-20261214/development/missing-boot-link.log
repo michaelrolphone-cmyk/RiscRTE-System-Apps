@@ -1,0 +1,2 @@
+run: app ELF load failed
+runtime-test: /workspace/scratch/54ebd8356555/system-stopwatch-resident-integration/test/resident_app_delta/stopwatch_home_runtime.cpp:148: int main(int, char**): Assertion `ok&&!runtime->retained()&&phase==3' failed.

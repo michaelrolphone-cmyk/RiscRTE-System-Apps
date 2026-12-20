@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "scope": "Fresh reconstruction of frozen public Files1.6.1 link original; unavailable historical archive is not claimed recovered.",
+  "sources": {
+    "System": {
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/FilesSystem",
+      "revision": "db47bebca498e1eb44559fdbf69002b935f42dac",
+      "tree": "996a78f336bc04e73e1bd61e0bd3926cc09e227b",
+      "clean": true
+    },
+    "Utilities": {
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/FilesUtilities",
+      "revision": "8f690e51b8c5f2a1756066879c40636469023639",
+      "tree": "e555205b9b41e667a5e6d86fb70db948ff969ba5",
+      "clean": true
+    },
+    "Runtime": {
+      "path": "/workspace/scratch/54ebd8356555/home-target-build/source/Runtime",
+      "revision": "0052d1fc42e9cfc82d626c5a247d460919c87935",
+      "tree": "c43f19ed0ad72512ffdb541944a55825daea7431",
+      "clean": true
+    }
+  },
+  "commands": [
+    {
+      "label": "prepare",
+      "command": [
+        "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/FilesSystem/scripts/qualify_files_scene.py",
+        "--runtime",
+        "/workspace/scratch/54ebd8356555/home-target-build/source/Runtime",
+        "--utilities",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/FilesUtilities",
+        "--target-cc",
+        "/workspace/scratch/54ebd8356555/home-target-build/toolchain/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc",
+        "--output",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/files-original-reconstruction/prepared"
+      ],
+      "log": "prepare.log",
+      "exit_code": 0,
+      "duration_seconds": 27.833,
+      "log_sha256": "29d48837dde64b99e5dd424e3ae44d7b1b366c52fa21218f7ffb05c28c2ef550"
+    },
+    {
+      "label": "link",
+      "command": [
+        "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/FilesSystem/scripts/link_files_scene.py",
+        "--qualification",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/files-original-reconstruction/prepared",
+        "--version",
+        "1.6.1",
+        "--alarm-api",
+        "1",
+        "--cc",
+        "/workspace/scratch/54ebd8356555/home-target-build/toolchain/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc",
+        "--output",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/files-original-reconstruction/target"
+      ],
+      "log": "link.log",
+      "exit_code": 0,
+      "duration_seconds": 1.245,
+      "log_sha256": "cebad9332cff1b9333cf3fd9d69565c624a9778041b762bdaa9d2fc137ead080"
+    },
+    {
+      "label": "compaction",
+      "command": [
+        "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/FilesSystem/scripts/test_files_elf_compaction.py",
+        "--full",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/files-original-reconstruction/target/file_browser.full.elf",
+        "--compact",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/files-original-reconstruction/target/file_browser.elf",
+        "--cc",
+        "/workspace/scratch/54ebd8356555/home-target-build/toolchain/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc"
+      ],
+      "log": "compaction.log",
+      "exit_code": 0,
+      "duration_seconds": 2.279,
+      "log_sha256": "46ae8f659d6dcb5dd5ac30abf52799d1c57ad2486d8d950a6cf5c228d634adc2"
+    }
+  ],
+  "status": "passed",
+  "hardware_tested": false,
+  "product_admission": false,
+  "compiler_sha256": "f556eb8b42ff8c0bb748243afa391a216b3482b7d3724e5c2aa6870952b76b74",
+  "files": {
+    "file_browser.full.elf": {
+      "sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9",
+      "bytes": 391232,
+      "expected_sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9",
+      "expected_bytes": 391232
+    },
+    "file_browser.elf": {
+      "sha256": "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94",
+      "bytes": 250020,
+      "expected_sha256": "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94",
+      "expected_bytes": 250020
+    }
+  },
+  "expected_historical_identity_matched": true,
+  "resident_ownership": {
+    "role": 2,
+    "symbol_evidence_sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9",
+    "quick_renderers": []
+  },
+  "completed_at_utc": "2026-12-14T07:09:46.815377+00:00"
+}

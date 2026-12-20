@@ -13,6 +13,7 @@ import time
 import numpy as np
 from scipy.spatial.transform import Rotation
 from tof_world_motion import WorldBodyPose
+from tof_survey_pose import start_survey_control
 
 
 def vector(value, size):
@@ -58,6 +59,7 @@ class InertialNavigator:
         self.last_rejection = None
         self.samples = self.gaps = 0
         self.feed_error = None
+        self.vision_observed = None
         self.segment = 0
         self.ref_check = float('-inf')
         self.reset_motion()
@@ -280,6 +282,9 @@ class InertialNavigator:
                    stationary_reference=self.rest_gate.copy())
         world = self.world_body.display(self, h)
         if world is not None:
+            survey_pose = getattr(self, 'survey_pose', None)
+            if survey_pose is not None:
+                world.update(survey_pose.fields(now))
             out["world_body_pose"] = world
         if h is None:
             return out
@@ -347,9 +352,10 @@ class InertialNavigator:
 
 class VisionFeed(threading.Thread):
     """Reuse the local push stream including the firmware IMU history ring."""
-    def __init__(self, nav, path):
+    def __init__(self, nav, path, host_io=None):
         super().__init__(daemon=True, name='tof-imu-stream')
         self.nav, self.path = nav, str(path)
+        self.host_io = host_io
         self._radio_lock = threading.Lock()
         self._radio = None
 
@@ -363,6 +369,8 @@ class VisionFeed(threading.Thread):
         low, high = interval
         if not all(isinstance(x, (int, float)) and math.isfinite(x) for x in interval) or low > high:
             return
+        if meta.get("_host_io_clock") and (time.monotonic()-low>=2 or high>time.monotonic()+.05):
+            return
         observed = (low + high) / 2
         snapshot = dict(packet, ahrs=(meta.get("ahrs") or {}).get("ahrs") or {})
         with self._radio_lock:
@@ -375,38 +383,63 @@ class VisionFeed(threading.Thread):
             return value
 
 
+    def _consume(self, meta, jpeg):
+        now = time.time()
+        # Both native and host-I/O readers present local monotonic timestamps.
+        # A manifest or a replay cannot refresh this robot's camera health.
+        interval = meta.get('capture_host_monotonic_interval_s')
+        if jpeg.startswith(b'\xff\xd8') and jpeg.endswith(b'\xff\xd9'):
+            processed = meta.get('processed_monotonic')
+            upper_age = meta.get('capture_age_upper_s')
+            if (isinstance(interval, list) and len(interval) == 2
+                    and all(type(t) in (int, float) and math.isfinite(t) for t in interval)
+                    and 0 <= interval[0] <= interval[1]):
+                captured = interval[0]
+            elif type(processed) in (int, float) and type(upper_age) in (int, float) and upper_age >= 0:
+                captured = processed - upper_age
+            else:
+                captured = None
+            if type(captured) in (int, float) and 0 <= captured <= time.monotonic():
+                self.nav.vision_observed = max(captured, self.nav.vision_observed or 0)
+        self._ranging(meta)
+        dual=getattr(self.nav,'dual_radio',None)
+        if dual is not None:dual.receive(meta)
+        self.nav.ingest(meta,now)
+        with self.nav.lock:
+            if self.nav.survey_pose is not None:
+                self.nav.survey_pose.observe(meta,now,self.nav)
+            self.nav.world_body.visual(self.nav,meta,now)
+        self.nav.feed_error = None
+
     def run(self):
         self.nav.survey_pose = start_survey_control(self.nav)
         while True:
             try:
-                with socket.socket(socket.AF_UNIX) as sock:
-                    sock.settimeout(5)
-                    sock.connect(self.path)
-                    conn = http.client.HTTPConnection('localhost')
-                    conn.sock = sock
-                    conn.request('GET','/v1/live')
-                    with conn.getresponse() as r:
-                        if r.status != 200:
-                            raise OSError(f'vision HTTP {r.status}')
-                        while True:
-                            total, = struct.unpack('!I',r.read(4))
-                            size, = struct.unpack('!I',r.read(4))
-                            if size > total-4:
-                                raise ValueError('invalid live frame')
-                            meta = json.loads(r.read(size))
-                            r.read(total-4-size)
-                            now = time.time()
-                            dual=getattr(self.nav,'dual_radio',None)
-                            if dual is not None:dual.receive(meta)
-                            self._ranging(meta)
-                            self.nav.ingest(meta,now)
-                            with self.nav.lock:
-                                if self.nav.survey_pose is not None:
-                                    self.nav.survey_pose.observe(meta,now,self.nav)
-                            with self.nav.lock:
-                                self.nav.world_body.visual(self.nav,meta,now)
-                            self.nav.feed_error = None
-            except (OSError, ValueError, TypeError, KeyError, struct.error, http.client.HTTPException) as exc:
+                if self.host_io is not None:
+                    for meta, jpeg in self.host_io.vision_frames():
+                        self._consume(meta, jpeg)
+                else:
+                    with socket.socket(socket.AF_UNIX) as sock:
+                        sock.settimeout(5)
+                        sock.connect(self.path)
+                        conn = http.client.HTTPConnection('localhost')
+                        conn.sock = sock
+                        conn.request('GET','/v1/live')
+                        with conn.getresponse() as r:
+                            if r.status != 200:
+                                raise OSError(f'vision HTTP {r.status}')
+                            while True:
+                                total, = struct.unpack('!I',r.read(4))
+                                size, = struct.unpack('!I',r.read(4))
+                                if size > total-4:
+                                    raise ValueError('invalid live frame')
+                                meta = json.loads(r.read(size))
+                                jpeg_size = total - 4 - size
+                                jpeg = r.read(jpeg_size)
+                                if len(jpeg) != jpeg_size:
+                                    raise EOFError('truncated live frame')
+                                self._consume(meta, jpeg)
+            except (OSError, ValueError, TypeError, KeyError, EOFError, struct.error, http.client.HTTPException) as exc:
                 self.nav.feed_error = type(exc).__name__
                 time.sleep(.3)
 
@@ -429,7 +462,8 @@ class InertialRefinement:
         nav, b = self.nav, self.baseline
         with nav.lock:
             h = nav.at(observed)
-            key = (anchor, direction)
+            receiver = 'rear' if str(session_id).startswith('rear/') else 'front'
+            key = (anchor, direction, receiver)
             if now-observed > 30 or observed > now:
                 return
             prev = nav.seen.get(key)
@@ -455,7 +489,7 @@ class InertialRefinement:
                 refinement.observe(anchor,distance,observed,now=now,direction=direction,session_id=session_id)
                 return
             nav.pending[key] = dict(target_bssid=anchor,distance_m=distance,observed=observed,
-                                    direction=direction,session_id=session_id)
+                                    direction=direction,session_id=session_id,receiver=receiver)
             batch = [r for r in nav.pending.values() if now-r['observed'] <= 30 and nav.at(r['observed']) is not None]
             per_anchor = {}
             for r in sorted(batch,key=lambda x:x['observed']):
@@ -469,6 +503,17 @@ class InertialRefinement:
                 nav.last_decision = 'awaiting_independent_ranges'
                 return
             chosen = list(per_anchor.values())
+            used = []
+            for i,r in enumerate(chosen):
+                t=r['observed']
+                other=next((v for v in reversed(sorted(batch,key=lambda v:v['observed']))
+                            if v['target_bssid']==r['target_bssid'] and v['receiver']!=r['receiver']
+                            and abs(t-v['observed']) <= (10. if nav.rest_gate.get('quiet_duration_s',0)>=abs(t-v['observed']) else 1.)
+                            and abs(v['distance_m']-r['distance_m'])<=max(1.,.25*r['distance_m'])),None)
+                used.append(r)
+                if other:
+                    chosen[i]=dict(r,distance_m=(r['distance_m']+other['distance_m'])/2)
+                    used.append(other)
             # During motion, compensate each sphere to the common fix time when
             # ENU position is known. Otherwise retain only near-simultaneous data.
             h = nav.at(max(r['observed'] for r in chosen))
@@ -508,10 +553,10 @@ class InertialRefinement:
                 # Range evidence can still refine a first fix with unresolved
                 # geometry. Never promote an ambiguous candidate to a pose.
                 nav.last_decision = 'range_only_bootstrap'
-            for r in chosen:
+            for r in used:
                 target, direction = r['target_bssid'], r['direction']
                 t = nav.at(r['observed'])
-                refs = nav.links.setdefault((target,direction),deque(maxlen=7))
+                refs = nav.links.setdefault((target,direction,r['receiver']),deque(maxlen=7))
                 refs.append((r['distance_m'],t))
                 refinement.observe(target,r['distance_m'],r['observed'],now=now,
                                    direction=direction,session_id=r['session_id'])
@@ -519,6 +564,7 @@ class InertialRefinement:
     def publish(self, result, now):
         nav = self.nav
         with nav.lock:
+            nav.world_body.observe_floor(nav, result)
             h = nav.at(now)
             rejected = False
             refinement = result.get('rover_refinement') or {}

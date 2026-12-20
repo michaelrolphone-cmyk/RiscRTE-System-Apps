@@ -10,5 +10,8 @@ namespace BiomeRelay {
   void tick();
   void close();
   bool active()const;
+  bool connected()const;
+  bool pauseIfNeutral();
+  void resume();
  };
 }

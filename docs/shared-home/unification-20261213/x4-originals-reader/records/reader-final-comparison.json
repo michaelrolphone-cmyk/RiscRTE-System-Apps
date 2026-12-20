@@ -1,0 +1,38 @@
+{
+  "sections": [
+    {
+      "section": ".xt.prop",
+      "selected_bytes": 364656,
+      "rebuilt_bytes": 364656,
+      "header_diff": {},
+      "differing_bytes": 1310,
+      "first_offsets": [
+        356856,
+        356857,
+        356868,
+        356869,
+        356872,
+        356876,
+        356877,
+        356880,
+        356881,
+        356884,
+        356888,
+        356892,
+        356893,
+        356896,
+        356900,
+        356901,
+        356904,
+        356905,
+        356908,
+        356912
+      ]
+    }
+  ],
+  "loaded_semantics_identical": true,
+  "ownership": {
+    "symbol_evidence_sha256": "4bb62c0a4d5ae63c41168ff9ec8ae233f782d918414d3ff861cde3342b7b228f",
+    "quick_renderers": []
+  }
+}

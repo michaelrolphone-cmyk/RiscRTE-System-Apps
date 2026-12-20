@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "sources": {
+    "ListsProductivity": {
+      "revision": "f83d79a0753c2a451730000d2f553aa21fda7830",
+      "tree": "c9bb952d3a8804c9688821d73f53d9af3f492322"
+    },
+    "ListsSystem": {
+      "revision": "f4b30f8ebcc6d8cb905c8e90c91b1691acbe8165",
+      "tree": "f89c7e713961a48b13dacd42ee2df2f90fdb2423"
+    },
+    "ListsRuntime": {
+      "revision": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70",
+      "tree": "f5b403c185b18d2ac89f2e0d2d8783b9369a44b0"
+    }
+  },
+  "bytes": 41524,
+  "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c",
+  "quick_ownership": {
+    "symbol_evidence_sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c",
+    "quick_renderers": []
+  },
+  "internal_repeat_identical": true,
+  "scope": "Original Lists source reproduction and foreground UI ownership",
+  "product_admission": false,
+  "hardware_tested": false
+}

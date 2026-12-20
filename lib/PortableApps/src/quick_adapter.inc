@@ -5,15 +5,14 @@
 #endif
 #include "PortableRtcClock.h"
 #include "PortableTime.h"
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+#include "quick_remote_battery.inc"
+#endif
 #ifndef PORTABLE_WATCH_COLOR_ONLY
 #include "quick_paper.inc"
 #else
 #ifdef ALARM_SERVICE_TAGGED_V2
 #define quick_alarm_output_modes() alarm_output_modes()
-#elif defined(PORTABLE_TIMECARD_NATIVE_UI) && defined(ALARM_SERVICE_SLEEP_RESUME_SUPPORTED)
-/* Canonical API1 appends a resume callback, not an output-mode descriptor.
- * Legacy API1 requires both outputs; never reinterpret the callback suffix. */
-#define quick_alarm_output_modes() ALARM_MODE_BOTH
 #else
 #define quick_alarm_output_modes() alarm_service_output_modes(alarm_sleep_api())
 #endif
@@ -56,6 +55,12 @@ static bool quick_storage_safe(void) {
 #ifdef PORTABLE_QUICK_ATOMIC_PREFERENCES
 #ifdef PORTABLE_SETTINGS_AVAILABILITY
 #include "home_settings_availability.inc"
+#endif
+#ifdef PORTABLE_QUICK_PENDING_FRAME
+#if !defined(PORTABLE_QUICK_CAPABILITY_SAFE) || !defined(PORTABLE_QUICK_NATIVE_GEOMETRY)
+#error Pending frame requires capability-safe native Quick
+#endif
+#include "PortableQuickPendingFrame.h"
 #endif
 #include "quick_atomic.inc"
 #define quick_take_action() quick_atomic_take_action()
@@ -117,6 +122,11 @@ static bool low_battery_poll_inner(void) {
   return !failed && !native_sleep_retained;
  }
 #endif
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+ if(quick_remote.active && portable_low_battery_sample_valid(&sample) &&
+    sample.percent<PORTABLE_LOW_BATTERY_THRESHOLD && (!low_battery.observed||!low_battery.low) &&
+    !quick_remote_close())return false;
+#endif
 #ifdef PORTABLE_HOME_AUTOMATIC_PREFERENCES
  unsigned result=home_automatic_low_battery(&sample);
 #else
@@ -149,9 +159,9 @@ static bool low_battery_poll_inner(void) {
  if(!portable_radio_suspend())return false;
 #endif
  if(!pqa_session_load(&quick,rt)||!pqa_radios_load(&quick_radios,&quick.ui,rt) ||
-    !pqa_session_restore(&quick,display))return false;
+    !pqa_session_restore(&quick,shared_home_outputs(display)))return false;
 #ifdef PORTABLE_PAPER_TRANSITIONS
- if(quick.ui.paper && !pqa_session_sync_brightness(&quick,display))return false;
+ if(quick.ui.paper && !pqa_session_sync_brightness(&quick,shared_home_outputs(display)))return false;
 #endif
  rt->diagnostic(result&PORTABLE_LOW_BATTERY_ERROR?"LOW_BATTERY crossing=partial-once":"LOW_BATTERY crossing=applied-once");return true;
 }
@@ -169,6 +179,9 @@ static bool low_battery_poll(void) {
 }
 #endif
 static bool quick_apply(uint32_t actions) {
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+ if(native_sleep_retained || !quick_remote_actions(&actions))return false;
+#endif
 #if defined(PORTABLE_SETTINGS_AVAILABILITY) && defined(PORTABLE_HOME_AUTOMATIC_PREFERENCES)
  actions=home_settings_filter_actions(actions);
 #endif
@@ -228,7 +241,7 @@ static bool quick_apply(uint32_t actions) {
 #endif
  bool changed=false;
 #ifdef PORTABLE_NATIVE_CUSTODY_FENCE
- if(!pqa_session_apply(&quick,rt,display,actions,&changed)){
+ if(!pqa_session_apply(&quick,rt,shared_home_outputs(display),actions,&changed)){
 #if defined(PORTABLE_FRONTLIGHT_TONE) && defined(PORTABLE_ALARM_TERMINAL_RETENTION)
   if(quick.retained)portable_adapter_retain_silent();else
 #endif
@@ -236,7 +249,7 @@ static bool quick_apply(uint32_t actions) {
   return false;
  }
 #else
- if(!pqa_session_apply(&quick,rt,display,actions,&changed))return false;
+ if(!pqa_session_apply(&quick,rt,shared_home_outputs(display),actions,&changed))return false;
 #endif
 #ifdef PORTABLE_CONTEXTS_CLIENT
  if(actions&PQA_CONTEXTS)portable_contexts_settings_changed(&contexts_client,quick.ui.contexts_valid);
@@ -297,7 +310,13 @@ static bool quick_restore_step(void) {
 #endif
  if(!quick_copy_background())return false;
  quick_restore_pending=false;
+#ifdef PORTABLE_QUICK_SLICED_NATIVE
+ quick_restoring=true;
+#endif
  present(!quick.ui.paper);
+#ifdef PORTABLE_QUICK_SLICED_NATIVE
+ quick_restoring=false;
+#endif
  if(failed)return false;
  free(quick_background);quick_background=NULL;
  return true;
@@ -308,11 +327,11 @@ static bool quick_render_watch(const char *time,bool battery_valid,uint8_t batte
  if(raster_recording){
   /* Copy controller values and the bounded label, never retain a caller's
    * stack or live Quick state while input continues to change it. */
-#ifdef PORTABLE_QUICK_NATIVE
-  if(surface_format!=RISC_DISPLAY_FORMAT_RGB565 || quick.ui.paper ||
-     pqa_width(&quick.ui)!=info.width || pqa_height(&quick.ui)!=info.height)return false;
+  if(surface_format!=RISC_DISPLAY_FORMAT_RGB565)return false;
+#ifdef PORTABLE_QUICK_SLICED_NATIVE
+  if(quick.ui.native_width!=info.width||quick.ui.logical_height!=info.height)return false;
 #else
-  if(surface_format!=RISC_DISPLAY_FORMAT_RGB565||info.width!=240||info.height!=240)return false;
+  if(info.width!=240||info.height!=240)return false;
 #endif
   pqa_state *snapshot=malloc(sizeof(*snapshot));
   if(!snapshot){if(!raster_immediate())return false;}
@@ -334,6 +353,9 @@ static bool quick_interrupt(void) {
  if(failed || native_custody_retained)return false;
 #endif
  if(!quick_modal)return true;
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+ if(!quick_remote_close())return false;
+#endif
 #ifdef PORTABLE_QUICK_ATOMIC_PREFERENCES
  quick_atomic_discard();
 #endif
@@ -344,7 +366,7 @@ static bool quick_interrupt(void) {
  if(raster_sealed)raster_saved_app_frame=false;
 #endif
  if(quick_background && alarm_pixels){memcpy(alarm_pixels,quick_background,quick_frame_bytes());alarm_pixels_valid=true;}
- return !quick.ui.torch_valid || pqa_session_restore(&quick,display);
+ return !quick.ui.torch_valid || pqa_session_restore(&quick,shared_home_outputs(display));
 }
 static void quick_time(char out[6]) {
  memcpy(out,"--:--",6);
@@ -432,13 +454,11 @@ static bool quick_dispatch_destination(const char *quick_destination) {
  }
  return !failed;
 }
+#ifdef PORTABLE_QUICK_PENDING_FRAME
+#include "quick_pending_frame.inc"
+#endif
 static bool quick_foreground(bool *consumed) {
  *consumed=false;
-#ifdef PORTABLE_HOME_PROVISION
- if(quick_open_requested||pqa_visible(&quick.ui)||pqa_capture(&quick.ui)){
-  int rc=home_provision_close();if(rc!=INSTALLED_APPS_OK){*consumed=true;return rc==INSTALLED_APPS_WORKING;}
- }
-#endif
  if(!quick_restore_step())return false;
 #ifdef PORTABLE_NATIVE_TIME_TOOLBAR
  if(failed || native_custody_retained)return false;
@@ -501,8 +521,11 @@ static bool quick_foreground(bool *consumed) {
 #endif
  if(!pqa_session_load(&quick,rt))return false;
  quick_paper_capabilities();
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+ quick_remote_sync();
+#endif
 #ifdef PORTABLE_PAPER_TRANSITIONS
- if(quick.ui.paper && quick.ui.torch_valid && !pqa_session_sync_brightness(&quick,display)) {
+ if(quick.ui.paper && quick.ui.torch_valid && !pqa_session_sync_brightness(&quick,shared_home_outputs(display))) {
 #ifdef PORTABLE_NATIVE_CUSTODY_FENCE
 #if defined(PORTABLE_FRONTLIGHT_TONE) && defined(PORTABLE_ALARM_TERMINAL_RETENTION)
   if(quick.retained)portable_adapter_retain_silent();else
@@ -535,6 +558,9 @@ static bool quick_foreground(bool *consumed) {
  bool usb_transfer=false;
 #endif
  uint32_t began=millis_now(),telemetry_at=began-1000u;
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+ uint32_t remote_poll_at=began-250u;
+#endif
  char time[6]="--:--",painted_time[6]={0};risc_battery_sample_v1 battery={0};bool battery_valid=false,painted_battery_valid=false;
  pqa_state painted_state={0};uint8_t painted_battery=0;
  while(!failed && (pqa_visible(&quick.ui)||pqa_capture(&quick.ui)
@@ -550,11 +576,23 @@ static bool quick_foreground(bool *consumed) {
 #ifdef PORTABLE_LOW_BATTERY
   if(!low_battery_poll()){failed=true;break;}
 #endif
-  if(navigation_pending&T5_APP_BUTTON_BACK){navigation_pending=0;pqa_close(&quick.ui);}
+  if(navigation_pending&T5_APP_BUTTON_BACK){navigation_pending=0;
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+   if(!quick_remote_back())return false;
+#else
+   pqa_close(&quick.ui);
+#endif
+  }
 #ifdef PORTABLE_APP_SLEEP_LOCAL
   /* Retaining paper controls stay available for inspection until dismissed.
    * Keep the existing idle policy for the animated Watch sheet. */
   if(!quick.ui.paper && (uint32_t)(now-last_activity)>=portable_idle_ms())pqa_cancel(&quick.ui);
+#endif
+#ifdef PORTABLE_QUICK_PENDING_FRAME
+  /* Use the last displayed telemetry in the explicit pending frame; preparing
+   * a Save must not introduce a new clock/battery read or change its meaning. */
+  memcpy(quick_pending_time,time,sizeof(quick_pending_time));
+  quick_pending_battery_valid=battery_valid;quick_pending_battery=(uint8_t)battery.percent;
 #endif
   uint32_t actions=quick_take_action();
 #ifdef PORTABLE_RESIDENT_SHELL_HOST
@@ -566,6 +604,14 @@ static bool quick_foreground(bool *consumed) {
   if(actions&PQA_USB_TRANSFER){usb_transfer=true;pqa_cancel(&quick.ui);actions|=pqa_take_action(&quick.ui);}
 #endif
   if(!quick_apply(actions)){failed=true;break;}
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+  if(!pqa_visible(&quick.ui) || quick.ui.target_q8==0) {
+   if(!quick_remote_close())return false;
+  } else if(quick_remote.active && (uint32_t)(now-remote_poll_at)>=250u) {
+   remote_poll_at=now;(void)pqb_poll(&quick_remote);quick_remote_sync();
+   if(!quick_remote_safe())return false;
+  }
+#endif
   if(!paper_present_progress())break;
   pqa_animate(&quick.ui,now);
   if(pqa_visible(&quick.ui) || (!quick.ui.paper && painted)) {
@@ -599,6 +645,11 @@ static bool quick_foreground(bool *consumed) {
 #else
     present(!quick.ui.paper);
 #endif
+#ifdef PORTABLE_QUICK_NATIVE_GEOMETRY
+    /* The new native direct-frame composition must not yield or close grants
+     * after an uncertain submission. Keep Runtime-owned resources untouched. */
+    if(failed || native_custody_retained)return false;
+#endif
     painted=true;*consumed=true;
    }
   }
@@ -610,12 +661,22 @@ static bool quick_foreground(bool *consumed) {
 #endif
   rt->yield_ms(pause);
  }
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+ /* A terminal owner retains all custody without further provider calls. */
+ if(native_sleep_retained)return false;
+ if(!quick_remote_close())return false;
+#endif
  /* A release can make the overlay invisible immediately (torch-off). Its
   * final action still owns a hardware restoration even after the loop ends. */
 #ifdef PORTABLE_QUICK_ATOMIC_PREFERENCES
  while(!failed) {uint32_t actions=quick_take_action();if(!actions)break;if(!quick_apply(actions))failed=true;}
 #else
  if(!failed && !quick_apply(pqa_take_action(&quick.ui)))failed=true;
+#endif
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+ /* Final queued intents cannot restart RF after dismissal; also close after
+  * draining to keep this boundary safe if future actions gain scan behavior. */
+ if(native_sleep_retained || !quick_remote_close())return false;
 #endif
  /* The modal's release has already been reduced. Cancel only a still-held
   * logical gesture; never adopt a newer physical snapshot watermark here. */

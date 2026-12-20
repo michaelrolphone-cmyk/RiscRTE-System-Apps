@@ -9,7 +9,7 @@ def generate():
  # a self-referential firmware digest while pinning all executable inputs.
  runtime=pathlib.Path(os.environ.get('RISC_RUNTIME_ROOT',ROOT/'../relay-runtime')).resolve()
  outdir=pathlib.Path(os.environ.get('RELAY6CH_OUTPUT',ROOT/'../relay-delivery'));outdir.mkdir(parents=True,exist_ok=True)
- package=outdir/'biomerte-relay6ch-v2.1.0-source.zip'
+ package=outdir/'biomerte-relay6ch-v2.2.1-source.zip'
  with zipfile.ZipFile(package,'w',zipfile.ZIP_STORED) as z:
   sources=list((ROOT/'Services/infra_node').glob('*'))+list((ROOT/'firmware/waveshare-relay6ch').rglob('*'))+[ROOT/'scripts/generate_relay6ch.py']
   sources += list((ROOT/'Services/biome_node').rglob('*'))
@@ -24,8 +24,12 @@ def generate():
  package_digest=hashlib.sha256(package.read_bytes()).hexdigest()
  base=json.loads((ROOT/'profiles/esp32s3-infrastructure/fixtures/catalog.json').read_text())
  p['service']['contracts']=[];p['service']['providers']=[]
- contracts=base['contracts'];providers=[]
+ # The optional still camera belongs to the infrastructure profile. This
+ # relay has no sensor, so its policy must never offer or pin that capability.
+ p['service'].pop('camera',None)
+ contracts=[item for item in base['contracts'] if item['reference']['capability_id']!='camera.capture'];providers=[]
  for entry in base['providers']:
+  if entry['reference']['capability_id']=='camera.capture':continue
   definition=entry['provider'];cap=entry['reference']['capability_id'];definition['provider_id']='waveshare-relay6ch-'+cap.replace('.','-');definition['revision']=6
   definition['implementation_ref']={'kind':'risc-native-static','profile':'waveshare-esp32-s3-relay-6ch','package_digest':package_digest}
   pin={'capability_id':cap,'provider_id':definition['provider_id'],'revision':6,'definition_digest':digest(definition),'package_digest':package_digest}

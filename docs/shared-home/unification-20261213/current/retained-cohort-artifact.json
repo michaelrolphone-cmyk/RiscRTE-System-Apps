@@ -1,0 +1,18 @@
+{
+  "id": 15304622067,
+  "name": "preserved-shared-app-cohort-8980029779021aa0acde4a2113b212389204a3c0",
+  "size_in_bytes": 166323326,
+  "digest": "sha256:059af73cb89fad7ea2106c3c9833b5f245e4418285ec7ac7a7fea3e48f2edbce",
+  "expired": false,
+  "url": "https://api.github.com/repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304622067",
+  "archive_download_url": "https://api.github.com/repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304622067/zip",
+  "created_at": "2026-11-29T09:24:58Z",
+  "expires_at": "2027-02-27T09:23:10Z",
+  "workflow_run": {
+    "id": 46247145319,
+    "repository_id": 1389548572,
+    "head_repository_id": 1389548572,
+    "head_branch": "integration/pr223-pr225-20261115",
+    "head_sha": "8980029779021aa0acde4a2113b212389204a3c0"
+  }
+}

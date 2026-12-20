@@ -5,7 +5,8 @@
 #else
 namespace WatchUpdate {
 #ifdef UPDATE_PRODUCT_X4
-constexpr const char *Repository="michaelrolphone-cmyk/RiskRTE-XTEINK-X4-PRO";
+/* These strings are compared to cohort identity, not followed as redirects. */
+constexpr const char *Repository="michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO";
 constexpr const char *Product="xteink-x4-pro";
 constexpr const char *AssetPrefix="xteink-x4-pro";
 constexpr bool RequireProduct=true,AllowRuntimeOnly=false;

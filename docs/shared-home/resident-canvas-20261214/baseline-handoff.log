@@ -1,0 +1,5 @@
+diagnostic: RTE_APP phase=entry
+event 1 value 1 role 1
+diagnostic: RTE_APP phase=entry
+event 4 value 0 role 2
+runtime-test: /workspace/scratch/54ebd8356555/validation/resident-canvas-ownership/baseline-source/test/canvas_runtime/resident_client.c:16: app_main: Assertion `opened' failed.

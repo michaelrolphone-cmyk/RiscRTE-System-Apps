@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "scope": "Public source replay of the existing nineteen reviewed X4 symbol inputs; no Settings or Battery input and no selected image change",
+  "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+  "points_profile_sha256": "4db91aeec690e6b4168b553f75597b97e080b77c05f9f3b7794abacebf7648f2",
+  "points_sdk_sha256": "852cc4c17e3462f5eb8fbfd82680f32cfcd849882cacb1f5e444f1fde4f73ece",
+  "sources": {
+    "scanner-utilities": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+      "revision": "1ac4e3e177d5b6de5eb375e04ee9dd3a0002324b"
+    },
+    "scanner-system": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+      "revision": "ab388f92324c90dc892b709a5fd5870548f03e08"
+    },
+    "scanner-runtime": {
+      "repository": "michaelrolphone-cmyk/RiscRTE",
+      "revision": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70"
+    },
+    "legacy-utilities": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+      "revision": "b7b3e879791ddf61a4e20b1ba123da9a13835045"
+    },
+    "legacy-system": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+      "revision": "5b28172e979b5f008da19e9a00a3b98e35937974"
+    },
+    "legacy-runtime": {
+      "repository": "michaelrolphone-cmyk/RiscRTE",
+      "revision": "b25b1d467a557e8d693211cff2eff959eb9c79de"
+    },
+    "points-productivity": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-Productivity",
+      "revision": "c671a34c5617ee4e33c92603e518fbc3dcad376f"
+    },
+    "points-system": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+      "revision": "c4579cdb14f4ce185aed32d5de86f44a25733007"
+    },
+    "points-runtime": {
+      "repository": "michaelrolphone-cmyk/RiscRTE",
+      "revision": "a91edf3fada6a559ec107186dd163d0c8da10d29"
+    },
+    "points-utilities": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+      "revision": "35c2141c68668971dc524d98702109b00c740815"
+    },
+    "x4-recovery": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO",
+      "revision": "a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d"
+    },
+    "waterfall-system": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+      "revision": "fd4b1e52fe2a49c3c4c22f9ccd4c98a91f88afa0"
+    },
+    "waterfall-utilities": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+      "revision": "52157660ec573cf4639ffe3eefcad5b7b3115c4e"
+    },
+    "timecard-utilities": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+      "revision": "4beb9778d300ec9f6b18448e1ec86317e063c98c"
+    },
+    "timecard-productivity": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-Productivity",
+      "revision": "164ea8c4f8bace10148bcfd9b9dcdd97e9fc8e75"
+    },
+    "timecard-watch": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-T-Watch-S3",
+      "revision": "089868395268b696c05651c33816345bfe0425df"
+    },
+    "buttons-utilities": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+      "revision": "bc60efe2e3936d5821ea89a2349a4d09438ebc93"
+    }
+  },
+  "usb_archive": {
+    "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/download/test-t053-usb-0.1.118/x4-0.1.118-T053-Evidence-and-Components.zip",
+    "bytes": 285316,
+    "sha256": "8611d0737c9133f48e111b01f35b5096876865dc6873c9c1a648ca3e983724c8",
+    "original_bytes": 108156,
+    "original_sha256": "1e1f7ed66ddf5af35d72eb4bdd983a9d85a20edbe592db1e5543985734a6f8c0"
+  },
+  "build_recipes": [
+    {
+      "source": "scanner-utilities",
+      "path": "scripts/build_x4_scanner_policy.py",
+      "sha256": "54146845f87f624ee0627a4c239a28b9815edd801328b51587bf5499b5d74619"
+    },
+    {
+      "source": "scanner-utilities",
+      "path": "scripts/resident_client_build.py",
+      "sha256": "d8be689c466ec52b11b97710af3b3758d489865029b764f57578293b6ee7bfb1"
+    },
+    {
+      "source": "legacy-utilities",
+      "path": "scripts/build_x4_resident_clients.py",
+      "sha256": "c96942d7a1239a0cad12ea71683e217be26736f923b1037a886da7edf274a155"
+    },
+    {
+      "source": "legacy-utilities",
+      "path": "scripts/resident_client_build.py",
+      "sha256": "d8be689c466ec52b11b97710af3b3758d489865029b764f57578293b6ee7bfb1"
+    },
+    {
+      "source": "points-productivity",
+      "path": "scripts/build_x4_home_points.py",
+      "sha256": "02a66b5f6073c4921619d3a68a5a702a44fc07fb590358fbf922536507a82d4c"
+    },
+    {
+      "source": "points-utilities",
+      "path": "scripts/resident_client_build.py",
+      "sha256": "d8be689c466ec52b11b97710af3b3758d489865029b764f57578293b6ee7bfb1"
+    },
+    {
+      "source": "x4-recovery",
+      "path": "minimal/recovery-108/build_rf.py",
+      "sha256": "055cdb28af58627f019c2484b3b3dbaf35564f49d63b5b230245d04fff145a3b"
+    },
+    {
+      "source": "x4-recovery",
+      "path": "minimal/recovery-108/qualified-target.json",
+      "sha256": "a27878891b56fff86317ce9330958808e04bb9518ae13f16b2d8b41eb6a430e4"
+    }
+  ],
+  "recorded_compiler_recipes": [
+    {
+      "path": "x4-originals-timecard-buttons/records/timecard-owning-record.json",
+      "sha256": "2e1b426e391d766f3a05f6d8a94af0e45cfff20400fe973ca2071a9908baf816"
+    },
+    {
+      "path": "x4-originals-timecard-buttons/records/ble_buttons-reconstruction.json",
+      "sha256": "4121ada2e789e0bb33db84aaa9ebde5dbff7553a3a84fe49996a97ada9680909"
+    }
+  ]
+}

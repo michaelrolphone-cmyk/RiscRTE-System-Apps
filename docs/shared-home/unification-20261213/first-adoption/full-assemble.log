@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/54ebd8356555/system-home-resident-adoption/scripts/assemble_shared_home_cohort.py", line 490, in <module>
+    run(a.cohort,a.plan,a.home,a.packages,a.output,a.inputs,a.bootfs_tools,a.encoded_storage)
+  File "/workspace/scratch/54ebd8356555/system-home-resident-adoption/scripts/assemble_shared_home_cohort.py", line 427, in run
+    resident_ui=check_cohort(resident_products,resident_spec.get('shared_apps'),symbol_evidence)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54ebd8356555/system-home-resident-adoption/scripts/check_resident_ui_cohort.py", line 425, in check_cohort
+    results[lane] = check_lane(**product, label=lane, symbol_evidence=symbol_evidence)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54ebd8356555/system-home-resident-adoption/scripts/check_resident_ui_cohort.py", line 381, in check_lane
+    result.update(quick_ownership(data, role, owner, symbol_evidence))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54ebd8356555/system-home-resident-adoption/scripts/check_resident_ui_cohort.py", line 130, in quick_ownership
+    require(image_hash in symbol_evidence, label + ': missing explicit original symbol evidence for Quick ownership')
+  File "/workspace/scratch/54ebd8356555/system-home-resident-adoption/scripts/check_resident_ui_cohort.py", line 45, in require
+    raise ValueError(message)
+ValueError: x4/springboard.elf internal: missing explicit original symbol evidence for Quick ownership

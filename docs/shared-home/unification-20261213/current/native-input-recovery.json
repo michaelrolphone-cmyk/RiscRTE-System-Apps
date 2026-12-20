@@ -1,0 +1,35 @@
+{
+  "current_owning_ci_verified": false,
+  "current_source_qualified": false,
+  "family": "native",
+  "file_inventory_sha256": "e2d4a6e5830171901b1b6c6792b885d23fefb73cb35a25a6e657ed67a326a886",
+  "files_restored": 41,
+  "historical_owning_ci": {
+    "archive_member": "owning-ci.json",
+    "bytes": 274020,
+    "restored_path": "historical-owning-ci.json",
+    "sha256": "e588ce7d2cf8d122e9b15af9e12bbf3353316114ffc38a2e0d03c46098814280"
+  },
+  "native_dependency_closure_verified": false,
+  "resident_ui_verified": false,
+  "schema": 1,
+  "scope": "Exact retained dependency inputs only; current owning CI and product qualification still required.",
+  "source": {
+    "artifact_url": "https://api.github.com/repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304716228",
+    "bytes": 202005794,
+    "created_at": "2026-11-29T09:26:27Z",
+    "expires_at": "2027-02-27T09:23:10Z",
+    "head_branch": "integration/pr223-pr225-20261115",
+    "head_sha": "8980029779021aa0acde4a2113b212389204a3c0",
+    "id": 15304716228,
+    "name": "shared-home-native-dependencies-8980029779021aa0acde4a2113b212389204a3c0",
+    "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+    "repository_id": 1389548572,
+    "run_id": 46247145319,
+    "run_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/46247145319",
+    "sha256": "0106f52fc05d96625705184ad55f433f633fda1e60cc125380afdde3845dc665",
+    "workflow_id": 404372229,
+    "workflow_path": ".github/workflows/shared-home-complete.yml"
+  },
+  "target_execution": false
+}

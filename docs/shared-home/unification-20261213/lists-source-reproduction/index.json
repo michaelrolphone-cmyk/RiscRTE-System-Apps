@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "scope": "Unchanged retained evidence for exact Lists source reconstruction",
+  "files": [
+    {
+      "file": "reconstruction.json",
+      "bytes": 1646,
+      "sha256": "6b4fc156c651ca4f4235412155acc44854811c3a936c88f4afb7f26caedcd968",
+      "source": "/workspace/scratch/54ebd8356555/validation/lists-selected-source-rebuild/reconstruction.json"
+    },
+    {
+      "file": "build.log",
+      "bytes": 109,
+      "sha256": "cdf7242df58b4f4843904a0ba0cfa6e65293c99784051512663c94d3fb03e866",
+      "source": "/workspace/scratch/54ebd8356555/validation/lists-selected-source-rebuild/build.log"
+    },
+    {
+      "file": "build.json",
+      "bytes": 12061,
+      "sha256": "4c157b70d60fd79b9a5d21d9453176f852f83c14edb43bd426e4d18169c78830",
+      "source": "/workspace/scratch/54ebd8356555/validation/lists-selected-source-rebuild/target/lists/build.json"
+    },
+    {
+      "file": "resident-helper-source.json",
+      "bytes": 501,
+      "sha256": "e5200c3a7f90923595a62b13c8ef3deb4faa73b67281f0ad3a39e08902bc41c5",
+      "source": "/workspace/scratch/54ebd8356555/validation/lists-selected-source-rebuild/source/Productivity/sdk/lists-selected-profile/source.json"
+    },
+    {
+      "file": "published-source-selection.json",
+      "bytes": 808,
+      "sha256": "66f3fe4751be314d62121606e41621eb52c5390caba0cc0249ddbaecdc9c6107",
+      "source": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/Bootfs/docs/lists-shared-input/source-selection.json"
+    },
+    {
+      "file": "ci-check-replay.json",
+      "bytes": 907,
+      "sha256": "f5a235cc1c76179b967b3c5d6df8cc5e1c30a59f9430f26aab1e1aac5b86c8d2",
+      "source": "/workspace/scratch/54ebd8356555/validation/lists-source-ci-replay/out/reproduction.json"
+    },
+    {
+      "file": "ci-check-replay.log",
+      "bytes": 907,
+      "sha256": "f5a235cc1c76179b967b3c5d6df8cc5e1c30a59f9430f26aab1e1aac5b86c8d2",
+      "source": "/workspace/scratch/54ebd8356555/validation/lists-source-ci-replay/check.log"
+    }
+  ],
+  "product_admission": false,
+  "hardware_tested": false
+}

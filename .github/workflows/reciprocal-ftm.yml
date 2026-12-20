@@ -12,8 +12,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/BiomeRTE
+          ref: 26551e7b6acc9b3ed85370883d532b328f804f90
+          path: .ci-deps/BiomeRTE
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python -m pip install -r firmware/esp32c3-tof-anchor/tools/requirements-tof.txt
-      - run: python -m unittest discover -s firmware/esp32c3-tof-anchor/tools -p 'test_*.py' -v
+      - working-directory: firmware/esp32c3-tof-anchor/tools
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.ci-deps/BiomeRTE
+          OPENBLAS_NUM_THREADS: 1
+        run: python -m unittest discover -p 'test_*.py' -v

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "source": "6fb0f63944541b0c744de21de1c54b81042d0bbf",
+  "file": "target/default.elf",
+  "sha256": "caff6c3cfde080baaeadfc9e8d13b1ef8e3eff7dc4c49a19f01aaf235494e145",
+  "role": 1,
+  "role_name": "host",
+  "original_file": "target/debug/default.elf",
+  "symbol_evidence_sha256": "732f839fe2cca8fed4af4f6a4e33b9676bf023253ffc1550fb1e9966419529c1",
+  "quick_renderers": [
+    "home_faces_pqa_render",
+    "home_overview_pqa_render"
+  ],
+  "product_admission": false,
+  "hardware_tested": false
+}

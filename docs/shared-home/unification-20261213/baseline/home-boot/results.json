@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "sanitized": false,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/runtime-sharedhome-sdk/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-app-unification/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/include",
+        "/workspace/scratch/54ebd8356555/system-app-unification/test/home_boot/boot_test.c",
+        "/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/src/PortableHomeBoot.c",
+        "-o",
+        "/tmp/tmp2iy6gfp_/test"
+      ],
+      "stdout": "Home bootstrap:10 native boot/schema cases, exact408/1byte records, nonconsuming mismatch/capacity refusal, exactly-once delivery and retention fence PASS\n"
+    },
+    {
+      "sanitized": true,
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/54ebd8356555/runtime-sharedhome-sdk/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-app-unification/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/include",
+        "/workspace/scratch/54ebd8356555/system-app-unification/test/home_boot/boot_test.c",
+        "/workspace/scratch/54ebd8356555/system-app-unification/lib/PortableApps/src/PortableHomeBoot.c",
+        "-o",
+        "/tmp/tmp2iy6gfp_/test-san",
+        "-fsanitize=address,undefined"
+      ],
+      "stdout": "Home bootstrap:10 native boot/schema cases, exact408/1byte records, nonconsuming mismatch/capacity refusal, exactly-once delivery and retention fence PASS\n"
+    }
+  ],
+  "scope": "Native bootstrap fixture; no physical hardware acceptance"
+}

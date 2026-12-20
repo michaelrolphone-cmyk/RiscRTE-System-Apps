@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/RiscRTE-XTEINK-X4-PRO/minimal/recovery-108/build_rf.py",
+    "--system",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/waterfall-source/System",
+    "--utilities",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/waterfall-source/Utilities",
+    "--runtime-sdk",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/scanner-source/Runtime",
+    "--compiler",
+    "/workspace/scratch/54ebd8356555/home-target-build/platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc",
+    "--output",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/waterfall-rebuild"
+  ],
+  "recipe_sha256": "055cdb28af58627f019c2484b3b3dbaf35564f49d63b5b230245d04fff145a3b",
+  "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+  "exit_code": 0,
+  "log_sha256": "cace56c17c4098047111adb00a557e51f4d144bab892182eb69db495c100643d"
+}

@@ -1,0 +1,154 @@
+{
+  "binary_artifacts_included": false,
+  "files": {
+    "committed-plan.json": {
+      "bytes": 62912,
+      "sha256": "97308e17991790e98f9798f361d06965a1c5bcc1f22b8fd56f93c8c24e43183d",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/committed-plan.json"
+    },
+    "committed-prepare.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/committed-prepare.log"
+    },
+    "committed-qualification.json": {
+      "bytes": 41316,
+      "sha256": "e3217de62808a8e2003822775b592fa3f5b5e9e0572602400984fe1c3ed44430",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/committed-qualification.json"
+    },
+    "evidence/home-joined-6fb0f639/adoption-source/runtime-712ecc-custody.json": {
+      "bytes": 563,
+      "sha256": "68e713d383b12fe3a9f82283be14ae1d673a9ef08491700b3cfbc34f5035eef5",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-source/runtime-712ecc-custody.json"
+    },
+    "evidence/home-joined-6fb0f639/files-original-reconstruction/reconstruction.json": {
+      "bytes": 4677,
+      "sha256": "bc0df2b1615c06637fef50ed3f70c1d301ca947d7f0e2820557f7cacb66a18ad",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/files-original-reconstruction/reconstruction.json"
+    },
+    "evidence/home-joined-6fb0f639/files-original-reconstruction/target/link-receipt.json": {
+      "bytes": 9367,
+      "sha256": "0b8a49ab5f9832e6e54ff9c01eab97c1f467f6c7d72bacad4f48e42ebadf742a",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/files-original-reconstruction/target/link-receipt.json"
+    },
+    "evidence/home-joined-6fb0f639/rgb-resident/production-normal.log": {
+      "bytes": 1250,
+      "sha256": "d697f99a2040e82753780790d44309fe43744b53c2b5eba9f7acc9a0a12d99ed",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/production-normal.log"
+    },
+    "evidence/home-joined-6fb0f639/rgb-resident/qualification.json": {
+      "bytes": 2503,
+      "sha256": "95226f1110aed47464ee21869295d786cf7483d7431970bd349276cd0880af27",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/qualification.json"
+    },
+    "evidence/home-joined-6fb0f639/rgb-resident/runtime-normal.log": {
+      "bytes": 15492,
+      "sha256": "3ae515054d2956ddf17af9c0533a759254dde1f7c3c957f94a05bd3fca854967",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/runtime-normal.log"
+    },
+    "evidence/home-joined-6fb0f639/rgb-resident/runtime-normal/results.json": {
+      "bytes": 2852,
+      "sha256": "d31265a56968c1b11fcec58bbdb17f78823864852efcbcac2ceb5d945b458e15",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/runtime-normal/results.json"
+    },
+    "evidence/home-joined-6fb0f639/rgb-resident/runtime-sanitized-command.json": {
+      "bytes": 633,
+      "sha256": "c0faf57f263f80cc3df6cf2df500c6e12de551cc4dbe78182d9f1768fe8d7356",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/runtime-sanitized-command.json"
+    },
+    "evidence/home-joined-6fb0f639/rgb-resident/runtime-sanitized.log": {
+      "bytes": 15492,
+      "sha256": "c4da00f7e04dfe656d8b1db6ce8dc5925e79121ac7541afa0875c528a03c6182",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/runtime-sanitized.log"
+    },
+    "evidence/home-joined-6fb0f639/rgb-resident/runtime-sanitized/results.json": {
+      "bytes": 2851,
+      "sha256": "dc8a021a80beb53ade34bd097bf1f36f789eb8c703afb66e620614b88afc01a9",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/runtime-sanitized/results.json"
+    },
+    "evidence/shared-home-assembly/published/receipts/contexts/build.json": {
+      "bytes": 47086,
+      "sha256": "03cadb36218b164251536fd1692d83e3e4dcf609205ee959d2a085292f597ea7",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/shared-home-assembly/published/receipts/contexts/build.json"
+    },
+    "evidence/shared-home-assembly/published/receipts/contexts/delivery.json": {
+      "bytes": 48621,
+      "sha256": "8a3dd80398c7e8beb36bb16d4597e610255af5abee6fbdc838d4c6ea7a643cbf",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/shared-home-assembly/published/receipts/contexts/delivery.json"
+    },
+    "evidence/shared-home-assembly/published/receipts/contexts/qualification.json": {
+      "bytes": 638127,
+      "sha256": "e706c5ac87cb2046a39bfb767535e8af3ce374948060e7b0102e5e43b52c951d",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/shared-home-assembly/published/receipts/contexts/qualification.json"
+    },
+    "evidence/shared-home-assembly/published/receipts/contexts/source-lock.json": {
+      "bytes": 215,
+      "sha256": "0af0a3b86b2af4df8a50ea5e511b050e749308962de0ff8731c037db16fafb7d",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/shared-home-assembly/published/receipts/contexts/source-lock.json"
+    },
+    "evidence/shared-home-recovery/cohort/sources.json": {
+      "bytes": 621,
+      "sha256": "4472ad85206acea795ec34b238f660643d2a2207723610aa9518410d531cfa69",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/sources.json"
+    },
+    "execution.json": {
+      "bytes": 2388,
+      "sha256": "115dbce1dbf912737c6d8bb7466ba6d4b3dad44a773d397fc13578bb7284a571",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/execution.json"
+    },
+    "files-retained-original-verification.json": {
+      "bytes": 1058,
+      "sha256": "62cc4f9d6ff545e0fb00a58d8698d310683c39348b7fee2c8d22050859fd2627",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/files-retained-original-verification.json"
+    },
+    "full-assemble.log": {
+      "bytes": 1681,
+      "sha256": "4d8384f3c7c65eadffcade25f687a0a7929cfda089f446b9aaf1ac3b145de3e8",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/full-assemble.log"
+    },
+    "independent-review.json": {
+      "bytes": 9257,
+      "sha256": "d0377a8bafebb1257a9ebe93dcdfe9789aa13f4300f3c5452ee541a51291d38f",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-first-adoption-independent-review-5edd3c74/review.json"
+    },
+    "original-provenance.json": {
+      "bytes": 9599,
+      "sha256": "5285276f4ce4ebff8bc277015b5a5437265d535db264ef224bebfc472efbe07b",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/original-provenance.json"
+    },
+    "original-symbols.json": {
+      "bytes": 640,
+      "sha256": "a7d7a0c6571ca01f3083a226bc1947db52c23a8a44613250c6628eae9f6ede78",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/original-symbols.json"
+    },
+    "regressions.json": {
+      "bytes": 480,
+      "sha256": "064406186b00327892542b1164d2a6603571a5bef0fe92e68df0ed8c446425bd",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/regressions.json"
+    },
+    "regressions.log": {
+      "bytes": 201,
+      "sha256": "6402be9967edece22b5b94e9676218ab2c8effaacd65c7a0bbcbaf70f41b5d98",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/regressions.log"
+    },
+    "result.json": {
+      "bytes": 8864,
+      "sha256": "d33245e7cdae5dcca3e60418b21b6af5bf2e44dd43486a92ac2ae63707f31486",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/result.json"
+    },
+    "rgb-runtime-evidence.json": {
+      "bytes": 3372,
+      "sha256": "27352f7852ab7811e0a1e0b54fdc178782eced13e649ea373c02df38344afae5",
+      "source_path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/rgb-runtime-evidence.json"
+    }
+  },
+  "integration_local_merge": "5fcb764ab49bd13f2bf12e0465184136c5808073",
+  "original_receipts_preserved_byte_for_byte": true,
+  "preexisting_native_build_record": "../joined-current/index.json",
+  "preexisting_owning_ci_record": "../joined-current/owning-ci-readback.json",
+  "reviewed_implementation_files_unchanged_at_integration": true,
+  "schema": 1,
+  "scope": "Reviewed historical Watch/Waveshare first resident adoption. Full three-product assembly remains refused at X4 Springboard original custody. No current version selection, target execution, installation or hardware claim.",
+  "source_local_commit": "5edd3c74dc612ccf103992c15225d30cd582e809",
+  "source_tree": "e18247003bc252add5c5e3d3c668c001e54ee965"
+}

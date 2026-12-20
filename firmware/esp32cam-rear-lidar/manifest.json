@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "variant": "1.0-rear.2",
+  "variant": "1.0-rear.45-bno-light-state",
   "front_source_commit": "b92bb4bbd179027ae7ed378ef04fc17417f4265e",
   "upstream_commit": "14057dde6b2c81e7a1d06c6d7740a1b4f130b8b7",
   "inherited_files": [
@@ -118,5 +118,32 @@
     }
   ],
   "reused_transport_source": "e937be1c92288c1080a3b086522d09e768efbb93:firmware/esp32cam-rtsp-radio",
-  "transport_notes": "Rear-only copy of front sensor push/FTM protocol; independent receiver identity; 15 dBm maximum request."
+  "transport_notes": "Rear-only front sensor push protocol; independent receiver identity; 15 dBm maximum request. Wi-Fi FTM initiator and responder disabled; dual VL53L5CX heads by default; the spider hardware profile fits the single front 0x2b head on LPn 21. Actual Wi-Fi state is read back and conditionally enforced under shared provisioning ownership. Rear JPEG and sensor sockets use CS5. Live rear video delivery remains below the 5 fps qualification gate. Enrolled devices support authenticated OTA-only boots that skip media and sensors. Experimental rear-only write no-progress budget is four seconds; shared front default remains one second. Live qualification remains required.",
+  "bno08x": {
+    "module": "GY-BNO08x",
+    "optional": true,
+    "interface": "spi",
+    "library": "sparkfun/SparkFun BNO08x Cortex Based IMU@1.0.6",
+    "pins": {
+      "sck": 14,
+      "mosi": 2,
+      "miso": 47,
+      "cs": 40,
+      "int": 3,
+      "rst": 46
+    },
+    "report_interval_ms": 50,
+    "dependency_patch": "patch_bno_library.py",
+    "requires_physical_sensor_validation": true
+  },
+  "tcp_diagnostic": {
+    "endpoint": "/api/telemetry/tcp",
+    "authentication": "existing_camera_auth",
+    "interval_us": 250000,
+    "stale_after_us": 1000000,
+    "max_pcbs": 32,
+    "max_segments_total": 16,
+    "sdk_guard": "check_tcp_diagnostic_sdk.py",
+    "notes": "Rear-only cached tcpip-thread observations; normal JPEG/sensor payloads and all transport settings unchanged. No performance or health claim."
+  }
 }

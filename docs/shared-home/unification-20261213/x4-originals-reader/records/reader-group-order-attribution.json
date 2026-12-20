@@ -1,0 +1,122 @@
+{
+  "scope": "Read-only attribution after the single failed producer-group reconstruction; no second link or ELF/source edit. Address differences do not establish runtime behavioral equivalence.",
+  "symbol_count": 2910,
+  "changed_symbol_count": 66,
+  "all_changed_names_equal": true,
+  "all_changed_sizes_equal": true,
+  "address_delta_counts": [
+    {
+      "type": "STT_OBJECT",
+      "rebuilt_minus_selected": -12,
+      "count": 14
+    },
+    {
+      "type": "STT_FUNC",
+      "rebuilt_minus_selected": -16,
+      "count": 49
+    },
+    {
+      "type": "STT_OBJECT",
+      "rebuilt_minus_selected": 48,
+      "count": 1
+    },
+    {
+      "type": "STT_FUNC",
+      "rebuilt_minus_selected": 3156,
+      "count": 2
+    }
+  ],
+  "defining_objects": [
+    {
+      "symbol": "ESP",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/e9c8fe9c72c6-ReaderPort.o",
+      "object_sha256": "41db7fde14b029a76701023870d2016e3e0750751d693458b0b488e8fac3c590",
+      "section": ".bss.ESP",
+      "size": 1,
+      "type": "STT_OBJECT",
+      "bind": "STB_GLOBAL"
+    },
+    {
+      "symbol": "display",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/bba732b335b0-Offscreen.o",
+      "object_sha256": "28b59a847566809a90be4252edda5155997cfd894b6b2d90830cc262d8a2e2de",
+      "section": ".bss.display",
+      "size": 12,
+      "type": "STT_OBJECT",
+      "bind": "STB_GLOBAL"
+    },
+    {
+      "symbol": "FT_Trace_Disable",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/9ba860952240-ft_ftdebug.o",
+      "object_sha256": "f009baaf98bdcc923686e4475bbba5f9cb41cbb862fd011b2ef9b28ce6fc5eab",
+      "section": ".text.FT_Trace_Disable",
+      "size": 5,
+      "type": "STT_FUNC",
+      "bind": "STB_GLOBAL"
+    },
+    {
+      "symbol": "FT_Trace_Enable",
+      "object": "/workspace/shared/x4-reader-regressions-evidence/target/objects/9ba860952240-ft_ftdebug.o",
+      "object_sha256": "f009baaf98bdcc923686e4475bbba5f9cb41cbb862fd011b2ef9b28ce6fc5eab",
+      "section": ".text.FT_Trace_Enable",
+      "size": 5,
+      "type": "STT_FUNC",
+      "bind": "STB_GLOBAL"
+    }
+  ],
+  "relevant_chosen_groups": [
+    {
+      "group": "Reader port C++",
+      "names": [
+        "ReaderPort.cpp",
+        "ContentProtection.cpp",
+        "FileCheckpoint.cpp",
+        "Offscreen.cpp"
+      ],
+      "selected_stt_file_ranks": [
+        52,
+        53,
+        54,
+        97
+      ]
+    },
+    {
+      "group": "FreeType wrappers C",
+      "names": [
+        "ft_sfnt.c",
+        "ft_ftbitmap.c",
+        "ft_ftmm.c",
+        "ft_truetype.c",
+        "ft_ftinit.c",
+        "ft_smooth.c",
+        "ft_ftbase.c",
+        "ft_ftdebug.c",
+        "ft_ftsystem.c",
+        "ft_ftglyph.c",
+        "ft_psnames.c",
+        "ft_autofit.c",
+        "ft_raster.c",
+        "ft_ftgzip.c"
+      ],
+      "selected_stt_file_ranks": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        86,
+        92,
+        93,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "receipt_sha256": "9caa968f427e9acb90c46af7a8a218e7f25400c6e6e1ac6c826d0abdacffb46e",
+  "comparison_sha256": "06f82cb72608ecde5f4ed00ca73324a1b3f7a22c8b21a618263984924f0a8cd5",
+  "symbol_differences_sha256": "634ca344e4f9bc593a37e317302c322b48e4dcf709d350ee9ff81d514d28eac6"
+}

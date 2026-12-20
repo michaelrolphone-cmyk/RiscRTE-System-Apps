@@ -10,6 +10,15 @@ import portable_file_sharing_build as sharing
 class SharingProfile(unittest.TestCase):
  def options(self,argv):
   p=argparse.ArgumentParser();sharing.options(p);a=p.parse_args(argv);sharing.validate(a,p);return a
+ def test_shared_editor_package_matches_receipt(self):
+  a=SimpleNamespace(shared_text_input=True)
+  self.assertEqual(sharing.selected_version(a),'1.5.34')
+  a.shared_text_policy=True
+  self.assertEqual(sharing.selected_version(a),'1.5.35')
+  a.resident_shell_client=True
+  self.assertEqual(sharing.selected_version(a),'1.5.39')
+  a.shared_text_input=False
+  self.assertEqual(sharing.selected_version(a),'1.5.32')
  def test_default_is_empty(self):
   a=self.options([]);self.assertEqual(sharing.configure(a,None,None,None,None),([],[],[]))
   needs=[{"capability":"display.output","api":1}];sharing.requirements(a,needs);self.assertEqual(len(needs),1)

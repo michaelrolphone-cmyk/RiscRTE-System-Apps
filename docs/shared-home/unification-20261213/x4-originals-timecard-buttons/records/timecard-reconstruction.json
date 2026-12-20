@@ -1,0 +1,403 @@
+{
+  "app": "timecard",
+  "original": "validation/x4-original-provenance/timecard-recorded-rebuild/timecard.original.elf",
+  "original_sha256": "d0386b180859f446dafdb6dd36b6068bf7a3cb9efaed68ac9c1a14003d11b349",
+  "original_bytes": 269200,
+  "selected_sha256": "9a03a9a97bdcfc90c50f5ef6c5b54e2b0d5e8d810ff2d58ed3d67308e3c17b53",
+  "selected_bytes": 175412,
+  "rebuilt_compacted_path": "validation/x4-original-provenance/timecard-recorded-rebuild/timecard.elf",
+  "rebuilt_compacted_sha256": "9a03a9a97bdcfc90c50f5ef6c5b54e2b0d5e8d810ff2d58ed3d67308e3c17b53",
+  "compacted_byte_identical_to_selected": true,
+  "loaded_sections_symbols_relocations_equal": true,
+  "resident_role": 2,
+  "quick_ownership": {
+    "symbol_evidence_sha256": "d0386b180859f446dafdb6dd36b6068bf7a3cb9efaed68ac9c1a14003d11b349",
+    "quick_renderers": []
+  },
+  "hardware_tested": false,
+  "candidate_bytes_changed": false,
+  "method": "Exact owning compiler command and all103 recorded target dependency hashes replayed; original retained before compaction.",
+  "owning_record": "validation/x4-original-provenance/timecard-source/Product/minimal/docs/timecard-input-policy/target-build.json",
+  "owning_record_sha256": "2e1b426e391d766f3a05f6d8a94af0e45cfff20400fe973ca2071a9908baf816",
+  "owning_recipe": {
+    "repository": "michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO",
+    "commit": "a5f62ecca6ed83bf4998c2426ace5155e75ba6ab",
+    "path": "minimal/scripts/build_timecard_policy.py"
+  },
+  "sources": {
+    "system-apps": "fd4b1e52fe2a49c3c4c22f9ccd4c98a91f88afa0",
+    "utilities": "4beb9778d300ec9f6b18448e1ec86317e063c98c",
+    "productivity": "164ea8c4f8bace10148bcfd9b9dcdd97e9fc8e75",
+    "runtime": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70",
+    "watch": "089868395268b696c05651c33816345bfe0425df"
+  },
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc",
+    "-std=c11",
+    "-Os",
+    "-fPIC",
+    "-mtext-section-literals",
+    "-mlongcalls",
+    "-fvisibility=hidden",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-nostdlib",
+    "-nostartfiles",
+    "-shared",
+    "-Wl,--no-relax",
+    "-Wl,--hash-style=sysv",
+    "-Wl,--version-script=/workspace/scratch/54ebd8356555/validation/x4-original-provenance/timecard-recorded-rebuild/exports.map",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DPORTABLE_STAGE_LOGS",
+    "-DPORTABLE_NOVA_UI",
+    "-DPORTABLE_ALARM_CLIENT",
+    "-DALARM_SERVICE_TAGGED_V2",
+    "-DPORTABLE_NATIVE_CUSTODY_FENCE",
+    "-DPORTABLE_NATIVE_TIME_TOOLBAR",
+    "-DPORTABLE_INPUT_NAVIGATION",
+    "-DPORTABLE_DISPLAY_ROTATION=90",
+    "-DPORTABLE_HOME_APP=\"default.elf\"",
+    "-DPORTABLE_APP_LAUNCH_GUARD",
+    "-DPORTABLE_BLE_BROADCAST",
+    "-DPORTABLE_BLE_BROADCAST_DEFAULT_OFF",
+    "-DPORTABLE_PAPER_PREFERENCES",
+    "-DPORTABLE_UNPADDED_HOURS",
+    "-DTIMECARD_NATIVE_TIME",
+    "-DTIMECARD_APP_DATA",
+    "-DTIMECARD_PAPER",
+    "-DPORTABLE_APP_OWNS_TOUCH_CHROME",
+    "-DTIMECARD_RETURN_APP=\"springboard.elf\"",
+    "-DPORTABLE_TOUCH_SCROLL",
+    "-DPORTABLE_APP_TOUCH_SCROLL",
+    "-DPORTABLE_PRODUCTIVITY_SCROLL",
+    "-DPORTABLE_RESIDENT_SHELL_CLIENT",
+    "-DPORTABLE_ALARM_TERMINAL_RETENTION",
+    "-DPORTABLE_RESIDENT_POLICY",
+    "-DPORTABLE_RASTER_SNAPSHOT",
+    "-DPORTABLE_TEXT_INPUT_POLICY",
+    "-DPORTABLE_TIMECARD_SHARED_TEXT_INPUT",
+    "-DPORTABLE_TEXT_INPUT_CLIENT",
+    "-DPORTABLE_CHECKED_STORAGE_RUNTIME",
+    "-DPORTABLE_APP_HOME_GUARD",
+    "-I/workspace/scratch/54ebd8356555/validation/x4-original-provenance/timecard-recorded-rebuild/sdk/include",
+    "-I/workspace/scratch/54ebd8356555/validation/x4-original-provenance/waterfall-source/System/lib/NativeApps/include",
+    "-I/workspace/scratch/54ebd8356555/validation/x4-original-provenance/timecard-source/Productivity/lib/NativeApps/include",
+    "-I/workspace/scratch/54ebd8356555/validation/x4-original-provenance/timecard-source/Productivity/lib/Bluetooth/include",
+    "-I/workspace/scratch/54ebd8356555/validation/x4-original-provenance/timecard-source/Productivity/lib/Contexts/include",
+    "-I/workspace/scratch/54ebd8356555/validation/x4-original-provenance/timecard-source/Productivity/Apps",
+    "-I/workspace/scratch/54ebd8356555/validation/x4-original-provenance/waterfall-source/System/Apps",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/timecard-source/Productivity/Apps/timecard_portable.c",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/src/adapter.c",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/src/PortableNativeTimeSource.c",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/src/PortableRealtimeClient.c",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/src/PortableTimeZone.c",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/src/PortableTimeZoneCatalog.c",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/src/PortableTimeZonePreference.c",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/timecard-recorded-rebuild/catalog.c",
+    "-lgcc",
+    "-o",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/timecard-recorded-rebuild/timecard.elf"
+  ],
+  "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+  "verified_dependencies": 103,
+  "generated_header_provenance": {
+    "sdk/include/RiscRuntimeV1.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/RiscRuntimeV1.h",
+      "sha256": "6e114c69b4de04a8faa254d89e92143b11549824f53d63b8e75d7e09cd216387"
+    },
+    "sdk/include/PortableNovaUi.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableNovaUi.h",
+      "sha256": "7301c01a0bdeee5888b518bfb19aefeec65403caf52c589b41eb4e1dfc628291"
+    },
+    "sdk/include/PortableTextInputClient.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableTextInputClient.h",
+      "sha256": "f98564291d4b3685c429cdb96fd6edd0a4b5226b6bbde6ab3ea197a832f5746f"
+    },
+    "sdk/include/RiscTextEntryV1.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/sdk/app/RiscTextEntryV1.h",
+      "sha256": "a5733f06b1d8caf86f21d730abcd9ff833b603807c8b028a49544c997b6cdba3"
+    },
+    "sdk/include/PortableTextInputHandoff.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableTextInputHandoff.h",
+      "sha256": "ef811b3b7cf805ccdab1fb330e09dd8c533e303d29b8b4693ae5089a85432c36"
+    },
+    "sdk/include/PortableTextInputPolicy.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableTextInputPolicy.h",
+      "sha256": "9fdb91deac3cd4df86818f3bb2a14b718b366f50af6eb7b6c8b97d76e829a4f4"
+    },
+    "sdk/include/PortableTextInputCheckpointClient.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableTextInputCheckpointClient.h",
+      "sha256": "1c5c1dd7c1e47cc9844d1838e85c09fdd8949c9c43006e99205d0cc4f2059de0"
+    },
+    "sdk/include/PortableRtcClock.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableRtcClock.h",
+      "sha256": "43508db1cd392606cf37a7e55ad15e3770de1284af13a431876fd5d7785b838c"
+    },
+    "sdk/include/PortableTime.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableTime.h",
+      "sha256": "350b8c5255dafa9e25c4a20cfb458cdcda3439da929dab05e0de0c82e981ff6e"
+    },
+    "sdk/time/denver/display_time.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/time/denver/display_time.h",
+      "sha256": "9460e26e1d6faf574a212cdec86d9477de7a0e5d50168d5e7e76613be2868a03"
+    },
+    "sdk/time/denver/twatch_calendar.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/time/denver/twatch_calendar.h",
+      "sha256": "67e4a670e4ee8a485843e99be0d198d0b60d84a0bc8d84fc77a3d0e4bde39733"
+    },
+    "sdk/time/denver/twatch_caps.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/time/denver/twatch_caps.h",
+      "sha256": "b8b3003c77c72eb251227329c94fda7244389fb45c7a7e92aa01a5ddce50600e"
+    },
+    "sdk/include/PortableTimeFormat.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableTimeFormat.h",
+      "sha256": "8eb4d0f850c974da910a516c0f13ed9302ad3928849aa85d7641bdbcf3bd1867"
+    },
+    "sdk/include/RiscKeyValueV1.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/RiscKeyValueV1.h",
+      "sha256": "0e73bf29c402be030baf52f5b2b324f5b872549cdf58aa31f45b72bd70977179"
+    },
+    "sdk/include/PortableNativeTimeToolbar.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableNativeTimeToolbar.h",
+      "sha256": "940454536d845d560b734eb8e887e789f4d32fadff7e5d132dc259eb69106b3b"
+    },
+    "sdk/include/PortableNativeCustody.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableNativeCustody.h",
+      "sha256": "9dc7d0fb89bbab8304d829fa63e5baed3c6c348fdf37cc4166f5e8117a2594b6"
+    },
+    "sdk/include/PortableAppSleep.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableAppSleep.h",
+      "sha256": "027f70965663bc86e7f3bbf2733002870e2254ec92d39037def5f42c52fedc62"
+    },
+    "sdk/include/RiscDisplayOutputV1.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/RiscDisplayOutputV1.h",
+      "sha256": "8111c8fb6d28542f3d2f5ae7ce7497891b1c89bd2488735c817542b955bdd726"
+    },
+    "sdk/include/RiscBatteryGaugeV1.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/RiscBatteryGaugeV1.h",
+      "sha256": "03d2f2b78e8f261cfb10f5c44bcabc1495bfecb17d7953586a58c27dce151b86"
+    },
+    "sdk/include/RiscProviderV2.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/RiscProviderV2.h",
+      "sha256": "2935d83493a411e19ee98b8c7e805b86f4adf98c6bde66fd031df7cc379bdc17"
+    },
+    "sdk/include/RiscStreamProviderV1.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/RiscStreamProviderV1.h",
+      "sha256": "0fe306e060321387c816bb70ec4370a501a423f4fe19a20c9be80aa1b98f3432"
+    },
+    "sdk/include/AlarmServiceV2.h": {
+      "source_owner": "utilities",
+      "source_path": "validation/x4-original-provenance/timecard-source/Utilities/lib/Alarm/include/AlarmServiceV2.h",
+      "sha256": "d7e750a8093e1b5e698483254edc38533b7242a3446d0bca5866c9dfd6ad07a1"
+    },
+    "sdk/include/AlarmServiceV1.h": {
+      "source_owner": "utilities",
+      "source_path": "validation/x4-original-provenance/timecard-source/Utilities/lib/Alarm/include/AlarmServiceV1.h",
+      "sha256": "c70c087550306c123255e1ace41aeb504809e16b0193e382ec8dfbd7cb5531f5"
+    },
+    "sdk/include/RiscAppDataV1.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/RiscAppDataV1.h",
+      "sha256": "9eb18840ea691f88e85cca6ede3de4833467745ec29225a51a58cb84c0aac84e"
+    },
+    "sdk/include/PortableBroadcastAppData.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableBroadcastAppData.h",
+      "sha256": "39623ec4ebb2a1c576398b60be8cceef084ff7d0809d4f8903aaa6b7873bd30d"
+    },
+    "sdk/include/PortableBackgroundServices.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableBackgroundServices.h",
+      "sha256": "f1291afed98c321a81550e7648234d478652f81299cbad9c44814218a384e5b8"
+    },
+    "sdk/include/PortableTouchScroll.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableTouchScroll.h",
+      "sha256": "d19aba992818d60477ef0fea7882b73dd6c9c1bd1db76d4d0faf9acc2e64aebd"
+    },
+    "sdk/include/PortableTouch.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableTouch.h",
+      "sha256": "817d5bde4d3a3c4634512503d283d0c7e731744a65e743305038294b58205004"
+    },
+    "sdk/include/RiscTouchV1.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/RiscTouchV1.h",
+      "sha256": "fe18fab3ac20fda95747388f1428408b7795e5da3511c7a9fff07c16ddfd2c7d"
+    },
+    "sdk/include/PortablePaperScroll.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortablePaperScroll.h",
+      "sha256": "6575d6618628f5e195b06d9034acea20be9a5d84cee1210c1c248546c27d4347"
+    },
+    "sdk/include/RiscRuntimeHostControlV1.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/RiscRuntimeHostControlV1.h",
+      "sha256": "697f710f7512dc724c2986bac0abc86756c9ae0739577b4f4ab20583a2743815"
+    },
+    "sdk/include/RiscResidentShellV1.h": {
+      "source_owner": "runtime",
+      "source_path": "validation/x4-original-provenance/scanner-source/Runtime/sdk/app/RiscResidentShellV1.h",
+      "sha256": "1a84715c03fcc7fae7f75cb72c0daf875e761567dda5d1b39ec0dc8b14fba8bd"
+    },
+    "sdk/include/PortableApps.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableApps.h",
+      "sha256": "d8fc1fae3669c439fda7af94568a93bc1d1f35ddc6fe05615eac1cb41ea4a78e"
+    },
+    "sdk/include/PortablePerformance.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortablePerformance.h",
+      "sha256": "4242d93019235138f6d0a80cd1edc58e55b9c591157d5f90b0d6c2992ce0672e"
+    },
+    "sdk/include/PortableStageLog.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableStageLog.h",
+      "sha256": "b347496d8bbb70cbbc19bd85d4a4a214f57b660d90cfb1ccaab9138fac787f02"
+    },
+    "sdk/include/PortableReaderPreferences.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableReaderPreferences.h",
+      "sha256": "3f0b7b12b1ddf6bf9c45c9598dab5488feadde0e9f5879b5e12c9f4eff8d4eda"
+    },
+    "sdk/include/PortableSleepPolicy.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableSleepPolicy.h",
+      "sha256": "70fa8ff8f63270b2a04d591bdbc61cd7e16d6483421121a96fe22f2855966d9d"
+    },
+    "sdk/include/T5BatteryApi.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/T5BatteryApi.h",
+      "sha256": "f939c924102099de4ed746519791ce2b68eb2bac79bc212caeaad1366dc8c9a5"
+    },
+    "sdk/include/PortableAppLaunchGuard.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableAppLaunchGuard.h",
+      "sha256": "a7da58c80c62ef35cdf4e76aff0d2f66768b66963457c3a00f5e9890ca357558"
+    },
+    "sdk/include/RiscRealtimeV1.h": {
+      "source_owner": "runtime",
+      "source_path": "validation/x4-original-provenance/scanner-source/Runtime/sdk/app/RiscRealtimeV1.h",
+      "sha256": "639781f728841cda6d40c3033877436b9e5d59519a4b15e11a9bc99b2365395d"
+    },
+    "sdk/include/PortableAlarmClient.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableAlarmClient.h",
+      "sha256": "587a85823462e36a2819fe22227b029bcd687fee6d4484a86063b03b4e420aa1"
+    },
+    "sdk/include/PortableAlarmTerminalClient.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableAlarmTerminalClient.h",
+      "sha256": "1aa14ef12171b849c63ad002e9c3b7988379a6fc01f7687da8c1190b3bc79635"
+    },
+    "sdk/include/PortableBroadcastClient.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableBroadcastClient.h",
+      "sha256": "51ed76a5fac542fb2d5ae039797806fd8b1d31f69a072340c0ce91e628cbff2d"
+    },
+    "sdk/include/TelemetryBroadcastV1.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/TelemetryBroadcastV1.h",
+      "sha256": "986a52b5a3ddd361189d204e33624ce6275d953bca6a94a6e6dd5c136a89e2d5"
+    },
+    "sdk/include/RiscTelemetryV1.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/RiscTelemetryV1.h",
+      "sha256": "8ef64c586e8392c1d7521498c25cfdaccefd53242530e2dda9116e9cc12a5d48"
+    },
+    "sdk/include/PortableRadioPolicy.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableRadioPolicy.h",
+      "sha256": "560cf6d492bcf3453b2ee260e6e4dfa102afece7fb1d406a77f2fa32465d1ae3"
+    },
+    "sdk/include/PortableQuickPreferences.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableQuickPreferences.h",
+      "sha256": "bc0de08849d553da4049cee1608d765db1f48d89aa27524094088ea31d8b1b91"
+    },
+    "sdk/include/PortableNavigation.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableNavigation.h",
+      "sha256": "f3b9623d1e97d6a18df565aef0d9c934f18a1b97b701fbbc208de3bf0a344e6d"
+    },
+    "sdk/include/RiscInputNavigationV1.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/RiscInputNavigationV1.h",
+      "sha256": "2644754feb7238d066908658ac9d4fe25537d4d5e424a6aef1365fabea600a26"
+    },
+    "sdk/include/PortableRasterLayer.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableRasterLayer.h",
+      "sha256": "6bfac32a8582a41d447bd8121dc76fdd147c2761f3d75ff458b556339c4f2ff9"
+    },
+    "sdk/include/PortableResidentPolicyInput.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableResidentPolicyInput.h",
+      "sha256": "58063d5b10c848c09a1340e297c6aeb8fc7b9b4d7aed32e813d6c1904fbc5c0e"
+    },
+    "sdk/include/PortableRealtimeClient.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableRealtimeClient.h",
+      "sha256": "9a366511975762ab7124931e9124756319acfe586ba9f3881a9f710129290b0a"
+    },
+    "sdk/include/PortableRtcBasis.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableRtcBasis.h",
+      "sha256": "89bd6751cf29c78e0eb3b76b3fe1862d5ebe733b9da0de4688e95150885496f9"
+    },
+    "sdk/include/PortableTimeZone.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableTimeZone.h",
+      "sha256": "3cfb6687d8f3675beb020a059b8cd3b3d8beffd42c11c6fd61d14b48af729c54"
+    },
+    "sdk/include/PortableTimeZonePreference.h": {
+      "source_owner": "system-apps",
+      "source_path": "validation/x4-original-provenance/waterfall-source/System/lib/PortableApps/include/PortableTimeZonePreference.h",
+      "sha256": "0674f99eebc20d8665dc63915019c39b0dd7171e0ea8b6a284150b2eb473d7b0"
+    }
+  },
+  "compaction": {
+    "profile": "loader-metadata-v3",
+    "before_bytes": 269200,
+    "after_bytes": 175412,
+    "before_sha256": "d0386b180859f446dafdb6dd36b6068bf7a3cb9efaed68ac9c1a14003d11b349",
+    "after_sha256": "9a03a9a97bdcfc90c50f5ef6c5b54e2b0d5e8d810ff2d58ed3d67308e3c17b53",
+    "removed_sections": [
+      ".xt.lit",
+      ".xt.prop"
+    ],
+    "retained_loader_sections_symbols_relocations_unchanged": true,
+    "original_elf_retained": true,
+    "tool": "GNU objcopy (crosstool-NG esp-2021r2-patch5) 2.35.1.20201223",
+    "options": [
+      "--remove-section=.xt.lit",
+      "--remove-section=.xt.prop",
+      "--discard-all"
+    ]
+  },
+  "relocation_normalization": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

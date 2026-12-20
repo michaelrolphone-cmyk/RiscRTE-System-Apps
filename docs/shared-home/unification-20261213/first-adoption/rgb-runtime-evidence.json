@@ -1,0 +1,70 @@
+{
+  "hardware_tested": false,
+  "passing_actual_runtime_cases": {
+    "asan_ubsan_count": 8,
+    "normal_commands": {
+      "bytes": 2503,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/qualification.json",
+      "sha256": "95226f1110aed47464ee21869295d786cf7483d7431970bd349276cd0880af27"
+    },
+    "normal_count": 8,
+    "normal_log": {
+      "bytes": 15492,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/runtime-normal.log",
+      "sha256": "3ae515054d2956ddf17af9c0533a759254dde1f7c3c957f94a05bd3fca854967"
+    },
+    "normal_results": {
+      "bytes": 2852,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/runtime-normal/results.json",
+      "sha256": "d31265a56968c1b11fcec58bbdb17f78823864852efcbcac2ceb5d945b458e15"
+    },
+    "sanitized_command": {
+      "bytes": 633,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/runtime-sanitized-command.json",
+      "sha256": "c0faf57f263f80cc3df6cf2df500c6e12de551cc4dbe78182d9f1768fe8d7356"
+    },
+    "sanitized_log": {
+      "bytes": 15492,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/runtime-sanitized.log",
+      "sha256": "c4da00f7e04dfe656d8b1db6ce8dc5925e79121ac7541afa0875c528a03c6182"
+    },
+    "sanitized_results": {
+      "bytes": 2851,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/runtime-sanitized/results.json",
+      "sha256": "dc8a021a80beb53ade34bd097bf1f36f789eb8c703afb66e620614b88afc01a9"
+    }
+  },
+  "product_admission": false,
+  "recorded_at_utc": "2026-12-14T07:37:13.181921+00:00",
+  "runtime_custody": {
+    "bytes": 563,
+    "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-source/runtime-712ecc-custody.json",
+    "sha256": "68e713d383b12fe3a9f82283be14ae1d673a9ef08491700b3cfbc34f5035eef5"
+  },
+  "runtime_revision": "712ecc3f894dba99d9c9638941778a82f5856b97",
+  "schema": 1,
+  "scope": "Bounded host execution of recovered actual Runtime712ecc, owning Watch Home, System6fb Quick/scene, and Stopwatch. Fixture minimal Home feature subset, physical APIs doubles; no complete product or target execution claim.",
+  "separate_failed_attempt": {
+    "exit_code": 1,
+    "failure": "quick_clock_test.c acquire_cap expects input.touch.raw; the production flags select Canvas, which the old fixture does not supply",
+    "log": {
+      "bytes": 1250,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/production-normal.log",
+      "sha256": "d697f99a2040e82753780790d44309fe43744b53c2b5eba9f7acc9a0a12d99ed"
+    },
+    "production_home_qualification_passed": false,
+    "receipt": {
+      "bytes": 2503,
+      "path": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/rgb-resident/qualification.json",
+      "sha256": "95226f1110aed47464ee21869295d786cf7483d7431970bd349276cd0880af27"
+    },
+    "receipt_preserved_unchanged": true,
+    "scope": "Older supplementary production-flags fixture"
+  },
+  "source_revisions": {
+    "system": "6fb0f63944541b0c744de21de1c54b81042d0bbf",
+    "utilities": "39953161f51c291e7853dd42bdccfce959ce7fe3",
+    "watch": "c4f4927a6a45790a3326e00eead406a9f17654e2"
+  },
+  "target_execution": false
+}

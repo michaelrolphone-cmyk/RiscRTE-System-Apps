@@ -1,0 +1,54 @@
+--- a/src/camera_light.cpp
++++ b/src/camera_light.cpp
+@@ -5,6 +5,7 @@
+ #include <ArduinoJson.h>
+ #include <driver/rmt.h>
+ #include <esp_err.h>
++#include "spider_light_settings.h"
+ #include <freertos/FreeRTOS.h>
+ #include <freertos/semphr.h>
+ #include <cstring>
+@@ -75,6 +76,7 @@
+ bool (*authorizeRequest)() = nullptr;
+ SemaphoreHandle_t commandMutex = nullptr;
+ State state;
++spider_light::Settings settings;
+ Rgb lastTransmitted = {0, 0, 0};
+ bool driverInstalled = false;
+ bool driverReady = false;
+@@ -232,6 +234,10 @@
+         document["brightness"] = state.brightness;
+         putRgb(document.createNestedArray("rgb"), state.rgb);
+         putRgb(document.createNestedArray("last_transmitted_rgb"), lastTransmitted);
++        document["settings_persisted"] = commandKnown && settings.haveSavedState &&
++                                          camera_light_model::same(state, settings.savedState);
++        if (settings.storageError == ESP_OK) document["storage_error"] = nullptr;
++        else document["storage_error"] = esp_err_to_name(settings.storageError);
+         document["command_state_known"] = commandKnown;
+         document["last_command_succeeded"] = lastSucceeded;
+         if (haveSuccess) document["last_command_ms"] = lastSuccessMs;
+@@ -276,7 +282,13 @@
+         Lock lock;
+         valid = camera_light_model::parseUpdate(body.c_str(), body.length(), state,
+                                                 candidate, validationError);
+-        if (valid) result = apply(candidate);
++        if (valid) {
++            result = apply(candidate);
++            if (result == ESP_OK) {
++                settings.storageError = settings.saveAppliedState(state);
++                result = settings.storageError;
++            }
++        }
+     }
+     if (!valid) {
+         sendError(body.length() > 256 ? 413 : 400, validationError);
+@@ -300,7 +312,8 @@
+     esp_err_t result;
+     {
+         Lock lock;
+-        result = apply(State()); // explicit off command at boot
++        settings.storageError = settings.readSavedState();
++        result = apply(settings.haveSavedState ? settings.savedState : State());
+     }
+     if (result != ESP_OK)
+         log_e("Camera light initialization failed: %s (%s)", esp_err_to_name(result), lastErrorStage);

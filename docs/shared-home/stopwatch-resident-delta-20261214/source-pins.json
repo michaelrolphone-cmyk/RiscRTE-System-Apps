@@ -1,0 +1,47 @@
+{
+  "dependencies": {
+    "NativeSdkRuntime": {
+      "commit": "13eca114cb58469cf6004fafc3da84fbd9d29beb",
+      "tracked_files_clean": true,
+      "tree": "8c18029d7d845b35a447fc6a871a529f65d4c647"
+    },
+    "OriginalScene": {
+      "commit": "734f3171a743bbcefc90fb8d843981b77965bc12",
+      "tracked_files_clean": true,
+      "tree": "8c97d8d9a0781891aab98161e4464b17fcd7ce40"
+    },
+    "SelectedRuntime": {
+      "commit": "712ecc3f894dba99d9c9638941778a82f5856b97",
+      "tracked_files_clean": true,
+      "tree": "45ac36637220979a62445b76e03209348550c913"
+    },
+    "SelectedScene": {
+      "commit": "30923eed576cd8d8caf3bbec131e6675ce029a06",
+      "tracked_files_clean": true,
+      "tree": "4e551d7e8788addd8d497b1a14c8d158c9311815"
+    },
+    "Utilities": {
+      "commit": "0f4a337eac4dbfce8613d889c680c8b67d9063e9",
+      "published_commit": "3326ee2c762e726edf5a7439139a68d6a910d35c",
+      "tracked_files_clean": true,
+      "tree": "2eead668f8aba5461874ded4b0cbb48855a0a9eb"
+    }
+  },
+  "owned_paths": {
+    ".github/workflows/app-unification.yml": "e1bc1ea86015eb838d3d784b592b8ee2e34a65fbf022554ea9bbce09f5ea63b3",
+    "docs/shared-home/STOPWATCH_RESIDENT_SELECTION.md": "0fe19a88daf858f4fd1786d32b5c3f55f6e722c982c70d424b5c0e10aae479fc",
+    "scripts/prepare_resident_app_delta.py": "a14e8763bda207fef3eb7e3dd5d92786e56f5ae365f34d78d1272ba58fe5d616",
+    "scripts/test_resident_app_delta.py": "bd1b6b3dbe3adbb05219a0583ab21d9c226712a22f06c625f46f2eac5c245033",
+    "scripts/test_resident_stopwatch_storage.py": "f78f6756a3dd8d4ae3132494080cd47280448fa0ddf943592c32186d0bc2d525",
+    "test/resident_app_delta/stopwatch_storage.c": "e55e2ec7b9e5c6140daabf81fa3fa0029248c325c6067c9c421c4e5f184b3e38"
+  },
+  "system_base_commit": "0f537a5fc407e47dbf0f5b5fb6f32fb8fe2c3ba6",
+  "system_base_tree": "03a8aa8a6a7ede61a1fd6104dbbaf93ca92ae718",
+  "system_source_commit": "ebb4f39e6ebbf0beb352e8845dc9e92be121c0f0",
+  "system_source_tree": "ec5e092ba666eca77185472651c331c6db9b3f9f",
+  "target_compiler": {
+    "path": "/workspace/scratch/54ebd8356555/home-target-build/toolchain/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc",
+    "sha256": "f556eb8b42ff8c0bb748243afa391a216b3482b7d3724e5c2aa6870952b76b74",
+    "version": "xtensa-esp-elf-gcc (crosstool-NG esp-15.2.0_20251204) 15.2.0"
+  }
+}

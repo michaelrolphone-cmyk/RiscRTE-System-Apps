@@ -11,6 +11,15 @@ extern "C" {
 
 typedef enum {
     PQA_NONE = 0,
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+    PQA_REMOTE_OPEN = 1u << 14,
+    PQA_REMOTE_BACK = 1u << 15,
+    PQA_REMOTE_SCAN = 1u << 16,
+    PQA_REMOTE_STOP = 1u << 17,
+    PQA_REMOTE_SELECT = 1u << 18,
+    PQA_REMOTE_PREVIOUS = 1u << 19,
+    PQA_REMOTE_NEXT = 1u << 20,
+#endif
     PQA_CONTEXTS = 1u << 13,
     PQA_BRIGHTNESS_PREVIEW = 1u << 0,
     PQA_BRIGHTNESS_COMMIT = 1u << 1,
@@ -40,6 +49,17 @@ typedef struct {
      * user choices have a 10% floor. Unknown values never become fake states. */
     uint16_t logical_height; /* Zero preserves the 240px canvas. */
     uint16_t native_width; /* Nonzero opts into native geometry and input. */
+#ifdef PORTABLE_QUICK_SAFE_CONTENT
+    uint16_t safe_left, safe_top, safe_width, safe_height;
+#endif
+#ifdef PORTABLE_QUICK_CAPABILITY_SAFE
+    bool wifi_valid, bluetooth_valid, contexts_available, audio_available;
+    bool wifi_available, bluetooth_available;
+    bool save_pending, save_cancelled;
+#elif defined(PORTABLE_QUICK_RADIO_AVAILABILITY)
+    /* Independent optional radios; no change to other Quick contracts. */
+    bool wifi_valid, bluetooth_valid, wifi_available, bluetooth_available;
+#endif
     uint8_t brightness, volume, last_nonzero_volume;
 #ifdef PORTABLE_PAPER_TRANSITIONS
     uint8_t last_nonzero_brightness, applied_brightness;
@@ -59,6 +79,12 @@ typedef struct {
     bool dnd_valid, dnd_enabled;
     bool radio_controls,radios_valid,wifi_enabled,bluetooth_enabled,airplane;
     bool contexts_controls, contexts_valid, contexts_enabled;
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+    bool remote_battery_controls, remote_battery_page;
+    uint8_t remote_battery_count, remote_battery_offset, action_remote_index;
+    uint32_t remote_battery_epoch, remote_battery_revision, action_remote_epoch;
+    uint32_t remote_contact_epoch;
+#endif
     uint16_t error_flags;
     int32_t position_q8, target_q8, velocity_q8;
     pqa_gesture gesture;
@@ -86,6 +112,11 @@ bool pqa_set_height(pqa_state *s,unsigned logical_height);
  * 1..2048. Set only while closed/idle, before drawing or receiving contacts.
  * Legacy 240-wide and paper clients keep their existing geometry. */
 bool pqa_set_dimensions(pqa_state *s,unsigned width,unsigned height);
+#ifdef PORTABLE_QUICK_SAFE_CONTENT
+/* Provider-declared content bounds, full native coordinates. Never changes
+ * screen-edge gesture coordinates. Closed/idle only; reject invalid bounds. */
+bool pqa_set_safe_content(pqa_state *,unsigned left,unsigned top,unsigned width,unsigned height);
+#endif
 void pqa_init(pqa_state *s);
 #ifdef PORTABLE_RESIDENT_SHELL_HOST
 bool pqa_paper_tile(const pqa_state *s,unsigned tile,int *x,int *y);

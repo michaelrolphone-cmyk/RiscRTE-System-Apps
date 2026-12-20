@@ -7,9 +7,11 @@ static int hardwareExecute(void*,const char*,JsonObjectConst,JsonObject){++execu
 static bool hardwareCancel(void*){++cancellations;return true;}
 static void dispose(Node& node){node.phase=Phase::Stopped;node.dispose();}
 int main(int argc,char** argv){
- assert(argc==3);JsonDocument cfg,oldPins;
+ assert(argc==4);JsonDocument cfg,oldPins,v220;
  std::ifstream source(argv[1]);assert(!deserializeJson(cfg,source)&&policy(cfg));
  std::ifstream previous(argv[2]);assert(!deserializeJson(oldPins,previous));
+
+ std::ifstream priorOta(argv[3]);assert(!deserializeJson(v220,priorOta));
 
  // The two clients must never share a token, and neither may monopolize a
  // continuously ready peer. Setup suppresses new native traffic entirely.
@@ -85,14 +87,15 @@ int main(int argc,char** argv){
   node.allowBiomeSetup=false;assert(!node.networkOnly());dispose(node);
  }
 
- // Upgrade exactly the shipped v1.0.4 cohort, never a mixed or locally changed
+ // Upgrade exactly the shipped v1.0.4 and v2.2.0 cohorts, never a locally changed
  // cohort. Target endpoints, credential references and delivery custody survive.
  {assert(RelayBoard::matchesDigest(oldPins["providers"],"c4d47f4c46b4f39c309f7dbb1cc0a6460967ed8d1ceb5b4f7d019328af4ee9ba"));
   assert(RelayBoard::matchesDigest(oldPins["contracts"],"2e3fe7875d33e2ba17dfd56bec022a04f3721e8f1af24eba04148bfa676328f9"));
   JsonDocument factory;factory.set(cfg);
   for(auto pin:factory["service"]["providers"].as<JsonArray>())pin["revision"]=999;
-  for(bool mixed:{false,true}){
-   JsonDocument policy,relay;policy.set(cfg);policy["service"]["providers"]=oldPins["providers"];policy["service"]["contracts"]=oldPins["contracts"];
+  assert(RelayBoard::matchesDigest(v220.as<JsonVariantConst>(),"d437cd104362d6172a0d92f7727faefaf39b5b2da273017dadacf5aff96183c0"));
+  for(auto cohort:{oldPins["providers"].as<JsonVariantConst>(),v220.as<JsonVariantConst>()})for(bool mixed:{false,true}){
+   JsonDocument policy,relay;policy.set(cfg);policy["service"]["providers"]=cohort;policy["service"]["contracts"]=oldPins["contracts"];
    policy["service"]["url"]="https://kept.example/channel";policy["service"]["credential_ref"]="keep-secret-ref";
    if(mixed)policy["service"]["providers"][0]["revision"]=998;
    relay["pending"]["operation_id"]="must-remain";
@@ -102,5 +105,5 @@ int main(int argc,char** argv){
    assert(policy["service"]["providers"][0]["revision"]==(mixed?998:999));
   }
  }
- puts("Biome integration: exclusive HTTP ownership, fair turns, physical provider isolation, native-only reconnect, custody guards and exact v1.0.4 migration PASS");
+ puts("Biome integration: exclusive HTTP ownership, fair turns, physical provider isolation, native-only reconnect, custody guards and exact v1.0.4/v2.2.0 migrations PASS");
 }

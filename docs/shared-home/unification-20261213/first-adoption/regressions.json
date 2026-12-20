@@ -1,0 +1,15 @@
+{
+  "at_utc": "2026-12-14T07:33:38.922611+00:00",
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "-m",
+    "unittest",
+    "test_home_resident_adoption",
+    "test_resident_ui_cohort",
+    "test_shared_home_cohort",
+    "test_shared_app_cohort"
+  ],
+  "cwd": "/workspace/scratch/54ebd8356555/system-home-resident-adoption/scripts",
+  "exit_code": 0,
+  "log_sha256": "6402be9967edece22b5b94e9676218ab2c8effaacd65c7a0bbcbaf70f41b5d98"
+}

@@ -27,16 +27,17 @@ class RasterSelection(unittest.TestCase):
         args,parser=self.arguments(True)
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
-            names=('raster_snapshot_state.inc','raster_snapshot_replay.inc')
+            names=('src/raster_snapshot_state.inc', 'src/raster_snapshot_replay.inc',
+                   'src/raster_layers.inc', 'include/PortableRasterLayer.h')
             for name in names:
-                path=root/'lib/PortableApps/src'/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(name+'\n')
+                path=root/'lib/PortableApps'/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(name+'\n')
             flags,sources=shared.configure(args,parser,root,root)
             self.assertEqual(flags,['-DPORTABLE_RASTER_SNAPSHOT']);self.assertEqual(sources,[])
             record={};shared.record(args,record);r=record['raster_snapshot']
             self.assertTrue(r['selected']);self.assertFalse(r['model_reentrancy']);self.assertFalse(r['provider_lease_across_model'])
             self.assertTrue(r['direct_frame_compatibility'])
             self.assertEqual(r['allocation_failure'],'complete synchronous fallback')
-            self.assertEqual(r['source_sha256'],{str(Path('lib/PortableApps/src')/n):hashlib.sha256((n+'\n').encode()).hexdigest() for n in names})
+            self.assertEqual(r['source_sha256'],{str(Path('lib/PortableApps')/n):hashlib.sha256((n+'\n').encode()).hexdigest() for n in names})
             ordinary,_=self.arguments();before=[];after=[]
             shared.requirements(ordinary,before);shared.requirements(args,after)
             self.assertEqual(before,after)

@@ -1,3 +1,7 @@
+#include <atomic>
+#include <thread>
+#include "../../firmware/waveshare-relay6ch/main/PendingAcks.h"
+#include "../../firmware/waveshare-relay6ch/main/PlacementFence.h"
 #include <cassert>
 #include <cstring>
 #include <initializer_list>
@@ -5,6 +9,17 @@
 #include "../../firmware/waveshare-relay6ch/main/CompensatedClock.h"
 #include "../../firmware/waveshare-relay6ch/main/StreamRecovery.h"
 int main(){
+ BiomeRelay::PlacementFence virgin,old,current,nextBoot,alias,opaque,other;
+ assert(old.assign("controller","boot-10",6));assert(current.assign("controller","boot-10",7));
+ assert(nextBoot.assign("controller","boot-11",1));assert(alias.assign("controller","alias-11",89));
+ assert(opaque.assign("controller","opaque",900));assert(other.assign("foreign","boot-99",60));
+ assert(virgin.allows(1,nullptr));assert(!virgin.allows(1,&old));assert(old.advances(virgin));
+ assert(current.advances(old));assert(!old.advances(current));assert(nextBoot.advances(current));
+ assert(!alias.advances(nextBoot));assert(!opaque.advances(nextBoot));assert(!other.advances(nextBoot));
+ assert(!nextBoot.allows(1,&current));assert(!nextBoot.allows(1,nullptr));
+ assert(nextBoot.allows(1,&nextBoot));assert(nextBoot.allows(0,nullptr));assert(nextBoot.allows(0,&old));
+ uint64_t rank=0;assert(!BiomeRelay::PlacementFence::epochNumber("boot-18446744073709551616",rank));
+
  BiomeRelay::CompensatedClock clock;
  assert(!clock.ready());
  assert(clock.synchronized(0)==0&&!clock.ready());
@@ -32,6 +47,17 @@ int main(){
  s.revoke();assert(s.output(104)==0);
  assert(!s.accept(a,4,e,4,1,10000,10500,10001,104));
  assert(s.bind(a,5,e));assert(s.ackSequence==0);assert(!s.seen);
+ // Idle maintenance neither revokes the binding nor claims new controller
+ // sequences. After an aborted upload only genuinely fresh frames can apply.
+ s.maintenance=true;
+ assert(!s.accept(a,5,e,5,3,10002,10502,10003,107));
+ assert(s.sequence==0&&!s.seen&&s.bound);
+ s.detach();assert(s.maintenance);
+ assert(!s.accept(a,5,e,6,0,10003,10503,10004,108));
+ s.maintenance=false;
+ assert(s.accept(a,5,e,7,1,10004,10504,10005,109));
+ assert(s.sequence==7&&s.output(109)==1);
+
  for(int code:{403,404,409,410})assert(BiomeRelay::bindingInvalidated(code,true,false));
  for(int code:{404,409,410})assert(BiomeRelay::bindingInvalidated(code,false,true));
  for(int code:{200,401,429,500,502,503})assert(!BiomeRelay::bindingInvalidated(code,true,true));
@@ -74,5 +100,25 @@ int main(){
  assert(!clocked.accept(a,9,e,68,0,10000,10500,10020,310));
  assert(!clocked.accept(a,9,e,69,0,10000,10500,10500,790));
  assert(!s.accept(a,5,e,UINT64_MAX,0,10000,10500,10001,105));
+ // A blocked ACK writer cannot stall fresh control acceptance or expiry renewal.
+ BiomeRelay::PendingAcks mailbox;mailbox.accepted(1);
+ std::atomic<bool> entered{false},release{false};
+ std::thread writer([&]{
+  assert(mailbox.drain(1,[&](bool,uint64_t){entered=true;while(!release.load())std::this_thread::yield();return true;}));
+ });
+ while(!entered.load())std::this_thread::yield();
+ BiomeRelay::FreshIntent held;assert(held.bind(a,10,e));
+ for(uint64_t i=1;i<=60;++i){
+  const uint64_t mono=100*i,utc=10000+mono;
+  assert(held.accept(a,10,e,i,1,utc,utc+500,utc,mono));
+  mailbox.accepted(i);assert(held.output(mono+99)==1);
+ }
+ assert(mailbox.received.load()==60);release=true;writer.join();
+ unsigned drained=0;
+ assert(mailbox.drain(60,[&](bool,uint64_t seq){assert(seq==60);++drained;return true;}));
+ assert(drained==2);assert(held.output(6500)==0); // No ACK may extend an intent.
+ mailbox.accepted(61);
+ assert(!mailbox.drain(61,[](bool,uint64_t){return false;}));
+ assert(mailbox.sentReceived==60);
+ assert(mailbox.drain(61,[](bool,uint64_t){return true;}));
 }
-

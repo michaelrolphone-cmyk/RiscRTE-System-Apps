@@ -1,0 +1,67 @@
+{
+  "scope": "One coherent reconstructed standard profile, not a recovered historical command. Exact selected hash required before declaring owning original.",
+  "start": "2026-12-14T08:42:15.160783+00:00",
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/updates-source/System/scripts/build_portable_updates.py",
+    "--product",
+    "x4",
+    "--time-profile",
+    "x4-native-time",
+    "--native-time-runtime-repo",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/updates-source/Runtime",
+    "--tagged-alarm-utilities",
+    "/workspace/scratch/54ebd8356555/build-dependency-utilities",
+    "--resident-shell-client",
+    "--resident-runtime-sdk",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/updates-source/Runtime/sdk/app",
+    "--resident-policy",
+    "--alarm-client",
+    "--navigation",
+    "--display-rotation",
+    "90",
+    "--wifi-instance",
+    "15",
+    "--home-app",
+    "default.elf",
+    "--ble-broadcast",
+    "--raster-snapshot",
+    "--touch-scrolling",
+    "--installed-catalog",
+    "--stage-logs",
+    "--catalog-url",
+    "https://raw.githubusercontent.com/michaelrolphone-cmyk/RiskRTE-XTEINK-X4-PRO/release-index/release-index.json",
+    "--apps-only",
+    "--output-dir",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/updates-rebuild"
+  ],
+  "compiler": "/workspace/scratch/54ebd8356555/home-target-build/platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc",
+  "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+  "sources": {
+    "System": "c3d3aad0768e98eed968fc3e6ec87929dd1fd621",
+    "Runtime": "3b90cd11cf0ff4e8116bb54d2d9eb9c7c67a148b",
+    "Utilities_checkout": "6b2047500905f8f45087cb49989103a926fc5c63"
+  },
+  "flags_evidence": "Selected .90/deployed ELF static symbols include portable_stage_log, raster_*, portable_scroll_*, and portable_broadcast_*; selected versions and public X4 a0b26b49 workflow pin c3d3aad identify feed-enabled update source family.",
+  "returncode": 0,
+  "end": "2026-12-14T08:42:21.364265+00:00",
+  "log_sha256": "54bca601e9a97c6a31fb33652d294e62168e0d8bfadf1ec922db4cf300184a74",
+  "results": [
+    {
+      "app": "ota_update",
+      "selected_sha256": "ae943c75f793aa4fef91c04c85eb5dab8aeb68fea824beb4d18509d4d9da0175",
+      "selected_bytes": 214692,
+      "rebuilt_sha256": "240aaaaa3d542e5f8d00a029cd31ca47816ed19ae2e89a2ae36aa18f36553c85",
+      "rebuilt_bytes": 214692,
+      "exact_match": false
+    },
+    {
+      "app": "app_store",
+      "selected_sha256": "c31b5f76ce8a098952234e0e0ac45b61bab8905dc1389c28790853aac46b97d1",
+      "selected_bytes": 220588,
+      "rebuilt_sha256": "efecb673b87e2b42fb81c08d6b64ae31b9b5f4ca7c4d04b41535faa8dc798d3d",
+      "rebuilt_bytes": 220588,
+      "exact_match": false
+    }
+  ]
+}

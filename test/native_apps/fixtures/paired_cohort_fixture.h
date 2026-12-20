@@ -18,8 +18,8 @@ inline std::string cohortFixture(uint32_t abi=1,uint32_t firmware=513,uint32_t s
   "\",\"firmware_size\":"+std::to_string(firmware)+",\"firmware_sha256\":\""+std::string(64,'b')+
   "\",\"store_size\":"+std::to_string(store)+",\"store_sha256\":\""+std::string(64,'d')+"\"}},\"apps\":[]}";
 #ifdef UPDATE_PRODUCT_X4
- for(const auto& pair:{std::pair<std::string,std::string>{"michaelrolphone-cmyk/RiscRTE-T-Watch-S3","michaelrolphone-cmyk/RiskRTE-XTEINK-X4-PRO"},{"twatch-s3","xteink-x4-pro"}}){size_t at=0;while((at=json.find(pair.first,at))!=std::string::npos){json.replace(at,pair.first.size(),pair.second);at+=pair.second.size();}}
- json.insert(1,"\"product\":\"xteink-x4-pro\",\"source_repo\":\"michaelrolphone-cmyk/RiskRTE-XTEINK-X4-PRO\",");
+ for(const auto& pair:{std::pair<std::string,std::string>{"michaelrolphone-cmyk/RiscRTE-T-Watch-S3","michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO"},{"twatch-s3","xteink-x4-pro"}}){size_t at=0;while((at=json.find(pair.first,at))!=std::string::npos){json.replace(at,pair.first.size(),pair.second);at+=pair.second.size();}}
+ json.insert(1,"\"product\":\"xteink-x4-pro\",\"source_repo\":\"michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO\",");
 #endif
  return json;
 }

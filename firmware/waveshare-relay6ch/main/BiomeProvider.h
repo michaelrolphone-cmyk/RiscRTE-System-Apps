@@ -20,6 +20,9 @@ class Client {
  bool busy()const;
  bool retained()const;
  bool effectsBusy()const;
+ bool hasPhysicalWork()const;
+ bool pauseIdleStream();
+ void resumeIdleStream();
  bool outputsActive()const;
  bool configured()const;
  bool ready()const;

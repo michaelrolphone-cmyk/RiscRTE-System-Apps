@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "at_utc": "2026-12-14T07:32:47.996124+00:00",
+  "commands": [
+    {
+      "label": "default-plan",
+      "command": [
+        "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+        "/workspace/scratch/54ebd8356555/system-home-resident-adoption/scripts/prepare_home_cohort_plan.py",
+        "--cohort",
+        "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed",
+        "--packages",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/packages",
+        "--output",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/default-plan.json"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/default-plan.log"
+    },
+    {
+      "label": "full-assemble",
+      "command": [
+        "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+        "/workspace/scratch/54ebd8356555/system-home-resident-adoption/scripts/assemble_shared_home_cohort.py",
+        "--cohort",
+        "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed",
+        "--plan",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/plan.json",
+        "--home",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/application",
+        "--packages",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/packages",
+        "--output",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/assembly",
+        "--inputs",
+        "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/inputs",
+        "--bootfs-tools",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/Bootfs/scripts",
+        "--encoded-storage"
+      ],
+      "exit_code": 1,
+      "log_sha256": "4d8384f3c7c65eadffcade25f687a0a7929cfda089f446b9aaf1ac3b145de3e8",
+      "log": "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/adoption-inputs/full-assemble.log"
+    }
+  ],
+  "default_plan_unchanged": true,
+  "assembly_directory_written": false,
+  "product_admission": false,
+  "hardware_tested": false
+}

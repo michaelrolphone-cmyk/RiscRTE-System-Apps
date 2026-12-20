@@ -1,0 +1,2110 @@
+{
+  "resident_ui": {
+    "shared_apps": {
+      "contexts": {
+        "watch": "contexts.json",
+        "wave": "contexts.json",
+        "x4": "contexts.json"
+      },
+      "files": {
+        "watch": "file_browser.json",
+        "wave": "file_browser.json",
+        "x4": "file_browser.json"
+      },
+      "lists": {
+        "watch": "lists.json",
+        "wave": "lists.json",
+        "x4": "lists.json"
+      }
+    },
+    "symbol_evidence": {
+      "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c": {
+        "path": "resident-originals/lists.owner-full.elf",
+        "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c"
+      },
+      "8d19aa1d7f5115c8a21cc293d14178d9e0b2c3edb2b42f9f85ed1f8022f16d94": {
+        "path": "resident-originals/file_browser.full.elf",
+        "sha256": "8f9860dc07c65345a9bb20ac7686e4d4eca39694f00345b6f87e44e2a89692d9"
+      },
+      "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4": {
+        "path": "resident-originals/contexts.link.elf",
+        "sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4"
+      }
+    }
+  },
+  "watch": {
+    "aliases": [
+      {
+        "grant_substitutions": [
+          {
+            "from": {
+              "api": 1,
+              "capability": "input.touch.raw",
+              "instance_id": 6
+            },
+            "to": {
+              "api": 1,
+              "capability": "ui.canvas-input",
+              "instance_id": 0
+            }
+          },
+          {
+            "from": {
+              "api": 1,
+              "capability": "alarm.service",
+              "instance_id": 0
+            },
+            "to": {
+              "api": 2,
+              "capability": "alarm.service.facade",
+              "instance_id": 0
+            }
+          }
+        ],
+        "manifest": "default.json",
+        "original_policy_rows": [
+          {
+            "grants": [
+              {
+                "api": 1,
+                "capability": "display.output",
+                "instance_id": 5
+              },
+              {
+                "api": 1,
+                "capability": "input.touch.raw",
+                "instance_id": 6
+              },
+              {
+                "api": 2,
+                "capability": "rtc.clock",
+                "instance_id": 8
+              },
+              {
+                "api": 1,
+                "capability": "board.battery",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 5
+              },
+              {
+                "api": 1,
+                "capability": "alarm.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "net.wifi",
+                "instance_id": 15
+              },
+              {
+                "api": 1,
+                "capability": "bluetooth.hci",
+                "instance_id": 16
+              },
+              {
+                "api": 1,
+                "capability": "motion.accel",
+                "instance_id": 7
+              },
+              {
+                "api": 1,
+                "capability": "runtime.realtime-control",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "runtime.retained-wake",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "runtime.provider-promotion",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "telemetry.broadcast",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "contexts.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "power.sleep",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "input.power-key",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "display.power",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.app-data",
+                "instance_id": 61
+              },
+              {
+                "api": 1,
+                "capability": "storage.preferences",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "software.installed-apps",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 6
+              }
+            ],
+            "manifest": "default.json"
+          }
+        ],
+        "policy_rows": [
+          {
+            "grants": [
+              {
+                "api": 1,
+                "capability": "display.output",
+                "instance_id": 5
+              },
+              {
+                "api": 2,
+                "capability": "rtc.clock",
+                "instance_id": 8
+              },
+              {
+                "api": 1,
+                "capability": "board.battery",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 5
+              },
+              {
+                "api": 1,
+                "capability": "net.wifi",
+                "instance_id": 15
+              },
+              {
+                "api": 1,
+                "capability": "bluetooth.hci",
+                "instance_id": 16
+              },
+              {
+                "api": 1,
+                "capability": "motion.accel",
+                "instance_id": 7
+              },
+              {
+                "api": 1,
+                "capability": "runtime.realtime-control",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "runtime.retained-wake",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "runtime.provider-promotion",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "telemetry.broadcast",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "contexts.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "power.sleep",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "input.power-key",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "display.power",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.app-data",
+                "instance_id": 61
+              },
+              {
+                "api": 1,
+                "capability": "storage.preferences",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "software.installed-apps",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 6
+              },
+              {
+                "api": 1,
+                "capability": "ui.home-presentation",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "ui.canvas.raster",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "ui.canvas-input",
+                "instance_id": 0
+              },
+              {
+                "api": 2,
+                "capability": "alarm.service.facade",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "time.civil",
+                "instance_id": 0
+              }
+            ],
+            "manifest": "default.json"
+          }
+        ],
+        "role": "controller",
+        "route": {
+          "path": "default.elf",
+          "storage": "internal"
+        }
+      }
+    ],
+    "app_updates": [
+      {
+        "elf_file": "contexts.elf",
+        "elf_sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4",
+        "grant_substitutions": [],
+        "manifest": "contexts.json",
+        "manifest_file": "contexts.json",
+        "manifest_sha256": "7d7bce09b66078f53b6fa3bc345b58c6ec44350ea11c7eafd381f3b708e1168c",
+        "original_policy_rows": [
+          {
+            "grants": [
+              {
+                "api": 2,
+                "capability": "rtc.clock",
+                "instance_id": 8
+              },
+              {
+                "api": 1,
+                "capability": "board.battery",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "alarm.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "contexts.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-fingerprints.cfp",
+                "instance_id": 2
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-fingerprints.cfp",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-rules.ctx",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "ui.scene",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "time.civil",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "ui.text-input",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "app.catalog",
+                "instance_id": 0
+              }
+            ],
+            "manifest": "contexts.json"
+          }
+        ],
+        "package": "contexts",
+        "policy_rows": [
+          {
+            "grants": [
+              {
+                "api": 2,
+                "capability": "rtc.clock",
+                "instance_id": 8
+              },
+              {
+                "api": 1,
+                "capability": "board.battery",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "alarm.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "contexts.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-fingerprints.cfp",
+                "instance_id": 2
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-fingerprints.cfp",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-rules.ctx",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "ui.scene",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "time.civil",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "ui.text-input",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "app.catalog",
+                "instance_id": 0
+              },
+              {
+                "api": 2,
+                "capability": "alarm.service.facade",
+                "instance_id": 0
+              }
+            ],
+            "manifest": "contexts.json"
+          }
+        ],
+        "replace": {
+          "elf_sha256": "e7f99a107597bcf1085e9146e917822af19783dc75781c7b598181d213756901",
+          "manifest_sha256": "e42d04c6cece6a5f042190ed89114f44ee299f98dfd44384daa6fc75b508bd91"
+        },
+        "route": {
+          "path": "contexts.elf",
+          "storage": "internal"
+        }
+      }
+    ],
+    "inventory_sha256": "90b53a1fb3a6ed857bbc91bfd1415345c604f85b972c96006b5ab12cc9b83fa2",
+    "native_metadata": {
+      "before_sha256": "3d70b03711ceb38d49bc1ea060d977963b7f173423c3c1b7d803979c6b989672",
+      "descriptor_sha256": "c81ecf336d43603864decd8dbe4f92b78c9bb8a5802919f040f6e499c766a574",
+      "fields": {
+        "firmware_sha256": {
+          "before": "4a3c866f574af8fafa5f794e37d22c45c74a1afb4e2d37fc0e51041628e80bb4",
+          "path": [
+            "firmware_sha256"
+          ]
+        },
+        "firmware_size": {
+          "before": 1631440,
+          "path": [
+            "firmware_size"
+          ]
+        },
+        "runtime_version": {
+          "before": "0.4.18",
+          "path": [
+            "runtime_version"
+          ]
+        },
+        "source_revision": {
+          "before": "2050c9f4c40b4951efdc9a59edd9d2c871c30ed7",
+          "path": [
+            "source_revision"
+          ]
+        },
+        "version": {
+          "before": "1.1.47",
+          "path": [
+            "version"
+          ]
+        }
+      },
+      "package": "native-watch",
+      "path": "cohort.json",
+      "product_version": "1.1.48"
+    },
+    "providers": [
+      {
+        "elf_sha256": "94558a8852a24c6059ee5810725c8a843deba1ff0f06b5a04f733663ba664d87",
+        "manifest_sha256": "166c02df41a3cef2b6f15c855b30925650d2a8b30e534bac0b08b653fb0ec1c7",
+        "package": "raster",
+        "row": {
+          "bindings": [
+            {
+              "api": 1,
+              "capability": "display.output",
+              "instance_id": 5
+            },
+            {
+              "api": 1,
+              "capability": "ui.presentation-profile",
+              "instance_id": 0
+            }
+          ],
+          "manifest": "home-raster/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+        "manifest_sha256": "4e1cf0043f1dcd33e05b4d060800134316e5b362ac3eab9bbe5c51f7815c8fb5",
+        "package": "input-touch",
+        "row": {
+          "bindings": [
+            {
+              "api": 1,
+              "capability": "ui.canvas.raster",
+              "instance_id": 0
+            },
+            {
+              "api": 1,
+              "capability": "input.touch.raw",
+              "instance_id": 6
+            }
+          ],
+          "manifest": "home-input/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "17341ec40ae1706b836319fb431715fe0af86e918a3bb9ba999c75fcb3920829",
+        "manifest_sha256": "f65439bfed800e978fe6ffbfaeb6e5908da0f36a2a404c904d0ca17e3f754999",
+        "package": "presentation-faces",
+        "row": {
+          "manifest": "home-policy/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "158ba08bfebe676c944ce6d296b9ee4240c6bf7d1892b6bf0cb691d657bb7d20",
+        "manifest_sha256": "d8e67224186527781103600d095c127ed5d40dce771273791101fbfcfb864c84",
+        "package": "alarm-legacy",
+        "row": {
+          "bindings": [
+            {
+              "api": 1,
+              "capability": "alarm.service",
+              "instance_id": 0
+            }
+          ],
+          "manifest": "home-alarm/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "3d860097475561cddcbbfbb5d5d06ee7c21c4f98e3266089c8ad1a379cafb4fd",
+        "manifest_sha256": "002a9420dc45dae648725e45e1ad938bc6dd8377edd19c8afe2f098a8812e3e4",
+        "package": "civil-watch",
+        "replace": {
+          "elf_sha256": "e9158f0572d1d1402cee42ae5f4c43b9c7c009531f97b0a1be84d1376ef35862",
+          "manifest_sha256": "4f03fd226d5c95b329934648219aea1ebf7fc92f4e23e8b8696eab97e050a7c3"
+        },
+        "row": {
+          "manifest": "civil-clock/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "800089d7a93364e0f72f4c61c7bfb29c9c533f22aa4da573dfeb6fabac382810",
+        "manifest_sha256": "c2847dbaaf89b86e4ecd0056c3fd1c675adebb49974f1d195e8cddd1b2c3988b",
+        "package": "scene-watch-compact",
+        "replace": {
+          "elf_sha256": "89a38aba58957f18e9dc82588856589e20309368701a2158a96cfc7f0e041990",
+          "manifest_sha256": "bcb9fabd4260f2c343ce1a0d1ffca013c8d415b04cf3192ef6a1fb54a9e25204"
+        },
+        "row": {
+          "manifest": "ui-scene/manifest.json"
+        }
+      }
+    ],
+    "resident_policy": {
+      "after": {
+        "api": 1,
+        "foreground": [
+          "contexts.elf",
+          "file_browser.elf",
+          "lists.elf"
+        ],
+        "host": "default.elf",
+        "legacy": [
+          "alarms.elf",
+          "app_store.elf",
+          "audio_spectrum.elf",
+          "battery.elf",
+          "ble_buttons.elf",
+          "ble_scanner.elf",
+          "ble_touchpad.elf",
+          "bringup.elf",
+          "calculator.elf",
+          "clock.elf",
+          "countdown.elf",
+          "frequency_generator.elf",
+          "lora_messages.elf",
+          "model_viewer.elf",
+          "ota_update.elf",
+          "points_in_time.elf",
+          "settings.elf",
+          "springboard.elf",
+          "stopwatch.elf",
+          "timecard.elf",
+          "waterfall.elf",
+          "wifi_settings.elf"
+        ]
+      },
+      "before": null
+    }
+  },
+  "wave": {
+    "aliases": [
+      {
+        "grant_substitutions": [
+          {
+            "from": {
+              "api": 1,
+              "capability": "input.touch.raw",
+              "instance_id": 6
+            },
+            "to": {
+              "api": 1,
+              "capability": "ui.canvas-input",
+              "instance_id": 0
+            }
+          },
+          {
+            "from": {
+              "api": 1,
+              "capability": "alarm.service",
+              "instance_id": 0
+            },
+            "to": {
+              "api": 2,
+              "capability": "alarm.service.facade",
+              "instance_id": 0
+            }
+          }
+        ],
+        "manifest": "default.json",
+        "original_policy_rows": [
+          {
+            "grants": [
+              {
+                "api": 1,
+                "capability": "display.output",
+                "instance_id": 5
+              },
+              {
+                "api": 1,
+                "capability": "board.battery",
+                "instance_id": 4
+              },
+              {
+                "api": 2,
+                "capability": "rtc.clock",
+                "instance_id": 8
+              },
+              {
+                "api": 1,
+                "capability": "input.touch.raw",
+                "instance_id": 6
+              },
+              {
+                "api": 1,
+                "capability": "input.power-key",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "runtime.realtime-control",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 5
+              },
+              {
+                "api": 1,
+                "capability": "alarm.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "telemetry.broadcast",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "contexts.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "power.sleep",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "display.power",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "net.wifi",
+                "instance_id": 15
+              },
+              {
+                "api": 1,
+                "capability": "bluetooth.hci",
+                "instance_id": 16
+              },
+              {
+                "api": 1,
+                "capability": "motion.accel",
+                "instance_id": 7
+              },
+              {
+                "api": 1,
+                "capability": "runtime.provider-promotion",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.app-data",
+                "instance_id": 61
+              },
+              {
+                "api": 1,
+                "capability": "runtime.retained-wake",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.preferences",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "backend_capability": "storage.volume",
+                "backend_instance": 12,
+                "backend_provider": "sdmmc-fatfs",
+                "capability": "storage.files",
+                "instance_id": 12,
+                "label": "SD card"
+              },
+              {
+                "api": 1,
+                "capability": "software.installed-apps",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 6
+              },
+              {
+                "api": 1,
+                "capability": "storage.volume",
+                "instance_id": 12
+              }
+            ],
+            "manifest": "default.json"
+          }
+        ],
+        "policy_rows": [
+          {
+            "grants": [
+              {
+                "api": 1,
+                "capability": "display.output",
+                "instance_id": 5
+              },
+              {
+                "api": 1,
+                "capability": "board.battery",
+                "instance_id": 4
+              },
+              {
+                "api": 2,
+                "capability": "rtc.clock",
+                "instance_id": 8
+              },
+              {
+                "api": 1,
+                "capability": "input.power-key",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "runtime.realtime-control",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 5
+              },
+              {
+                "api": 1,
+                "capability": "telemetry.broadcast",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "contexts.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "power.sleep",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "display.power",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "net.wifi",
+                "instance_id": 15
+              },
+              {
+                "api": 1,
+                "capability": "bluetooth.hci",
+                "instance_id": 16
+              },
+              {
+                "api": 1,
+                "capability": "motion.accel",
+                "instance_id": 7
+              },
+              {
+                "api": 1,
+                "capability": "runtime.provider-promotion",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.app-data",
+                "instance_id": 61
+              },
+              {
+                "api": 1,
+                "capability": "runtime.retained-wake",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.preferences",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "backend_capability": "storage.volume",
+                "backend_instance": 12,
+                "backend_provider": "sdmmc-fatfs",
+                "capability": "storage.files",
+                "instance_id": 12,
+                "label": "SD card"
+              },
+              {
+                "api": 1,
+                "capability": "software.installed-apps",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 6
+              },
+              {
+                "api": 1,
+                "capability": "storage.volume",
+                "instance_id": 12
+              },
+              {
+                "api": 1,
+                "capability": "ui.home-presentation",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "ui.canvas.raster",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "ui.canvas-input",
+                "instance_id": 0
+              },
+              {
+                "api": 2,
+                "capability": "alarm.service.facade",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "time.civil",
+                "instance_id": 0
+              }
+            ],
+            "manifest": "default.json"
+          }
+        ],
+        "role": "controller",
+        "route": {
+          "path": "default.elf",
+          "storage": "internal"
+        }
+      }
+    ],
+    "app_updates": [
+      {
+        "elf_file": "contexts.elf",
+        "elf_sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4",
+        "grant_substitutions": [],
+        "manifest": "contexts.json",
+        "manifest_file": "contexts.json",
+        "manifest_sha256": "7d7bce09b66078f53b6fa3bc345b58c6ec44350ea11c7eafd381f3b708e1168c",
+        "original_policy_rows": [
+          {
+            "grants": [
+              {
+                "api": 2,
+                "capability": "rtc.clock",
+                "instance_id": 8
+              },
+              {
+                "api": 1,
+                "capability": "board.battery",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "alarm.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "contexts.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-fingerprints.cfp",
+                "instance_id": 2
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-fingerprints.cfp",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-rules.ctx",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "ui.scene",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "time.civil",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "ui.text-input",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "app.catalog",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value.atomic",
+                "instance_id": 1
+              }
+            ],
+            "image_source": {
+              "path": "Apps/contexts/contexts.elf",
+              "volume_instance": 12
+            },
+            "manifest": "contexts.json"
+          }
+        ],
+        "package": "contexts",
+        "policy_rows": [
+          {
+            "grants": [
+              {
+                "api": 2,
+                "capability": "rtc.clock",
+                "instance_id": 8
+              },
+              {
+                "api": 1,
+                "capability": "board.battery",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "alarm.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "contexts.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-fingerprints.cfp",
+                "instance_id": 2
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-fingerprints.cfp",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-rules.ctx",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "ui.scene",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "time.civil",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "ui.text-input",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "app.catalog",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value.atomic",
+                "instance_id": 1
+              },
+              {
+                "api": 2,
+                "capability": "alarm.service.facade",
+                "instance_id": 0
+              }
+            ],
+            "image_source": {
+              "path": "Apps/contexts/contexts.elf",
+              "volume_instance": 12
+            },
+            "manifest": "contexts.json"
+          }
+        ],
+        "replace": {
+          "elf_sha256": "a3b4b678eeee6a1d5ebc4a605b6c7d8ee176d806bd8ad059815bb4d979a56410",
+          "manifest_sha256": "8e36f941f78f16084c1b4455f4e25c5a6e2a3511f51f4d9a3d22268530af7096"
+        },
+        "route": {
+          "path": "Apps/contexts/contexts.elf",
+          "storage": "sd",
+          "target_path": "Apps/contexts/contexts.elf"
+        }
+      }
+    ],
+    "inventory_sha256": "af5df479f657487b40235786b5ae567b913a41453c9338a918fd98579b0ff696",
+    "native_metadata": {
+      "before_sha256": "7da2c3d79fcc24ea0e46e567f29057ecf05cbddbe4e70b49aed76228c1bb0a0c",
+      "descriptor_sha256": "ffd8637e37bf361402efe8e8aea9690226d030490cd033cab6c8199a468d31db",
+      "fields": {
+        "firmware_sha256": {
+          "before": "3710e874fe75dbb30054ec2507563e45ae5bd8a4a892e0d90d23b681c6eca4f4",
+          "path": [
+            "firmware_sha256"
+          ]
+        },
+        "firmware_size": {
+          "before": 1816368,
+          "path": [
+            "firmware_size"
+          ]
+        },
+        "runtime_version": {
+          "before": "0.4.18",
+          "path": [
+            "runtime_version"
+          ]
+        },
+        "source_revision": {
+          "before": "a6a85f7100aae7221e116a0e00200ea982338390",
+          "path": [
+            "source_revision"
+          ]
+        },
+        "version": {
+          "before": "0.1.65",
+          "path": [
+            "version"
+          ]
+        }
+      },
+      "package": "native-wave",
+      "path": "cohort.json",
+      "product_version": "0.1.66"
+    },
+    "providers": [
+      {
+        "elf_sha256": "94558a8852a24c6059ee5810725c8a843deba1ff0f06b5a04f733663ba664d87",
+        "manifest_sha256": "166c02df41a3cef2b6f15c855b30925650d2a8b30e534bac0b08b653fb0ec1c7",
+        "package": "raster",
+        "row": {
+          "bindings": [
+            {
+              "api": 1,
+              "capability": "display.output",
+              "instance_id": 5
+            },
+            {
+              "api": 1,
+              "capability": "ui.presentation-profile",
+              "instance_id": 0
+            }
+          ],
+          "manifest": "home-raster/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+        "manifest_sha256": "4e1cf0043f1dcd33e05b4d060800134316e5b362ac3eab9bbe5c51f7815c8fb5",
+        "package": "input-touch",
+        "row": {
+          "bindings": [
+            {
+              "api": 1,
+              "capability": "ui.canvas.raster",
+              "instance_id": 0
+            },
+            {
+              "api": 1,
+              "capability": "input.touch.raw",
+              "instance_id": 6
+            }
+          ],
+          "manifest": "home-input/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "17341ec40ae1706b836319fb431715fe0af86e918a3bb9ba999c75fcb3920829",
+        "manifest_sha256": "f65439bfed800e978fe6ffbfaeb6e5908da0f36a2a404c904d0ca17e3f754999",
+        "package": "presentation-faces",
+        "row": {
+          "manifest": "home-policy/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "158ba08bfebe676c944ce6d296b9ee4240c6bf7d1892b6bf0cb691d657bb7d20",
+        "manifest_sha256": "d8e67224186527781103600d095c127ed5d40dce771273791101fbfcfb864c84",
+        "package": "alarm-legacy",
+        "row": {
+          "bindings": [
+            {
+              "api": 1,
+              "capability": "alarm.service",
+              "instance_id": 0
+            }
+          ],
+          "manifest": "home-alarm/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "3d860097475561cddcbbfbb5d5d06ee7c21c4f98e3266089c8ad1a379cafb4fd",
+        "manifest_sha256": "002a9420dc45dae648725e45e1ad938bc6dd8377edd19c8afe2f098a8812e3e4",
+        "package": "civil-watch",
+        "replace": {
+          "elf_sha256": "20fcda30f9619c465d9a256b065c5930e3a96e817590dd4cc5beaa3edd3506bb",
+          "manifest_sha256": "a09360129d43d44686cbfeab28dcfb31e74d8f4e49100aacf8bf9883468e01e3"
+        },
+        "row": {
+          "manifest": "civil-clock/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "75277783d32272b0cfa5c0fcb4fee58069725b5ee7f23bfd6ffac5f2c5f01905",
+        "manifest_sha256": "c2847dbaaf89b86e4ecd0056c3fd1c675adebb49974f1d195e8cddd1b2c3988b",
+        "package": "scene-color-dynamic",
+        "replace": {
+          "elf_sha256": "83d3dec48b61e0d61dfccd06982ad2d027432f2f80b16491c928dbcbae822867",
+          "manifest_sha256": "bcb9fabd4260f2c343ce1a0d1ffca013c8d415b04cf3192ef6a1fb54a9e25204"
+        },
+        "row": {
+          "manifest": "ui-scene/manifest.json"
+        }
+      }
+    ],
+    "resident_policy": {
+      "after": {
+        "api": 1,
+        "foreground": [
+          "contexts.elf",
+          "file_browser.elf",
+          "lists.elf"
+        ],
+        "host": "default.elf",
+        "legacy": [
+          "alarms.elf",
+          "app_store.elf",
+          "audio_spectrum.elf",
+          "battery.elf",
+          "ble_buttons.elf",
+          "ble_scanner.elf",
+          "ble_touchpad.elf",
+          "bringup.elf",
+          "calculator.elf",
+          "clock.elf",
+          "countdown.elf",
+          "frequency_generator.elf",
+          "lora_messages.elf",
+          "model_viewer.elf",
+          "ota_update.elf",
+          "points_in_time.elf",
+          "settings.elf",
+          "springboard.elf",
+          "stopwatch.elf",
+          "timecard.elf",
+          "usb_sd_transfer.elf",
+          "waterfall.elf",
+          "wifi_settings.elf"
+        ]
+      },
+      "before": null
+    }
+  },
+  "x4": {
+    "aliases": [
+      {
+        "grant_substitutions": [
+          {
+            "from": {
+              "api": 1,
+              "capability": "input.touch.raw",
+              "instance_id": 4
+            },
+            "to": {
+              "api": 1,
+              "capability": "ui.canvas-input",
+              "instance_id": 0
+            }
+          },
+          {
+            "from": {
+              "api": 1,
+              "capability": "input.navigation",
+              "instance_id": 6
+            },
+            "to": {
+              "api": 1,
+              "capability": "ui.canvas-input",
+              "instance_id": 0
+            }
+          },
+          {
+            "from": {
+              "api": 1,
+              "capability": "x4.power",
+              "instance_id": 17
+            },
+            "to": {
+              "api": 1,
+              "capability": "power.sleep",
+              "instance_id": 0
+            }
+          },
+          {
+            "from": {
+              "api": 2,
+              "capability": "alarm.service",
+              "instance_id": 0
+            },
+            "to": {
+              "api": 2,
+              "capability": "alarm.service.facade",
+              "instance_id": 0
+            }
+          }
+        ],
+        "manifest": "default.json",
+        "original_policy_rows": [
+          {
+            "grants": [
+              {
+                "api": 1,
+                "capability": "display.output",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "input.touch.raw",
+                "instance_id": 4
+              },
+              {
+                "api": 2,
+                "capability": "rtc.clock",
+                "instance_id": 8
+              },
+              {
+                "api": 1,
+                "capability": "board.battery",
+                "instance_id": 7
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 5
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "input.navigation",
+                "instance_id": 6
+              },
+              {
+                "api": 1,
+                "capability": "x4.power",
+                "instance_id": 17
+              },
+              {
+                "api": 1,
+                "capability": "runtime.retained-wake",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.volume",
+                "instance_id": 9
+              },
+              {
+                "api": 2,
+                "capability": "alarm.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "net.wifi",
+                "instance_id": 15
+              },
+              {
+                "api": 1,
+                "capability": "bluetooth.hci",
+                "instance_id": 16
+              },
+              {
+                "api": 1,
+                "capability": "runtime.realtime-control",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "runtime.provider-promotion",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "contexts.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "telemetry.broadcast",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.app-data",
+                "instance_id": 62
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-fingerprints.cfp",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-rules.ctx",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "software.installed-apps",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value.atomic",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value.availability",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 6
+              }
+            ],
+            "manifest": "default.json"
+          }
+        ],
+        "policy_rows": [
+          {
+            "grants": [
+              {
+                "api": 1,
+                "capability": "display.output",
+                "instance_id": 3
+              },
+              {
+                "api": 2,
+                "capability": "rtc.clock",
+                "instance_id": 8
+              },
+              {
+                "api": 1,
+                "capability": "board.battery",
+                "instance_id": 7
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 5
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "runtime.retained-wake",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.volume",
+                "instance_id": 9
+              },
+              {
+                "api": 1,
+                "capability": "net.wifi",
+                "instance_id": 15
+              },
+              {
+                "api": 1,
+                "capability": "bluetooth.hci",
+                "instance_id": 16
+              },
+              {
+                "api": 1,
+                "capability": "runtime.realtime-control",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "runtime.provider-promotion",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "contexts.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "telemetry.broadcast",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.app-data",
+                "instance_id": 62
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-fingerprints.cfp",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-rules.ctx",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "software.installed-apps",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value.atomic",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value.availability",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 6
+              },
+              {
+                "api": 1,
+                "capability": "ui.home-presentation",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "ui.canvas.raster",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "ui.canvas-input",
+                "instance_id": 0
+              },
+              {
+                "api": 2,
+                "capability": "alarm.service.facade",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "time.civil",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "power.sleep",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "display.power",
+                "instance_id": 0
+              }
+            ],
+            "manifest": "default.json"
+          }
+        ],
+        "role": "controller",
+        "route": {
+          "path": "default.elf",
+          "storage": "internal"
+        }
+      }
+    ],
+    "app_updates": [
+      {
+        "elf_file": "contexts.elf",
+        "elf_sha256": "9c7629d91f3c27233ab2c06275567e82ddac80662a49feeaef924007ff5546c4",
+        "grant_substitutions": [
+          {
+            "from": {
+              "api": 2,
+              "capability": "alarm.service",
+              "instance_id": 0
+            },
+            "to": {
+              "api": 2,
+              "capability": "alarm.service.facade",
+              "instance_id": 0
+            }
+          }
+        ],
+        "manifest": "contexts.json",
+        "manifest_file": "contexts.json",
+        "manifest_sha256": "7d7bce09b66078f53b6fa3bc345b58c6ec44350ea11c7eafd381f3b708e1168c",
+        "original_policy_rows": [
+          {
+            "catalog_authority": true,
+            "grants": [
+              {
+                "api": 1,
+                "capability": "board.battery",
+                "instance_id": 7
+              },
+              {
+                "api": 1,
+                "capability": "runtime.realtime",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 1
+              },
+              {
+                "api": 2,
+                "capability": "alarm.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "contexts.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-fingerprints.cfp",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-rules.ctx",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "ui.scene",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "time.civil",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "ui.text-input",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value.atomic",
+                "instance_id": 1
+              }
+            ],
+            "image_source": {
+              "path": "Apps/contexts/image-60890de25747a929841df28346a21214b4509934261e2a1e21e0f008d37ce7a9/contexts.elf",
+              "volume_instance": 9
+            },
+            "manifest": "contexts.json"
+          }
+        ],
+        "package": "contexts",
+        "policy_rows": [
+          {
+            "catalog_authority": true,
+            "grants": [
+              {
+                "api": 1,
+                "capability": "board.battery",
+                "instance_id": 7
+              },
+              {
+                "api": 1,
+                "capability": "runtime.realtime",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 1
+              },
+              {
+                "api": 1,
+                "capability": "contexts.service",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-fingerprints.cfp",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "storage.shared-data",
+                "file": "context-rules.ctx",
+                "instance_id": 4
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value",
+                "instance_id": 3
+              },
+              {
+                "api": 1,
+                "capability": "ui.scene",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "time.civil",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "ui.text-input",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "storage.key-value.atomic",
+                "instance_id": 1
+              },
+              {
+                "api": 2,
+                "capability": "alarm.service.facade",
+                "instance_id": 0
+              },
+              {
+                "api": 1,
+                "capability": "app.catalog",
+                "instance_id": 0
+              }
+            ],
+            "image_source": {
+              "path": "Apps/contexts/image-60890de25747a929841df28346a21214b4509934261e2a1e21e0f008d37ce7a9/contexts.elf",
+              "volume_instance": 9
+            },
+            "manifest": "contexts.json"
+          }
+        ],
+        "replace": {
+          "elf_sha256": "60890de25747a929841df28346a21214b4509934261e2a1e21e0f008d37ce7a9",
+          "manifest_sha256": "7ee1d8bd00c8cb5e9a5aad841f91ca89313ef391292587941e31e7441f27057c"
+        },
+        "route": {
+          "path": "Apps/contexts/image-60890de25747a929841df28346a21214b4509934261e2a1e21e0f008d37ce7a9/contexts.elf",
+          "storage": "sd",
+          "target_path": "Apps/contexts/image-60890de25747a929841df28346a21214b4509934261e2a1e21e0f008d37ce7a9/contexts.elf"
+        }
+      }
+    ],
+    "inventory_sha256": "e1976fe9ebccb08b7f77425146e088d27db4e3bd2e9d8fdbdb58e62e3b5b4a67",
+    "native_metadata": {
+      "before_sha256": "025e8fa061374a4259ff93bcfbb4bc0f7a794200b64b44ffe9e66169e8dff353",
+      "descriptor_sha256": "3746698738056a2ca1d4a15c79c0ee20ff80936331e5cbbe80f5067373f23911",
+      "fields": {
+        "firmware_sha256": {
+          "before": "cf8e376ebf1f92142d2ff8bdf8bbabfea2579cd8598548202b64728065da4a13",
+          "path": [
+            "firmware_sha256"
+          ]
+        },
+        "firmware_size": {
+          "before": 1804976,
+          "path": [
+            "firmware_size"
+          ]
+        },
+        "runtime_version": {
+          "before": "0.4.7",
+          "path": [
+            "runtime_version"
+          ]
+        },
+        "source_revision": {
+          "before": "93ee386b7e23628f3776edc6cfd2805cf675d649",
+          "path": [
+            "source_revision"
+          ]
+        },
+        "version": {
+          "before": "0.1.123",
+          "path": [
+            "version"
+          ]
+        }
+      },
+      "package": "native-x4",
+      "path": "cohort.json",
+      "product_version": "0.1.124"
+    },
+    "providers": [
+      {
+        "elf_sha256": "94558a8852a24c6059ee5810725c8a843deba1ff0f06b5a04f733663ba664d87",
+        "manifest_sha256": "166c02df41a3cef2b6f15c855b30925650d2a8b30e534bac0b08b653fb0ec1c7",
+        "package": "raster",
+        "row": {
+          "bindings": [
+            {
+              "api": 1,
+              "capability": "display.output",
+              "instance_id": 3
+            },
+            {
+              "api": 1,
+              "capability": "ui.presentation-profile",
+              "instance_id": 0
+            }
+          ],
+          "manifest": "home-raster/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "9d79d2449555db0de69cc8c9fb853678d3a7f6f6c62a25310fac23238eef757c",
+        "manifest_sha256": "9450b9718b2427c2a4d497f209b67af13b4bf124c91c9582f9a908c166299974",
+        "package": "input",
+        "row": {
+          "bindings": [
+            {
+              "api": 1,
+              "capability": "ui.canvas.raster",
+              "instance_id": 0
+            },
+            {
+              "api": 1,
+              "capability": "input.touch.raw",
+              "instance_id": 4
+            },
+            {
+              "api": 1,
+              "capability": "input.navigation",
+              "instance_id": 6
+            }
+          ],
+          "manifest": "home-input/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "fe7d135e717376c11dd76f176c724e94f451b1d34a600a6ce4ff6b610ed7b9bf",
+        "manifest_sha256": "b1c620a8180c4165e8109a66422ece102e88e12021059c53a23d05d0b529685a",
+        "package": "presentation-overview",
+        "row": {
+          "manifest": "home-policy/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "59a23833ebd9a8039a54a17817ad1766059a2253209416cd83e96142631d32ab",
+        "manifest_sha256": "152cdc1d1524f65ca18640cb13ed0fec2c69957efc4403d7772c490856a8a5de",
+        "package": "alarm-tagged",
+        "row": {
+          "bindings": [
+            {
+              "api": 2,
+              "capability": "alarm.service",
+              "instance_id": 0
+            }
+          ],
+          "manifest": "home-alarm/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "1d859fb0cc13ee68e70c72d57e4e1633aa19b9650f312a18efad5b1c604df9ec",
+        "manifest_sha256": "079f206c697539c1ebb5da699fd0af0922288f8d84872e5c6097dad316e56418",
+        "package": "civil-x4",
+        "replace": {
+          "elf_sha256": "d19f4281f20032f750b8df1676e2bc905ddfed67db6f914f06ffde554ca9362d",
+          "external_route": {
+            "elf_sha256": "d19f4281f20032f750b8df1676e2bc905ddfed67db6f914f06ffde554ca9362d",
+            "path": "Drivers/civil-clock-x4/image-d19f4281f20032f750b8df1676e2bc905ddfed67db6f914f06ffde554ca9362d.elf",
+            "target_path": "Drivers/civil-clock-x4/image-1d859fb0cc13ee68e70c72d57e4e1633aa19b9650f312a18efad5b1c604df9ec.elf"
+          },
+          "manifest_sha256": "f80cd2713b87f5b74a08d37b0789b78ac375d50f59df2ede306b4e05d456e1bf"
+        },
+        "row": {
+          "image_source": {
+            "internal_fallback": true,
+            "path": "Drivers/civil-clock-x4/image-d19f4281f20032f750b8df1676e2bc905ddfed67db6f914f06ffde554ca9362d.elf",
+            "volume_instance": 9
+          },
+          "key_value": [
+            {
+              "access": "read",
+              "key": "time_zone",
+              "namespace": 1
+            }
+          ],
+          "manifest": "civil-clock-x4/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "255f4f1c21f016318110aebce7b2560674b1869334b96474365b3eda7f68f372",
+        "manifest_sha256": "aae268826cd2869fc956d35af5f91f5ac7ad8923f00ab81547720a6670ac9073",
+        "package": "scene-full",
+        "replace": {
+          "elf_sha256": "8f841c721085de220e16460e07b2751be3673487838ab4c6915bf7d5405d3122",
+          "external_route": {
+            "elf_sha256": "8f841c721085de220e16460e07b2751be3673487838ab4c6915bf7d5405d3122",
+            "path": "Drivers/scene-host/image-8f841c721085de220e16460e07b2751be3673487838ab4c6915bf7d5405d3122.elf",
+            "target_path": "Drivers/scene-host/image-255f4f1c21f016318110aebce7b2560674b1869334b96474365b3eda7f68f372.elf"
+          },
+          "manifest_sha256": "ac7166289960a90ced6a99bb5198e1a7c2523bed57eaa7ccec9eb1f274396b6e"
+        },
+        "row": {
+          "image_source": {
+            "internal_fallback": true,
+            "path": "Drivers/scene-host/image-8f841c721085de220e16460e07b2751be3673487838ab4c6915bf7d5405d3122.elf",
+            "volume_instance": 9
+          },
+          "manifest": "ui-scene/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "ddb535cca9c7708d40bf0e13242aa6111bef7fb0151bd179ab09e27b13761aca",
+        "manifest_sha256": "6735aff27e6603393f65e3d5ec79e6d512afc440f5478ae29f4fcae41c544bbe",
+        "package": "x4-display-power",
+        "row": {
+          "bindings": [
+            {
+              "api": 1,
+              "capability": "display.output",
+              "instance_id": 3
+            },
+            {
+              "api": 1,
+              "capability": "storage.volume",
+              "instance_id": 9
+            },
+            {
+              "api": 1,
+              "capability": "display.frontlight",
+              "instance_id": 5
+            },
+            {
+              "api": 1,
+              "capability": "x4.power",
+              "instance_id": 17
+            }
+          ],
+          "manifest": "home-disp/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "c859fd86d6a6fc712e23c212fac9bbdf75b4a57ea96644003b850ddaf23c4ebc",
+        "manifest_sha256": "17bc75ab534b6cc02fe4d3198db00d1386f29a9fec070010ae5e46befc17d545",
+        "package": "x4-power",
+        "row": {
+          "bindings": [
+            {
+              "api": 1,
+              "capability": "x4.power",
+              "instance_id": 17
+            },
+            {
+              "api": 1,
+              "capability": "display.power",
+              "instance_id": 0
+            }
+          ],
+          "manifest": "home-power/manifest.json"
+        }
+      },
+      {
+        "elf_sha256": "ef3318ebba348843655ecf6e246ce46b7d5c57d893887ba4e4f58f8e607806ad",
+        "manifest_sha256": "a168e729d16c6fbf9c76ada4e108203ee10b2fed23aaa034ad12f25a60c3dbcb",
+        "package": "x4-physical-power",
+        "replace": {
+          "elf_sha256": "79a1f58e9f0c5921b544989231c59258300b94b168669d8ce13c4227ffb7a71b",
+          "external_route": {
+            "elf_sha256": "79a1f58e9f0c5921b544989231c59258300b94b168669d8ce13c4227ffb7a71b",
+            "path": "Drivers/x4pro-power/image-79a1f58e9f0c5921b544989231c59258300b94b168669d8ce13c4227ffb7a71b.elf",
+            "target_path": "Drivers/x4pro-power/image-ef3318ebba348843655ecf6e246ce46b7d5c57d893887ba4e4f58f8e607806ad.elf"
+          },
+          "manifest_sha256": "d971a5fe28b141663a75b2f00afda104712a2635acbb690f4afc6e95f98bd465"
+        },
+        "row": {
+          "image_source": {
+            "internal_fallback": true,
+            "path": "Drivers/x4pro-power/image-79a1f58e9f0c5921b544989231c59258300b94b168669d8ce13c4227ffb7a71b.elf",
+            "volume_instance": 9
+          },
+          "instance_id": 17,
+          "manifest": "power/manifest.json"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+PASS both golden domains survive selection without writes
+PASS legacy raw-only record remains raw with a UTC clock available
+PASS raw actions cannot rewrite the UTC record
+PASS UTC actions cannot rewrite the raw record
+PASS domain magic is never reinterpreted in either direction
+PASS corrupt preferred record stays visible and is not replaced or hidden
+PASS read failure does not establish absence or initialize data
+PASS ambiguous save fences domain reset exit and resident controls
+PASS live ticks never introduce periodic storage writes
+PASS actual controller invocation acquires KV2 and leaves both records intact

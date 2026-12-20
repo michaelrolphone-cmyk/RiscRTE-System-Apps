@@ -1,0 +1,2280 @@
+{
+  "passed": [
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "invalid"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "previsible"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "tap"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "move"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "right"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "scroll"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "drag"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "held_mix"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "route_visible"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "move_home"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "gap"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "resync"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "update"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "close"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "pause"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "outside"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "local_fault"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "native_loss"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "toast"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "queued_update"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "batch_two"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "release_slop"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "release_outside"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "exhaust"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "throughput"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "replace_group"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "release_edge"
+    },
+    {
+      "profile": "full",
+      "shape": 0,
+      "case": "uncaptured_update"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "invalid"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "previsible"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "tap"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "move"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "right"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "scroll"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "drag"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "held_mix"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "route_visible"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "move_home"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "gap"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "resync"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "update"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "close"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "pause"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "outside"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "local_fault"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "native_loss"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "toast"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "queued_update"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "batch_two"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "release_slop"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "release_outside"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "exhaust"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "throughput"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "replace_group"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "release_edge"
+    },
+    {
+      "profile": "full",
+      "shape": 1,
+      "case": "uncaptured_update"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "invalid"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "previsible"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "tap"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "move"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "right"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "scroll"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "drag"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "held_mix"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "route_visible"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "move_home"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "gap"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "resync"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "update"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "close"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "pause"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "outside"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "local_fault"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "native_loss"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "toast"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "queued_update"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "batch_two"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "release_slop"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "release_outside"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "exhaust"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "throughput"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "replace_group"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "release_edge"
+    },
+    {
+      "profile": "full",
+      "shape": 2,
+      "case": "uncaptured_update"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "invalid"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "previsible"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "tap"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "move"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "right"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "scroll"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "drag"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "held_mix"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "route_visible"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "move_home"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "gap"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "resync"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "update"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "close"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "pause"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "outside"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "local_fault"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "native_loss"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "toast"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "queued_update"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "batch_two"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "release_slop"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "release_outside"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "exhaust"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "throughput"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "replace_group"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "release_edge"
+    },
+    {
+      "profile": "full",
+      "shape": 3,
+      "case": "uncaptured_update"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "invalid"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "previsible"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "tap"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "move"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "right"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "scroll"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "drag"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "held_mix"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "route_visible"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "move_home"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "gap"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "resync"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "update"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "close"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "pause"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "outside"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "local_fault"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "native_loss"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "toast"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "queued_update"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "batch_two"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "release_slop"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "release_outside"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "exhaust"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "throughput"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "replace_group"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "release_edge"
+    },
+    {
+      "profile": "full",
+      "shape": 4,
+      "case": "uncaptured_update"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "invalid"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "previsible"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "tap"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "move"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "right"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "scroll"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "drag"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "held_mix"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "route_visible"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "move_home"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "gap"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "resync"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "update"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "close"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "pause"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "outside"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "local_fault"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "native_loss"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "toast"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "queued_update"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "batch_two"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "release_slop"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "release_outside"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "exhaust"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "throughput"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "replace_group"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "release_edge"
+    },
+    {
+      "profile": "full",
+      "shape": 5,
+      "case": "uncaptured_update"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "invalid"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "previsible"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "tap"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "move"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "right"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "scroll"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "drag"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "held_mix"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "route_visible"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "move_home"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "gap"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "resync"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "update"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "close"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "pause"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "outside"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "local_fault"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "native_loss"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "toast"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "queued_update"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "batch_two"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "release_slop"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "release_outside"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "exhaust"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "throughput"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "replace_group"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "release_edge"
+    },
+    {
+      "profile": "compact",
+      "shape": 0,
+      "case": "uncaptured_update"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "invalid"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "previsible"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "tap"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "move"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "right"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "scroll"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "drag"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "held_mix"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "route_visible"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "move_home"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "gap"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "resync"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "update"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "close"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "pause"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "outside"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "local_fault"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "native_loss"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "toast"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "queued_update"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "batch_two"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "release_slop"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "release_outside"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "exhaust"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "throughput"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "replace_group"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "release_edge"
+    },
+    {
+      "profile": "compact",
+      "shape": 1,
+      "case": "uncaptured_update"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "invalid"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "previsible"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "tap"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "move"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "right"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "scroll"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "drag"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "held_mix"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "route_visible"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "move_home"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "gap"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "resync"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "update"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "close"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "pause"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "outside"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "local_fault"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "native_loss"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "toast"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "queued_update"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "batch_two"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "release_slop"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "release_outside"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "exhaust"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "throughput"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "replace_group"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "release_edge"
+    },
+    {
+      "profile": "compact",
+      "shape": 2,
+      "case": "uncaptured_update"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "invalid"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "previsible"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "tap"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "move"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "right"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "scroll"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "drag"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "held_mix"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "route_visible"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "move_home"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "gap"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "resync"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "update"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "close"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "pause"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "outside"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "local_fault"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "native_loss"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "toast"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "queued_update"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "batch_two"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "release_slop"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "release_outside"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "exhaust"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "throughput"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "replace_group"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "release_edge"
+    },
+    {
+      "profile": "compact",
+      "shape": 3,
+      "case": "uncaptured_update"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "invalid"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "previsible"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "tap"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "move"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "right"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "scroll"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "drag"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "held_mix"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "route_visible"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "move_home"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "gap"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "resync"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "update"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "close"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "pause"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "outside"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "local_fault"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "native_loss"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "toast"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "queued_update"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "batch_two"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "release_slop"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "release_outside"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "exhaust"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "throughput"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "replace_group"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "release_edge"
+    },
+    {
+      "profile": "compact",
+      "shape": 4,
+      "case": "uncaptured_update"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "invalid"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "previsible"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "tap"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "move"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "right"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "scroll"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "drag"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "held_mix"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "route_visible"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "move_home"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "gap"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "resync"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "update"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "close"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "pause"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "outside"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "local_fault"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "native_loss"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "toast"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "queued_update"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "batch_two"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "release_slop"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "release_outside"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "exhaust"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "throughput"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "replace_group"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "release_edge"
+    },
+    {
+      "profile": "compact",
+      "shape": 5,
+      "case": "uncaptured_update"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "confirm_visible"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "invalid"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "previsible"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "tap"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "move"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "right"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "scroll"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "drag"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "drag_idle"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "held_mix"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "route_visible"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "batch_tap"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "idle_gap"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "move_home"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "gap"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "resync"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "update"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "close"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "pause"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "outside"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "local_fault"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "native_loss"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "toast"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "queued_update"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "batch_two"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "release_jitter"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "release_slop"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "release_outside"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "exhaust"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "simultaneous_nav"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "throughput"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "replace_group"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "right_reverse"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "release_edge"
+    },
+    {
+      "profile": "watch",
+      "shape": 1,
+      "case": "uncaptured_update"
+    }
+  ],
+  "sanitize": false
+}

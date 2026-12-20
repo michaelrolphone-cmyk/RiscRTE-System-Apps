@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "source": "6fb0f63944541b0c744de21de1c54b81042d0bbf",
+  "started_at_utc": "2026-12-14T07:01:08.896114+00:00",
+  "status": "blocked",
+  "commands": [
+    {
+      "label": "join",
+      "command": [
+        "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/join_home_packages.py",
+        "--built",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/dependencies",
+        "--published",
+        "/workspace/scratch/54ebd8356555/validation/shared-home-assembly/published",
+        "--x4",
+        "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/x4-bridge/x4",
+        "--native",
+        "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/native-dependencies/native",
+        "--output",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/raw-packages"
+      ],
+      "log": "join.log",
+      "exit_code": 0,
+      "duration_seconds": 0.145,
+      "log_sha256": "c3c7741370e5393015fa4d14e2b6bc3427732fed87ff83b0389d6d4afc5f8716"
+    },
+    {
+      "label": "compact",
+      "command": [
+        "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/compact_home_dependency_packages.py",
+        "--packages",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/raw-packages",
+        "--watch",
+        "/workspace/scratch/54ebd8356555/home-target-build/source/Watch",
+        "--compiler",
+        "/workspace/scratch/54ebd8356555/home-target-build/platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc",
+        "--output",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/packages"
+      ],
+      "log": "compact.log",
+      "exit_code": 0,
+      "duration_seconds": 2.412,
+      "log_sha256": "bc082a230f425c3192f379643f25d5fc9a20e8d83cb93fd79159c56cc8732ca2"
+    },
+    {
+      "label": "prepare-plan",
+      "command": [
+        "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/prepare_home_cohort_plan.py",
+        "--cohort",
+        "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed",
+        "--packages",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/packages",
+        "--output",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/plan.json"
+      ],
+      "log": "prepare-plan.log",
+      "exit_code": 0,
+      "duration_seconds": 0.649,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "assemble",
+      "command": [
+        "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/assemble_shared_home_cohort.py",
+        "--cohort",
+        "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/composed",
+        "--plan",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/plan.json",
+        "--home",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/application",
+        "--packages",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/packages",
+        "--output",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/closure/assembly",
+        "--inputs",
+        "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/inputs",
+        "--bootfs-tools",
+        "/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/Bootfs/scripts",
+        "--encoded-storage"
+      ],
+      "log": "assemble.log",
+      "exit_code": 1,
+      "duration_seconds": 1.414,
+      "log_sha256": "456c2899e7d2fa8fb52ca37b206d73215918da849af59116318c65c0e682e08b"
+    }
+  ],
+  "current_owning_ci_verified": false,
+  "native_dependency_closure_verified": false,
+  "product_admission": false,
+  "hardware_tested": false,
+  "build_result_sha256": "59ff57e9b433816107f1c8ed05111a3c8c981085d9792ea06ebf27a17da019f3",
+  "home": {
+    "sha256": "caff6c3cfde080baaeadfc9e8d13b1ef8e3eff7dc4c49a19f01aaf235494e145",
+    "bytes": 1003928,
+    "original_sha256": "732f839fe2cca8fed4af4f6a4e33b9676bf023253ffc1550fb1e9966419529c1",
+    "byte_identical_repeat": true,
+    "receipt_sha256": "b3cdebf9b187f76272c92dfc489105e27bc76a437c2245fde37bd36a46dcc6aa"
+  },
+  "dependencies_receipt_sha256": "176f8351e8036de2fad93c6669348a3ceaf3de67f2bc3f35ef8f614ffd8d496b",
+  "bootfs_source": "ab9ff33975680c5bb8d9a2e7ed346d0300732a4e",
+  "input_records": {
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/sources.json": "4472ad85206acea795ec34b238f660643d2a2207723610aa9518410d531cfa69",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/inventory.json": "230c298eb443bcd78f9fd3e154c3bde3f3fe4ba8c6d38e606990057ff227d920",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/baseline-inventory.json": "feadea2c2c98a7ba74d674c854f51e005d4b5f8787d3b0084e8a225fa7df4e13",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/cohort/home-authority-inventory.json": "d67489be403cc4e045c759e758b59935bda5ccebeb4ab1ba5ea57b603fc6b7cb",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/native-dependencies/native/artifact-lock.json": "0bf9b65a14f44a388aea5fb2cf5d8b1fb5f00539681bf37485a667babab0a9e7",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/native-dependencies/historical-owning-ci.json": "e588ce7d2cf8d122e9b15af9e12bbf3353316114ffc38a2e0d03c46098814280",
+    "/workspace/scratch/54ebd8356555/validation/shared-home-recovery/x4-bridge/x4/artifact-lock.json": "b73022a8e8107d445c9b2c03c41e42b91129cabc2a26f486d1fae08ca69912ca"
+  },
+  "joined_package_names": [
+    "alarm-legacy",
+    "alarm-tagged",
+    "civil-watch",
+    "civil-x4",
+    "contexts",
+    "input",
+    "input-navigation",
+    "input-touch",
+    "native-watch",
+    "native-wave",
+    "native-x4",
+    "presentation-faces",
+    "presentation-overview",
+    "raster",
+    "scene-color-dynamic",
+    "scene-full",
+    "scene-watch-compact",
+    "x4-display-power",
+    "x4-physical-power",
+    "x4-power"
+  ],
+  "compaction_receipt_sha256": "bdc525aa6f4559f0840d6e1448cdf9489c98eb80b11b257864d871ccf2762ec6",
+  "plan_sha256": "fe6e705bc71fe160ba6bbdac9bfa77f5743cb4e30d92d549949419f78f65a54e",
+  "first_failure": {
+    "stage": "assemble",
+    "exit_code": 1,
+    "detail": "Traceback (most recent call last):\n  File \"/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/assemble_shared_home_cohort.py\", line 480, in <module>\n    run(a.cohort,a.plan,a.home,a.packages,a.output,a.inputs,a.bootfs_tools,a.encoded_storage)\n  File \"/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/assemble_shared_home_cohort.py\", line 417, in run\n    resident_ui=check_cohort(resident_products,resident_spec.get('shared_apps'),symbol_evidence)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/check_resident_ui_cohort.py\", line 425, in check_cohort\n    results[lane] = check_lane(**product, label=lane, symbol_evidence=symbol_evidence)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/check_resident_ui_cohort.py\", line 345, in check_lane\n    require(isinstance(policy, dict), label + ': missing explicit resident_shell boot policy')\n  File \"/workspace/scratch/54ebd8356555/validation/home-joined-6fb0f639/source/System/scripts/check_resident_ui_cohort.py\", line 45, in require\n    raise ValueError(message)\nValueError: watch: missing explicit resident_shell boot policy",
+    "log": "assemble.log"
+  },
+  "finished_at_utc": "2026-12-14T07:01:13.572038+00:00",
+  "assembly_directory_written": false
+}

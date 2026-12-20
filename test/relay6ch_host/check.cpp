@@ -1,5 +1,6 @@
 #include "Board.h"
 #include "stubs.h"
+#include <esp_timer.h>
 #include <cassert>
 #include <cstdio>
 #include <cstdlib>
@@ -13,6 +14,7 @@ int main(){
  int status;while((status=poll(nullptr,out.as<JsonObject>()))==1)vTaskDelay(1);
  assert(status==0&&out["steps_completed"]==3&&out["relay_masks"][0]==18&&out["relay_masks"][1]==48);
  assert(physicalMask==48&&physicalRgb==0x800c03&&physicalHz==0&&out["elapsed_ms"].as<unsigned>()>=50);
+ assert(!safeToRestart());
  assert(run(R"({"steps":[{"on":[1],"tone_hz":880,"wait_ms":3000},{"on":[3]}]})")==1);
  for(int i=0;i<100&&physicalHz!=880;++i)vTaskDelay(1);assert(physicalHz==880);
  for(int i=0;i<100&&!cancel(nullptr);++i)vTaskDelay(1);
@@ -20,5 +22,12 @@ int main(){
  assert(run(R"({"steps":[{"off":[5,6],"rgb":[0,0,0]}]})")==1);
  while((status=poll(nullptr,out.as<JsonObject>()))==1)vTaskDelay(1);
  assert(status==0&&physicalMask==0&&physicalRgb==0);
+ assert(safeToRestart()&&streamBegin()&&safeToRestart());
+ streamDesired(1,uint64_t(esp_timer_get_time()/1000)+1000,81);
+ assert(!safeToRestart()); // even before the control task applies requested output
+ streamNeutral();
+ for(int i=0;i<100&&!safeToRestart();++i)vTaskDelay(1);
+ assert(safeToRestart());
+ streamEnd();assert(safeToRestart());
  puts("Production board driver: invalid tail causes zero writes, multiple relay sets, timing, RGB wire bytes, tone stop, final-state retention, cancellation preserves untouched channels and color: PASS");fflush(stdout);std::_Exit(0);
 }

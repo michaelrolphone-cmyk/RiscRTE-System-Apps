@@ -3,6 +3,10 @@
  * never recapture on stale/busy or infer an intent from an automatic KV put. */
 #include "PortablePreferenceAtomic.h"
 #include "PortableContextPreferences.h"
+#ifdef PORTABLE_QUICK_PENDING_FRAME
+static int quick_pending_frame(void);
+static void quick_pending_done(void);
+#endif
 static risc_runtime_capability_v1 quick_atomic_grant;
 static portable_preference_atomic quick_atomic_edit;
 static char quick_atomic_key[16];
@@ -15,6 +19,9 @@ static unsigned quick_atomic_captured_contact;
 typedef struct {
  uint32_t actions;unsigned contact;
  uint8_t brightness,tone,volume;bool torch,action_torch,dnd,contexts;
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+ uint8_t remote_index;uint32_t remote_epoch;
+#endif
 } quick_atomic_action;
 static quick_atomic_action quick_atomic_queue[QUICK_ATOMIC_QUEUE_CAPACITY];
 static unsigned quick_atomic_queue_head,quick_atomic_queue_count,quick_atomic_delivered_contact;
@@ -31,7 +38,11 @@ static void quick_atomic_enqueue(void) {
 #else
   0,
 #endif
-  quick.ui.action_volume,quick.ui.torch,quick.ui.action_torch,quick.ui.action_dnd,quick.ui.action_contexts};
+  quick.ui.action_volume,quick.ui.torch,quick.ui.action_torch,quick.ui.action_dnd,quick.ui.action_contexts
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+  ,quick.ui.action_remote_index,quick.ui.action_remote_epoch
+#endif
+  };
  /* Consecutive previews of the same contact may collapse; commits and
   * distinct controls never do. There is no provider call at this boundary. */
  const uint32_t previews=PQA_BRIGHTNESS_PREVIEW|PQA_TONE_PREVIEW;
@@ -56,6 +67,9 @@ static uint32_t quick_atomic_take_action(void) {
 #endif
  quick.ui.action_volume=a->volume;
  quick.ui.torch=a->torch;quick.ui.action_torch=a->action_torch;quick.ui.action_dnd=a->dnd;quick.ui.action_contexts=a->contexts;
+#ifdef PORTABLE_QUICK_REMOTE_BATTERY
+ quick.ui.action_remote_index=a->remote_index;quick.ui.action_remote_epoch=a->remote_epoch;
+#endif
  quick_atomic_delivered_contact=a->contact;quick_atomic_delivering=true;uint32_t actions=a->actions;
  quick_atomic_queue_head=(quick_atomic_queue_head+1)%QUICK_ATOMIC_QUEUE_CAPACITY;--quick_atomic_queue_count;
  return actions;
@@ -179,6 +193,15 @@ static bool quick_atomic_save(void *unused,const char *key,const void *value,uin
   portable_preference_atomic_prepare(&quick_atomic_edit,value,size);
  if(rc!=PORTABLE_PREFERENCE_READY){quick_atomic_result(rc);return false;}
  quick_atomic_running=true;bool cancel=false;
+#ifdef PORTABLE_QUICK_PENDING_FRAME
+ int pending=quick_pending_frame();
+ if(pending!=PENDING_READY){
+  if(pending==PENDING_FAULT){quick_atomic_result(RISC_ATOMIC_RETAINED);return false;}
+  quick_atomic_running=false;quick_pending_done();
+  quick_atomic_edit=(portable_preference_atomic){0};quick_atomic_attempted=false;quick_atomic_key[0]=0;
+  quick_atomic_discard();return false;
+ }
+#endif
  for(;;) {
   if(!quick_atomic_guard(NULL)){rc=RISC_ATOMIC_RETAINED;break;}
   rc=cancel?portable_preference_atomic_cancel(&quick_atomic_edit):
@@ -195,6 +218,9 @@ static bool quick_atomic_save(void *unused,const char *key,const void *value,uin
  }
  quick_atomic_running=false;
  if(!quick_atomic_result(rc))return false;
+#ifdef PORTABLE_QUICK_PENDING_FRAME
+ quick_pending_done();
+#endif
  bool saved=rc==RISC_ATOMIC_OK;
  pqa_cancel_input(&quick.ui);
  /* Only our collected successful operation advances the next draft's base.

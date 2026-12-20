@@ -1,0 +1,35 @@
+{
+  "app": "daily_digest",
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/daily-source/Productivity/daily_digest/build.py",
+    "--runtime",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/daily-source/Runtime",
+    "--system",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/daily-source/System",
+    "--cc",
+    "/workspace/scratch/54ebd8356555/home-target-build/platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc",
+    "--output",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/daily_digest-rebuild"
+  ],
+  "sources": {
+    "Productivity": "ba486e56dbf145a9c05d5bb36b39d9b81e0b7ece",
+    "System": "8ddd9bcf751cecfcf74a67c50c809b87ec75fcc3",
+    "Runtime": "536e01a36461d2e66bdfa735186c1d02267b3fb7"
+  },
+  "owning_recipe_sha256": "90733817c417cc9e6e5aa3784c631b781a68a2d7365fd0e26d4eb519c71af94b",
+  "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+  "exit_code": 0,
+  "log_sha256": "965ae70d9ef838093391cc0630179497ed64f8384ea1467e2553f12b796c8593",
+  "hardware_tested": false,
+  "original_path": "validation/x4-original-provenance/daily_digest-rebuild/daily-digest/daily_digest.elf",
+  "original_bytes": 27656,
+  "original_sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa",
+  "selected_sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa",
+  "byte_identical_to_selected": true,
+  "resident_role": 2,
+  "quick_ownership": {
+    "symbol_evidence_sha256": "72a8ef9d1c7eb087e889bbc717c635cdb59a4dd6e7d97d3500971c6b743381aa",
+    "quick_renderers": []
+  }
+}

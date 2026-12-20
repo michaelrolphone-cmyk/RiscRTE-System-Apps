@@ -1,5 +1,8 @@
 #include "OutputStream.h"
 #include "FreshIntent.h"
+#include "PendingAcks.h"
+#include "PlacementCommand.h"
+#include <nvs.h>
 #include "CompensatedClock.h"
 #include "esp_sntp.h"
 #include "lwip/apps/sntp_opts.h"
@@ -31,10 +34,31 @@ struct OutputStream::State {
  esp_websocket_client_handle_t socket=nullptr;
  FreshIntent intent;JsonDocument grant;char url[1024]{},headers[4096]{},buffer[2049]{};
  size_t used=0;bool assembling=false,started=false;std::atomic<bool> connected{false},failed{false};
- uint64_t lastApplied=0,lastRejectedLog=0,lastAckFailureLog=0,ackDue=0;std::mutex ackMutex;
+ PendingAcks pending;
+ uint64_t lastRejectedLog=0,lastAckFailureLog=0,ackDue=0;std::mutex ackMutex;
+ PlacementFence floor; nvs_handle_t storage=0; bool storageReady=false;
+ uint64_t preparedAt=0; char challenge[25]{};
+ ~State(){if(storage)nvs_close(storage);}
+ void loadPlacement(){
+  if(nvs_open("biome-relay",NVS_READWRITE,&storage)!=ESP_OK)return;
+  size_t size=sizeof(floor);
+  const esp_err_t rc=nvs_get_blob(storage,"placement",&floor,&size);
+  storageReady=rc==ESP_ERR_NVS_NOT_FOUND || (rc==ESP_OK && size==sizeof(floor) && floor.valid());
+ }
+ bool adopt(const PlacementFence& claim){
+  if(!storageReady)return false;
+  if(claim.same(floor))return true;
+  if(!claim.advances(floor))return false;
+  if(nvs_set_blob(storage,"placement",&claim,sizeof(claim))!=ESP_OK || nvs_commit(storage)!=ESP_OK){
+   storageReady=false;
+   return false;
+  }
+  floor=claim;
+  return true;
+ }
  bool ack(const char* stage,uint64_t sequence){
-  std::lock_guard<std::mutex> guard(ackMutex);
-  if(!connected.load()||sequence>(UINT64_MAX-2)/2)return false;
+  std::unique_lock<std::mutex> guard(ackMutex);
+  if(!connected.load()||intent.maintenance||sequence>(UINT64_MAX-2)/2)return false;
   const bool applied=!strcmp(stage,"applied");
   if(sequence*2+(applied?2:1)<=intent.ackSequence)return true;
   return intent.acknowledge(sequence,applied,[&](uint64_t next){
@@ -42,8 +66,17 @@ struct OutputStream::State {
    value["intent_sequence"]=sequence;value["epoch"]=grant["epoch"];value["authority"]=grant["authority"];
    value["generation"]=grant["generation"];value["commanded_mask"]=RelayBoard::streamOutput();
    value["contact_feedback"]=false;value["provider_monotonic_ms"]=esp_timer_get_time()/1000;
-   char data[512];const size_t n=serializeJson(value,data,sizeof(data));
+   if(applied && preparedAt==sequence && !RelayBoard::streamOutput()){
+    value["placement_fence_v1"]=true;value["fence_challenge"]=challenge;
+    auto stamp=value["controller_fence"].to<JsonObject>();
+    stamp["service_id"]=floor.service;stamp["boot_epoch"]=floor.epoch;stamp["grant_generation"]=floor.generation;
+   }
+   char data[1024];const size_t n=serializeJson(value,data,sizeof(data));
+   // Capture placement evidence under the input lock. Only the poller
+   // writes acknowledgments, and no transport operation owns this lock.
+   guard.unlock();
    const int sent=n<sizeof(data)?esp_websocket_client_send_text(socket,data,n,pdMS_TO_TICKS(20)):-1;
+   guard.lock();
    if(sent==int(n))return true;
    const uint64_t now=esp_timer_get_time()/1000;
    if(now-lastAckFailureLog>=5000){
@@ -61,10 +94,11 @@ struct OutputStream::State {
   if(used!=size_t(event.payload_len)||!event.fin)return;
   assembling=false;buffer[used]=0;JsonDocument msg;
   if(deserializeJson(msg,buffer,used)||!msg["sequence"].is<uint64_t>()||
-     msg["type"]!="desired"||!msg["outputs"]["mask"].is<unsigned>()||
+     msg["type"]!="desired"||
      !msg["issued_at"].is<double>()||!msg["expires_at"].is<double>()||
      !msg["generation"].is<uint64_t>())return;
-  const unsigned mask=msg["outputs"]["mask"];if(mask>63)return;
+  PlacementCommand command;
+  if(!command.decode(msg,floor,storageReady))return;
   timeval tv{};gettimeofday(&tv,nullptr);
   const uint64_t mono=esp_timer_get_time()/1000;
   if(!streamClock.ready()||tv.tv_sec<1704067200){
@@ -72,16 +106,24 @@ struct OutputStream::State {
    return;
   } // No unsynchronized clock can authorize motion.
   const uint64_t utc=uint64_t(tv.tv_sec)*1000+tv.tv_usec/1000;
-  if(!intent.accept(msg["authority"]|"",msg["generation"],msg["epoch"]|"",msg["sequence"],
-      mask,uint64_t(msg["issued_at"].as<double>()*1000),uint64_t(msg["expires_at"].as<double>()*1000),utc,mono)){
-   if(mono-lastRejectedLog>=5000){lastRejectedLog=mono;ESP_LOGW("relay-stream","Intent rejected: binding, sequence or freshness; sequence=%llu age_ms=%lld remaining_ms=%lld",
-    (unsigned long long)msg["sequence"].as<uint64_t>(),
-    (long long)(int64_t(utc)-int64_t(msg["issued_at"].as<double>()*1000)),
-    (long long)(int64_t(msg["expires_at"].as<double>()*1000)-int64_t(utc)));}
-   return;
+  {
+   std::lock_guard<std::mutex> guard(ackMutex);
+   if(intent.maintenance)return;
+   if(!intent.accept(msg["authority"]|"",msg["generation"],msg["epoch"]|"",msg["sequence"],
+       command.mask,uint64_t(msg["issued_at"].as<double>()*1000),uint64_t(msg["expires_at"].as<double>()*1000),utc,mono)){
+    if(mono-lastRejectedLog>=5000){lastRejectedLog=mono;ESP_LOGW("relay-stream","Intent rejected: binding, sequence or freshness; sequence=%llu age_ms=%lld remaining_ms=%lld",
+     (unsigned long long)msg["sequence"].as<uint64_t>(),
+     (long long)(int64_t(utc)-int64_t(msg["issued_at"].as<double>()*1000)),
+     (long long)(int64_t(msg["expires_at"].as<double>()*1000)-int64_t(utc)));}
+    return;
+   }
+   RelayBoard::streamDesired(intent.desired,intent.deadline,intent.sequence);
+   preparedAt=0;
+   if(command.challenge && adopt(command.claim)){
+    strcpy(challenge,command.challenge);preparedAt=intent.sequence;
+   }
+   pending.accepted(intent.sequence);
   }
-  RelayBoard::streamDesired(intent.desired,intent.deadline,intent.sequence);
-  ack("received",intent.sequence);
  }
  static void event(void* context,esp_event_base_t,int32_t id,void* data){
   auto* self=static_cast<State*>(context);
@@ -99,7 +141,7 @@ bool OutputStream::attach(JsonObjectConst grant){
  const char* url=grant["url"];const char* key=grant["attachment_credential"];
  if(strncmp(url,"wss://",6)||strlen(url)>950||strlen(key)>3900||strchr(key,'\r')||strchr(key,'\n'))return false;
  auto* s=new(std::nothrow) State;if(!s)return false;
- s->grant.set(grant);s->intent=retainedIntent;
+ s->loadPlacement();s->grant.set(grant);s->intent=retainedIntent;
  if(!s->intent.bind(grant["authority"]|"",grant["generation"],grant["epoch"]|"")||!RelayBoard::streamBegin()){delete s;return false;}
  snprintf(s->url,sizeof(s->url),"%s/control",url);snprintf(s->headers,sizeof(s->headers),"Authorization: Stream %s\r\n",key);
  static bool ntp=false;
@@ -131,9 +173,10 @@ void OutputStream::tick(){
  }
  const uint64_t applied=RelayBoard::streamApplied();
  const uint64_t now=esp_timer_get_time()/1000;
- if(applied!=state->lastApplied&&now>=state->ackDue){
-  if(state->ack("applied",applied))state->lastApplied=applied;
-  else state->ackDue=now+20;
+ if(state->connected.load()&&now>=state->ackDue){
+  if(!state->pending.drain(applied,[&](bool done,uint64_t seq){
+    return state->ack(done?"applied":"received",seq);
+  }))state->ackDue=now+20;
  }
 }
 void OutputStream::close(){
@@ -146,4 +189,21 @@ void OutputStream::close(){
 // An opening transport owns its attempt until the SDK reports a terminal event.
 // A provider poll must not tear down an in-flight TLS/WebSocket handshake.
 bool OutputStream::active()const{return state&&!state->failed.load();}
+bool OutputStream::connected()const{return state&&state->connected.load();}
+bool OutputStream::pauseIfNeutral(){
+ if(!state)return RelayBoard::safeToRestart();
+ // The data callback takes this lock before accepting any sequence and
+ // publishing its output. Keep the session attached without acknowledging
+ // frames received while the upload owns the board.
+ std::lock_guard<std::mutex> guard(state->ackMutex);
+ if(!RelayBoard::safeToRestart())return false;
+ state->intent.maintenance=true;
+ return true;
+}
+void OutputStream::resume(){
+ if(state){
+  std::lock_guard<std::mutex> guard(state->ackMutex);
+  state->intent.maintenance=false;
+ }
+}
 }

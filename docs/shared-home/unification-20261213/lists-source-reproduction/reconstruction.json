@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "scope": "Exact published Lists shared text input source with frozen selected resident helper; no product bytes changed",
+  "command": [
+    "/workspace/scratch/54ebd8356555/home-target-build/venv/bin/python",
+    "/workspace/scratch/54ebd8356555/validation/lists-selected-source-rebuild/source/Productivity/scripts/build_lists_scene.py",
+    "--runtime",
+    "/workspace/scratch/54ebd8356555/validation/lists-selected-source-rebuild/source/Runtime",
+    "--system-apps",
+    "/workspace/scratch/54ebd8356555/validation/lists-selected-source-rebuild/source/System",
+    "--output",
+    "/workspace/scratch/54ebd8356555/validation/lists-selected-source-rebuild/target",
+    "--shared-text-input"
+  ],
+  "sources": {
+    "Productivity": {
+      "revision": "f83d79a0753c2a451730000d2f553aa21fda7830",
+      "tree": "c9bb952d3a8804c9688821d73f53d9af3f492322",
+      "clean": true
+    },
+    "System": {
+      "revision": "f4b30f8ebcc6d8cb905c8e90c91b1691acbe8165",
+      "tree": "f89c7e713961a48b13dacd42ee2df2f90fdb2423",
+      "clean": true
+    },
+    "Runtime": {
+      "revision": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70",
+      "tree": "f5b403c185b18d2ac89f2e0d2d8783b9369a44b0",
+      "clean": true
+    }
+  },
+  "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+  "exit_code": 0,
+  "hardware_tested": false,
+  "product_admission": false,
+  "log_sha256": "cdf7242df58b4f4843904a0ba0cfa6e65293c99784051512663c94d3fb03e866",
+  "image": {
+    "bytes": 41524,
+    "sha256": "8bdbc1a3c500a43bb59a115736b0e263d433f840195e5da5b34dd122ab87ba4c"
+  },
+  "exact_deployed_identity_matched": true
+}

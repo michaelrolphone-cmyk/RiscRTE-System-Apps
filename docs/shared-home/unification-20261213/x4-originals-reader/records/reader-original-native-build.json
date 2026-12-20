@@ -1,0 +1,171 @@
+{
+  "bytes": 1918780,
+  "sha256": "c49f8c6f0450e2fcdf093ea225b555ed236d8d76f8dce947c869edd8d289402c",
+  "imports": [
+    "__errno",
+    "calloc",
+    "free",
+    "isalpha",
+    "longjmp",
+    "malloc",
+    "memchr",
+    "memcmp",
+    "memcpy",
+    "memmove",
+    "memset",
+    "qsort",
+    "realloc",
+    "risc_runtime_get_api",
+    "setjmp",
+    "snprintf",
+    "strcat",
+    "strchr",
+    "strcmp",
+    "strcpy",
+    "strlen",
+    "strncasecmp",
+    "strncmp",
+    "strncpy",
+    "strrchr",
+    "strstr",
+    "strtod",
+    "strtof",
+    "strtol",
+    "tolower",
+    "vsnprintf"
+  ],
+  "exports": [
+    "app_main",
+    "app_module_fini",
+    "app_module_init",
+    "risc_resident_app_descriptor_v1"
+  ],
+  "mapped_relocations": 11279,
+  "upstream": {
+    "schema": 1,
+    "repository": "https://github.com/crosspoint-reader/crosspoint-reader.git",
+    "commit": "3607ea7bb95d65b4cf3edf1aa89b2b0970985793",
+    "sdk_commit": "425d200a8ea447326b4b9696e4e47dc84ad9d7f6",
+    "submodule": "third_party/crosspoint",
+    "patches": [
+      "reader/patches/0001-riscrte-port.patch"
+    ],
+    "dependencies": {
+      "png": {
+        "repository": "https://github.com/bitbank2/PNGdec.git",
+        "commit": "9a9c585fd39d148c5517597b02ce490e0fdb1bb4"
+      },
+      "jpeg": {
+        "repository": "https://github.com/bitbank2/JPEGDEC.git",
+        "commit": "86282979224c8a32fd51e091ed5a35b0c699a52b"
+      }
+    }
+  },
+  "physical_testing": "not performed",
+  "target_stack_frames": {
+    "Engine::open(": {
+      "function": "bool reader::Engine::open(const string&, bool)",
+      "bytes": 352,
+      "kind": "static",
+      "limit_bytes": 512
+    },
+    "Engine::toggleBookmark(": {
+      "function": "bool reader::Engine::toggleBookmark()",
+      "bytes": 176,
+      "kind": "static",
+      "limit_bytes": 512
+    },
+    "Engine::removeBookmark(": {
+      "function": "bool reader::Engine::removeBookmark(unsigned int)",
+      "bytes": 144,
+      "kind": "static",
+      "limit_bytes": 512
+    },
+    "Engine::renameBookmark(": {
+      "function": "bool reader::Engine::renameBookmark(unsigned int, const char*)",
+      "bytes": 128,
+      "kind": "static",
+      "limit_bytes": 512
+    },
+    "app_main(": {
+      "function": "void app_main()",
+      "bytes": 928,
+      "kind": "static",
+      "limit_bytes": 1536
+    }
+  },
+  "native_admission": "requires matching native candidate verification",
+  "asset_sha256": {
+    "sd/fonts/Noto Sans/NotoSans-Bold.ttf": "13a813c49624ae3ba3c5c6e72c5ebffc4b9e1e6ea32f421c04069b037c6ad431",
+    "sd/fonts/Noto Sans/NotoSans-BoldItalic.ttf": "7e34616e092593c340449baf9a259075a054c6419511ccf21ff0d83a1c9dd0d0",
+    "sd/fonts/Noto Sans/NotoSans-Italic.ttf": "feb3e57888ce3acb604f270c278cfb304c674306518771619ddbdefca42a066b",
+    "sd/fonts/Noto Sans/NotoSans-Regular.ttf": "fe8c022f48d8dd29f17b744d16f9346f4357e16f7d4f7be58b000ae7c291b614",
+    "sd/fonts/Noto Sans/OFL.txt": "be2f3f8727ac2e18b714ad1c4336d4ddb3f3adbeb9a7f70bfab74d21f4d2b3fb",
+    "sd/fonts/Noto Serif/NotoSerif-Bold.ttf": "1b941681106aae26ead3a24c6f15b51f994b1b26adce8742a37ce96648f0fe0a",
+    "sd/fonts/Noto Serif/NotoSerif-BoldItalic.ttf": "2400339667ad2701320aa671e337d1632731e56b397564afe14e981124b899c6",
+    "sd/fonts/Noto Serif/NotoSerif-Italic.ttf": "15d5f8050fc1f142545e7a26a50bd07a0434eca535d4d98aad9d5e8f03741e43",
+    "sd/fonts/Noto Serif/NotoSerif-Regular.ttf": "a7e8ea1ab7e7d368b001c892d6148325fffc849a46e030e55e1bdc597bbe939d",
+    "sd/fonts/Noto Serif/OFL.txt": "be2f3f8727ac2e18b714ad1c4336d4ddb3f3adbeb9a7f70bfab74d21f4d2b3fb"
+  },
+  "source_trees": {
+    "runtime": "f5b403c185b18d2ac89f2e0d2d8783b9369a44b0",
+    "system": "6046e7a65d0ea1f97f8821be65154199eb4012bf",
+    "productivity": "c006cc5178a19a769057db503580cfe2bcabed1d"
+  },
+  "tracked_source_dirty": {
+    "runtime": false,
+    "system": false,
+    "productivity": false
+  },
+  "sources": {
+    "runtime": "1c1ed8661ea30d47e7e9707c41d492ce3a2b4d70",
+    "system": "c2889adff2a06bcd6c6207f11fbd0795fbbd99fa",
+    "productivity": "8f04e1bcb26c801e63ca57bf4bd95428c693d514"
+  },
+  "input_sha256": {
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/BuiltinFonts.cpp": "f5d4e023a52e97d6a985956a9e8437e4138fcd47dd67043acbfd7658e700b4a7",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/CACHE.md": "0ec28fb187d56fa0853218f52c276b02aefa5515eeff0f95dc108d346c1a783c",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/LINKS.md": "7968edf232aca7eae79399ea9128b13f52b890b1159bb4b038f94d32a01bd53b",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/MIGRATION.md": "58d13d84c37e49f404fde04f1760a19902e62949f281e18d843e592244102a60",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/NOVA7.md": "ee66bd3d7a980cdd5cb3a7773477dedaa95bf44cf9160cd8c5738d68bf1871b7",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/README.md": "99c45e71d8e48864f53c320ed30961928771aa6bae1b645a019c330f549823ff",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/REFRESH.md": "3ee3a1d7f82abd99215fc83d70d4af7d8bc73138a6f5c1dbb0944e53fc8ad2e2",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/ReaderApp.cpp": "3776e3baeb8090d5e2355649052032d820797c1dbe8b979d3d640a6c5308d18b",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/ReaderEngine.cpp": "61095b5d769afbe188da3c4d4b23e85ec6df81b41bc8016c0623fe2e2cf53d2a",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/ReaderEngine.h": "9f79ca0b6ed7c2369c2622faf65dca44cfaaf612c76b09e3529afcda49239e2e",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/ReaderGui.inc": "75bc5496ac513eaf9fdecaaff9ed237d62d2ada23ee06db7fe06fc86642e73fe",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/ReaderLinks.cpp": "6c94b0e58325de4299489d35ae81b07954e42642d09b3f72c1f677c2869ebd49",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/ReaderPresentation.cpp": "caecbbb1a470d669ae1f42a0be5e27a34ddc6b5ae523648f4072aca4d7cb40c5",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/ReaderStore.cpp": "0c06aa9d60917d31b2a03e424fad7e2e3b2abc6531047eb58e5b0d598e7efd86",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/STACK.md": "513d6989d4b8716e791b9473a7f3eb4373d528f3b5ffcaef3a77dbcc8b5a930e",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/STARTUP.md": "8dce2caea54c91e6e184bdf246872727a7b417254aeee40e3022e308ef7b19c2",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/TURN_PERFORMANCE.md": "e8f8701df4aa46ec62227abc45740e367146648c005126d43845b2a68c7ae99b",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/patches/0001-riscrte-port.patch": "2cf9c4f926ea7e292088de32404dfb43cabdcc2bf43b0f5072193989f0cdb198",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/Arduino.h": "14da544b5dfb5233d00b0cebd7a34b02bd06b965363ef171358054a5c28d0dfe",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/BoardConfig.h": "fa853344451da561e0f263399fb6811e3dc9512eccf3f955fa0f699712242553",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/CCompat.h": "d9a7b63d34c11bf77192d431cc1520ff2c3343f1a55bece214133e8ca43f6e8b",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/ContentProtection.cpp": "001f573a88d3b3feda8de7bf259f3a109c397efcfebb3d914a8b71df51cd5f99",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/FileCheckpoint.cpp": "541d4101f0285d72032141e8c39356a18cf3f67126ae92fcbd51e6e553de867a",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/HalDisplay.h": "8948fcb8e28322a3c883b79d8503c5e711a7edfa45ee14342cdcfc31f601efec",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/HalGPIO.h": "152732254d2d47367c5609fab636e600e7ee934dd7f315c223221608bb6d485b",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/HalMemory.h": "f4a47f77dc043f6d0644933eaed99bd0b8f73018426801705eabf99f6c54c6b6",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/HalStorage.h": "98b5bd2a9ca73ef849e75d476a2dfc42a7bbf8132141bdc5aedabc3d9aff0850",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/Logging.h": "f5dc5c8ca27554ee55d197b05236c9b842a153b9e6df4c7f7b54f53d0c426799",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/MemoryManager.h": "3e47b9c678f168ad0e9c8f185e8e1ac1d66e32c60989d273ed9e6b3b8cefe6b6",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/Offscreen.cpp": "91dc72b0f5a7a0f1a4dcf3382ff1bc6f605cdba8d3064a1a27ab5ee2e117e4f1",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/Print.h": "740e76c379a17ea0b940a94f9de6f173f219170e9cf6809f0f74f76810f1d905",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/ReaderPort.cpp": "a8572d0fc8dbc39e078cab18e572162244dde9b9c382650a0f7be72da6aec234",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/ReaderPort.h": "46f07cde6b97e3b2d7c3790896a87156a958d1df96d3e07bb2f7abad93e5deb4",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/port/WString.h": "6d75f6cc87e9a4507fed74dd07bf148b2491c838b48fd13adbf3534984cefebe",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Productivity/reader/upstream.json": "12b6a941838d4be505690453bea6b084c752dca4d6310ce9e862869bc858ba49",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Runtime/sdk/cxx/RiscCppRuntime.cpp": "ecb5e76e8f55bc13f7137f3997220d50f94da85670f9bf50ca7f6d64fa02ce13",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Runtime/sdk/cxx/RiscCppRuntime.h": "97860acb91810167e8b6a4cc47dc226349a41a0cbe7c043345ddf052c5bd5add",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Runtime/sdk/cxx/TemplateConfig.h": "90406941e242d4e48c222f53b05ccb367ca1ab328e2d7435f5bffd8fc8bc423b",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Runtime/sdk/cxx/module.ld": "6a3bf68722810058f92e1bcf2a863b732a785639a49eb0a32852c0939c88883c",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Runtime/sdk/cxx/upstream/COPYING.RUNTIME": "e9e847889787f1c0a2f735a0d7571163e4ca2ea64cf0a1a519d26c2afdac96bc",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Runtime/sdk/cxx/upstream/COPYING3": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Runtime/sdk/cxx/upstream/UPSTREAM.json": "876fab2b65fe458d5c0128cb6e510765a5c5fccadb726c132c73b0240053234a",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Runtime/sdk/cxx/upstream/hash_bytes.cc": "165512c7d4bbfc1fc519fd44ef17a808dacf744fd7bbd188dee140c543dafe40",
+    "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/reader-source/Runtime/sdk/cxx/upstream/tree.cc": "3a0369fbfbd6017416d2df87eab68eaa9b4c0640f2bf70f3344f05e67c198572"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "scope": "Restore six exact original input archives from successful owning Files qualification; retain frozen System db47 and Utilities 8f690 recipe and current source regression routing. This recovery does not replace current qualification with archived built products.",
+  "artifact": {
+    "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+    "repository_id": 1389548572,
+    "id": 15304741273,
+    "artifact_url": "https://api.github.com/repos/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/artifacts/15304741273",
+    "name": "shared-files-software-e22d3bb8461b8d6c3aa6d700d842e4f8da26781f",
+    "bytes": 502354168,
+    "sha256": "b91fad61b5963872dad1947ddc494fb66328c6c34ab2066b17b1be1111ba0c7b",
+    "head_sha": "8980029779021aa0acde4a2113b212389204a3c0",
+    "head_branch": "integration/pr223-pr225-20261115",
+    "run_id": 46247145199,
+    "run_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/46247145199",
+    "workflow_id": 404126581,
+    "workflow_path": ".github/workflows/files-scene.yml",
+    "created_at": "2026-11-29T09:27:43Z",
+    "expires_at": "2026-12-29T09:27:24Z"
+  },
+  "inputs": {
+    "watch.zip": {
+      "member": "inputs/watch.zip",
+      "bytes": 51751100,
+      "sha256": "3a5aadb0eeb5c4b37640d606978162b5c0484893aada661baca4ca39a12d66f2"
+    },
+    "watchrtc.zip": {
+      "member": "inputs/watchrtc.zip",
+      "bytes": 84630534,
+      "sha256": "4ab38e133604991f2d09a2739f73dccc5dfa413e94527676795df9667378a671"
+    },
+    "wave.zip": {
+      "member": "inputs/wave.zip",
+      "bytes": 86133014,
+      "sha256": "aae8665d9240bd49dbdae89f250525ccea6cabc44215133248ee1a2c7b19d1d6"
+    },
+    "wavertc.zip": {
+      "member": "inputs/wavertc.zip",
+      "bytes": 25656045,
+      "sha256": "80fa5c1805f21eb97ee844a495bcde1e00c4c53d5eecf89ac204d64dbbaefa1b"
+    },
+    "x4-sd.zip": {
+      "member": "inputs/x4-sd.zip",
+      "bytes": 10844318,
+      "sha256": "2b6dce3efb468f3cd728b50707e0c9552d84e225b65e2b27e683d3d726bc6cef"
+    },
+    "x4-store.bin": {
+      "member": "inputs/x4-store.bin",
+      "bytes": 5308416,
+      "sha256": "8d38a77bdb3dd1439e8736d9c0363798f20803e02b44fc1aa5dab578207c4adc"
+    }
+  },
+  "source_heads": {
+    "Bootfs": "ab9ff33975680c5bb8d9a2e7ed346d0300732a4e",
+    "CurrentSystem": "8980029779021aa0acde4a2113b212389204a3c0",
+    "Home": "f0c533c6c6c1fc808e8d085ed9921d2a80422753",
+    "HomeSystem": "bb0cadf3cec3445a64e11513b47b2676f3fdd92d",
+    "HomeUtilities": "4fdcad2495c33fe63f5f6faca9b11ced3c739a5b",
+    "RetainedSystem": "bb0cadf3cec3445a64e11513b47b2676f3fdd92d",
+    "Runtime": "0052d1fc42e9cfc82d626c5a247d460919c87935",
+    "System": "db47bebca498e1eb44559fdbf69002b935f42dac",
+    "Utilities": "8f690e51b8c5f2a1756066879c40636469023639",
+    "X4Runtime": "6a3b3d46f5b2857eacc6e9863799dec1f466b036"
+  },
+  "records": {
+    "original-product-authority.json": "655b70b99f4394b15efa7c1f31c2a959088676267799b6542c7ea88d7a153958",
+    "products/assembly.json": "cc7b3b28b527ded632b9db0bc529f778e10b8feda56d8bc6e1e01727ad7b3df7",
+    "target/link-receipt.json": "c0a55fd8ace4d2f1fba51acabfddabf785ca9e65dad256db8e9094b6573dd92c"
+  }
+}

@@ -1,0 +1,47 @@
+name: System source profiles
+on:
+  pull_request:
+    paths:
+      - 'profiles/source-reviews.json'
+      - 'profiles/shared-wifi/**'
+      - 'profiles/ftm-sensor-push/**'
+      - 'profiles/watch-retention/**'
+      - 'profiles/relay-idf/**'
+      - 'scripts/system_profile.py'
+      - 'Services/update/**'
+      - 'scripts/test_update_source_routes.py'
+      - 'test/native_apps/update_source_routes_test.cpp'
+      - '.github/workflows/system-profiles.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-profiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: 532c502fb2aad358d46166d5fd1df8358148f20e
+          path: .ci-deps/Runtime
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify complete retained histories
+        run: python scripts/system_profile.py --check
+      - name: Test exact-source firmware selection
+        run: python scripts/test_update_source_routes.py
+      - name: Exercise the isolated Wi-Fi candidate with its matching modal ABI
+        run: |
+          python scripts/system_profile.py 108 "$RUNNER_TEMP/manager"
+          cd "$RUNNER_TEMP/manager"
+          python scripts/test_shared_wifi_products.py
+          python scripts/test_alarm_foreground.py --runtime "$GITHUB_WORKSPACE/.ci-deps/Runtime" --output "$RUNNER_TEMP/alarm"
+          python scripts/test_wifi_manager.py --runtime "$GITHUB_WORKSPACE/.ci-deps/Runtime" --output "$RUNNER_TEMP/wifi"

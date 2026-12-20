@@ -1,0 +1,286 @@
+{
+  "22": {
+    "title": "Add Paper Space as an isolated default ELF Home entry",
+    "commit": "bec4b68453dcaa687dc0ae8cc44d919fadf844cf",
+    "tree": "3111dc5b719f6709b76bb1435313600a425c5827"
+  },
+  "57": {
+    "title": "Add Nova7 e-paper Springboard and native MONO1 presentation",
+    "commit": "4b564e5cb67c1c918fc1a24298e923f816de484e",
+    "tree": "4db91f68874ffe96cbd1fe1bc023a2b858899759"
+  },
+  "58": {
+    "title": "Add Nova7 paper File Browser with Reader file operations",
+    "commit": "454071590424ba8f07ae100597114551f2630ee7",
+    "tree": "f8f499a32576d3bc336b0998e9e6ee066ef72735"
+  },
+  "59": {
+    "title": "Add Nova7 clock home, launcher swipe and deployment catalog",
+    "commit": "fdd7f63f87f82ee9f3b29e4f4cfe5ea178e997be",
+    "tree": "f45325369e04fee5ed9813ddecfdc70ee22d167f"
+  },
+  "60": {
+    "title": "Show visual-only alert settings on outputless devices",
+    "commit": "69f082872bd04942bb68743ec57ea32f1a74c406",
+    "tree": "f2fc4e7d1ef09a2fe51ab5341bbb000fb024e3cb"
+  },
+  "61": {
+    "title": "Advance queued paper frames through bounded display wait",
+    "commit": "1e85168548e5e458a030353b63e3063eb15e4c56",
+    "tree": "1cf6b8de8ce24312a3b690db4c663cc78eac142a"
+  },
+  "62": {
+    "title": "Integrate bounded paper presentation across the six-app X4 cohort",
+    "commit": "efcc332c1ea838a60d87426dfd85e075eafd61b3",
+    "tree": "ff0b20d9f309ef5812d7bcf4ca760e8a70cd9bc8"
+  },
+  "63": {
+    "title": "Add X4 paper Home, crown routing and Nova7 quick controls",
+    "commit": "2775b0b898c432825d9cb5685175c0647dd4dc30",
+    "tree": "744417040dc6238d6226627282f5e15bacfd844c"
+  },
+  "64": {
+    "title": "Add explicit deployment-owned manual sleep hook for paper clock",
+    "commit": "2aa0cf63346e507525af884bbfbf6b69313442c4",
+    "tree": "5955ae0b25bbd9b0e8c44839424469475982dc4e"
+  },
+  "65": {
+    "title": "Add app-owned launch guard and safe refusal retry",
+    "commit": "ffbac0fdb117de62e6fce19baa4dc090f5f44404",
+    "tree": "b0aae025b47ee319ed1204bfba8f679e979c30ce"
+  },
+  "67": {
+    "title": "Integrate X4 paper clients and adapter-owned power status",
+    "commit": "aa31d5b5affe607781720a806c1009883a4d1674",
+    "tree": "4a391e1b8e23450d03c33fd32b0491acd18fe16d"
+  },
+  "68": {
+    "title": "Add bounded desk-clock retained-state policy",
+    "commit": "269c27a71e0ad606061f7a653a96b24c0ae4bc35",
+    "tree": "bb8bc9b5463950438015b400d25416c982c1a519"
+  },
+  "69": {
+    "title": "Add portable Reader-parity desk-clock faces",
+    "commit": "3702b9a594196bb5cb546732a5d4aa668c88ff91",
+    "tree": "679d8ed1ce4660cf8b82726227e2f088cd1eaa5e"
+  },
+  "70": {
+    "title": "Add opt-in X4 desk-clock Settings preferences",
+    "commit": "386bab981a7a6fee9f5638046509a978d9603f8e",
+    "tree": "f999982b32adc65232229f2d9f3653ce0be33ac8"
+  },
+  "71": {
+    "title": "Add opt-in retained X4 desk Clock with checked power lifecycle",
+    "commit": "a78723d2eefa9f865049c0e492b62c276d61d1ee",
+    "tree": "10c3dde1d7b391821a486b58dcf8f9080c625b17"
+  },
+  "72": {
+    "title": "Add isolated Reader-equivalent portable timezone core",
+    "commit": "65a04ce1c71079037e7aa5918ea21c17a9e9b6f0",
+    "tree": "92ce1f7177e8732e43c9e31965cbc14282501aaf"
+  },
+  "73": {
+    "title": "Integrate timezone selection and checked clock-setting clients",
+    "commit": "1d589d90bf27c7ffb76420de46564088ddb3714f",
+    "tree": "9d41a3151740e17b5ae785e184e13ed3c99151b2"
+  },
+  "77": {
+    "title": "Add opt-in sparse desk-clock adapter lifecycle",
+    "commit": "f0da2b3632746e50308db5191a8681f44ae5bed2",
+    "tree": "31c79af6290a8df283cf6e90fdb1566914cf83a5"
+  },
+  "80": {
+    "title": "Pause background services before app cleanup can retain ownership",
+    "commit": "46545334b8065312f6cbcfd2ee2f5d1caa2dcfe6",
+    "tree": "46062f4cefe62c90414bc58d5e5e74eb5e093c24"
+  },
+  "81": {
+    "title": "Select firmware updates by exact installed cohort and store",
+    "commit": "c12ee9cfac111cde2160132faa110c67e57f2fc7",
+    "tree": "b2e32bd931fb225b60e1c4761a5bda817f61d436"
+  },
+  "82": {
+    "title": "Fix X4 recoverable touch errors and preserve first-fault diagnostics",
+    "commit": "68aa5a7a085b79191f5f04e4389bc7dda5c375ba",
+    "tree": "c81da6c0ad7675cdcd6d6dec11f93b7bea0ea12c"
+  },
+  "84": {
+    "title": "Preserve Watch19 System source and exact reconstruction custody",
+    "commit": "fbdfad1f8db4e332528387713b85cbcc15232be1",
+    "tree": "75db10a1871fb16c032233b3b2fba1100289a0ce"
+  },
+  "85": {
+    "title": "Preserve selected X4 System sources and USB SD transfer",
+    "commit": "16058588cd8e64021b8c89c4fbad3f2ecc736a5a",
+    "tree": "9c7dec2503491c59749ca5dbaec94f49b13d38b7"
+  },
+  "86": {
+    "title": "Fence Watch alarm retention and select unpadded Settings hours",
+    "commit": "7a8a575108cb2e2230247803c677a2e02ac90e61",
+    "tree": "a0188ae92d9f828b13c48622f8f14890881d35a2",
+    "overlay": "watch-retention"
+  },
+  "87": {
+    "title": "Fence selected native alarm clients after terminal retention",
+    "commit": "103b648c1aff8e1b69769ab028947694ff2154ef",
+    "tree": "7ee368ae4583a1029186a867e89a4a325ad5ac14"
+  },
+  "88": {
+    "title": "Add optional declarative scene host with external Watch and e-ink profiles",
+    "commit": "63fa39755fadd1d38f1dc2a5e02a2dcb11e9ad5b",
+    "tree": "5f243d07eecb93923d0f22d667bd18b5e5b47f2c"
+  },
+  "90": {
+    "title": "Complete temporal Contexts integration on current X4 resident Home",
+    "commit": "a646291eb17775c994ccabc45a1ae5d1553c883f",
+    "tree": "66121f2a8cce5a17c9a04b31740741e707df79c8"
+  },
+  "91": {
+    "title": "Continue universal UI decoupling without removing behavior",
+    "commit": "10e8a2cf9b1ce05dc59afaefbf9916608841ffa3",
+    "tree": "acb6cece5fa78a980fadd2b00759acccaa071cb9"
+  },
+  "92": {
+    "title": "Restore Reader boot animation with continuous touch polling; retain Contexts fixes",
+    "commit": "83d903c825282e9fd8e6b2387d1eba92d5ce02f4",
+    "tree": "67e063a895494c3d8af2a6fb7aec19ccb41a9cb8"
+  },
+  "106": {
+    "title": "Scene 0.4.0: publish the completed OBD NOVA-7 telemetry presenter",
+    "commit": "3bdd59be0bfb4a6e726616e075ace667bf52cd37",
+    "tree": "02aca60c7fe165fa3fdd2e0bf7257b6c2107ce4b"
+  },
+  "108": {
+    "title": "Wi-Fi Manager 2.0.0: native NOVA-7 shared scenes and existing password keyboard",
+    "commit": "b3339d27361d15ebd94716e0325bcb41f8599045",
+    "tree": "5fae657cbc42bb5ece1a8685b67acb2a2d23652d",
+    "overlay": "shared-wifi"
+  },
+  "110": {
+    "title": "Fix X4 Home startup starvation while alarm storage is pending",
+    "commit": "8ecf587d81763cd6b4d7d4b0d4324c5e8b4d68f2",
+    "tree": "010fba9aea17b3ab3d7b9565bacd039bc71b3e4c"
+  },
+  "111": {
+    "title": "Correct sparse Clock drift against RTC at settled foreground checkpoints",
+    "commit": "3f7474bbbdaacb7fb196a8c6b74a23017eff2772",
+    "tree": "3300141cf3c963fae3f1eca17ff31aac3d721591"
+  },
+  "112": {
+    "title": "Add modal checkpoint bridge to the preserved X4 Points adapter",
+    "commit": "c4579cdb14f4ce185aed32d5de86f44a25733007",
+    "tree": "8eba7fc4c504e318ba13b8771a80403e6f9a0418"
+  },
+  "113": {
+    "title": "Recover exact X4 Scanner adapter and opt in to editor policy checkpoints",
+    "commit": "ab388f92324c90dc892b709a5fd5870548f03e08",
+    "tree": "1c463d92579c50e6316bb1b49a5fc92b0a709483"
+  },
+  "160": {
+    "title": "Consolidate native serial and mouse qualification onto main",
+    "commit": "9331e2f4d12fbc542dc6f4ebc66e8284ef306f1f",
+    "tree": "df6b1c586aa7a46c4663f3d69f03a92541f96eb9"
+  },
+  "161": {
+    "title": "Consolidate battery and storage inventory qualification onto main",
+    "commit": "6848aad4f13cdf18e4d8aa04367b00bfcb041af9",
+    "tree": "5f1978560ab899a06e2d01818564e93598a828b8"
+  },
+  "164": {
+    "title": "Define shared application capability contracts",
+    "commit": "b01795f0370ef5d025ae93ea16c266288dc74873",
+    "tree": "16892a8ead1f09d92467a050e9749a85075823f4"
+  },
+  "165": {
+    "title": "Qualify Watch scene provider optional navigation and custody",
+    "commit": "e7270c03fc0e987dbb737be169cec1e9579ee97c",
+    "tree": "a22ea391ce70980e62637dc60a14f8beaea86396"
+  },
+  "169": {
+    "title": "Implement ESP32-S3 infrastructure agent and installable binary bundle",
+    "commit": "c80a4a1e6f636566ca306fa02ed7aada5ba3b8e7",
+    "tree": "b045c25bb0a838ae19cf0e14bf0dcad09f482422"
+  },
+  "182": {
+    "title": "Biome 1.1.4: local diagnostics, selected splash and power interruption recovery",
+    "commit": "288e42bf39f22ba789156d1c8d0b838cd73e1086",
+    "tree": "07842c7f415802d7c88976451670ff0580cacd7f"
+  },
+  "215": {
+    "title": "Keep relay input reception independent of acknowledgment writes",
+    "commit": "b405b48dda882ef5a4202042d98898b57f1fe940",
+    "tree": "8033f99de4fbce0157051c722d7114ae5281c48f",
+    "overlay": "relay-idf"
+  },
+  "222": {
+    "title": "Collapse camera/sonar/AHRS telemetry stack onto main",
+    "commit": "7e91dfa066dd4050b576eeceedd834404900f57f",
+    "tree": "5706ffd23de97779c1517986561212d633e9daec"
+  },
+  "224": {
+    "title": "Collapse ESP32-S3 camera requested resolution stack onto main",
+    "commit": "23c1ed48e5abc2e119db34753e0bbdfd05999308",
+    "tree": "fd4a666f46f1bba24a3e44bff0a908fb918bd478"
+  },
+  "227": {
+    "title": "Export dense IMU history and independent rover sensor ticks",
+    "commit": "21f21fe1400a14932e5b5c3c710fe63275138bb7",
+    "tree": "4e4d6db42eb3fe311a89057930c05eee0911c098"
+  },
+  "228": {
+    "title": "Collapse optional camera and local discovery stack onto main",
+    "commit": "0574f766d400801def5999440f7fc5e0e9634954",
+    "tree": "82087a098e8f195158dc898ad3145bd1c3b03021"
+  },
+  "230": {
+    "title": "Add C3 FTM anchors and rover trilateration coordinator",
+    "commit": "6327286d56e43e8fe967158d277ce9f544458bb9",
+    "tree": "b046abfdd21be99cfb3252bb711325a81dd14d86"
+  },
+  "231": {
+    "title": "Collapse contexts scene footer stack onto main",
+    "commit": "2199312c97c6a3a6fe79fb17359a24734ee0ccc6",
+    "tree": "a39e6bd8cab76ed307002333e7d15e17e6b78412"
+  },
+  "232": {
+    "title": "Collapse shared home power stack onto main",
+    "commit": "2f30d3d89ec27dcea75ba66a12f75fc87e8b6b9d",
+    "tree": "217e9b6befe3c7a8a2de26746113f1cbe30051a3"
+  },
+  "233": {
+    "title": "Remove rover BLE and Wi-Fi RSSI telemetry while retaining FTM",
+    "commit": "07e0f1a88e20ae9113b0957afd54d70dec3557d2",
+    "tree": "a41d63cc33bd80b27f0c4acf6966b4454e769753"
+  },
+  "239": {
+    "title": "Collapse ToF runtime geometry and rover FTM stack onto main",
+    "commit": "b8ee0305f5d2de97bb0a5c244ed33cafdfec8052",
+    "tree": "0b3df1de861fa66db12be6b542f5fcd8095d9ea8"
+  },
+  "256": {
+    "title": "Collapse rover AHRS, survey, magnetic dual FTM, camera WS, continuous publish, FTM push and route recovery stack onto main",
+    "commit": "b29a6ea982d04aa1162fdab14d053c6fe35ff244",
+    "tree": "3fd31c7991b2eed663aa99190fe838b26835de34",
+    "overlay": "ftm-sensor-push"
+  },
+  "257": {
+    "title": "Collapse remaining ToF runtime geometry, ground world, diagnostic anchor fit, reciprocal FTM and capture IMU motion onto main",
+    "commit": "f0689c9f41f77b792fe0dbb2a03ae69019e5d5e2",
+    "tree": "5ce57385de311d532689f7bb94d62ec77f66f7b8"
+  },
+  "262": {
+    "title": "Recover ToF ranging after an expired camera request",
+    "commit": "fe89e8cece755c886b5f7be6e8766dab2a5df47a",
+    "tree": "eacf0fb156ab77a802085117a075cc27913e09c6"
+  },
+  "263": {
+    "title": "Recover ToF request custody after a camera reply is lost",
+    "commit": "b112f2907a0e1c24916908e11a787ce880195ba1",
+    "tree": "eacf0fb156ab77a802085117a075cc27913e09c6"
+  },
+  "289": {
+    "title": "Build rear ESP32-CAM firmware from the front camera package",
+    "commit": "1dd7c5cb6ed3e5331a1a75ca124e702fb93e8b45",
+    "tree": "d7fe6fc8579ecf6430b436ccc2458a938c3e1893"
+  }
+}

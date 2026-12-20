@@ -1,0 +1,77 @@
+name: Portable ToF container
+on:
+  pull_request:
+    paths:
+      - 'firmware/esp32c3-tof-anchor/tools/**'
+      - 'deploy/tof/**'
+      - '.github/workflows/tof-container.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'firmware/esp32c3-tof-anchor/tools/**'
+      - 'deploy/tof/**'
+      - '.github/workflows/tof-container.yml'
+  workflow_dispatch:
+# This public source workflow qualifies images only. The private
+# BiomeRTE-Container-Registry publisher owns all GHCR writes.
+permissions:
+  contents: read
+concurrency:
+  group: tof-container-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  portable-image:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            arch: amd64
+            platform: linux/amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            platform: linux/arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check out reviewed shared host client
+        uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/BiomeRTE
+          ref: 26551e7b6acc9b3ed85370883d532b328f804f90
+          path: .ci-deps/BiomeRTE
+          persist-credentials: false
+      - name: Check qualification and publication boundaries
+        run: |
+          python -m pip install PyYAML==6.0.3
+          python -m unittest discover -s deploy/tof -p 'test*.py' -v
+      - name: Verify sources, build immutable image, and run isolated tests
+        env:
+          EXPECTED_PLATFORM: ${{ matrix.platform }}
+        run: |
+          test "$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')" = "$EXPECTED_PLATFORM"
+          python deploy/tof/ci.py \
+            --core-repo .ci-deps/BiomeRTE \
+            --platform "$EXPECTED_PLATFORM" \
+            --output "$RUNNER_TEMP/tof-artifacts"
+      - name: Preserve qualification metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tof-qualification-${{ github.event.pull_request.head.sha || github.sha }}-${{ matrix.arch }}
+          path: |
+            ${{ runner.temp }}/tof-artifacts/image-receipt.json
+            ${{ runner.temp }}/tof-artifacts/images.lock.json
+            ${{ runner.temp }}/tof-artifacts/source-proof.json
+            ${{ runner.temp }}/tof-artifacts/build.log
+            ${{ runner.temp }}/tof-artifacts/help.log
+            ${{ runner.temp }}/tof-artifacts/tests.log
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1

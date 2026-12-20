@@ -1,8 +1,24 @@
 #!/usr/bin/env python3
 """X4 policy and full shared service fault matrix, without a live feed."""
 import argparse,os,subprocess
+from types import SimpleNamespace
+from build_portable_updates import product_policy
 from pathlib import Path
 parser=argparse.ArgumentParser();parser.add_argument('--ble-broadcast',action='store_true');parser.add_argument('--touch-scrolling',action='store_true');parser.add_argument('--target-dir',type=Path);args=parser.parse_args()
+class RejectingParser:
+ def error(self,message):raise ValueError(message)
+owner='michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO'
+url=f'https://raw.githubusercontent.com/{owner}/release-index/release-index.json'
+flags,policy=product_policy(SimpleNamespace(product='x4',services_only=True,catalog_url=url),RejectingParser())
+assert policy['repository']==owner and policy['catalog_url']==url and policy['feed_configured']
+assert f'-DUPDATE_CATALOG_URL="{url}"' in flags
+for foreign in (url.replace('RiscRTE-XTEINK','RiskRTE-XTEINK'),url.replace('RiscRTE-XTEINK-X4-PRO','RiscRTE-T-Watch-S3')):
+ try:product_policy(SimpleNamespace(product='x4',services_only=True,catalog_url=foreign),RejectingParser())
+ except ValueError as error:assert 'explicit product repository' in str(error)
+ else:raise AssertionError('Foreign X4 feed accepted')
+flags,policy=product_policy(SimpleNamespace(product='x4',services_only=True,catalog_url=None),RejectingParser())
+assert policy['repository']==owner and not policy['feed_configured'] and '-DUPDATE_PRODUCT_X4' in flags
+print('X4 builder: canonical owner only; empty feed stays disabled')
 r=Path(__file__).resolve().parents[1];out=r/'build/x4-update-tests';out.mkdir(parents=True,exist_ok=True)
 for sanitized in (False,True):
  flags=['-fsanitize=address,undefined','-fno-sanitize-recover=all','-fno-omit-frame-pointer','-no-pie'] if sanitized else []
